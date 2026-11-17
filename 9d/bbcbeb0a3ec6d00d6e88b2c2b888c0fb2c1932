@@ -1,0 +1,21 @@
+.research/work-item-axes/model.md
+  s_14338569778671::t_537ed8e74d2e36 80-82
+.research/work-item-axes/use-cases.md
+  s_14338569778671::t_66d1342f370264 311-313
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "9dbbcbeb0a3ec6d00d6e88b2c2b888c0fb2c1932",
+  "prompts": {},
+  "sessions": {
+    "s_14338569778671": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "8926c683-3927-474e-a37c-a7ea254aa356",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "unional <homawong@gmail.com>"
+    }
+  }
+}
