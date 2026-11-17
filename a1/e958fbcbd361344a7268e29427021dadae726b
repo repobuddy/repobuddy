@@ -1,0 +1,23 @@
+.research/work-item-axes/model.md
+  s_99314e2c923044::t_3f58ec7a6c37c8 79-80
+.research/work-item-axes/topic.md
+  s_99314e2c923044::t_977f50a218c8ca 238-239
+.research/work-item-axes/use-cases.md
+  s_99314e2c923044::t_349d0b4891846f 8,491-518,537,540
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "a1e958fbcbd361344a7268e29427021dadae726b",
+  "prompts": {},
+  "sessions": {
+    "s_99314e2c923044": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "d00d3c65-1d33-43df-a62b-c7b40559f0db",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "unional <homawong@gmail.com>"
+    }
+  }
+}
