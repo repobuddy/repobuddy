@@ -1,0 +1,23 @@
+.research/work-item-axes/evidence.md
+  s_8a16ad8e1e6fd7::t_2c65a22f6b34ef 702-834
+.research/work-item-axes/mapping.md
+  s_8a16ad8e1e6fd7::t_af752b5126416d 36-37,76-84
+.research/work-item-axes/model.md
+  s_8a16ad8e1e6fd7::t_af752b5126416d 27
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "c7a5941ece2a4ff8e0b71ede6ab54336b3507b6f",
+  "prompts": {},
+  "sessions": {
+    "s_8a16ad8e1e6fd7": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "71d0f171-69d9-40f9-9cba-0614089f6820",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "unional <homawong@gmail.com>"
+    }
+  }
+}
