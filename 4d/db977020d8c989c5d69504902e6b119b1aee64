@@ -1,0 +1,26 @@
+.research/work-item-axes/topic.md
+  s_2f972a74e2f857::t_f90565008297d1 264
+  s_2f972a74e2f857::t_36c157e97b3a54 260-261
+  s_2f972a74e2f857::t_d73a965f761636 256-258
+.research/work-item-axes/use-cases.md
+  s_2f972a74e2f857::t_65db9e689dcab6 761-793
+  s_2f972a74e2f857::t_61fc752142e2ec 820,823
+.research/work-item-axes/model.md
+  s_2f972a74e2f857::t_4ff9a0811dfd2c 127-131
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "4ddb977020d8c989c5d69504902e6b119b1aee64",
+  "prompts": {},
+  "sessions": {
+    "s_2f972a74e2f857": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "60baf3d2-646f-4219-8639-453687420566",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "unional <homawong@gmail.com>"
+    }
+  }
+}
