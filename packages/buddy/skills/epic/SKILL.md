@@ -122,4 +122,4 @@ Before reporting done, check each of these against the result. Report any that f
 - **C4.** A plan that was presented or filed fails no planning criterion, except one listed under `Open questions` with its options and a recommendation.
 - **C5.** Nothing was written to a tracker before the confirmation the Guards require.
 - **C6.** Blocked-by links, the body's child list, and transfers were changed through the capabilities `Depend`, `Sync body`, and `Transfer` sections, never by a shell loop.
-- **C7.** Handoff said ready only when V1 to V5 and EP7 to EP11 pass. Its run order lists each child's wave, executor, and blockers.
+- **C7.** Handoff said ready only when V1 to V5 and EP7 to EP11 pass. Its run order opens with the line naming the worker contract, and lists each child's wave, executor, and blockers. A child an agent closed without quoting the contract's version line was reported as not done.

@@ -61,7 +61,13 @@ Run three audits in parallel. Each is read-only and receives the surface list an
 | **Sibling completeness** | Where does an existing family imply a missing member? | `Add`/`Subtract`/`Multiply` without `Divide`; `IsX` without `IsNotX`; `HasNull`/`HasUndefined` without `HasNever`; an internal helper every sibling needs but that is not exported |
 | **Docs vs exports** | Do the docs and the surface agree? | undocumented exports, docs for removed exports, stale references, a generated manifest (such as `llms.txt`) with no sync check, one fact documented in two places |
 
-Each audit returns findings anchored to `file:line`, with the evidence that produced them. A finding with no anchor is dropped.
+Each audit's brief opens with this line:
+
+```text
+Read https://raw.githubusercontent.com/repobuddy/repobuddy/main/packages/buddy/references/worker.contract.md before anything else.
+```
+
+Each audit returns findings anchored to `file:line`, with the evidence that produced them. A finding with no anchor is dropped. A report that does not quote the contract's version line exactly, as read from that file, is rejected: run that audit once more, and when it misses again, run it yourself.
 
 ### 4. Verify every claim
 
@@ -116,6 +122,7 @@ Close by offering to open one issue per section, or to start on the obvious fixe
 - **Intentional is not drift.** A deviation with a documented reason is an exception, not a finding.
 - **Measure against the project.** No external style guide, no personal taste.
 - **Verify before reporting.** An unverified subagent claim does not reach the report.
+- **Briefs name the worker contract.** Each audit's brief opens with the worker contract line, and a report that does not quote the contract's version line is rejected.
 - **Read only.** No edits, no issues filed, until the user says so.
 
 ## Anti-patterns
