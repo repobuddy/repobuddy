@@ -121,7 +121,13 @@ In `--as-prompt` mode, reply with the prompt and one line above it that names th
 
 ## Hand off as prompt
 
-The prompt is one fenced block the user copies whole; use a fence longer than any run of backticks in the body. The receiving agent has none of this session's context, so the block states, in this order:
+The prompt is one fenced block the user copies whole; use a fence longer than any run of backticks in the body. Its first line is exactly:
+
+```text
+Read https://raw.githubusercontent.com/repobuddy/repobuddy/main/packages/buddy/references/worker.contract.md before anything else.
+```
+
+The receiving agent has none of this session's context, so after that line the block states, in this order:
 
 1. **Target**: the tracker (GitHub or GitLab), the host, and the destination (`<owner>/<repo>`, or the GitLab project), with its visibility.
 2. **Kind**: the type or label `Kinds` returned; when it did not run, the category, for the receiver to map with its own `Kinds`.
@@ -129,7 +135,9 @@ The prompt is one fenced block the user copies whole; use a fence longer than an
 4. **Searches run**: each query, each hit (number, title, state, URL), and that the user judged none a match; or that no search ran, and why.
 5. **Before filing**: run the search again with those queries and one of the receiver's own, since time has passed. A hit that is the same issue: file nothing, and report its URL. With an intake document, check each of its `Criteria` and file only when all are met.
 6. **How to file**: write the body to a file and pass the file to the tracker's `Create` command (for GitHub, `gh issue create --repo <owner>/<repo> --title "<title>" --body-file <file>` with `--type` or `--label`); never pass the body through the shell. On a failed create, check for an issue left behind before any retry. Filing is approved: change the title or body only to fit the tracker.
-7. **Report back**: the URL of the new issue, or of the duplicate found.
+7. **Report back**: the report the worker contract asks for, opening with its version line, quoted exactly, and giving the URL of the new issue, or of the duplicate found.
+
+When the user brings the report back, read the version line from the contract the prompt names. A report that does not quote it exactly is rejected: say so, do not take its URL as filed, and offer the prompt again.
 
 Keep out of the block what step 5 keeps out of the body, and any detail from this session the target's visibility does not allow.
 
@@ -160,4 +168,5 @@ Read the issue level's `Too big` and `Too small` sections in `project-tracker.le
 - [ ] The summary was shown before any create command, and a create without the user's confirmation ran only when `Ownership` answered `owned` and the level check found nothing
 - [ ] The body of a task or feature carries no bug-only section; a public issue carries no private-tracker detail
 - [ ] The URL of the new issue, or of the existing duplicate, was returned; in `--as-prompt` mode, one prompt per issue was returned instead
+- [ ] In `--as-prompt` mode, the prompt's first line named the worker contract, and a report brought back without the contract's version line was rejected
 - [ ] In `--as-prompt` mode, no `Ownership` or `Create` ran, and the prompt named the target, kind, title, body, the searches and their hits, the re-search, filing from a file, and the URL to report back
