@@ -70,6 +70,14 @@ Complete each pass before starting the next. Do not carry one lens's conclusion 
 
 Each pass ends in one verdict — `APPROVE`, `APPROVE WITH CHANGES`, or `REJECT` — plus findings anchored to `file:line`. A finding with no anchor is not a finding; drop it.
 
+A finding that claims the code fails at runtime (a crash, a wrong result, a broken command) carries the command that shows the failure and that command's output. Without both, label it `unverified`. Findings about style, structure, or design need neither.
+
+```markdown
+- `cli.ts:22` — `--out` with a missing directory crashes.
+  `node cli.js --out tmp/none` → `Error: ENOENT: no such file or directory, open 'tmp/none/report.json'`
+- `parser.ts:58` — `unverified`: an empty input looks like it returns `undefined` instead of `[]`.
+```
+
 ### 3. Report the split
 
 Never average the three into one score. Never let a majority silence a dissent.
@@ -103,6 +111,7 @@ Lead with what all three agree on: unanimous findings are the ones to fix first.
 - Caricature — profanity, catchphrases, or persona voice in place of a criterion
 - Attributing a verdict to the real person as though quoted or sourced
 - Findings with no `file:line` anchor
+- A runtime-failure claim with neither its command and output nor the `unverified` label
 - Re-reporting what a linter or type checker already flagged
 - Declaring a tension resolved when the change set does not settle it
 
