@@ -1,5 +1,8 @@
 name: Deploy to GitHub Pages
 
+# Publishes website/ to the root of the gh-pages branch, keeping the PR previews under pr-preview/
+# (see pr-preview.yml). Pages serves the branch once its source is "Deploy from a branch: gh-pages /".
+# The ref is the commit that added the workflow (repobuddy/.github#107); move it to @v2 once v2.6.0 is released.
 on:
   push:
     branches: [main]
@@ -8,38 +11,14 @@ on:
       - '.github/workflows/deploy-pages.yml'
   workflow_dispatch: {}
 
-permissions:
-  contents: read
-  pages: write
-  id-token: write
-
-concurrency:
-  group: pages
-  cancel-in-progress: false
+permissions: {}
 
 jobs:
-  build:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7
-      - uses: pnpm/action-setup@v6
-      - uses: actions/setup-node@v7.1.0
-        with:
-          node-version: lts/*
-          cache: pnpm
-      - run: pnpm install --frozen-lockfile
-      - run: pnpm --filter website build
-      - uses: actions/configure-pages@v6
-      - uses: actions/upload-pages-artifact@v5
-        with:
-          path: website/dist
-
   deploy:
-    needs: build
-    runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
-    steps:
-      - id: deploy
-        uses: actions/deploy-pages@v5
+    uses: repobuddy/.github/.github/workflows/pnpm-pages-deploy.yml@23297a4c392fab4c71bee537b93e21347aff0745
+    permissions:
+      # Pushes to the gh-pages branch.
+      contents: write
+    with:
+      publish-dir: website/dist
+      build-command: pnpm --filter website build
