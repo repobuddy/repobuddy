@@ -92,6 +92,10 @@ const config: KnipConfig = {
 				'@vitest/browser-playwright',
 			],
 		},
+		website: {
+			// Starlight loads it by the path in astro.config.ts's `routeMiddleware`, not by an import.
+			entry: ['src/route-middleware.ts'],
+		},
 		'testcases/*': {
 			// Fixture packages: the test files *are* the product. A runner executes
 			// them; nothing imports them.
