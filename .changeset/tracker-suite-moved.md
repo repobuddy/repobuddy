@@ -2,7 +2,7 @@
 "repobuddy": major
 ---
 
-**Breaking:** the `project-tracker`, `issue`, `epic`, and `initiative` skills and every `project-tracker.*` reference moved to the `project-tracker` plugin (npm `cyber-project-tracker`, repository `cyber-uni/project-tracker`). repobuddy now depends on it, so installing repobuddy installs it too. The `research.method` reference and the `epic-plan.mjs` script moved with them.
+**Breaking:** the `project-tracker`, `issue`, `epic`, and `initiative` skills and every `project-tracker.*` reference moved to the `project-tracker` plugin (npm `@cyber-uni/project-tracker`, repository `cyber-uni/project-tracker`). repobuddy now depends on it, so installing repobuddy installs it too. The `research.method` reference and the `epic-plan.mjs` script moved with them.
 
 If your project has `.agents/references/project-tracker.routing.md`, its pins name `repobuddy/project-tracker.<tracker>`. The moved skills still read such a pin as `project-tracker/project-tracker.<tracker>` and say so. To rewrite the pins, run the `project-tracker` skill's change mode, or run:
 
