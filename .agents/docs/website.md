@@ -4,7 +4,13 @@
 
 - The sidebar is declared explicitly in `website/astro.config.ts`; a new page needs an entry there or it ships
   unreachable. Sidebar entries take bare slugs; internal Markdown links carry the base path
-  (`/repobuddy/jest/presets/ts-esm/`).
+  (`/repobuddy/jest/presets/ts-esm/`), as do hero links. Keep that production base: a PR preview is built with
+  `SITE_BASE=/repobuddy/pr-preview/pr-<n>/`, and `scripts/rewrite-base.mjs` and `src/route-middleware.ts` map them
+  to it.
+- A moved page gets an entry in `PAGE_MAP` in `website/scripts/redirects.mjs`, as slugs; never in `redirects` in
+  `astro.config.ts`, whose destinations would not follow the preview base.
+- `deploy-pages.yml` publishes `main` to the `gh-pages` branch; `pr-preview.yml` publishes each same-repo PR to
+  `pr-preview/pr-<n>/` and fails if a link still leads to the main site (`pnpm --filter website check:base`).
 - Each package has a section under `website/src/content/docs/<section>/` (`jest`, `vitest`, `biome`, `typescript`,
   `test`, `cli`): an overview, task guides, and one reference page per preset, export, or command. Each public skill
   has a page under `skills/`.

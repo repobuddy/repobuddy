@@ -1,0 +1,28 @@
+name: PR preview
+
+# Builds website/ for each pull request that touches it into gh-pages under pr-preview/pr-<n>/, marked noindex,
+# and comments the URL on the PR. The preview is removed when the PR closes. Fork and Dependabot PRs get none.
+on:
+  pull_request:
+    # `closed` must be listed, or previews are never removed.
+    types: [opened, reopened, synchronize, closed]
+    paths:
+      - 'website/**'
+      - '.github/workflows/pr-preview.yml'
+      - '.github/workflows/deploy-pages.yml'
+
+permissions: {}
+
+jobs:
+  preview:
+    uses: repobuddy/.github/.github/workflows/pnpm-pages-preview.yml@v2
+    permissions:
+      # Pushes the preview to gh-pages.
+      contents: write
+      # Posts and updates the preview comment.
+      pull-requests: write
+    with:
+      publish-dir: website/dist
+      # check:base fails the preview if any link in the built site still leads to the main site.
+      build-command: pnpm --filter website build && pnpm --filter website check:base
+      base-env: SITE_BASE

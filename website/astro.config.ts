@@ -1,5 +1,12 @@
+import { satteri } from '@astrojs/markdown-satteri'
 import starlight from '@astrojs/starlight'
 import { defineConfig } from 'astro/config'
+import { buildRedirects } from './scripts/redirects.mjs'
+import { normalizeBase, PRODUCTION_BASE, rewriteBasePlugin } from './scripts/rewrite-base.mjs'
+
+// The site is served at PRODUCTION_BASE. PR previews are built with SITE_BASE set to their own prefix, such as
+// `/repobuddy/pr-preview/pr-12/` (repobuddy/.github's pnpm-pages-preview.yml sets it).
+const base = normalizeBase(process.env['SITE_BASE'] ?? PRODUCTION_BASE)
 
 // https://astro.build/config
 export default defineConfig({
@@ -12,6 +19,8 @@ export default defineConfig({
 				dark: './src/assets/logo.svg',
 				// replacesTitle: true
 			},
+			// Rewrites the home page's hero links, which are frontmatter, to `base`.
+			routeMiddleware: './src/route-middleware.ts',
 			social: [
 				{ icon: 'discord', label: 'Discord', href: 'https://discord.gg/5amXyarNHR' },
 				{ icon: 'github', label: 'GitHub', href: 'https://github.com/repobuddy/repobuddy' },
@@ -284,21 +293,12 @@ export default defineConfig({
 			},
 		}),
 	],
-	// The per-package pages from #763 moved into one section per package.
-	redirects: {
-		'/reference/packages': '/repobuddy/',
-		'/reference/biome': '/repobuddy/biome/',
-		'/reference/jest': '/repobuddy/jest/',
-		'/reference/vitest': '/repobuddy/vitest/',
-		'/reference/typescript': '/repobuddy/typescript/',
-		'/reference/test': '/repobuddy/test/',
-		'/reference/repobuddy': '/repobuddy/repobuddy/',
-		// The Getting started section was removed; each package's overview carries its own install steps.
-		'/guides/getting-started': '/repobuddy/',
-		// The Packages and Compatibility pages were folded into the home page and each package's overview.
-		'/packages': '/repobuddy/',
-		'/compatibility': '/repobuddy/',
+	// One entry per moved page, from PAGE_MAP in scripts/redirects.mjs.
+	redirects: buildRedirects(undefined, base),
+	markdown: {
+		// Content hard-codes PRODUCTION_BASE links because Starlight does not rewrite them; follow `base`.
+		processor: satteri({ mdastPlugins: [rewriteBasePlugin({ to: base })] }),
 	},
 	site: 'https://repobuddy.github.io',
-	base: '/repobuddy',
+	base,
 })
