@@ -7,8 +7,8 @@
 
 /**
  * One entry per moved page. `from` and `to` are page slugs without the base and without slashes at either
- * end, such as `reference/jest`; `''` is the home page. `to` may end in a `#fragment`. Never remove an entry: other
- * sites and readmes link the old URLs.
+ * end, such as `reference/jest`; `''` is the home page. `to` may end in a `#fragment`, or be an `https://` URL for a
+ * page that moved to another site, written as given. Never remove an entry: other sites and readmes link the old URLs.
  * @type {ReadonlyArray<{ from: string, to: string }>}
  */
 const PAGE_MAP = [
@@ -25,7 +25,15 @@ const PAGE_MAP = [
 	// The Packages and Compatibility pages were folded into the home page and each package's overview.
 	{ from: 'packages', to: '' },
 	{ from: 'compatibility', to: '' },
+	// The tracker skills moved to the project-tracker plugin (#1016).
+	{ from: 'skills/epic', to: 'https://cyber-uni.github.io/project-tracker/skills/epic/' },
+	{ from: 'skills/initiative', to: 'https://cyber-uni.github.io/project-tracker/skills/initiative/' },
+	{ from: 'skills/issue', to: 'https://cyber-uni.github.io/project-tracker/skills/issue/' },
+	{ from: 'skills/project-tracker', to: 'https://cyber-uni.github.io/project-tracker/skills/project-tracker/' },
 ]
+
+/** @param {string} to */
+const isExternal = (to) => to.startsWith('https://')
 
 /** @param {string} slug */
 const toPath = (slug) => (slug === '' ? '/' : `/${slug}/`)
@@ -39,11 +47,14 @@ function validatePageMap(map) {
 	const problems = []
 	const froms = new Set()
 	for (const { from, to } of map) {
-		const [page = '', fragment] = to.split('#', 2)
-		for (const [name, slug] of [
-			['from', from],
-			['to', page],
-		]) {
+		const external = isExternal(to)
+		const [page = '', fragment] = external ? [to] : to.split('#', 2)
+		for (const [name, slug] of external
+			? [['from', from]]
+			: [
+					['from', from],
+					['to', page],
+				]) {
 			if (typeof slug !== 'string' || slug.startsWith('/') || slug.endsWith('/')) {
 				problems.push(`${name} "${slug}": use a slug without a leading or trailing slash`)
 			} else if (/[*?#[\]{}]|\.\./.test(slug)) {
@@ -71,6 +82,7 @@ export function buildRedirects(map = PAGE_MAP, base = '/') {
 	validatePageMap(map)
 	return Object.fromEntries(
 		map.map(({ from, to }) => {
+			if (isExternal(to)) return [toPath(from), to]
 			const [page = '', fragment] = to.split('#', 2)
 			return [toPath(from), `${base}${toPath(page).slice(1)}${fragment ? `#${fragment}` : ''}`]
 		}),

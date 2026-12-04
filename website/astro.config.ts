@@ -106,13 +106,7 @@ export default defineConfig({
 								{ label: 'Commits', items: [{ label: 'commit', slug: 'skills/commit' }] },
 								{
 									label: 'Issues and questions',
-									items: [
-										{ label: 'epic', slug: 'skills/epic' },
-										{ label: 'initiative', slug: 'skills/initiative' },
-										{ label: 'issue', slug: 'skills/issue' },
-										{ label: 'project-tracker', slug: 'skills/project-tracker' },
-										{ label: 'to-question', slug: 'skills/to-question' },
-									],
+									items: [{ label: 'to-question', slug: 'skills/to-question' }],
 								},
 								{
 									label: 'Agent setup and sessions',
