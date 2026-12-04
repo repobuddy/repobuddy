@@ -280,8 +280,8 @@ importers:
         specifier: ^10.1.0
         version: 10.1.0
       cyber-agentkit:
-        specifier: ^2.11.1
-        version: 2.12.0(clibuilder@12.4.1(js-yaml@4.3.2))
+        specifier: ^2.17.0
+        version: 2.17.0(clibuilder@12.4.1(js-yaml@4.3.2))
       cyber-mux:
         specifier: ^0.12.0
         version: 0.12.0(clibuilder@12.4.1(js-yaml@4.3.2))
@@ -4600,9 +4600,9 @@ packages:
   csstype@3.2.4:
     resolution: {integrity: sha512-PoKaoPzQapnEoqUSnHx1u6W6ku8CVEgKsnpmmzU3m1nwkidpPBQ8V/Zq2+bWNrsOKoKLwTGdbx6xF7BXP1zLVQ==}
 
-  cyber-agentkit@2.12.0:
-    resolution: {integrity: sha512-gyuxdPVL7MAhKBlbr3u9zbsLJXUjq5NkGbRYUHYWr0ie7r99ci6aq8FSB/WTawI/uFvgpYZfEW/jmyPgAyOPFQ==}
-    engines: {node: '>=22'}
+  cyber-agentkit@2.17.0:
+    resolution: {integrity: sha512-uZUPfcNii5PMLXyO+E+uTXBwFiJe3531oAENVhz8F9zngNUDABBuaL5za4/nApIniKaLPeOby5K1oqoWI7TN4A==}
+    engines: {node: ^22.12 || >=24}
     hasBin: true
     peerDependencies:
       clibuilder: ^12.2.0
@@ -10917,7 +10917,7 @@ snapshots:
 
   buddy-agent-harness@2.0.0(clibuilder@12.4.1(js-yaml@4.3.2)):
     dependencies:
-      cyber-agentkit: 2.12.0(clibuilder@12.4.1(js-yaml@4.3.2))
+      cyber-agentkit: 2.17.0(clibuilder@12.4.1(js-yaml@4.3.2))
       jsonc-parser: 3.3.1
       smol-toml: 1.9.1
       toml-eslint-parser: 1.0.3
@@ -11134,13 +11134,13 @@ snapshots:
 
   csstype@3.2.4: {}
 
-  cyber-agentkit@2.12.0(clibuilder@12.4.1(js-yaml@4.3.2)):
+  cyber-agentkit@2.17.0(clibuilder@12.4.1(js-yaml@4.3.2)):
     optionalDependencies:
       clibuilder: 12.4.1(js-yaml@4.3.2)
 
   cyber-mux@0.12.0(clibuilder@12.4.1(js-yaml@4.3.2)):
     dependencies:
-      cyber-agentkit: 2.12.0(clibuilder@12.4.1(js-yaml@4.3.2))
+      cyber-agentkit: 2.17.0(clibuilder@12.4.1(js-yaml@4.3.2))
     optionalDependencies:
       clibuilder: 12.4.1(js-yaml@4.3.2)
 
