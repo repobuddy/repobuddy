@@ -6,7 +6,6 @@ contract:
   version: 1
   parties: [Recipe, Skill]
 ---
-
 ## Recipe
 
 The party that writes a `scaffold.recipe.<name>` reference.
