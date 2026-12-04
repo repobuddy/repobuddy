@@ -7,7 +7,8 @@ import { fileURLToPath } from 'node:url'
 
 const { package: pkg, bin, version } = globalThis.__SKILL_SCRIPT__
 const args = process.argv.slice(2)
-const checkout = findCheckout(path.dirname(fs.realpathSync(fileURLToPath(import.meta.url))))
+const here = path.dirname(fs.realpathSync(fileURLToPath(import.meta.url)))
+const checkout = findCheckout(here)
 const result = checkout === null ? runNpx() : runCheckout(checkout)
 if (result.error) {
 	process.stderr.write(`${bin}: ${result.error.message}\n`)
@@ -35,7 +36,8 @@ function findCheckout(dir) {
 }
 
 /** The files the bin names by a literal relative specifier, resolved from its folder; null when the
- *  bin itself is missing. */
+ *  bin itself is missing, or when it computes an `import()` or `require()` path, since the files
+ *  that names cannot be checked (issue #303). */
 function relativeImports(target) {
 	let text
 	try {
@@ -43,6 +45,7 @@ function relativeImports(target) {
 	} catch {
 		return null
 	}
+	if (/\b(?:import|require)\s*\(\s*(?![\s'"])/.test(text)) return null
 	const found = []
 	for (const m of text.matchAll(/\b(?:from|import|require)\s*\(?\s*['"](\.\.?\/[^'"]+)['"]/g)) {
 		found.push(path.resolve(path.dirname(target), m[1]))
@@ -77,10 +80,24 @@ function readJson(file) {
 function runCheckout({ dir, target, imports }) {
 	const output = buildOutput(dir, target, imports)
 	const src = path.join(dir, 'src')
-	if (output && fs.existsSync(src) && newest(src) > newest(path.join(dir, output))) {
-		process.stderr.write(`${bin}: ${output}/ in ${dir} is older than src/ — rebuild to run your change\n`)
+	if (output && isDevCheckout(dir) && fs.existsSync(src) && newest(src) > newest(path.join(dir, output))) {
+		process.stderr.write(`${bin}: ${output}/ in ${dir} is older than src/; ran it anyway — rebuild to run your change\n`)
 	}
 	return spawnSync(process.execPath, [target, ...args], { stdio: 'inherit' })
+}
+
+/** Whether the package folder is a development checkout: a `.git` entry (a folder, or a worktree's
+ *  file) at or above it, with no `node_modules` on the way. An installed copy, such as a plugin cache
+ *  or an npm install, has mtimes from the order it was copied, so comparing them there only misleads
+ *  (issue #316). */
+function isDevCheckout(dir) {
+	for (;;) {
+		if (path.basename(dir) === 'node_modules') return false
+		if (fs.existsSync(path.join(dir, '.git'))) return true
+		const parent = path.dirname(dir)
+		if (parent === dir) return false
+		dir = parent
+	}
 }
 
 /** The top folder of the checkout that holds the build output: where the first import leaving the
@@ -110,8 +127,12 @@ function newest(p) {
 	return max
 }
 
+/** npx with `--prefix` set to this file's folder, which has no node_modules. Without it, npx takes a
+ *  matching package anywhere in the user's dependency tree as installed and skips the download, but
+ *  puts only the root `node_modules/.bin` on the path: inside a pnpm workspace that has the package
+ *  only in a nested project, the bin is then not found. The CLI still runs in the user's folder. */
 function runNpx() {
-	const npxArgs = ['-y', `${pkg}@${version}`, ...args]
+	const npxArgs = ['-y', `--prefix=${here}`, `${pkg}@${version}`, ...args]
 	if (process.platform !== 'win32') return spawnSync('npx', npxArgs, { stdio: 'inherit' })
 	// npx is a .cmd shim on Windows, which only the shell runs; quote each argument for cmd.exe.
 	return spawnSync(['npx.cmd', ...npxArgs.map(quoteForCmd)].join(' '), { stdio: 'inherit', shell: true })
