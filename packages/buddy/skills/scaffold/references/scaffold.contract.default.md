@@ -1,17 +1,17 @@
 ---
 description: What a scaffold.recipe.<name> reference must contain, and the contract version the scaffold skill checks.
 tags: [scaffold, contract]
-contract: 1
+contract:
+  id: scaffold
+  version: 1
+  parties: [Recipe, Skill]
 ---
-## Version
 
-This is contract **1**. A recipe declares the version it follows in its frontmatter as `contract: 1`. A skill that knows contract 1 loads a recipe with `contract: 1` and stops on any other value or on none, saying which recipe and which version. A change that adds a section or an optional field keeps the number; a change that renames or removes a section raises it.
+## Recipe
 
-## Ownership
+The party that writes a `scaffold.recipe.<name>` reference.
 
-repobuddy owns this contract and the `scaffold` skill that reads it. A plugin ships a recipe as `scaffold.recipe.<name>` and depends on this contract, never the other way round: the skill names no recipe and carries no knowledge of any one of them. A recipe holds only what is specific to what it builds. The hosting platform's basic setup (branch protection, merge settings, dependency updates) belongs to the host skills, such as `setup-github-repo`, which the skill runs before the recipe's own steps.
-
-## Sections
+### Sections
 
 A recipe has these `##` sections, in this order. Heading text is API.
 
@@ -26,14 +26,30 @@ A recipe has these `##` sections, in this order. Heading text is API.
 
 The skill confirms with the user before any section marked as writing.
 
-## Unsupported
+
+### Unsupported
 
 A section the recipe does not need starts with the line `**Unsupported.**`, then one sentence saying why. A section that is absent counts as unsupported. When the user's host is not listed in `Hosts`, the skill stops before any write.
 
-## Order of work
+## Skill
+
+The party that reads a recipe: the `scaffold` skill, and the person or team that overrides it.
+
+### Version
+
+This is contract **1**. A recipe declares the version it follows in its frontmatter as `contract: 1`. A skill that knows contract 1 loads a recipe with `contract: 1` and stops on any other value or on none, saying which recipe and which version. A change that adds a section or an optional field keeps the number; a change that renames or removes a section raises it.
+
+
+### Ownership
+
+repobuddy owns this contract and the `scaffold` skill that reads it. A plugin ships a recipe as `scaffold.recipe.<name>` and depends on this contract, never the other way round: the skill names no recipe and carries no knowledge of any one of them. A recipe holds only what is specific to what it builds. The hosting platform's basic setup (branch protection, merge settings, dependency updates) belongs to the host skills, such as `setup-github-repo`, which the skill runs before the recipe's own steps.
+
+
+### Order of work
 
 The skill runs the recipe in this order: `Recipe`, `Inputs`, `host setup` (the host skill for the chosen host), `Files`, `Config`, `Verify`, `Post`. A recipe that needs another order adds an `Order` bullet to its `Recipe` section that lists the steps after `Recipe`, each once, by these names: `Inputs`, `host setup`, `Files`, `Config`, `Verify`, `Post`. For example, `Order: Inputs, Files, host setup, Config, Verify, Post` writes the files before the host is set up. `Recipe` always runs first, since `Order` is in it. The skill follows `Order` when it is present and the order above when it is not. When `Order` leaves out a step, repeats one, or names one that is not listed here, the skill stops before any write and says which.
 
-## Overrides
+
+### Overrides
 
 A team changes one section by writing a reference with the same name in `.agents/references/`. Its sections replace the sections they match by heading path, since `patch` is the default `merge`; `merge: combine` adds to a section instead, `replace` swaps the whole document, and `remove` turns the name off. Over a recipe two plugins ship, the override names the one it builds on in frontmatter `extends`, such as `extends: [<plugin>]`; `reference customize <name> --extends <plugin>` writes that pick.
