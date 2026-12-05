@@ -1,5 +1,17 @@
 # repobuddy
 
+## 5.3.0
+
+### Minor Changes
+
+- e9bf659: `code-review`: a finding that claims a runtime failure carries the command that shows it and the command's output, or the label `unverified`.
+- 47fefd4: Add a worker contract (`references/worker.contract.md`) that every worker a repobuddy skill hands work to reads first. The `epic` Handoff run order, the `issue --as-prompt` prompt, and the `review-api` audit briefs now name it on their first line, and each rejects a report that does not quote the contract's version line.
+
+### Patch Changes
+
+- ab907bc: Regenerate the CLI forwarders with universal-plugin 0.24.2. Their `npx` fallback now passes `--prefix=<forwarder folder>`, so it no longer fails with `<bin>: not found` from the root of a pnpm workspace that has the package as a nested dependency.
+- 8f2c52b: `scaffold.contract` now declares its `contract:` as a mapping (`id`, `version`, `parties`) and groups its sections under `## Recipe` and `## Skill`, the form cyber-agentkit 2.17 checks. Recipes still declare `contract: 1`, and the rules are unchanged.
+
 ## 5.2.2
 
 ### Patch Changes
