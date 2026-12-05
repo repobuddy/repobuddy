@@ -46,6 +46,28 @@ This `performant` will have those rules disabled for you.
 }
 ```
 
+## Known issue
+
+### `changeset version` fails with pnpm
+
+`@changesets/cli` formats the `CHANGELOG.md` and `package.json` it writes. When the repository has a `biome.json` or `biome.jsonc`, it runs `pnpm exec @biomejs/biome format ...`. Under pnpm that fails, because `@biomejs/biome` is a package name and the binary is `biome`:
+
+```text
+Error: The command `pnpm exec @biomejs/biome format --write --no-errors-on-unmatched .../CHANGELOG.md` exited with a non-zero status (1)
+```
+
+A release workflow that runs `changeset version` stops there. The bug is in `@changesets/format`, tracked as [changesets/format#56](https://github.com/changesets/format/issues/56). A preset cannot fix it, so turn the formatting off in `.changeset/config.json` until it is fixed:
+
+```jsonc
+// .changeset/config.json
+{
+  "format": false,
+  // ...
+}
+```
+
+Nothing is lost for Markdown, because both presets exclude `*.md` from Biome. Run `biome format --write` on `package.json` yourself if you want the version bump formatted.
+
 [@repobuddy/biome]: https://www.npmjs.com/package/@repobuddy/biome
 [biome]: https://biomejs.dev
 [downloads-image]: https://img.shields.io/npm/dm/@repobuddy/biome.svg?style=flat
