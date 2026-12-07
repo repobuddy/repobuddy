@@ -1,0 +1,19 @@
+.agents/spec/agent-skills/scaffold/README.md
+  s_f9f931324a0a4c::t_8567ab6e682b02 19
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "046d259651747abf10ef18e8f10495a8535e4367",
+  "prompts": {},
+  "sessions": {
+    "s_f9f931324a0a4c": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b1f706ac-cc88-4911-a4ce-8404bbd9ff5f",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "unional <homawong@gmail.com>"
+    }
+  }
+}
