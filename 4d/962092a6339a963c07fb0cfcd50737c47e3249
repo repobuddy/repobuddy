@@ -1,0 +1,19 @@
+.changeset/tracker-suite-moved.md
+  s_f9f931324a0a4c::t_5bb290dbc658be 5,14-15
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "4d962092a6339a963c07fb0cfcd50737c47e3249",
+  "prompts": {},
+  "sessions": {
+    "s_f9f931324a0a4c": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b1f706ac-cc88-4911-a4ce-8404bbd9ff5f",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "unional <homawong@gmail.com>"
+    }
+  }
+}
