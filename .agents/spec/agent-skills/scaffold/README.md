@@ -16,7 +16,7 @@ skips the host's basic settings or redoes them by hand, and calls the result don
 `scaffold` applies a **scaffold recipe**: a reference a plugin ships as `scaffold.recipe.<name>` that
 holds the details of one kind of project. repobuddy owns the recipe format, `scaffold.contract`
 (contract 1), and the skill; a plugin implements a recipe and depends on the contract, never the other
-way round, as with `project-tracker` and its capabilities references. The skill names no recipe and
+way round, as with `project-tracker` and its blueprint references. The skill names no recipe and
 carries no recipe's details. It has two modes:
 
 - **List**: every reference found by the `scaffold.recipe` prefix (only `match: prefix` hits), each

@@ -1,7 +1,7 @@
 # 0002 — Routing skills are named noun-first
 
 **Status:** accepted (2026-10-11)
-**Context:** naming the skills that replace `file-issue` (see [0003](./0003-split-file-issue-by-level.md))
+**Context:** naming the skills that replace `file-issue` (see [0003](https://github.com/cyber-uni/project-tracker/blob/main/.agents/spec/design/decisions/0003-split-file-issue-by-level.md))
 
 ## Decision
 

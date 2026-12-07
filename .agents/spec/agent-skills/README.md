@@ -9,12 +9,9 @@ One unit per shipped skill.
 |---|---|
 | [merge-dep-prs](./merge-dep-prs/README.md) | Merge dependency-update PRs — **the merge gate only** |
 | [to-question](./to-question/README.md) | Format a question or discussion for a target platform |
-| [issue](./issue/README.md) | File one bug, feature, or task on the tracker, after a duplicate check |
-| [epic](./epic/README.md) | Plan an epic and its child issues, promote an issue to an epic, demote an initiative to one, across trackers |
-| [initiative](./initiative/README.md) | Set an initiative's goal and metric with its epics as shells, and promote an epic to one as a new parent |
-| [project-tracker](./project-tracker/README.md) | Set up, show, change, and check which tracker holds each level and category, and the move policy between trackers |
 | [scaffold](./scaffold/README.md) | List the installed scaffold recipes and apply one after a single confirmation |
-| [work-references](./work-references/README.md) | The level checks, body templates, and tracker contract the level skills load by name |
+
+The tracker suite's units (`issue`, `epic`, `initiative`, `project-tracker`, and `work-references`) moved to [cyber-uni/project-tracker](https://github.com/cyber-uni/project-tracker/blob/main/.agents/spec/agent-skills/README.md).
 
 Skills present in `skills/` with no unit here are **not yet backfilled** — `agent-readiness`,
 `init-buddy`, `min-release-age`, `checkpoint`, `repo`, `setup-github-repo`, `setup-npm-trusted-publishing`, `website`. They are a

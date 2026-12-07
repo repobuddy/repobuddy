@@ -40,6 +40,18 @@ describe('buildRedirects', () => {
 		assert.equal(redirects['/reference/packages/'], '/repobuddy/')
 		assert.equal(redirects['/reference/repobuddy/'], '/repobuddy/repobuddy/')
 	})
+	it('writes an https destination as given, without the base', () => {
+		assert.deepEqual(
+			buildRedirects([{ from: 'skills/issue', to: 'https://example.com/skills/issue/' }], '/repobuddy/'),
+			{
+				'/skills/issue/': 'https://example.com/skills/issue/',
+			},
+		)
+		assert.equal(
+			buildRedirects(undefined, '/repobuddy/')['/skills/epic/'],
+			'https://cyber-uni.github.io/project-tracker/skills/epic/',
+		)
+	})
 	it('is empty for an empty map', () => {
 		assert.deepEqual(buildRedirects([], '/repobuddy/'), {})
 	})
