@@ -1,0 +1,23 @@
+.changeset/commit-staged-format-fix.md
+  s_d7ae61b652075a::t_2121b74845b629 1-5
+packages/buddy/skills/commit/README.md
+  s_d7ae61b652075a::t_54808ba57cd2c2 50-53
+packages/buddy/skills/commit/SKILL.md
+  s_d7ae61b652075a::t_aee56eb90bd6b2 120-127,154
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "22035917c04fcb3e93c1b6e0e981bb430c8f01b1",
+  "prompts": {},
+  "sessions": {
+    "s_d7ae61b652075a": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "5f74cb82-5574-430f-ae26-b36a4cf6d209",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "unional <homawong@gmail.com>"
+    }
+  }
+}
