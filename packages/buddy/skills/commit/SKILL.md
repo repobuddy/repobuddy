@@ -117,8 +117,14 @@ When Workflow step 2 finds the staged changes to be the unit, the run commits ex
 - Stage nothing, unstage nothing, and split nothing, even when the staged changes would pass the split
   axes as two units, or a file is staged in part. Every unstaged and untracked change stays as it is.
 - Step 3 plans no files: it only decides amend or new, for the one commit. Step 5 skips staging (5.2).
-- A check that fails stops the commit, as anywhere. So does anything that would change the staged
-  content, such as a lint or format fix, debug logging, or churn: commit nothing, and report it.
+- A test, type-check, or build that fails stops the commit, as anywhere. So does debug logging or churn
+  in the staged content: commit nothing, and report it.
+- A lint or format error in a staged file is fixed, as the rules say, because the commit must leave the
+  code releasable. Find the repository's fix script (`package.json` scripts, `AGENTS.md`, or `CLAUDE.md`),
+  or the formatter's write mode, and run it on the staged files only. Then `git add` those same files by
+  name and commit. The fix is mechanical: when it changes a file that is not staged, or a file staged in
+  part (re-staging it would stage the unstaged hunks), commit nothing, and report it. So does an error
+  the fix cannot repair.
 - Run the staged snapshot check (5.4) unless its skip conditions hold.
 
 ## Done when
@@ -145,4 +151,4 @@ that fails.
 - **C9.** When the harness blocked `git add` or `git commit`, no commit was made, each affected change is reported
   as "uncommitted: blocked by sandbox", and the sandbox, git config, and hooks are unchanged.
 - **C10.** When the staged changes were the unit, the run made one commit, its tree is the index as the
-  run found it, and every unstaged and untracked change is still in `git status --porcelain`.
+  run found it, except for a lint or format fix to the staged files, and every unstaged and untracked change is still in `git status --porcelain`.

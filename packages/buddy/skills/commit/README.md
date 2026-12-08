@@ -47,8 +47,10 @@ Also for a small fix to the latest commit when it is unpushed: it amends. Not fo
 
 - Stops first when a merge, cherry-pick, revert, or rebase is in progress or a path is unmerged, and commits nothing.
 - When changes are staged and the request names no other change, commits exactly what is staged as one commit: it
-  stages, unstages, and splits nothing, and leaves unstaged and untracked changes as they are. A check that fails, or a
-  fix the staged content would need, stops the commit and is reported.
+  stages, unstages, and splits nothing, and leaves unstaged and untracked changes as they are. A failed test, type-check,
+  or build, debug logging, or churn stops the commit and is reported. A lint or format error in a staged file is fixed
+  with the repository's fix script on those files, which are staged again by name, so the commit leaves the code
+  releasable.
 - When the request names another change, checks the index and never commits files someone else staged along with this
   unit.
 - Plans every commit from `git status` and `git diff --stat` before staging the first, reading full diffs only where
