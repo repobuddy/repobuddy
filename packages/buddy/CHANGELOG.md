@@ -1,5 +1,32 @@
 # repobuddy
 
+## 6.0.0
+
+### Major Changes
+
+- 1aa12cb: **Breaking:** the `project-tracker`, `issue`, `epic`, and `initiative` skills and every `project-tracker.*` reference moved to the `project-tracker` plugin (npm `@cyber-uni/project-tracker`, repository `cyber-uni/project-tracker`). repobuddy now depends on it, so installing repobuddy installs it too. The references it ships under `project-tracker.capabilities.*` are `project-tracker.blueprints.*` as of `@cyber-uni/project-tracker` 0.2.0, and it needs `cyber-agentkit` 2.17.0 or later. The `research.method` reference and the `epic-plan.mjs` script moved with them.
+  
+  If your project has `.agents/references/project-tracker.routing.md`, its pins name `repobuddy/project-tracker.<tracker>`. The moved skills still read such a pin as `project-tracker/project-tracker.<tracker>` and say so. To rewrite the pins, run the `project-tracker` skill's change mode, or run:
+  
+      perl -pi -e 's#repobuddy/project-tracker\.#project-tracker/project-tracker.#g' .agents/references/project-tracker.routing.md
+  
+  Do the same for any intake document whose `Pin` names `repobuddy/`.
+  
+  A customization in `.agents/references/` with `extends: [repobuddy]` on a `project-tracker.*` reference now names a plugin that no longer holds it: change it to `extends: [project-tracker]`. Until then, `reference load` warns about it with `extends-step-missing`.
+  
+  A customization or routing pin that still names `project-tracker.capabilities.<tracker>` or `project-tracker.capabilities.interface` keeps loading, with a `reference-renamed` warning. Rename it to `project-tracker.blueprints.<tracker>` or `project-tracker.blueprints.interface` when convenient.
+
+### Minor Changes
+
+- e9bf659: `code-review`: a finding that claims a runtime failure carries the command that shows it and the command's output, or the label `unverified`.
+- a61e13d: `review-api` audit briefs now load `delegation.contract` from cyber-agentkit and put its version line and `## Delegatee` section into the brief, and check each report with `reference check-report`. The repobuddy-owned `references/worker.contract.md` is removed. The `epic` Handoff and `issue --as-prompt` prompts, which moved to the `project-tracker` plugin, load it there as of `@cyber-uni/project-tracker` 0.2.0.
+
+### Patch Changes
+
+- 64f9083: Fix the `commit` skill contradicting itself on staged work: a lint or format error in the staged files is now fixed with the repository's fix script, re-staged by name, and committed, instead of stopping to ask. Debug logging, churn, and a failed test, type-check, or build still stop the commit.
+- ab907bc: Regenerate the CLI forwarders with universal-plugin 0.24.2. Their `npx` fallback now passes `--prefix=<forwarder folder>`, so it no longer fails with `<bin>: not found` from the root of a pnpm workspace that has the package as a nested dependency.
+- 8f2c52b: `scaffold.contract` now declares its `contract:` as a mapping (`id`, `version`, `parties`) and groups its sections under `## Recipe` and `## Skill`, the form cyber-agentkit 2.17 checks. Recipes still declare `contract: 1`, and the rules are unchanged.
+
 ## 5.2.2
 
 ### Patch Changes
