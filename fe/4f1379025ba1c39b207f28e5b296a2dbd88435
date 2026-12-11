@@ -1,0 +1,28 @@
+.research/llms-txt/evidence.md
+  s_175a8b00dedff4::t_1d524dc0a024dc 1-189
+  s_175a8b00dedff4::t_dbe6de4314dfe2 190
+.research/llms-txt/changes.md
+  s_175a8b00dedff4::t_97adb6e03bdc12 1-49
+.research/llms-txt/topic.md
+  s_175a8b00dedff4::t_7423bed1da680c 1-58
+.research/llms-txt/conclusion.md
+  s_175a8b00dedff4::t_3116ed94f5f5b3 1-141
+.research/README.md
+  s_175a8b00dedff4::t_3a10c935d7ed6e 8
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "fe4f1379025ba1c39b207f28e5b296a2dbd88435",
+  "prompts": {},
+  "sessions": {
+    "s_175a8b00dedff4": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "f0b9ee09-28c1-46c0-9dac-a0df37564820",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "unional <homawong@gmail.com>"
+    }
+  }
+}
