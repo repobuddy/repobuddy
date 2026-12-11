@@ -6,12 +6,14 @@ import { describe, expect, it } from '@jest/globals'
 import {
 	formatAge,
 	formatList,
+	harnessSessionLookup,
 	listCheckpoints,
 	liveness,
 	NotARepoError,
 	originName,
 	type ProcessProbe,
 	parseCheckpoint,
+	type SessionLookup,
 } from './list.js'
 
 const NOW = new Date('2026-11-22T12:00:00Z')
@@ -108,14 +110,38 @@ describe('liveness', () => {
 		pid: '42',
 		started: 'Sun Nov 22 08:59:00 2026',
 	}
-	const opts = (probe: ProcessProbe, committed = false) => ({ committed, now: NOW, probe })
+	const runs =
+		(session: string | undefined): SessionLookup =>
+		() =>
+			session
+	const opts = (probe: ProcessProbe, committed = false, sessionLookup: SessionLookup = runs('s1')) => ({
+		committed,
+		now: NOW,
+		probe,
+		sessionLookup,
+	})
+	const claude: ProcessProbe = () => ({ comm: 'claude', started: 'Sun Nov  22 08:59:00 2026' })
 
-	it('is alive when the pid runs the harness and started at the recorded time', () => {
-		const l = liveness(
-			marker,
-			opts(() => ({ comm: 'claude', started: 'Sun Nov  22 08:59:00 2026' })),
-		)
+	it('is alive when the pid runs the harness, started at the recorded time, and runs the recorded session', () => {
+		const l = liveness(marker, opts(claude))
 		expect(l).toMatchObject({ state: 'alive', session: 's1', age: '3h' })
+	})
+
+	it('is dead when the process runs a different session now, as after /clear', () => {
+		expect(liveness(marker, opts(claude, false, runs('s2')))).toMatchObject({
+			state: 'dead',
+			reason: 'pid 42 now runs session s2',
+		})
+	})
+
+	it('is unknown when the process runs but the harness cannot say which session', () => {
+		expect(liveness(marker, opts(claude, false, runs(undefined)))).toMatchObject({
+			state: 'unknown',
+			reason: 'cannot tell which session pid 42 runs',
+		})
+		expect(liveness({ ...marker, session: undefined }, opts(claude)).state).toBe('unknown')
+		const { sessionLookup: _, ...noLookup } = opts(claude)
+		expect(liveness(marker, noLookup).state).toBe('unknown')
 	})
 
 	it('is dead when the pid is gone, runs something else, or restarted', () => {
@@ -272,8 +298,67 @@ describe('listCheckpoints', () => {
 			'resumed:\n  at: 2026-11-22T09:00:00Z\n  harness: claude-code\n  session: s9\n  pid: 42\n  started: x\n'
 		write(commonFolder(root), 'c', checkpoint({ updated: '2026-11-01' }, 'C', 'x', marker))
 		const probe: ProcessProbe = () => ({ comm: 'claude', started: 'x' })
-		const row = listCheckpoints({ cwd: root, home, now: NOW, probe }).checkpoints[0]
+		const sessionLookup: SessionLookup = () => 's9'
+		const row = listCheckpoints({ cwd: root, home, now: NOW, probe, sessionLookup }).checkpoints[0]
 		expect(row?.liveness).toMatchObject({ state: 'alive', session: 's9' })
+	})
+
+	describe('with Claude Code session files in a fake HOME', () => {
+		const started = 'Sun Nov 22 08:59:00 2026'
+		const probe: ProcessProbe = () => ({ comm: 'claude', started })
+		const setup = (state?: string) => {
+			const { root, home } = makeRepo()
+			const marker = `resumed:\n  at: 2026-11-22T09:00:00Z\n  harness: claude-code\n  session: A\n  pid: 4242\n  started: ${started}\n`
+			write(commonFolder(root), 'c', checkpoint({ updated: '2026-11-01' }, 'C', 'x', marker))
+			const sessions = join(home, '.claude', 'sessions')
+			mkdirSync(sessions, { recursive: true })
+			if (state !== undefined) writeFileSync(join(sessions, '4242.json'), state)
+			const read = () => listCheckpoints({ cwd: root, home, now: NOW, probe, env: {} }).checkpoints[0]?.liveness
+			return { home, sessions, liveness: read }
+		}
+		const file = (fields: Record<string, unknown>) =>
+			JSON.stringify({ pid: 4242, procStart: started, status: 'busy', version: '2.1.308', ...fields })
+
+		it('is alive while the process runs the recorded session', () => {
+			expect(setup(file({ sessionId: 'A' })).liveness()).toMatchObject({ state: 'alive', session: 'A' })
+		})
+
+		it('is dead after /clear starts another session in the same process', () => {
+			expect(setup(file({ sessionId: 'B' })).liveness()).toMatchObject({
+				state: 'dead',
+				reason: 'pid 4242 now runs session B',
+			})
+		})
+
+		it('is unknown, never dead, when the session file is missing', () => {
+			expect(setup().liveness()?.state).toBe('unknown')
+		})
+
+		it('is unknown, never dead, when the session file is unreadable', () => {
+			const { sessions, liveness } = setup()
+			mkdirSync(join(sessions, '4242.json'))
+			expect(liveness()?.state).toBe('unknown')
+			expect(setup('{not json').liveness()?.state).toBe('unknown')
+		})
+
+		it('is unknown, never dead, when the session file has no sessionId', () => {
+			expect(setup(file({})).liveness()?.state).toBe('unknown')
+			expect(setup(file({ sessionId: '' })).liveness()?.state).toBe('unknown')
+		})
+
+		it('is unknown when the file names another pid', () => {
+			expect(setup(file({ sessionId: 'B', pid: 1 })).liveness()?.state).toBe('unknown')
+		})
+
+		it('reads CLAUDE_CONFIG_DIR in place of ~/.claude', () => {
+			const { home } = setup()
+			const config = join(home, 'config')
+			mkdirSync(join(config, 'sessions'), { recursive: true })
+			writeFileSync(join(config, 'sessions', '4242.json'), file({ sessionId: 'B' }))
+			expect(harnessSessionLookup(home, { CLAUDE_CONFIG_DIR: config })('claude-code', 4242)).toBe('B')
+			expect(harnessSessionLookup(home, {})('claude-code', 4242)).toBeUndefined()
+			expect(harnessSessionLookup(home, { CLAUDE_CONFIG_DIR: config })('codex', 4242)).toBeUndefined()
+		})
 	})
 
 	it('probes with ps by default: a live pid running another program is dead, and so is a gone pid', () => {

@@ -155,18 +155,24 @@ that drifted in elsewhere is already here.
    committed checkpoint, commit the marker with the first unit of work, not in a separate commit.
 
    **Resume marker.** A `resumed:` block in the front matter says a session resumed the file and has
-   not paused it since. Work out one of three answers for it:
-   - **alive:** the PID exists, its process is that harness, and its start time matches. Show "open in
-     session `<session>`" and ask before opening it.
-   - **dead:** the PID is gone, or its start time or harness does not match. Open it without asking.
-   - **unknown:** anything that cannot be checked, such as no `pid` or `started`, an unknown harness
-     process name, or a PID check that fails. List it with the warning "resumed `<age>` ago, not
-     paused since: it may be open in another session, or that session ended", and ask before opening
-     it. Never treat unknown as dead.
+   not paused it since. Liveness asks whether that session still runs in that process: one process
+   can start another session, as Claude Code's `/clear` does. Each harness reference's **Resume
+   marker** section names its current-session lookup (the session a process runs now) or says it has
+   none. Work out one of three answers:
+   - **alive:** the PID exists, its process is that harness, its start time matches, and the harness's
+     lookup says that process runs the recorded `session` now. Show "open in session `<session>`" and
+     ask before opening it.
+   - **dead:** the PID is gone, its start time or harness does not match, or the lookup says that
+     process runs a different session now. Open it without asking.
+   - **unknown:** anything that cannot be checked, such as no `pid`, `started` or `session`, an
+     unknown harness process name, a PID check that fails, a harness with no lookup, or a lookup that
+     gives no answer (its file missing, unreadable, or without a session id). List it with the warning
+     "resumed `<age>` ago, not paused since: it may be open in another session, or that session
+     ended", and ask before opening it. Never treat unknown as dead.
 
    The listing works this out: read the row's `liveness.state` (`alive`, `dead` or `unknown`) from its
    `--json` output. Where it can't run, check the process yourself with `ps -o lstart= -p <pid>`
-   (compare with `started`) and the harness's process name from its
+   (compare with `started`), then the harness's process name and current-session lookup from its
    [harness reference](harness/claude-code.md). If the committed version of the file
    carries the block (`git show HEAD:<path>` contains `resumed:`), it may have come from another
    machine, such as a cloud agent: answer unknown and skip the PID check.

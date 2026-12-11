@@ -15,8 +15,9 @@
  * Each row has the title, slug, `branch` and where it is checked out (`here`, another worktree's path,
  * or not checked out), `updated`, the `## NEXT` line, `waits on <slug>` for each `depends-on` that
  * still has a checkpoint, and for a `resumed:` block its liveness: alive, dead, or unknown, worked out
- * from the recorded pid, start time and harness with `ps`. A marker in the committed file reads as
- * unknown. The marker only annotates a row; it never hides one.
+ * from the recorded pid, start time and harness with `ps`, and from the harness's current-session
+ * lookup (Claude Code's `~/.claude/sessions/<pid>.json`): alive only when that process runs the
+ * recorded session now. A marker in the committed file reads as unknown. The marker only annotates a row; it never hides one.
  *
  * `write` reads the whole checkpoint file from stdin and writes it to
  * `<common dir>/repobuddy/checkpoints/<slug>.md` of the repo (the current one, or the one the path is
