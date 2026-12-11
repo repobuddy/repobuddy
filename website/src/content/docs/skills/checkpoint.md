@@ -1,6 +1,6 @@
 ---
 title: checkpoint
-description: Pause agent work into per-topic checkpoints and resume them in a fresh session, in this repo or another.
+description: Saves a session's work into topic checkpoints, resumes one, or lists them, in this repo or another. Each topic resumes in a fresh session.
 ---
 
 `checkpoint` hands work between agent sessions. `save` writes a checkpoint per live topic that a cold session can

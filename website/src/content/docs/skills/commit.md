@@ -1,6 +1,6 @@
 ---
 title: commit
-description: Commit one finished unit of work at a time, with no interactive git, by the repository's message rules.
+description: Commit uncommitted changes, split them into new commits, or write a commit message for staged work. It commits one finished unit of work at a time, with no interactive git, by the repository's message rules.
 ---
 
 `commit` stages and commits one unit of work at a time, safely enough for an agent to run unattended. Every git command

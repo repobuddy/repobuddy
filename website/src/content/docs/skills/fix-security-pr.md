@@ -1,6 +1,6 @@
 ---
 title: fix-security-pr
-description: Fix a pull request that fails an audit, CVE, Dependabot, or Snyk check so CI passes.
+description: Fix a PR that fails an audit, CVE, Dependabot, or Snyk check so CI passes.
 ---
 
 `fix-security-pr` reads why a pull request fails a security check, finds the safe version, applies the fix, verifies

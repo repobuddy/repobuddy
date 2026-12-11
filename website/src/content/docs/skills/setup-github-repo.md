@@ -1,6 +1,6 @@
 ---
 title: setup-github-repo
-description: Apply standard GitHub repository settings, a branch ruleset, a merge backstop, and starter CI workflows with the gh CLI.
+description: Sets up a GitHub repo with standard settings — branch protection, a merge backstop, Dependabot, and CI. It applies the repository settings, a branch ruleset, and starter CI workflows with the gh CLI.
 ---
 
 `setup-github-repo` reads the repository's current GitHub state and applies only what is missing, so a second run on a

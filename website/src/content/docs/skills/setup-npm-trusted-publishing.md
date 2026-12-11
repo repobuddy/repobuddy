@@ -1,6 +1,6 @@
 ---
 title: setup-npm-trusted-publishing
-description: Register npm trusted publishers so GitHub Actions publishes through OIDC and the NPM_TOKEN can be retired.
+description: Configures npm trusted publishing (OIDC) for a package, an org, or every org you own. GitHub Actions then publishes through OIDC, and the NPM_TOKEN can be retired.
 ---
 
 `setup-npm-trusted-publishing` plans and registers npm trusted publishers for one package, one repo, one organization, or

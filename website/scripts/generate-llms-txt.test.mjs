@@ -5,6 +5,7 @@ import { join } from 'node:path'
 import { test } from 'node:test'
 import {
 	collectPages,
+	firstSentence,
 	generate,
 	readSkillDescription,
 	SECTIONS,
@@ -60,18 +61,47 @@ function skillSetup(skillDescription, pageDescription) {
 	return { skills, pages, text: generate(pagesDir) }
 }
 
-test('a docs page description that differs from SKILL.md is an error naming both', () => {
+test('a docs page that rewords the SKILL.md first sentence is an error naming both', () => {
 	const { skills, pages, text } = skillSetup('Does the thing.', 'Does a thing.')
 	const errors = skillDescriptionErrors(pages, text, skills)
 	assert.equal(errors.length, 1)
-	assert.match(errors[0] ?? '', /skills\/zz-new: the docs page description differs/)
+	assert.match(errors[0] ?? '', /skills\/zz-new: the docs page description does not start with the SKILL\.md first/)
 	assert.match(errors[0] ?? '', /Does the thing\./)
 	assert.match(errors[0] ?? '', /Does a thing\./)
 })
 
-test('agreeing descriptions pass', () => {
+test('a docs page that drops the SKILL.md first sentence is an error', () => {
+	const { skills, pages, text } = skillSetup('Does the thing.', 'Something else entirely, for readers.')
+	assert.equal(skillDescriptionErrors(pages, text, skills).length, 1)
+})
+
+test('a docs page equal to the SKILL.md first sentence passes', () => {
 	const { skills, pages, text } = skillSetup('Does the thing.', 'Does the thing.')
 	assert.deepEqual(skillDescriptionErrors(pages, text, skills), [])
+})
+
+test('a docs page that expands the SKILL.md first sentence passes', () => {
+	const { skills, pages, text } = skillSetup('Does the thing.', 'Does the thing. It never posts, and reads only.')
+	assert.deepEqual(skillDescriptionErrors(pages, text, skills), [])
+})
+
+test('trigger text after the SKILL.md first sentence never has to appear on the page', () => {
+	const { skills, pages, text } = skillSetup(
+		'Does the thing, in this repo or another. Say "do the thing" or "thing it".',
+		'Does the thing, in this repo or another. Then it reports back.',
+	)
+	assert.deepEqual(skillDescriptionErrors(pages, text, skills), [])
+})
+
+test('an index line that does not carry the page description is an error', () => {
+	const { skills, pages } = skillSetup('Does the thing.', 'Does the thing.')
+	const errors = skillDescriptionErrors(pages, '', skills)
+	assert.match(errors[0] ?? '', /its llms\.txt line does not start with the SKILL\.md first sentence/)
+})
+
+test('firstSentence stops at the first sentence end, not at a dot inside a word', () => {
+	assert.equal(firstSentence('Offers vetted AGENTS.md sections. Say "enhance".'), 'Offers vetted AGENTS.md sections.')
+	assert.equal(firstSentence('One sentence only.'), 'One sentence only.')
 })
 
 test('a skill with no docs page is an error', () => {

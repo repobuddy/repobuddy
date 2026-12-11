@@ -39,25 +39,25 @@ The `buddy` commands, their options, and guides for using them.
 One page per public skill of the repobuddy agent plugin, and how to install it.
 
 - [Agent skills](https://repobuddy.github.io/repobuddy/skills.md): The 18 repobuddy skills for coding agents, grouped by what you want done, with a page for each.
-- [add-badges](https://repobuddy.github.io/repobuddy/skills/add-badges.md): Add, fix, or audit the status badge row in a readme, using facts detected from the repository.
-- [agent-readiness](https://repobuddy.github.io/repobuddy/skills/agent-readiness.md): Score how ready a repo or package is for coding agents, fix the findings one area at a time, and benchmark agent cost.
-- [checkpoint](https://repobuddy.github.io/repobuddy/skills/checkpoint.md): Pause agent work into per-topic checkpoints and resume them in a fresh session, in this repo or another.
-- [code-review](https://repobuddy.github.io/repobuddy/skills/code-review.md): Review a change set through three named engineering lenses and report where they disagree.
-- [commit](https://repobuddy.github.io/repobuddy/skills/commit.md): Commit one finished unit of work at a time, with no interactive git, by the repository's message rules.
-- [fix-security-pr](https://repobuddy.github.io/repobuddy/skills/fix-security-pr.md): Fix a pull request that fails an audit, CVE, Dependabot, or Snyk check so CI passes.
-- [init-buddy](https://repobuddy.github.io/repobuddy/skills/init-buddy.md): Get a machine ready for the repo's git host, installing and logging in its CLI and seeding a harness allow and deny list.
+- [add-badges](https://repobuddy.github.io/repobuddy/skills/add-badges.md): Adds, fixes, or audits readme badges — npm, CI, docs, coverage, license. It builds the badge row from facts detected in the repository.
+- [agent-readiness](https://repobuddy.github.io/repobuddy/skills/agent-readiness.md): Scores or improves how ready a repo or package is for coding agents, or benchmarks agent cost. It fixes the findings one area at a time.
+- [checkpoint](https://repobuddy.github.io/repobuddy/skills/checkpoint.md): Saves a session's work into topic checkpoints, resumes one, or lists them, in this repo or another. Each topic resumes in a fresh session.
+- [code-review](https://repobuddy.github.io/repobuddy/skills/code-review.md): Reviews code through the Linus, Uncle Bob, and Fowler lenses — reports split verdicts. Each lens reviews the same change set, and the report shows where they disagree.
+- [commit](https://repobuddy.github.io/repobuddy/skills/commit.md): Commit uncommitted changes, split them into new commits, or write a commit message for staged work. It commits one finished unit of work at a time, with no interactive git, by the repository's message rules.
+- [fix-security-pr](https://repobuddy.github.io/repobuddy/skills/fix-security-pr.md): Fix a PR that fails an audit, CVE, Dependabot, or Snyk check so CI passes.
+- [init-buddy](https://repobuddy.github.io/repobuddy/skills/init-buddy.md): Installs or logs in a git host CLI (gh, glab), or seeds its allow, deny, or auto-mode rules. It gets a machine ready for the repo's git host, and writes the rules into the coding agent harness.
 - [Install the skills](https://repobuddy.github.io/repobuddy/skills/install.md): Install, update, and uninstall the repobuddy agent skills from a plugin marketplace for Claude Code, Codex, Copilot CLI, or Cursor, or with the Skills CLI.
 - [llms-txt](https://repobuddy.github.io/repobuddy/skills/llms-txt.md): Publishes an llms.txt — generated from a project's public surface, with a CI drift check.
-- [merge-dep-prs](https://repobuddy.github.io/repobuddy/skills/merge-dep-prs.md): Merge dependency-update PRs, gating each merge on whether CI covered what the change can reach.
-- [min-release-age](https://repobuddy.github.io/repobuddy/skills/min-release-age.md): Exempt one package version from the minimum-release-age gate, then restore it automatically once the version ages past the window.
-- [repo](https://repobuddy.github.io/repobuddy/skills/repo.md): Offer the vetted sections a repository's AGENTS.md is missing, such as auto-commit, and write only what you approve.
-- [review-api](https://repobuddy.github.io/repobuddy/skills/review-api.md): Review a library's public API for consistency and completeness against its own conventions, read-only.
-- [review-permissions](https://repobuddy.github.io/repobuddy/skills/review-permissions.md): Audit what you have allowed your coding agents to do across every harness on the machine and propose a tighter configuration.
-- [scaffold](https://repobuddy.github.io/repobuddy/skills/scaffold.md): Create a new repository or package from a scaffold recipe a plugin ships, or list the recipes installed.
-- [setup-github-repo](https://repobuddy.github.io/repobuddy/skills/setup-github-repo.md): Apply standard GitHub repository settings, a branch ruleset, a merge backstop, and starter CI workflows with the gh CLI.
-- [setup-npm-trusted-publishing](https://repobuddy.github.io/repobuddy/skills/setup-npm-trusted-publishing.md): Register npm trusted publishers so GitHub Actions publishes through OIDC and the NPM_TOKEN can be retired.
-- [to-question](https://repobuddy.github.io/repobuddy/skills/to-question.md): Word a technical question or unblock request for a platform and copy it to the clipboard, without posting it.
-- [website](https://repobuddy.github.io/repobuddy/skills/website.md): Add an Astro and Starlight docs site to a monorepo, deploy a static site from CI to the repo's git host, or change an existing site.
+- [merge-dep-prs](https://repobuddy.github.io/repobuddy/skills/merge-dep-prs.md): Merges dependency update PRs; fixes CI, handles changesets, never merges release PRs. It gates each merge on whether CI covered what the change can reach.
+- [min-release-age](https://repobuddy.github.io/repobuddy/skills/min-release-age.md): Fixes an install that fails minimum-release-age, or exempts a package with a scheduled expiry, or restores it. An exemption covers one package version and always schedules its own removal once the version ages past the window.
+- [repo](https://repobuddy.github.io/repobuddy/skills/repo.md): Sets up how a repo is worked in: enhance offers vetted AGENTS.md sections, such as auto-commit. It offers only the sections a repository's AGENTS.md is missing, and writes only what you approve.
+- [review-api](https://repobuddy.github.io/repobuddy/skills/review-api.md): Reviews a library's public API for consistency and completeness against its own conventions. It is read-only, reporting findings and changing no file.
+- [review-permissions](https://repobuddy.github.io/repobuddy/skills/review-permissions.md): Audits an agent harness allowlist — permission risk, tightening, and cross-harness consolidation. It reads what you have allowed your coding agents to do across every harness on the machine and proposes a tighter configuration.
+- [scaffold](https://repobuddy.github.io/repobuddy/skills/scaffold.md): Creates a new repository or package from a scaffold recipe, or lists the recipes installed. Plugins ship the recipes.
+- [setup-github-repo](https://repobuddy.github.io/repobuddy/skills/setup-github-repo.md): Sets up a GitHub repo with standard settings — branch protection, a merge backstop, Dependabot, and CI. It applies the repository settings, a branch ruleset, and starter CI workflows with the gh CLI.
+- [setup-npm-trusted-publishing](https://repobuddy.github.io/repobuddy/skills/setup-npm-trusted-publishing.md): Configures npm trusted publishing (OIDC) for a package, an org, or every org you own. GitHub Actions then publishes through OIDC, and the NPM_TOKEN can be retired.
+- [to-question](https://repobuddy.github.io/repobuddy/skills/to-question.md): Words a question or unblock ping for Slack, Jira, Linear, Asana, Bugzilla, Redmine, Trac or email. It copies the text to the clipboard and never posts it.
+- [website](https://repobuddy.github.io/repobuddy/skills/website.md): Adds, deploys, or updates a docs website — `init` scaffolds Astro, `deploy` publishes it, `update` changes it. The site is Astro and Starlight in a monorepo, deployed from CI to the repo's git host.
 
 ## @repobuddy/jest
 

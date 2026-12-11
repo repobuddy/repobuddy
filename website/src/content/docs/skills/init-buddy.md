@@ -1,6 +1,6 @@
 ---
 title: init-buddy
-description: Get a machine ready for the repo's git host, installing and logging in its CLI and seeding a harness allow and deny list.
+description: Installs or logs in a git host CLI (gh, glab), or seeds its allow, deny, or auto-mode rules. It gets a machine ready for the repo's git host, and writes the rules into the coding agent harness.
 ---
 
 `init-buddy` detects the OS, package managers, and git hosts, checks each host's CLI and any configured MCP server,
