@@ -14,10 +14,10 @@ type PackageArea = 'api' | 'docs' | 'errors' | 'changelog' | 'llms-txt'
 /** Starting weights, printed in the report. Like the repository weights, they are estimates, not measurements. */
 const PACKAGE_WEIGHTS: Record<PackageArea, number> = {
 	api: 30,
-	docs: 25,
+	docs: 20,
 	errors: 15,
 	changelog: 15,
-	'llms-txt': 15,
+	'llms-txt': 20,
 }
 
 /** A package has no behavioral level: `bench` measures a repository, not what consumers' agents spend. */
@@ -222,6 +222,39 @@ export function buildPackageChecks(facts: PackageFacts): PackageCheck[] {
 			status: hasLlms ? 'judge' : 'n/a',
 			summary: '`llms.txt` matches the current public API',
 			fix: 'Regenerate it from the public surface.',
+			handoff: 'llms-txt',
+		},
+		{
+			id: 'llms-page-md',
+			area: 'llms-txt',
+			level: 4,
+			gate: false,
+			effort: 2,
+			status: hasLlms ? 'judge' : 'n/a',
+			summary: 'Each page of a docs site has a markdown copy that the `llms.txt` links',
+			fix: 'Publish a per-page `.md` for each indexed page, with a check that the counts match.',
+			handoff: 'llms-txt',
+		},
+		{
+			id: 'llms-discovery',
+			area: 'llms-txt',
+			level: 4,
+			gate: false,
+			effort: 1,
+			status: hasLlms ? 'judge' : 'n/a',
+			summary: 'Docs pages point an agent to the `llms.txt` and to their own `.md`',
+			fix: 'Add `<link rel="describedby">` and `<link rel="alternate" type="text/markdown">` to each page.',
+			handoff: 'llms-txt',
+		},
+		{
+			id: 'llms-bundle',
+			area: 'llms-txt',
+			level: 4,
+			gate: false,
+			effort: 3,
+			status: hasLlms ? 'judge' : 'n/a',
+			summary: 'Where a command reads docs, the package bundles them, checked for drift, with relative links',
+			fix: 'Bundle the hand-written pages, sync them in `prepack`, and check them against the source.',
 			handoff: 'llms-txt',
 		},
 		{

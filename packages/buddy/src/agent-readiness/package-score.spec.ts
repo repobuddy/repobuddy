@@ -54,6 +54,16 @@ describe('scorePackage', () => {
 		expect(scorePackage(readyFacts({ anyUsages: ['esm/index.d.ts:3'] })).level).toBe(2)
 	})
 
+	it('lists the page, discovery, and bundle checks as non-gate judgments once an llms.txt exists', () => {
+		const ids = ['llms-page-md', 'llms-discovery', 'llms-bundle']
+		for (const id of ids) {
+			expect(check(readyFacts(), id)).toMatchObject({ status: 'judge', gate: false, handoff: 'llms-txt' })
+			expect(check(readyFacts({ llmsTxt: [], llmsDriftChecks: [] }), id)?.status).toBe('n/a')
+		}
+		expect(scorePackage(readyFacts()).level).toBe(PACKAGE_MAX_LEVEL)
+		expect(scorePackage(readyFacts()).pendingJudgments.map((c) => c.id)).not.toEqual(expect.arrayContaining(ids))
+	})
+
 	it('stops at level 3 without an llms.txt, and hands that fix to llms-txt', () => {
 		const result = scorePackage(readyFacts({ llmsTxt: [], llmsDriftChecks: [] }))
 		expect(result.level).toBe(3)

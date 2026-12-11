@@ -25,10 +25,10 @@ Change a default only with a run behind it, and add that run here.
 | Area | Weight | Based on |
 | --- | --- | --- |
 | `api` | 30 | Unmeasured starting estimate. |
-| `docs` | 25 | Unmeasured starting estimate. |
+| `docs` | 20 | Unmeasured starting estimate, lowered from 25 when `llms-txt` took 5 for the pages and bundle it now scores. |
 | `errors` | 15 | Unmeasured starting estimate. |
 | `changelog` | 15 | Unmeasured starting estimate. |
-| `llms-txt` | 15 | Unmeasured starting estimate. |
+| `llms-txt` | 20 | Unmeasured starting estimate, raised from 15 for three non-gate checks: per-page `.md`, discovery links, and a bundle where a command reads docs. |
 
 ## Runs
 
