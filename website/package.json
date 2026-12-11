@@ -5,11 +5,13 @@
 	"type": "module",
 	"scripts": {
 		"astro": "astro",
-		"build": "astro check && astro build",
+		"build": "node scripts/generate-llms-txt.mjs && astro check && astro build && node scripts/check-llms-output.mjs",
 		"dev": "astro dev",
 		"preview": "astro preview",
 		"start": "astro dev",
 		"check:base": "node scripts/check-base.mjs",
+		"llms": "node scripts/generate-llms-txt.mjs",
+		"llms:check": "node scripts/generate-llms-txt.mjs --check",
 		"test": "node --test scripts/*.test.mjs"
 	},
 	"dependencies": {
