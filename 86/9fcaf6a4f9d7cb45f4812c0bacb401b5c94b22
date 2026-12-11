@@ -1,0 +1,25 @@
+.changeset/llms-txt-format-v2-1.md
+  s_7d4fd7f62d3587::t_7b79a0c7d3351b 1-5
+website/src/content/docs/skills/llms-txt.md
+  s_7d4fd7f62d3587::t_7b79a0c7d3351b 16,26
+packages/buddy/skills/llms-txt/README.md
+  s_7d4fd7f62d3587::t_7b79a0c7d3351b 14,21
+packages/buddy/skills/llms-txt/SKILL.md
+  s_7d4fd7f62d3587::t_7b79a0c7d3351b 25-26,88-91,94-95,98,100,103-104,106-109,120
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "869fcaf6a4f9d7cb45f4812c0bacb401b5c94b22",
+  "prompts": {},
+  "sessions": {
+    "s_7d4fd7f62d3587": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "9652083b-2006-498f-93bd-ff0ae3c24011",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "unional <homawong@gmail.com>"
+    }
+  }
+}
