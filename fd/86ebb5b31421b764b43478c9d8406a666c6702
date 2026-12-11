@@ -1,0 +1,29 @@
+packages/buddy/src/agent-readiness/package-score.ts
+  s_1f611df3ebdbc3::t_1221f796541931 17,20,227-259
+packages/buddy/skills/agent-readiness/references/areas/package-llms-txt.md
+  s_1f611df3ebdbc3::t_1221f796541931 1,13-20,33-71,75-76
+packages/buddy/skills/agent-readiness/references/areas/package-docs.md
+  s_1f611df3ebdbc3::t_1221f796541931 1
+.changeset/agent-readiness-llms-outputs.md
+  s_1f611df3ebdbc3::t_1221f796541931 1-5
+packages/buddy/skills/agent-readiness/references/weights.md
+  s_1f611df3ebdbc3::t_1221f796541931 28,31
+packages/buddy/src/agent-readiness/package-score.spec.ts
+  s_1f611df3ebdbc3::t_1221f796541931 57-66
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "fd86ebb5b31421b764b43478c9d8406a666c6702",
+  "prompts": {},
+  "sessions": {
+    "s_1f611df3ebdbc3": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "95095c69-e974-41fe-bdc9-f1b0213c7fa6",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "unional <homawong@gmail.com>"
+    }
+  }
+}
