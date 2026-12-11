@@ -1,6 +1,6 @@
 ---
 name: fix-security-pr
-description: Fix a PR that fails an audit, CVE, Dependabot, or Snyk check so CI passes. Say "fix the security PR" or "unblock the Dependabot PR".
+description: Fixes a PR that fails an audit, CVE, Dependabot, or Snyk check so CI passes. Say "fix the security PR" or "unblock the Dependabot PR".
 ---
 
 # Fix Security PR
