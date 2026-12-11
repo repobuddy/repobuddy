@@ -218,3 +218,4 @@ Before reporting done, check each against the result, and report any that fails.
 - **C3.** The file is written by a generator, and no hand edit of the output file remains.
 - **C4.** A drift check runs inside the command CI already runs, and fails when a committed or bundled copy differs from the generator's output.
 - **C5.** The report states the size of the documentation gap the generation exposed.
+- **C6.** Where a skill description is written in more than one place, the generator fails when the copies differ, and the report names any skill still excused from the check.
