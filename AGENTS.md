@@ -46,6 +46,7 @@ pnpm + Turborepo monorepo. Published packages in `packages/`; public skills in `
 
 - A skill's frontmatter `name` matches its directory. Every skill ships a `README.md` for people beside its `SKILL.md`.
 - Repo-private skills in `.agents/skills/` need `metadata: internal: true`. They are installed from other repos and pinned in `skills-lock.json`: update them through the Skills CLI, never in place, or the lock hash goes stale.
+- A skill's docs page description starts with the first sentence of its `SKILL.md` description and may expand it; never reword the `SKILL.md` description to fit the page, since it is written for the agent's trigger. See [How a skill is described](website/src/content/docs/skills/index.md#how-a-skill-is-described).
 - Never duplicate a skill between `packages/buddy/skills/` and `.agents/skills/` without a documented reason.
 
 ## Dependencies
