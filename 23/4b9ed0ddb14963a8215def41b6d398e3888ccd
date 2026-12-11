@@ -1,0 +1,44 @@
+website/scripts/check-llms-output.mjs
+  s_921ac2da725ba1::t_064d60eb3c586e 1-26,29-37
+  s_921ac2da725ba1::t_6618cac58abfa8 27-28
+.agents/docs/website.md
+  s_921ac2da725ba1::t_6c792f6d4fdfe3 19-24
+website/scripts/generate-llms-txt.test.mjs
+  s_921ac2da725ba1::t_6618cac58abfa8 1-43
+website/package.json
+  s_921ac2da725ba1::t_064d60eb3c586e 8,13-14
+package.json
+  s_921ac2da725ba1::t_6618cac58abfa8 18,48-49
+website/src/pages/[...slug].md.ts
+  s_921ac2da725ba1::t_6618cac58abfa8 17-19
+  s_921ac2da725ba1::t_fbcfd22e5481c5 1-16,20-29
+website/src/route-middleware.ts
+  s_921ac2da725ba1::t_6618cac58abfa8 14-17,19-22
+  s_921ac2da725ba1::t_fbcfd22e5481c5 1,8-13,18,23-24,26
+website/public/llms.txt
+  s_921ac2da725ba1::t_8252206c5983ab 19,41,66,96,117,129,153
+  s_921ac2da725ba1::t_064d60eb3c586e 1-18,20-40,42-65,67-95,97-116,118-128,130-152,154-158
+website/scripts/generate-llms-txt.mjs
+  s_921ac2da725ba1::t_fbcfd22e5481c5 93-94
+  s_921ac2da725ba1::t_8252206c5983ab 109-111
+  s_921ac2da725ba1::t_f5cd714b5d73f4 20-21,91-92
+  s_921ac2da725ba1::t_17f15acce5d29b 1-19,22-90,95-108,112-163
+turbo.json
+  s_921ac2da725ba1::t_6618cac58abfa8 9-11
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "234b9ed0ddb14963a8215def41b6d398e3888ccd",
+  "prompts": {},
+  "sessions": {
+    "s_921ac2da725ba1": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "6cf39164-44b0-4f81-a72f-b52d9c64241f",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "unional <homawong@gmail.com>"
+    }
+  }
+}

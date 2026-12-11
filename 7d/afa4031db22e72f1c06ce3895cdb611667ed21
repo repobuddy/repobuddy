@@ -1,0 +1,19 @@
+website/scripts/generate-llms-txt.test.mjs
+  s_921ac2da725ba1::t_0c3ff1a60144cd 26-27
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "7dafa4031db22e72f1c06ce3895cdb611667ed21",
+  "prompts": {},
+  "sessions": {
+    "s_921ac2da725ba1": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "6cf39164-44b0-4f81-a72f-b52d9c64241f",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "unional <homawong@gmail.com>"
+    }
+  }
+}
