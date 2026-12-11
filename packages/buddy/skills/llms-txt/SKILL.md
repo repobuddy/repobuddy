@@ -70,6 +70,7 @@ Rules for the generator:
 4. **Do not bake in a value a release bumps.** Putting the package version in the file makes the drift check fail on every release PR. Same for anything derived from build output that is not committed.
 5. **Prose is allowed, but it is the part that rots.** The conventions section is judgement, not data. Either keep it to claims that cannot go stale, or pin each claim with a test in the project's own suite — a compile-time assertion for a type library, a unit test otherwise. Prefer pinning.
 6. **Say in the file that it is generated**, and name the generator, so the next person edits the right thing.
+7. **One fact, one description.** Where a skill's description is written in its `SKILL.md` and again on a docs page, and the page feeds the index line, the generator compares them and fails when they differ, or when a skill has no page. A project with existing mismatches lists those skills in a set that only shrinks: a skill outside it must agree, and a skill in it that now agrees fails until it is removed.
 
 Support at least these modes:
 
@@ -193,7 +194,7 @@ A new CI job is the wrong shape here: it is another thing to keep green, and it 
 2. Run `--check` where a committed or bundled copy exists; it must pass.
 3. Change one thing in the source surface, regenerate, confirm the file moved with it, and revert. A generator that produces a constant is worse than a hand-written file, because it looks maintained.
 4. Run the repo's formatter and full verify.
-5. If the file ships to a site, confirm it appears in the built output. For a docs site, also confirm a page's `.md` and its `<link>` entries are in the output, then add a page the mapping does not cover and confirm the build fails; remove it.
+5. If a skill's description appears in more than one place, change one copy, run the generator, and confirm it fails naming the skill and both texts; revert and confirm it passes. If the file ships to a site, confirm it appears in the built output. For a docs site, also confirm a page's `.md` and its `<link>` entries are in the output, then add a page the mapping does not cover and confirm the build fails; remove it.
 6. If the package bundles docs, run `npm pack --dry-run` and confirm the output lists `llms.txt` and each bundled `docs/` page, lists no page the selection left out, and shows a size you can report. Then change one source page, run the `--check`, confirm it fails naming that page, resync, and confirm it passes. Confirm every relative link in the package `llms.txt` resolves to a file in the pack list.
 
 ## Updating an existing llms.txt
@@ -217,3 +218,4 @@ Before reporting done, check each against the result, and report any that fails.
 - **C3.** The file is written by a generator, and no hand edit of the output file remains.
 - **C4.** A drift check runs inside the command CI already runs, and fails when a committed or bundled copy differs from the generator's output.
 - **C5.** The report states the size of the documentation gap the generation exposed.
+- **C6.** Where a skill description is written in more than one place, the generator fails when the copies differ, and the report names any skill still excused from the check.

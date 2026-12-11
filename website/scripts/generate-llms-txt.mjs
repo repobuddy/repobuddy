@@ -12,6 +12,7 @@ import { fileURLToPath } from 'node:url'
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')
 export const DOCS_DIR = join(root, 'src/content/docs')
 export const OUTPUT = join(root, 'public/llms.txt')
+export const SKILLS_DIR = join(root, '../packages/buddy/skills')
 
 export const SITE = 'https://repobuddy.github.io/repobuddy'
 
@@ -42,6 +43,31 @@ export const SECTIONS = {
  * file's body instead of listed.
  */
 export const NO_MARKDOWN_FORM = new Set(['index.mdx'])
+
+/**
+ * Skills whose docs page description has not yet been reconciled with the `SKILL.md` description. The check is a
+ * ratchet: a skill outside this set must agree, and a skill in it must still differ, so the set only shrinks.
+ * Remove a skill once its page carries the `SKILL.md` description.
+ */
+export const UNRECONCILED_SKILLS = new Set([
+	'add-badges',
+	'agent-readiness',
+	'checkpoint',
+	'code-review',
+	'commit',
+	'fix-security-pr',
+	'init-buddy',
+	'merge-dep-prs',
+	'min-release-age',
+	'repo',
+	'review-api',
+	'review-permissions',
+	'scaffold',
+	'setup-github-repo',
+	'setup-npm-trusted-publishing',
+	'to-question',
+	'website',
+])
 
 /** @param {string} dir @returns {string[]} */
 function walk(dir) {
@@ -111,6 +137,56 @@ export function collectPages(docsDir = DOCS_DIR) {
 	return pages.sort((a, b) => first(a) - first(b))
 }
 
+/**
+ * Reads the `description` of a `SKILL.md`, plain or quoted.
+ * @param {string} source @param {string} file
+ */
+export function readSkillDescription(source, file) {
+	const match = /^---\r?\n([\s\S]*?)\r?\n---/.exec(source)
+	const line = /^description:\s*(.*)$/m.exec(match?.[1] ?? '')
+	if (!line) throw new Error(`${file}: no description in the frontmatter`)
+	let value = (line[1] ?? '').trim()
+	if (/^(['"]).*\1$/.test(value)) value = value.slice(1, -1).replace(/\\(["\\])/g, '$1')
+	return value
+}
+
+/**
+ * Compares each skill's `SKILL.md` description with its docs page description and with its line in the index, and
+ * returns one message per disagreement. A skill with no page is an error too. The index line is rendered from the
+ * page, so the three agree when the page matches the `SKILL.md`.
+ * @param {ReturnType<typeof collectPages>} pages
+ * @param {string} indexText
+ * @param {string} [skillsDir]
+ * @returns {string[]}
+ */
+export function skillDescriptionErrors(pages, indexText, skillsDir = SKILLS_DIR) {
+	const errors = []
+	const lines = indexText.split('\n')
+	for (const entry of readdirSync(skillsDir, { withFileTypes: true }).sort((a, b) => a.name.localeCompare(b.name))) {
+		const file = join(skillsDir, entry.name, 'SKILL.md')
+		if (!entry.isDirectory() || !existsSync(file)) continue
+		const name = entry.name
+		const skill = readSkillDescription(readFileSync(file, 'utf8'), `${name}/SKILL.md`)
+		const page = pages.find((p) => p.id === `skills/${name}`)
+		if (!page) {
+			errors.push(`skills/${name}: the skill has no docs page at skills/${name}.md`)
+			continue
+		}
+		const indexed = lines.some((line) => line.includes(`/${page.id}.md): ${skill}`))
+		const agrees = page.description === skill && indexed
+		if (UNRECONCILED_SKILLS.has(name)) {
+			if (agrees) errors.push(`skills/${name}: now agrees; remove it from UNRECONCILED_SKILLS`)
+		} else if (page.description !== skill) {
+			errors.push(
+				`skills/${name}: the docs page description differs from SKILL.md\n    SKILL.md: ${skill}\n    page:     ${page.description}`,
+			)
+		} else if (!indexed) {
+			errors.push(`skills/${name}: its llms.txt line does not carry the SKILL.md description`)
+		}
+	}
+	return errors
+}
+
 const url = (/** @type {string} */ id) => `${SITE}/${id}.md`
 
 /** @param {ReturnType<typeof collectPages>} pages */
@@ -139,10 +215,19 @@ export function generate(docsDir = DOCS_DIR) {
 	return render(collectPages(docsDir))
 }
 
+/** Generates the index and fails when a skill's descriptions disagree. */
+function generateChecked() {
+	const pages = collectPages()
+	const text = render(pages)
+	const errors = skillDescriptionErrors(pages, text)
+	if (errors.length) throw new Error(`skill descriptions disagree:\n- ${errors.join('\n- ')}`)
+	return text
+}
+
 function main() {
 	const mode = process.argv[2]
 	try {
-		const next = generate()
+		const next = generateChecked()
 		if (mode === '--check') {
 			const current = existsSync(OUTPUT) ? readFileSync(OUTPUT, 'utf8') : undefined
 			if (current !== next) {

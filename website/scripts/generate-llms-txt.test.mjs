@@ -3,7 +3,14 @@ import { mkdirSync, mkdtempSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { test } from 'node:test'
-import { collectPages, generate, SECTIONS, SITE } from './generate-llms-txt.mjs'
+import {
+	collectPages,
+	generate,
+	readSkillDescription,
+	SECTIONS,
+	SITE,
+	skillDescriptionErrors,
+} from './generate-llms-txt.mjs'
 
 /** @param {Record<string, string>} files */
 function docs(files) {
@@ -40,4 +47,39 @@ test('a page with no description is an error', () => {
 test('an MDX page other than the home page is an error', () => {
 	const dir = docs({ [`${folder}/a.mdx`]: page(), 'index.mdx': page() })
 	assert.throws(() => collectPages(dir), /a\.mdx: not a \.md page/)
+})
+
+/** @param {string} description */
+const skill = (description) => `---\nname: x\ndescription: ${description}\n---\n`
+
+/** A skills folder with one skill, `zz-new`, and a docs folder holding its page. */
+function skillSetup(skillDescription, pageDescription) {
+	const skills = docs({ 'zz-new/SKILL.md': skill(skillDescription) })
+	const pagesDir = docs({ 'skills/zz-new.md': page('zz-new', pageDescription) })
+	const pages = collectPages(pagesDir)
+	return { skills, pages, text: generate(pagesDir) }
+}
+
+test('a docs page description that differs from SKILL.md is an error naming both', () => {
+	const { skills, pages, text } = skillSetup('Does the thing.', 'Does a thing.')
+	const errors = skillDescriptionErrors(pages, text, skills)
+	assert.equal(errors.length, 1)
+	assert.match(errors[0] ?? '', /skills\/zz-new: the docs page description differs/)
+	assert.match(errors[0] ?? '', /Does the thing\./)
+	assert.match(errors[0] ?? '', /Does a thing\./)
+})
+
+test('agreeing descriptions pass', () => {
+	const { skills, pages, text } = skillSetup('Does the thing.', 'Does the thing.')
+	assert.deepEqual(skillDescriptionErrors(pages, text, skills), [])
+})
+
+test('a skill with no docs page is an error', () => {
+	const skills = docs({ 'zz-new/SKILL.md': skill('Does the thing.') })
+	const errors = skillDescriptionErrors(collectPages(docs({ [`${folder}/a.md`]: page() })), '', skills)
+	assert.match(errors[0] ?? '', /skills\/zz-new: the skill has no docs page/)
+})
+
+test('a quoted SKILL.md description is unquoted', () => {
+	assert.equal(readSkillDescription(skill('"Say \\"hi\\" now."'), 'x'), 'Say "hi" now.')
 })
