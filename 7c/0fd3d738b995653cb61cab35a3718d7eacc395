@@ -1,0 +1,19 @@
+packages/buddy/skills/llms-txt/SKILL.md
+  s_143212f88f41bf::t_5f84b34b22426f 221
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "7c0fd3d738b995653cb61cab35a3718d7eacc395",
+  "prompts": {},
+  "sessions": {
+    "s_143212f88f41bf": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "718d149c-b533-4900-a387-e32b7ddb7cb3",
+        "model": "unknown"
+      },
+      "human_author": "unional <homawong@gmail.com>"
+    }
+  }
+}
