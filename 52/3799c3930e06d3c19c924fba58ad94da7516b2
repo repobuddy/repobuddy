@@ -1,0 +1,23 @@
+.changeset/llms-txt-surface-rows.md
+  s_72b6a27507ea0c::t_6220941838040f 1-5
+packages/buddy/skills/llms-txt/SKILL.md
+  s_72b6a27507ea0c::t_6220941838040f 47,49
+packages/buddy/skills/llms-txt/README.md
+  s_72b6a27507ea0c::t_6220941838040f 19
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "523799c3930e06d3c19c924fba58ad94da7516b2",
+  "prompts": {},
+  "sessions": {
+    "s_72b6a27507ea0c": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "617895fb-15cf-4b21-a08f-1ddeca4be8cd",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "unional <homawong@gmail.com>"
+    }
+  }
+}
