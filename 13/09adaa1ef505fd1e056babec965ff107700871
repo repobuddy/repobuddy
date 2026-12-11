@@ -1,0 +1,33 @@
+.changeset/checkpoint-extensions.md
+  s_6d47ccc9d7ddb1::t_4ff6b61f6734b3 1-5
+packages/buddy/references/checkpoint.extensions.md
+  s_6d47ccc9d7ddb1::t_377640da3d00c9 1-54
+packages/buddy/skills/checkpoint/README.md
+  s_6d47ccc9d7ddb1::t_74e84cc048eef5 89-106
+packages/buddy/skills/checkpoint/SKILL.md
+  s_6d47ccc9d7ddb1::t_d4c52f3ddc7c04 21-29
+packages/buddy/skills/checkpoint/references/checkpoint.extensions.default.md
+  s_6d47ccc9d7ddb1::t_451bf0d6412370 1-53
+packages/buddy/skills/checkpoint/references/resume.md
+  s_6d47ccc9d7ddb1::t_100d18d0cf90f6 180-183,189-190,218-220,240-241
+packages/buddy/skills/checkpoint/references/save.md
+  s_6d47ccc9d7ddb1::t_cd8019dede6e00 54-56,157-159,216-218,364-365
+website/src/content/docs/skills/checkpoint.md
+  s_6d47ccc9d7ddb1::t_cf9613b570b02c 111-128
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "1309adaa1ef505fd1e056babec965ff107700871",
+  "prompts": {},
+  "sessions": {
+    "s_6d47ccc9d7ddb1": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "fcc11092-1b5e-449b-873d-d82f8ce373f7",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "unional <homawong@gmail.com>"
+    }
+  }
+}
