@@ -44,8 +44,9 @@ The generator must read something the project already maintains, so the file can
 
 | Project type | Surface source |
 | --- | --- |
-| TypeScript library | the package entry (`src/index.ts`) read through the compiler API — enumerate module exports, their declaration file, and whether each carries a doc comment |
+| TypeScript library | the package entry (`src/index.ts`) read through the compiler API — enumerate module exports, their declaration file, and whether each carries a doc comment. When the project already runs TypeDoc, `typedoc-plugin-llms-txt` may write the file from its entry points, but it has no unmapped-export error and no drift check, so add both guards from Step 3 on top of it |
 | JavaScript package | the entry's exports, plus `exports` in `package.json` for subpath entries |
+| Agent plugin | the skills (each `SKILL.md`'s frontmatter `name` and `description`), the references under `references/` (`<name>.md`, `<id>.interface.md`), and any registry the plugin ships. Key each index line by the skill or reference name |
 | CLI | the command/subcommand table the parser is built from, not the README |
 | HTTP service | the route table or OpenAPI document |
 | Docs site | the content collection's files and frontmatter |
