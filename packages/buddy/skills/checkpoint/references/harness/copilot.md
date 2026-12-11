@@ -48,8 +48,17 @@ slash, in the prompt.
 
 ## Resume marker
 
-Unverified: what copilot exposes for a session id and process id has not been checked. Write only `harness`
-and `session` if the id is known, and no `pid` or `started`, so liveness reads as unknown.
+For the `resumed:` block: `harness` is `copilot`. Copilot CLI sets no session-id or process-id variable in
+the shell: its documented environment variables are configuration only. The session id reaches hooks
+(`sessionId` in their input), not the agent's shell. Write `session` only when the id is known, and no
+`pid` or `started`: liveness reads as unknown.
+
+**Current-session lookup: none reliable.** One process can switch sessions: `/clear`, `/new` and `/reset`
+start a new conversation, and `/resume` switches to another session, while background sessions keep
+running in that process. Each session's folder, `~/.copilot/session-state/<session-id>/` (under
+`$COPILOT_HOME` when set), can hold an `inuse.<pid>.lock` naming the process that holds it. That maps a
+process to every session it holds, not the one it runs now; a lock can outlive its process, and the
+format is undocumented.
 
 ## Sources
 
@@ -59,3 +68,10 @@ and `session` if the id is known, and no `pid` or `started`, so liveness reads a
   https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-skills
 - Changelog, 0.0.384, 1.0.11, 1.0.65, 1.0.72, 1.0.81:
   https://github.com/github/copilot-cli/blob/main/changelog.md
+- Environment variables (configuration only, such as `COPILOT_HOME`), `/clear`/`/new`/`/reset`, `/resume`: the
+  command reference above.
+- Hook input carries `sessionId`: https://docs.github.com/en/copilot/reference/hooks-reference
+- Background sessions keep running while you switch:
+  https://docs.github.com/en/copilot/how-tos/copilot-cli/use-copilot-cli/work-with-multiple-sessions
+- `inuse.<pid>.lock`, undocumented: on this machine a session folder held `inuse.60666.lock` containing `60666`,
+  and `ps -p 60666` found no such process, so the lock outlived it. Read in December 2026.

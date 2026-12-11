@@ -183,7 +183,7 @@ and stops. `resume` uses the same listing when it asks which one to open.
 5. Runs the next step, then the remaining steps, toward your quoted instruction, and keeps the
    checkpoint current as decisions are made.
 6. Writes a `resumed:` marker (time, harness, session id, process id and start time) into the checkpoint.
-   The list warns about a marked checkpoint, checking whether its process is still alive, and asks
+   The list warns about a marked checkpoint, checking whether its process still runs that session, and asks
    before opening one that is alive or can't be checked. The marker never hides a checkpoint. `save`
    removes it on the next pause, and warns first if another session resumed the file in the meantime.
 7. Asks to delete the checkpoint once the work is done, not when it resumes, so if the resumed

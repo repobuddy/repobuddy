@@ -52,6 +52,14 @@ For the `resumed:` block: `harness` is `claude-code`, `session` is `$CLAUDE_CODE
 `$CLAUDE_PID`, and the process name to compare with is `claude` (`/proc/<pid>/comm`). Take `started`
 from `ps -o lstart= -p <pid>`.
 
+**Current-session lookup:** `~/.claude/sessions/<pid>.json` (under `$CLAUDE_CONFIG_DIR` in place of
+`~/.claude` when that is set). Claude Code keeps one file for each running process, and its `sessionId`
+is the session that process runs now. One process can switch sessions: `/clear` and `/resume` start
+another session in it, and `sessionId` changes with it. A file with a different `sessionId` from the
+marker's `session` means that session ended, so the marker reads as dead. The file is undocumented: when
+it is missing, unreadable, or has no `sessionId`, the marker reads as unknown, never dead. Don't compare
+its `procStart` with `started`: it can be in another time zone than `ps` prints.
+
 ## Sources
 
 - Commands reference, `/cd` and `/add-dir`: https://code.claude.com/docs/en/commands
@@ -62,3 +70,7 @@ from `ps -o lstart= -p <pid>`.
   ("the new directory's project settings, hooks, `.mcp.json` servers …, skills, and agents now take
   effect right after the move instead of on `--resume`"):
   https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md
+- `~/.claude/sessions/<pid>.json`, undocumented: read on Claude Code 2.1.341 (macOS), where it carries `pid`,
+  `sessionId`, `procStart`, `status` and `version`, and a process that ran `/clear` lists its earlier session under
+  `formerNames[].sessionId` with the new one in `sessionId`. Also seen on 2.1.308 in
+  [repobuddy#1052](https://github.com/repobuddy/repobuddy/issues/1052).

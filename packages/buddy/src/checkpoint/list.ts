@@ -84,6 +84,10 @@ export interface CheckpointList {
 
 export type ProcessProbe = (pid: number) => { comm: string; started: string } | 'gone' | 'error'
 
+/** The harness's current-session lookup: the session a process of `harness` runs now. `undefined`
+ *  when the harness has no lookup, or it cannot say (no file, unreadable, no session id). */
+export type SessionLookup = (harness: string, pid: number) => string | undefined
+
 export interface ListOptions {
 	/** A path inside the repo to list. Without it, the repo `cwd` is in, or the home folder outside one. */
 	repoPath?: string | undefined
@@ -95,6 +99,10 @@ export interface ListOptions {
 	now?: Date | undefined
 	/** Default reads `ps`. */
 	probe?: ProcessProbe | undefined
+	/** Default reads each harness's per-process state, such as Claude Code's `~/.claude/sessions/<pid>.json`. */
+	sessionLookup?: SessionLookup | undefined
+	/** Default `process.env`; read for `CLAUDE_CONFIG_DIR`. */
+	env?: NodeJS.ProcessEnv | undefined
 	/** How many folder levels below `cwd` to look for repos outside a repo. Default 3. */
 	scanDepth?: number | undefined
 }
@@ -103,6 +111,28 @@ export class NotARepoError extends Error {}
 
 /** The process name each harness runs as, from the harness references of the checkpoint skill. */
 const HARNESS_PROCESS: Record<string, string> = { 'claude-code': 'claude' }
+
+/** The current-session lookup of each harness that has one, from the harness references of the
+ *  checkpoint skill. Claude Code keeps `<config dir>/sessions/<pid>.json` for each running process,
+ *  and its `sessionId` changes when `/clear` or `/resume` starts another session in that process. The
+ *  file is undocumented, so anything unexpected reads as no answer. */
+export function harnessSessionLookup(home: string, env: NodeJS.ProcessEnv = process.env): SessionLookup {
+	return (harness, pid) => {
+		if (harness !== 'claude-code') return undefined
+		const dir = env['CLAUDE_CONFIG_DIR'] || join(home, '.claude')
+		let state: unknown
+		try {
+			state = JSON.parse(readFileSync(join(dir, 'sessions', `${pid}.json`), 'utf8'))
+		} catch {
+			return undefined
+		}
+		if (!state || typeof state !== 'object') return undefined
+		// `procStart` is not compared with `started`: Claude Code may write it in another time zone than `ps` prints.
+		const { pid: filePid, sessionId } = state as Record<string, unknown>
+		if (filePid !== undefined && filePid !== pid) return undefined
+		return typeof sessionId === 'string' && sessionId ? sessionId : undefined
+	}
+}
 
 function git(dir: string, args: string[]): string | null {
 	const r = spawnSync('git', ['-C', dir, ...args], { encoding: 'utf8' })
@@ -243,7 +273,7 @@ const squash = (s: string) => s.replace(/\s+/g, ' ').trim()
 /** Works out the liveness of a `resumed:` block as references/resume.md "Resume marker" describes. */
 export function liveness(
 	marker: ResumedMarker,
-	opts: { committed: boolean; now: Date; probe: ProcessProbe },
+	opts: { committed: boolean; now: Date; probe: ProcessProbe; sessionLookup?: SessionLookup | undefined },
 ): Liveness {
 	const base: Liveness = { state: 'unknown', session: marker.session, at: marker.at }
 	const at = time(marker.at)
@@ -262,6 +292,10 @@ export function liveness(
 	if (squash(proc.started) !== squash(marker.started)) {
 		return { ...base, state: 'dead', reason: `pid ${pid} was restarted` }
 	}
+	if (!marker.harness || !marker.session) return { ...base, reason: 'no session id' }
+	const current = opts.sessionLookup?.(marker.harness, pid)
+	if (current === undefined) return { ...base, reason: `cannot tell which session pid ${pid} runs` }
+	if (current !== marker.session) return { ...base, state: 'dead', reason: `pid ${pid} now runs session ${current}` }
 	return { ...base, state: 'alive', reason: undefined }
 }
 
@@ -282,6 +316,7 @@ export function listCheckpoints(options: ListOptions = {}): CheckpointList {
 	const home = options.home ?? homedir()
 	const now = options.now ?? new Date()
 	const probe = options.probe ?? psProbe
+	const sessionLookup = options.sessionLookup ?? harnessSessionLookup(home, options.env)
 	const homeFolder = join(home, '.agents', 'repobuddy', 'checkpoints')
 
 	const target = options.repoPath ? resolve(cwd, options.repoPath) : cwd
@@ -346,6 +381,7 @@ export function listCheckpoints(options: ListOptions = {}): CheckpointList {
 						committed: repo !== null && pick.folder === 'checkout' && committedWithMarker(repo.root, pick.path),
 						now,
 						probe,
+						sessionLookup,
 					})
 				: undefined,
 			olderCopies: older.map((o) => ({ path: o.path, folder: o.folder, updated: o.parsed.fields['updated'] })),
