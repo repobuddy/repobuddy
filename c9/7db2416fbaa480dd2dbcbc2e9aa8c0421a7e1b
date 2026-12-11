@@ -1,0 +1,25 @@
+packages/buddy/skills/checkpoint/references/harness/cursor.md
+  s_148d21cfff06cb::t_4f97c83473e73d 39-47,55-61
+packages/buddy/skills/checkpoint/references/harness/codex.md
+  s_148d21cfff06cb::t_c3f60b3f6baee8 48-56,67-75
+packages/buddy/skills/checkpoint/references/harness/copilot.md
+  s_148d21cfff06cb::t_c3f60b3f6baee8 51-61,71-77
+packages/buddy/skills/checkpoint/references/harness/gemini.md
+  s_148d21cfff06cb::t_4f97c83473e73d 33-41,51-57
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "c97db2416fbaa480dd2dbcbc2e9aa8c0421a7e1b",
+  "prompts": {},
+  "sessions": {
+    "s_148d21cfff06cb": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "60ff8def-79f8-4fbf-ae87-40159d59d2e9",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "unional <homawong@gmail.com>"
+    }
+  }
+}
