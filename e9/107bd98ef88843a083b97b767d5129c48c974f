@@ -1,0 +1,31 @@
+packages/buddy/skills/llms-txt/README.md
+  s_143212f88f41bf::t_05892194670458 22
+website/public/llms.txt
+  s_143212f88f41bf::t_05892194670458 50
+packages/buddy/skills/llms-txt/SKILL.md
+  s_143212f88f41bf::t_05892194670458 73,197
+.changeset/llms-txt-description-check.md
+  s_143212f88f41bf::t_05892194670458 1-5
+website/scripts/generate-llms-txt.test.mjs
+  s_143212f88f41bf::t_bb87616bdc7bae 6-13,51-85
+website/scripts/generate-llms-txt.mjs
+  s_143212f88f41bf::t_05892194670458 15,47-71,140-189,218-226,230
+website/src/content/docs/skills/llms-txt.md
+  s_143212f88f41bf::t_d2555e618c1e68 3,29
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "e9107bd98ef88843a083b97b767d5129c48c974f",
+  "prompts": {},
+  "sessions": {
+    "s_143212f88f41bf": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "718d149c-b533-4900-a387-e32b7ddb7cb3",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "unional <homawong@gmail.com>"
+    }
+  }
+}
