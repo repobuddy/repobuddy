@@ -207,3 +207,13 @@ If the project already has one:
 ## Reporting
 
 Say what the file covers, where it ships and why, what the drift check hangs off, and the size of the documentation gap the generation exposed.
+
+## Done when
+
+Before reporting done, check each against the result, and report any that fails.
+
+- **C1.** The report names where the file ships, and why each destination was chosen or left out.
+- **C2.** Every public item the surface source of truth lists has a line in the generated file, or the generator fails naming the unmapped one.
+- **C3.** The file is written by a generator, and no hand edit of the output file remains.
+- **C4.** A drift check runs inside the command CI already runs, and fails when a committed or bundled copy differs from the generator's output.
+- **C5.** The report states the size of the documentation gap the generation exposed.
