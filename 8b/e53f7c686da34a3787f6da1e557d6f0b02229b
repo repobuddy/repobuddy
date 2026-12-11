@@ -1,0 +1,21 @@
+website/src/content/docs/skills/index.md
+  s_cdb5f3acb63112::t_a33314233cd2c2 74-81
+AGENTS.md
+  s_cdb5f3acb63112::t_4165976c1624a5 49
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "8be53f7c686da34a3787f6da1e557d6f0b02229b",
+  "prompts": {},
+  "sessions": {
+    "s_cdb5f3acb63112": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "58a6ba67-573b-4621-900b-2c1a7d036a9d",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "unional <homawong@gmail.com>"
+    }
+  }
+}
