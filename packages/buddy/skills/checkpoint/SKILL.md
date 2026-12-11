@@ -18,6 +18,15 @@ here.
 | `list [<repo path>]` | The user wants to see the checkpoints, not open one | [references/list.md](references/list.md) |
 | `help` | The user asks what the skill does, or invokes it bare in a session with work in a repo that already has checkpoints | the **Help** section below |
 
+## References
+
+Load `checkpoint.extensions` with the `reference` skill of `cyber-agentkit`, in `save` and `resume`, once per
+run, so every plugin, user and repository extension of it applies. It names the points where another
+plugin adds to them: `gather`, `sections`, `check`, `reload` and `offer`. When the `reference` command
+cannot run, read the bundled default, [references/checkpoint.extensions.default.md](references/checkpoint.extensions.default.md),
+then `.agents/references/checkpoint.extensions.md` when it exists: each of its sections replaces the
+default's section of the same heading. An extension adds to the subcommand and never replaces it.
+
 ## Routing
 
 Take the first rule that matches, and load only the reference for the subcommand it picks:
