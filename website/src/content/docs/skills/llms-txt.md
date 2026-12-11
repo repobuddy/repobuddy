@@ -23,7 +23,7 @@ Run `/llms-txt`, or ask in plain words. It takes no arguments.
 ## What it produces or changes
 
 - A generator script in the package's existing scripts directory, with a write mode, a `--check` mode, and a gaps report.
-- The `llms.txt` file, following llmstxt.org v2.1 (no special `## Optional` section; links relative to bundled pages in a package copy that bundles them, absolute otherwise), shipped in the package `files`, on the docs site at `/llms.txt`, or both (it says why).
+- The `llms.txt` file, following llmstxt.org v2.1 (no special `## Optional` section; links relative to bundled pages in a package copy that bundles them, absolute otherwise), shipped in the package `files`, on the docs site at `/llms.txt`, as version-matched docs bundled in the package, or a combination (it says why). Bundling happens only when a command reads the docs or offline use is wanted, with a `prepack` sync and a `--check` against the source.
 - The `--check` call added to the command CI already runs, not a new job.
 - An issue listing the documentation gap the generator exposes. It does not write the missing docs.
 

@@ -112,15 +112,37 @@ This follows llmstxt.org spec v2.1. Only the H1 is required.
 
 ## Step 5 — Decide where it ships
 
-State the decision and the reason; do not ship to both by reflex.
+State the decision and the reason; do not ship to all three by reflex.
 
 | Destination | Argues for it |
 | --- | --- |
 | Package `files` → `node_modules/<pkg>/llms.txt` | the agent that needs orientation is sitting on the installed package. It has `node_modules`; it may have no network |
 | Docs site `public/llms.txt` | `llms.txt` is a web convention and anything fetching `/llms.txt` expects it served |
-| Both | correct when the project is a published package *and* has a site. Generate both from one function, with the link form set per destination as Step 4 says, and cover both with the drift check so they cannot diverge |
+| Bundled docs → `node_modules/<pkg>/docs/` | the docs must match the installed version, which a site deployed from `main` may not, and either a command of the package reads them or the agent has to work offline |
+
+Combine them when the project is a published package *and* has a site: generate every copy from one function, with the link form set per destination as Step 4 says, and cover all of them with the drift check so they cannot diverge.
 
 Weigh the package cost honestly: a few KB against what the package already ships. For a library whose declarations dwarf its runtime code, this is noise. For a package measured in kilobytes total, it may not be.
+
+### When to bundle docs
+
+Bundle only when one of these is true; otherwise ship the index alone and link the site.
+
+- A command of the package reads the pages at run time (for example a `docs <query>` command that prints matching sections). It must work offline.
+- Offline use is wanted: the agent works against the installed package with no network.
+
+Bundling pays the cost of every page in the tarball, so do not bundle for a package whose consumers only need the index.
+
+### What to bundle
+
+Bundle the hand-written pages only. Leave out pages another generator writes from the CLI's help, the registry, or the API surface, because the package already carries that source, and leave out interactive pages (`.mdx`) that are not plain Markdown. Keep the list of generated pages in one place, shared with the index generator, so the two cannot disagree. Report the page count and total bytes, and the packed tarball size.
+
+### How to bundle
+
+1. Write a sync script (`sync-docs.mjs`, in the package's scripts directory) that copies the selected pages from the docs source into the package's `docs/` folder, keeping their relative paths. The copy is never edited by hand.
+2. Add `docs` to the package `files`, and run the sync in `prepack`, so a published tarball always carries a fresh copy.
+3. Give the script a `--check` mode that writes nothing, exits non-zero naming the pages that differ (missing, extra, or changed), and prints the sync command to run. Wire it into the command CI already runs, as Step 7 says.
+4. Generate the package `llms.txt` with relative links to the bundled pages (`./docs/<page>.md`) and no `Base URL:`, as Step 4 says.
 
 ## Step 6 — Report the gap, do not fill it
 
@@ -166,6 +188,7 @@ A new CI job is the wrong shape here: it is another thing to keep green, and it 
 3. Change one thing in the source surface, regenerate, confirm the file moved with it, and revert. A generator that produces a constant is worse than a hand-written file, because it looks maintained.
 4. Run the repo's formatter and full verify.
 5. If the file ships to a site, confirm it appears in the built output.
+6. If the package bundles docs, run `npm pack --dry-run` and confirm the output lists `llms.txt` and each bundled `docs/` page, lists no page the selection left out, and shows a size you can report. Then change one source page, run the `--check`, confirm it fails naming that page, resync, and confirm it passes. Confirm every relative link in the package `llms.txt` resolves to a file in the pack list.
 
 ## Updating an existing llms.txt
 
