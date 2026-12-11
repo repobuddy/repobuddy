@@ -74,9 +74,8 @@ The `epic`, `initiative`, `issue`, and `project-tracker` skills come from the
 ## How a skill is described
 
 A skill's `description` tells the agent when to load the skill, and its first sentence tells you what the skill does in
-slash-command completion; cyber-agentkit explains both, in its
-[skills overview](https://cyber-uni.github.io/cyber-agentkit/agent-configuration/skills/overview/) and its
-[trigger guidance](https://github.com/cyber-uni/cyber-agentkit/blob/main/packages/cyber-agentkit/skills/skill/references/trigger-draft.md).
+slash-command completion. cyber-agentkit explains both in
+[What a description is for](https://cyber-uni.github.io/cyber-agentkit/agent-configuration/skills/overview/#what-a-description-is-for).
 Each skill page here opens with that first sentence and may expand it, such as saying a review is read-only. The
 `llms.txt` generator fails when a page does not start with its skill's first sentence.
 
