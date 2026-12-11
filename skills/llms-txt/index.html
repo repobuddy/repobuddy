@@ -73,7 +73,8 @@ application with no public surface gets no file, and the skill says so.</p>
 <ul>
 <li>A generator script in the package’s existing scripts directory, with a write mode, a <code dir="auto">--check</code> mode, and a gaps report.</li>
 <li>The <code dir="auto">llms.txt</code> file, following llmstxt.org v2.1 (no special <code dir="auto">## Optional</code> section; links relative to bundled pages in a package copy that bundles them, absolute otherwise), shipped in the package <code dir="auto">files</code>, on the docs site at <code dir="auto">/llms.txt</code>, as version-matched docs bundled in the package, or a combination (it says why). Bundling happens only when a command reads the docs or offline use is wanted, with a <code dir="auto">prepack</code> sync and a <code dir="auto">--check</code> against the source.</li>
-<li>The <code dir="auto">--check</code> call added to the command CI already runs, not a new job.</li>
+<li>For a docs site: a markdown copy of each page, an index linked to those copies, and <code dir="auto">&lt;link&gt;</code> discovery entries. It drives a framework plugin where one meets the bar (VitePress, Docusaurus, Rspress) and generates for Starlight, with a post-build guard that fails on an unmapped page either way. <code dir="auto">llms-full.txt</code> only on request.</li>
+<li>The <code dir="auto">--check</code> call added to the command CI already runs, not a new job. It applies to a committed or bundled copy, not to a file a site rebuilds on every deploy.</li>
 <li>An issue listing the documentation gap the generator exposes. It does not write the missing docs.</li>
 </ul>
 <p>An existing hand-written file is replaced by the generator, and its prose is carried over only after you see the before
