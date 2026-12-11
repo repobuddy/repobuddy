@@ -1,6 +1,6 @@
 # checkpoint
 
-> Pause agent work into per-topic checkpoints and resume them in a fresh session, in this repo or another.
+> Saves a session's work into topic checkpoints, resumes one, or lists them, in this repo or another. Each topic resumes in a fresh session.
 
 `checkpoint` hands work between agent sessions. `save` writes a checkpoint per live topic that a cold session can
 continue from. `resume` picks one up and continues from its next step. It was named `session` before 4.0, and replaced

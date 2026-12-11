@@ -1,6 +1,6 @@
 # review-permissions
 
-> Audit what you have allowed your coding agents to do across every harness on the machine and propose a tighter configuration.
+> Audits an agent harness allowlist — permission risk, tightening, and cross-harness consolidation. It reads what you have allowed your coding agents to do across every harness on the machine and proposes a tighter configuration.
 
 `review-permissions` reads the permission config of each harness, ranks risks, finds duplicates and misplaced grants,
 and proposes a smaller configuration as a diff.

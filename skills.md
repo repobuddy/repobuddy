@@ -70,6 +70,14 @@ The `epic`, `initiative`, `issue`, and `project-tracker` skills come from the
 | [`checkpoint`](https://repobuddy.github.io/repobuddy/skills/checkpoint/) | Pause work into checkpoints and resume them in a fresh session |
 | [`repo`](https://repobuddy.github.io/repobuddy/skills/repo/) | Offer the vetted sections a repository's `AGENTS.md` is missing, such as auto-commit, and write only what you approve |
 
+## How a skill is described
+
+A skill's `description` tells the agent when to load the skill, and its first sentence tells you what the skill does in
+slash-command completion. cyber-agentkit explains both in
+[What a description is for](https://cyber-uni.github.io/cyber-agentkit/agent-configuration/skills/overview/#what-a-description-is-for).
+Each skill page here opens with that first sentence and may expand it, such as saying a review is read-only. The
+`llms.txt` generator fails when a page does not start with its skill's first sentence.
+
 ## Which harnesses
 
 The skills install into Claude Code, Cursor, Codex, and GitHub Copilot CLI. The `skills` CLI route also covers any

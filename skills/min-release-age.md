@@ -1,6 +1,6 @@
 # min-release-age
 
-> Exempt one package version from the minimum-release-age gate, then restore it automatically once the version ages past the window.
+> Fixes an install that fails minimum-release-age, or exempts a package with a scheduled expiry, or restores it. An exemption covers one package version and always schedules its own removal once the version ages past the window.
 
 `min-release-age` exempts one package version from a repository's minimum-release-age gate after checking the release,
 records when the exemption expires, and removes it later. An exemption always schedules its own removal.

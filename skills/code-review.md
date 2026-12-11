@@ -1,6 +1,6 @@
 # code-review
 
-> Review a change set through three named engineering lenses and report where they disagree.
+> Reviews code through the Linus, Uncle Bob, and Fowler lenses — reports split verdicts. Each lens reviews the same change set, and the report shows where they disagree.
 
 `code-review` resolves a change set against a base commit, then runs three independent passes: Linus (data structures,
 special cases, cost of generality), Uncle Bob (responsibility, dependency direction, naming), and Fowler (smells,

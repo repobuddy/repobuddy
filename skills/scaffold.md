@@ -1,6 +1,6 @@
 # scaffold
 
-> Create a new repository or package from a scaffold recipe a plugin ships, or list the recipes installed.
+> Creates a new repository or package from a scaffold recipe, or lists the recipes installed. Plugins ship the recipes.
 
 `scaffold` creates a new repository or package from a scaffold recipe: a reference a plugin ships as `scaffold.recipe.<name>` that holds the details of one kind of project. The skill names no recipe itself. It finds the recipes installed, lets you choose, and applies the one you pick, so a team writes its way of starting a project down once.
 

@@ -1,6 +1,6 @@
 # review-api
 
-> Review a library's public API for consistency and completeness against its own conventions, read-only.
+> Reviews a library's public API for consistency and completeness against its own conventions. It is read-only, reporting findings and changing no file.
 
 `review-api` finds the exported surface, infers the canonical shape from a few exemplar units, and runs three read-only
 audits: shape conformance, sibling completeness, and docs versus exports.

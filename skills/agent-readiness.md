@@ -1,6 +1,6 @@
 # agent-readiness
 
-> Score how ready a repo or package is for coding agents, fix the findings one area at a time, and benchmark agent cost.
+> Scores or improves how ready a repo or package is for coding agents, or benchmarks agent cost. It fixes the findings one area at a time.
 
 `agent-readiness` reports a gated level from 1 to 5 and the three fixes worth the most, then can apply fixes as
 reviewable commits or benchmark what agents cost in the repo.
