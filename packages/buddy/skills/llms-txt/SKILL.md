@@ -22,6 +22,8 @@ An agent meeting a library cold has its type declarations, its source, and no ma
 | Published | yes — package `files` and/or the docs site | no |
 | Source | derived from the surface | judgement, hand-written |
 
+Its readers are coding agents that follow links while working against the project, not crawlers, so write for an agent that has a task in hand.
+
 Both can exist; they should not overlap. If a fact is only useful to someone editing the repo, it belongs in `AGENTS.md` — see `buddy-agent-harness:init-buddy-agent-harness`. If `AGENTS.md` starts restating the public API, cut it and point at `llms.txt`.
 
 ## Step 1 — Decide whether the project needs one
@@ -83,18 +85,28 @@ Per [llmstxt.org](https://llmstxt.org). Only the H1 is required; everything afte
 
 Free-form body: what the project is, and the conventions that govern the whole surface.
 
+### Subheading
+
+Subheadings (H3 and deeper) are allowed here. Link lists belong under an H2.
+
 ## Section name
+
+Optional one-paragraph summary of the section.
 
 - [Link title](https://absolute-url): what is behind the link and why you would follow it.
 
-## Optional
+## Gaps and source
 
-- [Secondary link](https://absolute-url): safe to skip when context is short.
+- [Generator](https://absolute-url): the script that wrote this file.
 ```
 
+This follows llmstxt.org spec v2.1. Only the H1 is required.
+
 - Every list item needs a real markdown link. A bare bullet with no link is not a valid file-list entry — move that fact into the body prose instead.
-- Use absolute URLs. The file may be read from `node_modules` with no site around it.
-- `## Optional` has defined meaning: an agent short on context may skip it. Put the gap report and the source link there, not the conventions.
+- An H2 may open with a short summary paragraph before its list.
+- `## Optional` carries no meaning. The spec dropped its "skippable" semantics. Do not put a section there to signal that agents may skip it. Name the section for what it holds, such as `## Gaps and source`, and let the link descriptions say what is worth following.
+- Pick the URL form by where the copy is read. A copy that ships in the package and is read from `node_modules` has no site around it, and the site may describe a newer version than the one installed. When the package bundles the pages, the package copy omits `Base URL:` and links relative to the bundled files (`./docs/<page>.md`), which resolve against the file's own location to the version-matched pages. When the package bundles no pages, use absolute URLs to the site. A copy served only from the site may use absolute or relative links. Generate every copy from one function that takes the link form as a parameter.
+- Add a `Base URL:` line only for a copy that may be read from a mirror or from disk with its relative links meant for a site root.
 - The file may live at any path, not only the site root. Agents prefer the most specific one covering a URL.
 
 ## Step 5 — Decide where it ships
@@ -105,7 +117,7 @@ State the decision and the reason; do not ship to both by reflex.
 | --- | --- |
 | Package `files` → `node_modules/<pkg>/llms.txt` | the agent that needs orientation is sitting on the installed package. It has `node_modules`; it may have no network |
 | Docs site `public/llms.txt` | `llms.txt` is a web convention and anything fetching `/llms.txt` expects it served |
-| Both | correct when the project is a published package *and* has a site. Generate both from one function and cover both with the drift check so they cannot diverge |
+| Both | correct when the project is a published package *and* has a site. Generate both from one function, with the link form set per destination as Step 4 says, and cover both with the drift check so they cannot diverge |
 
 Weigh the package cost honestly: a few KB against what the package already ships. For a library whose declarations dwarf its runtime code, this is noise. For a package measured in kilobytes total, it may not be.
 

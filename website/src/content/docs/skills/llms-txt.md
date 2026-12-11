@@ -13,7 +13,7 @@ the file from the project's public surface and wires a `--check` drift check int
 - "make this package readable by agents"
 - A public API changed and the file must follow.
 
-`llms.txt` is for someone using the package or site. `AGENTS.md` is for someone changing the repo. A private repo or an
+`llms.txt` is for someone using the package or site, in practice a coding agent that follows links. `AGENTS.md` is for someone changing the repo. A private repo or an
 application with no public surface gets no file, and the skill says so.
 
 ## Invoke
@@ -23,7 +23,7 @@ Run `/llms-txt`, or ask in plain words. It takes no arguments.
 ## What it produces or changes
 
 - A generator script in the package's existing scripts directory, with a write mode, a `--check` mode, and a gaps report.
-- The `llms.txt` file, shipped in the package `files`, on the docs site at `/llms.txt`, or both (it says why).
+- The `llms.txt` file, following llmstxt.org v2.1 (no special `## Optional` section; links relative to bundled pages in a package copy that bundles them, absolute otherwise), shipped in the package `files`, on the docs site at `/llms.txt`, or both (it says why).
 - The `--check` call added to the command CI already runs, not a new job.
 - An issue listing the documentation gap the generator exposes. It does not write the missing docs.
 
