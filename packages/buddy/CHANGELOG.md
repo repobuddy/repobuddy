@@ -1,5 +1,19 @@
 # repobuddy
 
+## 6.0.1
+
+### Patch Changes
+
+- c401c0c: Score the new `llms-txt` outputs in the `agent-readiness` package score: three non-gate judgment checks for per-page `.md` on docs sites, discovery links, and a docs bundle where a command reads docs. The `llms-txt` area weight goes from 15 to 20 and `docs` from 25 to 20.
+- 8c82bc4: `checkpoint list` now reads a Claude Code `resumed:` marker as alive only while its process still runs the recorded session. After `/clear` or `/resume` starts another session in that process, the marker reads as dead; when `~/.claude/sessions/<pid>.json` is missing, unreadable, or has no `sessionId`, it reads as unknown.
+- 91664e9: Add a bundled-docs destination to the `llms-txt` skill: when to bundle a package's docs (a command reads them, or offline use is wanted), which pages to bundle, a `prepack` sync with a `--check`, a package-relative `llms.txt`, and an `npm pack --dry-run` check.
+- 3d07ed6: Add a consistency check to the `llms-txt` skill: its generator guidance now has the generator fail when a skill's `SKILL.md` description, its docs page description, and its `llms.txt` line differ. The repobuddy website generator is the reference case.
+- ece3960: Add a docs-site path to the `llms-txt` skill: a markdown copy of each page, an index linked to those copies, `<link>` discovery entries, a per-framework choice between driving a plugin and generating, a post-build guard that fails on an unmapped page, a drift check limited to committed or bundled copies, and `llms-full.txt` only on request.
+- 4cda409: The `llms-txt` skill now ends with a `## Done when` section, so `skill check` no longer fails its CRI-1 check.
+- 0494ec3: `llms-txt`: the skill description check now requires a docs page description to start with the first sentence of the `SKILL.md` description, and lets the page expand it, instead of requiring the two to match. The trigger text after the first sentence never has to appear on the page, and no skill is excused from the check.
+- 7d7bbe4: Update the `llms-txt` skill to llmstxt.org v2.1: stop giving `## Optional` meaning, choose the URL form by destination (package-relative links for a package copy that bundles its pages), and note that coding agents are the readers.
+- 0314cda: Add an agent-plugin row (skills, references, interfaces) and a `typedoc-plugin-llms-txt` note, with its gaps, to the `llms-txt` skill's surface table.
+
 ## 6.0.0
 
 ### Major Changes
