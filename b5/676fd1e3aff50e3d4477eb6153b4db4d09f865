@@ -1,0 +1,28 @@
+.changeset/llms-txt-first-sentence.md
+  s_cdb5f3acb63112::t_4e04c8b7565cda 1,3-5
+  s_cdb5f3acb63112::t_5d895daac1ce80 2
+packages/buddy/skills/llms-txt/SKILL.md
+  s_cdb5f3acb63112::t_3ceeb3347f8ed7 73,197,221
+packages/buddy/skills/llms-txt/README.md
+  s_cdb5f3acb63112::t_ce68fef9fdc656 22
+website/public/llms.txt
+  s_cdb5f3acb63112::t_08e2d247430641 54
+website/src/content/docs/skills/review-api.md
+  s_cdb5f3acb63112::t_08e2d247430641 3
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "b5676fd1e3aff50e3d4477eb6153b4db4d09f865",
+  "prompts": {},
+  "sessions": {
+    "s_cdb5f3acb63112": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "58a6ba67-573b-4621-900b-2c1a7d036a9d",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": null
+    }
+  }
+}
