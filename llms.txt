@@ -47,7 +47,7 @@ One page per public skill of the repobuddy agent plugin, and how to install it.
 - [fix-security-pr](https://repobuddy.github.io/repobuddy/skills/fix-security-pr.md): Fix a pull request that fails an audit, CVE, Dependabot, or Snyk check so CI passes.
 - [init-buddy](https://repobuddy.github.io/repobuddy/skills/init-buddy.md): Get a machine ready for the repo's git host, installing and logging in its CLI and seeding a harness allow and deny list.
 - [Install the skills](https://repobuddy.github.io/repobuddy/skills/install.md): Install, update, and uninstall the repobuddy agent skills from a plugin marketplace for Claude Code, Codex, Copilot CLI, or Cursor, or with the Skills CLI.
-- [llms-txt](https://repobuddy.github.io/repobuddy/skills/llms-txt.md): Publish a generated llms.txt from a project's public surface, with a CI drift check.
+- [llms-txt](https://repobuddy.github.io/repobuddy/skills/llms-txt.md): Publishes an llms.txt — generated from a project's public surface, with a CI drift check.
 - [merge-dep-prs](https://repobuddy.github.io/repobuddy/skills/merge-dep-prs.md): Merge dependency-update PRs, gating each merge on whether CI covered what the change can reach.
 - [min-release-age](https://repobuddy.github.io/repobuddy/skills/min-release-age.md): Exempt one package version from the minimum-release-age gate, then restore it automatically once the version ages past the window.
 - [repo](https://repobuddy.github.io/repobuddy/skills/repo.md): Offer the vetted sections a repository's AGENTS.md is missing, such as auto-commit, and write only what you approve.
