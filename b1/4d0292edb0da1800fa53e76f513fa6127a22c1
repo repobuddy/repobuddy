@@ -1,0 +1,21 @@
+website/public/llms.txt
+  s_cdb5f3acb63112::t_08e2d247430641 54
+website/src/content/docs/skills/review-api.md
+  s_cdb5f3acb63112::t_08e2d247430641 3
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "b14d0292edb0da1800fa53e76f513fa6127a22c1",
+  "prompts": {},
+  "sessions": {
+    "s_cdb5f3acb63112": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "58a6ba67-573b-4621-900b-2c1a7d036a9d",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "unional <homawong@gmail.com>"
+    }
+  }
+}
