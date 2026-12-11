@@ -177,10 +177,16 @@ that drifted in elsewhere is already here.
    carries the block (`git show HEAD:<path>` contains `resumed:`), it may have come from another
    machine, such as a cloud agent: answer unknown and skip the PID check.
 
+   **Extension point `check`.** Load `checkpoint.extensions` (see the skill's **References**) and run its
+   `check` section for the checkpoint's topic. Stop and ask on a `blocks` problem before step 5; report a
+   `note` in a line after the summary. Contract: [checkpoint.extensions.default.md](checkpoint.extensions.default.md).
+
 3. **Reload the working method and the settled decisions.** Treat `## Settled decisions` as settled.
    Reopen one only on new evidence, and say that you are reopening it and why. Follow
    `## Working method` instead of working out the conventions again. Load the skills that
    `## Suggested skills` names when you reach the step that needs them.
+
+   **Extension point `reload`.** Load what its `reload` section returns, besides the above.
 
    Read `## Dead ends` before acting. Don't retry an approach listed there unless you have the
    evidence or the condition it names, and say so when you do. A settled decision whose reason is
@@ -209,6 +215,9 @@ that drifted in elsewhere is already here.
    the goal is met, run `checkpoint save`, which writes back to this checkpoint and rewrites its
    `## NEXT`, instead of leaving a stale one behind.
 
+   **Extension point `offer`.** Show what the `offer` section returns for `resume` with that question,
+   as offers the user decides on.
+
 ## Done when
 
 - **C6.** The opened checkpoint has a `resumed:` block with an `at` time in its front matter, and still exists while
@@ -228,3 +237,5 @@ that drifted in elsewhere is already here.
 - **C14.** When the work already met the checkpoint's goal, the checkpoint was deleted only after the user agreed to
   it. Without that answer it still exists, and the reply says the goal is met and asks to delete it, or says it was
   kept as ready to delete.
+- **C20.** When an extension owns the topic, a `blocks` problem from its `check` stopped the run before `## NEXT`
+  ran, and its offers were shown, not taken.
