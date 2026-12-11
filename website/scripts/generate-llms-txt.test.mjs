@@ -23,8 +23,8 @@ test('indexes each page with a link to its markdown copy', () => {
 		[`${folder}/a.md`]: page("'Quoted'", 'About a.'),
 	})
 	const text = generate(dir)
-	assert.match(text, new RegExp(`\\[Overview\\]\\(${SITE}/${folder}\\.md\\): The overview\\.`))
-	assert.match(text, new RegExp(`\\[Quoted\\]\\(${SITE}/${folder}/a\\.md\\): About a\\.`))
+	assert.ok(text.includes(`[Overview](${SITE}/${folder}.md): The overview.`))
+	assert.ok(text.includes(`[Quoted](${SITE}/${folder}/a.md): About a.`))
 })
 
 test('a folder missing from the section table is an error', () => {
