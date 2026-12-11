@@ -1,0 +1,21 @@
+.changeset/llms-txt-done-when.md
+  s_e91df7661f1fa0::t_c7bf415007d883 1-5
+packages/buddy/skills/llms-txt/SKILL.md
+  s_e91df7661f1fa0::t_c7bf415007d883 210-219
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "fea4499fd92695914eb54c2e1245615d23bd3fb4",
+  "prompts": {},
+  "sessions": {
+    "s_e91df7661f1fa0": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "5c46d2c0-f39b-4e98-8ac0-66e7cc43ab90",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "unional <homawong@gmail.com>"
+    }
+  }
+}
