@@ -24,7 +24,8 @@ Run `/llms-txt`, or ask in plain words. It takes no arguments.
 
 - A generator script in the package's existing scripts directory, with a write mode, a `--check` mode, and a gaps report.
 - The `llms.txt` file, following llmstxt.org v2.1 (no special `## Optional` section; links relative to bundled pages in a package copy that bundles them, absolute otherwise), shipped in the package `files`, on the docs site at `/llms.txt`, as version-matched docs bundled in the package, or a combination (it says why). Bundling happens only when a command reads the docs or offline use is wanted, with a `prepack` sync and a `--check` against the source.
-- The `--check` call added to the command CI already runs, not a new job.
+- For a docs site: a markdown copy of each page, an index linked to those copies, and `<link>` discovery entries. It drives a framework plugin where one meets the bar (VitePress, Docusaurus, Rspress) and generates for Starlight, with a post-build guard that fails on an unmapped page either way. `llms-full.txt` only on request.
+- The `--check` call added to the command CI already runs, not a new job. It applies to a committed or bundled copy, not to a file a site rebuilds on every deploy.
 - An issue listing the documentation gap the generator exposes. It does not write the missing docs.
 
 An existing hand-written file is replaced by the generator, and its prose is carried over only after you see the before
