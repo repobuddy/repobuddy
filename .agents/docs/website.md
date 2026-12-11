@@ -16,3 +16,9 @@
   has a page under `skills/`.
 - When a package's presets, exports, options, or commands change, update the matching reference page from the source,
   not from the readme, and the overview's Support section when a peer range or supported environment changes.
+- `website/public/llms.txt` is generated from the pages by `website/scripts/generate-llms-txt.mjs` (`pnpm --filter
+  website llms`); never edit it. The script's `SECTIONS` table maps each top-level docs folder to a heading, and a
+  page in a folder not in the table fails `pnpm --filter website build`. `pnpm check-llms-txt`, part of
+  `pnpm verify`, fails when the committed file is stale. `src/pages/[...slug].md.ts` serves each `.md` page's markdown
+  copy at `<page>.md`, and `scripts/check-llms-output.mjs` (run by `build`) checks the built output. The `repobuddy`
+  package does not ship a copy: no command reads the docs, and the site is the one source.

@@ -15,6 +15,7 @@
 		"build:doc": "pnpm build",
 		"check": "biome check . --error-on-warnings",
 		"check-plugin-version": "node scripts/check-plugin-version.mjs",
+		"check-llms-txt": "pnpm --filter website llms:check",
 		"check-build-drift": "pnpm --filter repobuddy exec universal-plugin plugin build --check --root .",
 		"check-skill-references": "npx -y -p cyber-agentkit@2.11.1 -c 'for skill in packages/buddy/skills/*/; do cyber-agentkit reference defaults \"$skill\" --check --format text || exit 1; done'",
 		"check:fix": "biome check . --fix",
@@ -44,8 +45,8 @@
 		"ts-cjs": "pnpm --filter ts-cjs",
 		"ts-esm": "pnpm --filter ts-esm",
 		"two-chalk": "pnpm --filter two-chalk",
-		"verify": "turbo run check check:preset check-plugin-version check-skill-references check-build-drift knip lint coverage e2e size pack:check",
-		"verify:ci": "turbo run check check:preset check-plugin-version check-skill-references check-build-drift knip lint coverage e2e size pack:check --concurrency=1",
+		"verify": "turbo run check check:preset check-plugin-version check-skill-references check-llms-txt check-build-drift knip lint coverage e2e size pack:check",
+		"verify:ci": "turbo run check check:preset check-plugin-version check-skill-references check-llms-txt check-build-drift knip lint coverage e2e size pack:check --concurrency=1",
 		"version": "changeset version && pnpm --filter repobuddy exec universal-plugin plugin version --from-package --root . && pnpm format",
 		"vt": "pnpm --filter ./packages/vitest",
 		"web": "pnpm --filter ./website"

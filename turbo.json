@@ -6,6 +6,9 @@
 		// which need a build first.
 		"//#check-plugin-version": {},
 		"//#check-skill-references": {},
+		// website/public/llms.txt is generated from website/src/content/docs/; fails when it is out of date or a
+		// page is not in the generator's section table.
+		"//#check-llms-txt": {},
 		// `plugin build --check` fails when a committed generated file (a vendor manifest or a
 		// bundled skill script) differs from what the build writes.
 		"//#check-build-drift": {
