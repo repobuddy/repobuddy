@@ -56,6 +56,8 @@ Two traps worth checking before you commit to an approach:
 - **The compiler API may not be where you expect.** TypeScript 7's npm package exposes only `version` to JS consumers. If the project builds on 7, take the compiler API from a pinned older alias the repo already depends on for type tests (`ts-6.0`, or similar) rather than adding a dependency.
 - **A generator is a dev tool, not a shipped one.** Put it in the package's existing scripts directory and match the style of what is already there.
 
+**Docs site.** A site gets an index, a markdown copy of each page, and discovery links. Before Step 3, read [docs-site.md](references/docs-site.md): it says per framework whether to drive a plugin or generate, and which guards go on top of a plugin. Steps 3 and 6 to 8 apply to a plugin's output as they do to a generator's: the build must fail on a page the output leaves out.
+
 ## Step 3 — Generate, never hand-write
 
 This is the whole point. A hand-written `llms.txt` rots into describing an API that was removed two releases ago, exactly as hand-maintained per-directory readmes do.
@@ -108,6 +110,8 @@ This follows llmstxt.org spec v2.1. Only the H1 is required.
 - `## Optional` carries no meaning. The spec dropped its "skippable" semantics. Do not put a section there to signal that agents may skip it. Name the section for what it holds, such as `## Gaps and source`, and let the link descriptions say what is worth following.
 - Pick the URL form by where the copy is read. A copy that ships in the package and is read from `node_modules` has no site around it, and the site may describe a newer version than the one installed. When the package bundles the pages, the package copy omits `Base URL:` and links relative to the bundled files (`./docs/<page>.md`), which resolve against the file's own location to the version-matched pages. When the package bundles no pages, use absolute URLs to the site. A copy served only from the site may use absolute or relative links. Generate every copy from one function that takes the link form as a parameter.
 - Add a `Base URL:` line only for a copy that may be read from a mirror or from disk with its relative links meant for a site root.
+- On a docs site, index links point at each page's markdown copy (`<page>.md`), not its HTML.
+- Do not produce `llms-full.txt` or `llms-small.txt` unless the user asks or a plugin already writes one, and never ship one in a package.
 - The file may live at any path, not only the site root. Agents prefer the most specific one covering a URL.
 
 ## Step 5 — Decide where it ships
@@ -179,15 +183,17 @@ Then add the check to that command's chain, not to a new job:
 }
 ```
 
+`--check` needs a committed or bundled copy to compare against. A file a site build writes fresh on every deploy needs the unmapped-page error, and for a plugin the post-build guard in [docs-site.md](references/docs-site.md), not `--check`.
+
 A new CI job is the wrong shape here: it is another thing to keep green, and it will not run in the same conditions as the check the repo already trusts.
 
 ## Step 8 — Verify
 
 1. Run the generator; confirm the working tree changes only the intended files.
-2. Run `--check`; it must pass.
+2. Run `--check` where a committed or bundled copy exists; it must pass.
 3. Change one thing in the source surface, regenerate, confirm the file moved with it, and revert. A generator that produces a constant is worse than a hand-written file, because it looks maintained.
 4. Run the repo's formatter and full verify.
-5. If the file ships to a site, confirm it appears in the built output.
+5. If the file ships to a site, confirm it appears in the built output. For a docs site, also confirm a page's `.md` and its `<link>` entries are in the output, then add a page the mapping does not cover and confirm the build fails; remove it.
 6. If the package bundles docs, run `npm pack --dry-run` and confirm the output lists `llms.txt` and each bundled `docs/` page, lists no page the selection left out, and shows a size you can report. Then change one source page, run the `--check`, confirm it fails naming that page, resync, and confirm it passes. Confirm every relative link in the package `llms.txt` resolves to a file in the pack list.
 
 ## Updating an existing llms.txt
