@@ -1,6 +1,6 @@
 ---
 title: add-badges
-description: Add, fix, or audit the status badge row in a readme, using facts detected from the repository.
+description: Adds, fixes, or audits readme badges — npm, CI, docs, coverage, license. It builds the badge row from facts detected in the repository.
 ---
 
 `add-badges` writes a badge row (npm version and downloads, CI or release status, docs, coverage, license) under the

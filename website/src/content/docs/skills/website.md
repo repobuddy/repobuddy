@@ -1,6 +1,6 @@
 ---
 title: website
-description: Add an Astro and Starlight docs site to a monorepo, deploy a static site from CI to the repo's git host, or change an existing site.
+description: Adds, deploys, or updates a docs website — `init` scaffolds Astro, `deploy` publishes it, `update` changes it. The site is Astro and Starlight in a monorepo, deployed from CI to the repo's git host.
 ---
 
 `website` is a router for documentation website work. It picks one command and follows that command's instructions.

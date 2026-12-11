@@ -1,6 +1,6 @@
 ---
 title: code-review
-description: Review a change set through three named engineering lenses and report where they disagree.
+description: Reviews code through the Linus, Uncle Bob, and Fowler lenses — reports split verdicts. Each lens reviews the same change set, and the report shows where they disagree.
 ---
 
 `code-review` resolves a change set against a base commit, then runs three independent passes: Linus (data structures,

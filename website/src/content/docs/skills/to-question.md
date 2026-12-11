@@ -1,6 +1,6 @@
 ---
 title: to-question
-description: Word a technical question or unblock request for a platform and copy it to the clipboard, without posting it.
+description: Words a question or unblock ping for Slack, Jira, Linear, Asana, Bugzilla, Redmine, Trac or email. It copies the text to the clipboard and never posts it.
 ---
 
 `to-question` structures your topic into a shape, renders it in the platform's markup, iterates with you, and copies the

@@ -1,6 +1,6 @@
 ---
 title: merge-dep-prs
-description: Merge dependency-update PRs, gating each merge on whether CI covered what the change can reach.
+description: Merges dependency update PRs; fixes CI, handles changesets, never merges release PRs. It gates each merge on whether CI covered what the change can reach.
 ---
 
 `merge-dep-prs` lists open dependency PRs (Renovate, Dependabot, manual bumps), sorts them by CI status, merges the ones

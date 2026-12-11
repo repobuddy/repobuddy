@@ -44,31 +44,6 @@ export const SECTIONS = {
  */
 export const NO_MARKDOWN_FORM = new Set(['index.mdx'])
 
-/**
- * Skills whose docs page description has not yet been reconciled with the `SKILL.md` description. The check is a
- * ratchet: a skill outside this set must agree, and a skill in it must still differ, so the set only shrinks.
- * Remove a skill once its page carries the `SKILL.md` description.
- */
-export const UNRECONCILED_SKILLS = new Set([
-	'add-badges',
-	'agent-readiness',
-	'checkpoint',
-	'code-review',
-	'commit',
-	'fix-security-pr',
-	'init-buddy',
-	'merge-dep-prs',
-	'min-release-age',
-	'repo',
-	'review-api',
-	'review-permissions',
-	'scaffold',
-	'setup-github-repo',
-	'setup-npm-trusted-publishing',
-	'to-question',
-	'website',
-])
-
 /** @param {string} dir @returns {string[]} */
 function walk(dir) {
 	return readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
@@ -151,9 +126,19 @@ export function readSkillDescription(source, file) {
 }
 
 /**
- * Compares each skill's `SKILL.md` description with its docs page description and with its line in the index, and
- * returns one message per disagreement. A skill with no page is an error too. The index line is rendered from the
- * page, so the three agree when the page matches the `SKILL.md`.
+ * The first sentence of a `SKILL.md` description: the terse summary a user sees in slash-command completion. The rest
+ * is trigger text for the agent, such as "Say ..." or "Run it ...", and never has to appear on the docs page.
+ * @param {string} description
+ */
+export function firstSentence(description) {
+	return description.split(/(?<=[.!?])\s+/, 1)[0] ?? description
+}
+
+/**
+ * Checks that each skill's docs page description starts with the first sentence of its `SKILL.md` description, and
+ * that its line in the index does too, and returns one message per disagreement. The page may continue past that
+ * sentence to expand it for readers. A skill with no page is an error too. The index line is rendered from the page,
+ * so the three agree when the page starts with the sentence.
  * @param {ReturnType<typeof collectPages>} pages
  * @param {string} indexText
  * @param {string} [skillsDir]
@@ -166,22 +151,18 @@ export function skillDescriptionErrors(pages, indexText, skillsDir = SKILLS_DIR)
 		const file = join(skillsDir, entry.name, 'SKILL.md')
 		if (!entry.isDirectory() || !existsSync(file)) continue
 		const name = entry.name
-		const skill = readSkillDescription(readFileSync(file, 'utf8'), `${name}/SKILL.md`)
+		const summary = firstSentence(readSkillDescription(readFileSync(file, 'utf8'), `${name}/SKILL.md`))
 		const page = pages.find((p) => p.id === `skills/${name}`)
 		if (!page) {
 			errors.push(`skills/${name}: the skill has no docs page at skills/${name}.md`)
 			continue
 		}
-		const indexed = lines.some((line) => line.includes(`/${page.id}.md): ${skill}`))
-		const agrees = page.description === skill && indexed
-		if (UNRECONCILED_SKILLS.has(name)) {
-			if (agrees) errors.push(`skills/${name}: now agrees; remove it from UNRECONCILED_SKILLS`)
-		} else if (page.description !== skill) {
+		if (!page.description.startsWith(summary)) {
 			errors.push(
-				`skills/${name}: the docs page description differs from SKILL.md\n    SKILL.md: ${skill}\n    page:     ${page.description}`,
+				`skills/${name}: the docs page description does not start with the SKILL.md first sentence\n    SKILL.md: ${summary}\n    page:     ${page.description}`,
 			)
-		} else if (!indexed) {
-			errors.push(`skills/${name}: its llms.txt line does not carry the SKILL.md description`)
+		} else if (!lines.some((line) => line.includes(`/${page.id}.md): ${summary}`))) {
+			errors.push(`skills/${name}: its llms.txt line does not start with the SKILL.md first sentence`)
 		}
 	}
 	return errors
