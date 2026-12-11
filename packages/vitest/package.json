@@ -96,7 +96,7 @@
 		"rimraf": "~6.1.0",
 		"size-limit": "~14.3.0",
 		"storybook": "10.6.10",
-		"storybook-addon-vis": "^4.3.1",
+		"storybook-addon-vis": "^5.0.0",
 		"typescript": "^7.0.0",
 		"vitest": "^5.0.0"
 	},
