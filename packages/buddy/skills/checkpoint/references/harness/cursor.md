@@ -36,8 +36,15 @@ its description.
 
 ## Resume marker
 
-Unverified: what cursor exposes for a session id and process id has not been checked. Write only `harness`
-and `session` if the id is known, and no `pid` or `started`, so liveness reads as unknown.
+For the `resumed:` block: `harness` is `cursor`, and `session` is `$CURSOR_CONVERSATION_ID`, which the
+agent sets in its shell commands to the conversation id (hooks get the same id as `session_id`). Cursor
+sets no process-id variable, so write no `pid` or `started`: liveness reads as unknown.
+
+**Current-session lookup: none.** One process can switch sessions: `/new` (alias `/clear`) starts a new
+session, and `/resume` resumes an earlier one. No file ties a process to its session: each chat's
+`~/.cursor/chats/<hash>/<chat-id>/meta.json` has no process id, and there is no lock or per-process state
+file. The agent's only per-process file, `.running/<pid>` in its install folder, marks that version as in
+use and names no session.
 
 ## Sources
 
@@ -45,3 +52,10 @@ and `session` if the id is known, and no `pid` or `started`, so liveness reads a
 - CLI overview, `agent "prompt"`: https://cursor.com/docs/cli/overview
 - CLI parameters, the prompt argument and `--workspace`: https://cursor.com/docs/cli/reference/parameters
 - Skills, load locations and `/` invocation: https://cursor.com/docs/skills
+- `/new` (alias `/clear`) and `/resume`: the CLI slash commands page above.
+- Hook input `session_id`, "same as conversation_id": https://cursor.com/docs/hooks#sessionstart
+- Read in the cursor-agent 2026.07.13-7fe37d2 bundle (`index.js` in its install folder): shell commands get
+  `CURSOR_AGENT=1` and `CURSOR_CONVERSATION_ID` and no process id; `.running/<pid>` comes from
+  `install-in-use-marker.ts`. `meta.json` keys on this machine: `schemaVersion`, `createdAtMs`,
+  `hasConversation`, `title`, `updatedAtMs`, `cwd`; `find ~/.cursor -maxdepth 3 -name '*.lock' -o -name '*.pid'`
+  found nothing. Not seen in a live session.
