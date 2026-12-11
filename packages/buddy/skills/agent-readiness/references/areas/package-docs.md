@@ -1,4 +1,4 @@
-# Docs (package, weight 25)
+# Docs (package, weight 20)
 
 The JSDoc rule flips on the consuming side. Inside a repo, a comment that restates the code is noise.
 On an exported symbol, a one-line doc is often the only prose a consumer's agent sees.
