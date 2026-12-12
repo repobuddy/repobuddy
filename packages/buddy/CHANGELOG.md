@@ -1,5 +1,15 @@
 # repobuddy
 
+## 6.1.0
+
+### Minor Changes
+
+- 03f391e: `checkpoint`: `save` and `resume` load a `checkpoint.extensions` reference that another plugin extends at five points (`gather`, `sections`, `check`, `reload`, `offer`), so a plugin gets save and resume without a skill of its own that competes with this one. The contract for each point is documented.
+
+### Patch Changes
+
+- a4d1a5e: Reword the first sentence of the `commit`, `fix-security-pr`, `repo`, and `init-buddy` skill descriptions, the summary shown in slash-command completion: `commit` and `fix-security-pr` now open in the third person like the other skills, `repo` says what it offers without naming its `enhance` command, and `init-buddy` says whose rules it seeds. The trigger text after each first sentence is unchanged.
+
 ## 6.0.1
 
 ### Patch Changes
