@@ -1,6 +1,6 @@
 # commit
 
-> Commit uncommitted changes, split them into new commits, or write a commit message for staged work. It commits one finished unit of work at a time, with no interactive git, by the repository's message rules.
+> Commits uncommitted changes, splits them into new commits, or writes a message for staged work. It commits one finished unit of work at a time, with no interactive git, by the repository's message rules.
 
 `commit` stages and commits one unit of work at a time, safely enough for an agent to run unattended. Every git command
 it runs works without an editor, a pager, or a prompt, so an agent never falls back to `git add .`.

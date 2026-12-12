@@ -1,6 +1,6 @@
 # repo
 
-> Sets up how a repo is worked in: enhance offers vetted AGENTS.md sections, such as auto-commit. It offers only the sections a repository's AGENTS.md is missing, and writes only what you approve.
+> Sets up how a repo is worked in by offering vetted AGENTS.md sections, such as auto-commit. It offers only the sections a repository's AGENTS.md is missing, and writes only what you approve.
 
 `repo` sets up how agents work in a repository. Its `enhance` subcommand checks the repository's instructions for each
 vetted section, offers what is missing or stale one at a time, and writes only what you approve.
