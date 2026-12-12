@@ -107,6 +107,24 @@ A drifted session asks instead of updating, which stalls an unattended run.
 There is no `update` subcommand. `save` is the update: a topic that matches an existing checkpoint is merged into it,
 and "update the checkpoint" routes to `save`.
 
+## Extend save and resume
+
+Another plugin adds to `save` and `resume` instead of writing a skill that also claims "save" and "resume", which
+competes with this one on triggering. It extends the reference `checkpoint.extensions` (`extends: checkpoint.extensions`
+in its own reference) and repeats the heading of each extension point it fills. Its own command then redirects: `/sdd save`
+runs `/repobuddy:checkpoint save`.
+
+An extension adds to a subcommand and never replaces it. A point takes effect only for a topic the extension owns, and
+an empty point does nothing. The default is [`checkpoint.extensions.default.md`](https://github.com/repobuddy/repobuddy/blob/main/packages/buddy/skills/checkpoint/references/checkpoint.extensions.default.md).
+
+| Point | Runs | Receives | Returns |
+| --- | --- | --- | --- |
+| `gather` | `save`, before writing | the topic, slug, home repo root, branch | extra facts, each with the section it goes under |
+| `sections` | `save`, while writing | what `gather` returned | extra `##` sections, between `## Working method` and `## Touched` |
+| `check` | `resume`, after the repo checks | the opened checkpoint | problems, each `blocks` or `note` |
+| `reload` | `resume`, with the working method | the opened checkpoint | files, skills and state to load besides the working method |
+| `offer` | end of `save` and `resume` | the command and the slugs | one-line offers, shown and never taken |
+
 ## Hands off to
 
 For an SDD mission topic it hands off to cyber-sdd's `pause-mission` and `resume-mission` when installed.
