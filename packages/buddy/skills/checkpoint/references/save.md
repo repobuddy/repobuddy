@@ -51,6 +51,9 @@ opens the file has to be able to continue.
    If no topic has work left, write nothing: skip to step 9 for any deletion to commit, then report
    and stop.
 
+   **Extension point `gather`.** Load `checkpoint.extensions` (see the skill's **References**) and, for a
+   topic an extension owns, run its `gather` section now. Contract: [checkpoint.extensions.default.md](checkpoint.extensions.default.md).
+
 3. **Hand SDD mission topics to their own pair.** If a live topic is an SDD mission (an
    `.agents/plans/*.plan.md` whose todos are `in_progress` and this work is one of them) and the
    `pause-mission` skill is available, pause that topic with `pause-mission` and leave it out of the
@@ -151,6 +154,9 @@ opens the file has to be able to continue.
    current state, add this session's finished parts to `## Done so far` and its new decisions, dead ends
    and open questions, and drop the questions it answered.
 
+   **Extension point `sections`.** For a topic an extension owns, write the `##` sections its `sections`
+   section returns, after `## Working method` and before `## Touched`.
+
    Fill each checkpoint from what the session holds, so the cold reader gets it without rediscovery:
    - **Keep the user's words.** Under `## Goal`, quote the user's latest instruction for the topic
      word for word. Record each correction the user made ("don't touch X", "use Y instead") as a
@@ -206,6 +212,9 @@ opens the file has to be able to continue.
    repo (or to `~/.agents/repobuddy/checkpoints/`), or deleted there, stays uncommitted: committing
    there would put a note on a branch in a repo this session was not asked to change. The report says
    so.
+
+    **Extension point `offer`.** Run each loaded `offer` section for `save`, and put what it returns in the
+    report as offers, never taken on the user's behalf.
 
 10. **Report.** List every checkpoint written, each with its path, whether it is new or updated, its
     `## NEXT` line and its `depends-on`, and say whether they were committed. Then list the topics
@@ -352,3 +361,5 @@ appears only in a checkpoint kept as one over several topics.
 - **C12.** A finished topic's existing checkpoint was deleted only after the user agreed to it. Without that answer it
   still exists, and the reply names it as done and asks to delete it, or says it was kept as ready to delete.
 - **C13.** With `--commit`, the commit's subject follows the repo's commit convention.
+- **C19.** When an extension owns the topic, its `sections` appear in the checkpoint between `## Working method` and
+  `## Touched`, and its offers are in the report, not taken.
