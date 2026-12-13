@@ -301,8 +301,8 @@ importers:
         specifier: ^7.0.0
         version: 7.0.2
       universal-plugin:
-        specifier: ^0.24.2
-        version: 0.24.2
+        specifier: ^0.25.0
+        version: 0.25.0
 
   packages/jest:
     dependencies:
@@ -7149,8 +7149,8 @@ packages:
   unist-util-visit@5.2.0:
     resolution: {integrity: sha512-fpsYs/VVoZxfGY9/j3FQpZmN8wdLJaV1Pt38AaJNZu9uKIHcFU3halCdBveEq1HGKO1OEfJY65w1zvoFV1b3qQ==}
 
-  universal-plugin@0.24.2:
-    resolution: {integrity: sha512-Z6i33SlKv9X7n+1KxD5e6Q2hDMhWjXE0Gb45yaF1zfvQxeFnqGr567Lk2iiQMAy/86ABG9JzdFC4erH2Z1w1Tg==}
+  universal-plugin@0.25.0:
+    resolution: {integrity: sha512-T63/kSzupKEcnSogVyPDU22hupZtc89Zzlab8ePOk2paJNTw+i+qccR4Zt0EuX2rP8K1I0LZfFNM16cLk1AieA==}
     engines: {node: '>=22'}
     hasBin: true
 
@@ -14170,7 +14170,7 @@ snapshots:
       unist-util-is: 6.0.1
       unist-util-visit-parents: 6.1.0
 
-  universal-plugin@0.24.2:
+  universal-plugin@0.25.0:
     dependencies:
       '@repobuddy/upx': 0.2.0
       rolldown: 1.4.0
