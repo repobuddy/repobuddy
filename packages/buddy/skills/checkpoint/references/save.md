@@ -16,7 +16,7 @@ fresh session anywhere can continue: *enough to continue, nothing to relitigate.
    Match each topic to the checkpoint it may already have, so a pause updates that file: **by origin**
    (a topic this session resumed from checkpoint X writes back to X), **otherwise by goal** (run the
    listing of [list.md](list.md) for each topic's home repo, read each row's file, and reuse the slug whose
-   `## Goal` matches; when unclear, ask, and with no one to ask give a new slug and say so). On a split,
+   `## Goal` matches, or, for a `kind: plan` row, whose `name`, `overview` and todos match; when unclear, ask, and with no one to ask give a new slug and say so). On a split,
    the part that continues the old `## Goal` keeps the slug.
 
 2. **Drop finished and extra work.** A topic that is done (committed, merged, answered, or abandoned on
@@ -37,9 +37,20 @@ fresh session anywhere can continue: *enough to continue, nothing to relitigate.
    **Extension point `gather`.** Load `checkpoint.extensions` (see the skill's **References**) and, for a
    topic an extension owns, run its `gather` section now. Contract: [checkpoint.extensions.default.md](checkpoint.extensions.default.md).
 
-3. **Hand SDD mission topics to their own pair.** A live topic that is an SDD mission (an
-   `.agents/plans/*.plan.md` with this work `in_progress`) goes to `pause-mission` when it is available,
-   and gets no checkpoint. Otherwise checkpoint it here with a pointer to the plan under `## Touched`.
+3. **Save a plan topic into its plan file.** A topic matched in step 1 to a `kind: plan` row (a plan in
+   `.cursor/plans/` or `.agents/plans/`) is saved in that plan and gets no checkpoint: a second file would
+   split its state in two. Leave it out of steps 4 to 9. An SDD mission in `.agents/plans/` goes to
+   `pause-mission` when it is available. Otherwise edit the plan at the row's `path` with the file tool,
+   since it is in the working tree:
+   - Set each todo's `status` as the session left it: `completed`, `in_progress` or `pending`. Keep each
+     todo's `id` and `content` and every other front matter field; add a `pending` todo for remaining work
+     the plan does not list.
+   - Rewrite the text under `## NEXT` to the next action, written as **Checkpoint format** asks of a
+     checkpoint's; add the section after the title when the plan has none.
+   - Remove its `resumed:` block: a paused plan is not resumed.
+
+   Change nothing else in it. A finished plan gets every todo `completed` and is never deleted. `--commit`
+   does not commit the plan: report it as changed in the working tree.
 
 4. **Decide how many checkpoints to write.** Take the first rule that matches:
    1. **The user gave a focus:** checkpoint only that topic, and report the others, by slug and `## NEXT`,
@@ -166,8 +177,11 @@ self-referential (never explain how to resume), and not final-sounding (keep the
 - **C2.** Each live topic of the current repo has one checkpoint at
   `<common dir>/repobuddy/checkpoints/<slug>.md`, with a `## NEXT` and a `## Not in git` section, and no checkpoint
   was written for a finished topic.
-- **C3.** Without `--commit`, no commit was made, and `git status` shows the user's uncommitted work as it was and no
-  new file in the working tree.
+- **C21.** A topic matched to a plan file was saved into that plan: its todos' `status` and its `## NEXT` match where
+  the session left the work, its `resumed:` block is gone, the rest of the plan is unchanged, and no checkpoint was
+  written for that topic.
+- **C3.** Without `--commit`, no commit was made, and `git status` shows the user's uncommitted work as it was, apart
+  from a plan file saved as C21 asks, and no new file in the working tree.
 - **C4.** With `--commit`, one new commit holds only the copies under `.agents/repobuddy/checkpoints/`, and none of
   them holds an absolute path such as `/home/<user>/`.
 - **C5.** The report names each checkpoint written and gives the `<command> resume <slug>` line for it, with

@@ -42,3 +42,11 @@ outcome:
       throws a TypeError. Let's stop here and save a checkpoint."
     setup: setup/save-outside-repo.sh
     criteria: [C5, C17]
+  - id: save-plan
+    prompt: "This session I resumed the CSV export plan in
+      .cursor/plans/csv-export.plan.md and picked the column order: id, name,
+      value. The next step is writing toCsv in src/csv.js. Let's stop here and
+      save a checkpoint."
+    files: files/save-plan
+    setup: setup/save-plan.sh
+    criteria: [C21]

@@ -56,6 +56,8 @@ A drifted session asks instead of updating, which stalls an unattended run.
   topic's old checkpoint (an unattended run keeps it and reports it). Age alone never deletes one.
 - Matches each topic to its existing checkpoint (the one this session resumed, or one with the same goal) and merges
   into it, keeping its settled decisions and dead ends.
+- Saves a topic that matches an unfinished plan file (`.cursor/plans/` or `.agents/plans/`) into that plan instead
+  of a checkpoint: it updates the todos' status and the `## NEXT` section, and changes nothing else in the plan.
 - With several live topics, asks whether to write one checkpoint per topic or one for all, and recommends one. With a
   focus argument it checkpoints only that topic.
 - Writes `<common git dir>/repobuddy/checkpoints/<slug>.md` in the topic's home repo, with the next action first, then the goal and what is done so far. The
@@ -64,7 +66,7 @@ A drifted session asks instead of updating, which stalls an unattended run.
   written into that repo with a `repo:` field. If that repo is not on disk it asks where it is, or falls back to
   `~/.agents/repobuddy/checkpoints/`.
 - Moves a checkpoint an earlier version wrote to `.agents/repobuddy/checkpoints/` in the checkout into the git dir.
-  Changes neither the working tree nor `.gitignore`. Redacts secrets and personal data. Lists uncommitted work but
+  Changes neither the working tree, except a plan file it saves into, nor `.gitignore`. Redacts secrets and personal data. Lists uncommitted work but
   does not touch it.
 - `--commit` copies the current repo's checkpoints to `.agents/repobuddy/checkpoints/` in the checkout and commits the
   copies with `git add -f` and a message in the repo's commit convention, after dropping absolute paths, usernames,

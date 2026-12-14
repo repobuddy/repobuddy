@@ -93,8 +93,8 @@ Continue a checkpoint's work from its `## NEXT`, without going back over what it
    instruction, reading only the `## Touched` files each action needs, and committing each coherent unit.
 
 6. **Keep the checkpoint current.** When a decision settles or a question resolves, rewrite it with
-   `checkpoint write`, as step 6 of [save.md](save.md) does, passing `--resumed-at`. Leave a plan's
-   todos and `## NEXT` to the tool that owns it, and never delete one in step 7.
+   `checkpoint write`, as step 6 of [save.md](save.md) does, passing `--resumed-at`. Update a plan in
+   place instead, as step 3 of [save.md](save.md) does, and never delete one in step 7.
 
 7. **Delete it when the goal is met, not before.** Move what is worth keeping into a commit message, an
    ADR or an issue, then ask before deleting it, naming its slug and why its goal is met; with no one to
