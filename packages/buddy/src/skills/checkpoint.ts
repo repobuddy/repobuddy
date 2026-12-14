@@ -1,8 +1,11 @@
 /*
- * The checkpoint skill's file work: list the checkpoints, write one, and mark one resumed.
+ * The checkpoint skill's file work: list the checkpoints, resume one, write one, delete one, and
+ * commit copies.
  *
  *   node scripts/repobuddy.mjs checkpoint list [<repo path>] [--json]
- *   node scripts/repobuddy.mjs checkpoint write <slug> [<repo path>] [--home] < checkpoint.md
+ *   node scripts/repobuddy.mjs checkpoint resume <slug|path> --harness <name> --session <id> [--pid <pid>] [--confirmed] [--json]
+ *   node scripts/repobuddy.mjs checkpoint write <slug> [<repo path>] [--home] [--resumed-at <at> [--keep-resumed]] [--force] < checkpoint.md
+ *   node scripts/repobuddy.mjs checkpoint delete <slug> [<repo path>] [--unstaged]
  *   node scripts/repobuddy.mjs checkpoint mark-resumed <path> --harness <name> --session <id> [--pid <pid>]
  *   node scripts/repobuddy.mjs checkpoint commit [<slug>...] [--drop <slug>...] [--allow <word>...] [--message <msg>]
  *
@@ -18,12 +21,32 @@
  * from the recorded pid, start time and harness with `ps`, and from the harness's current-session
  * lookup (Claude Code's `~/.claude/sessions/<pid>.json`): alive only when that process runs the
  * recorded session now. A marker in the committed file reads as unknown. The marker only annotates a row; it never hides one.
+ * In a repo it also lists the checkout's unfinished plan files, `.cursor/plans/<slug>.plan.md` and
+ * `.agents/plans/<slug>.plan.md`: a plan with a front matter todo that is neither `completed` nor
+ * `cancelled`, and no plan `status` that ends it. A plan row has `kind: plan`, the plan's `name` as its
+ * title, its todo count, its first unfinished todo and its `## NEXT` line. `mark-resumed` also marks a plan file.
+ *
+ * `resume` runs the checks of the skill's references/resume.md on one checkpoint and prints one
+ * verdict: `continue`; a stop (`not-found`, `other-repo`, `checked-out-elsewhere` with the line
+ * `Branch <branch> is checked out at <path>.`, `not-checked-out` with the line
+ * `Branch <branch> is not checked out in any worktree of this repo.`); or a finding the user has to
+ * agree to go past (`in-use`, `depends-on`, `commits-since` with its `git log` range,
+ * `missing-not-in-git`), which `--confirmed` accepts. It writes the `resumed:` marker, as
+ * `mark-resumed` does, only on `continue`.
  *
  * `write` reads the whole checkpoint file from stdin and writes it to
  * `<common dir>/repobuddy/checkpoints/<slug>.md` of the repo (the current one, or the one the path is
  * in), or to `~/.agents/repobuddy/checkpoints/<slug>.md` with `--home` or outside a repo. The file
  * tools of some harnesses refuse to write under `.git/`, so the skill writes through this command. It
- * prints the path written.
+ * sets `repo`, `branch`, `commit`, `created` and `updated` itself, removes a `resumed:` block, and
+ * refuses (exit 1) when the file it replaces was resumed by another session than the one whose
+ * `--resumed-at` is given, unless `--force`. `--keep-resumed`, with `--resumed-at`, keeps that
+ * session's `resumed:` block instead, for a rewrite while the session keeps working. It prints the
+ * path written.
+ *
+ * `delete` removes every copy of a checkpoint: the common git dir's, the checkout's (`git rm` when it
+ * is committed, plain `rm` with `--unstaged`), and the home folder's when its `repo:` names the repo.
+ * It prints each path removed.
  *
  * `mark-resumed` writes the `resumed:` block (`at` now in UTC, `harness`, `session`, and with `--pid`
  * the pid and its start time from `ps`) into a checkpoint's front matter, replacing an older one, and
@@ -37,19 +60,24 @@
  * with drops alone). It prints the commit and its message. On a hit it
  * prints each line to stderr, commits nothing, and exits 1.
  *
- * stdout: the listing (JSON with --json), the path written, or the `at`. stderr: errors.
- * Exit 0 on success (also with no checkpoints), 1 when the repo path is not in a git repo or a
- * commit would leak a path or name, 2 on bad usage or a checkpoint the format does not allow.
+ * stdout: the listing or the verdict (JSON with --json), the path written or removed, or the `at`. stderr: errors.
+ * Exit 0 on success (also with no checkpoints, and for every `resume` verdict), 1 when the repo path
+ * is not in a git repo, a commit would leak a path or name, or `write` would overwrite another
+ * session's resume, 2 on bad usage, a checkpoint the format does not allow, or no copy to delete.
  */
 
 import { readFileSync } from 'node:fs'
 import { commitCheckpoints, RedactionError } from '../checkpoint/commit.js'
+import { deleteCheckpoint } from '../checkpoint/delete.js'
 import { formatList, listCheckpoints, NotARepoError } from '../checkpoint/list.js'
-import { InvalidCheckpointError, markResumed, writeCheckpoint } from '../checkpoint/write.js'
+import { formatResume, resumeCheckpoint } from '../checkpoint/resume.js'
+import { InvalidCheckpointError, markResumed, ResumedElsewhereError, writeCheckpoint } from '../checkpoint/write.js'
 
 const USAGE = [
 	'usage: repobuddy.mjs checkpoint list [<repo path>] [--json]',
-	'       repobuddy.mjs checkpoint write <slug> [<repo path>] [--home] < checkpoint.md',
+	'       repobuddy.mjs checkpoint resume <slug|path> --harness <name> --session <id> [--pid <pid>] [--confirmed] [--json]',
+	'       repobuddy.mjs checkpoint write <slug> [<repo path>] [--home] [--resumed-at <at> [--keep-resumed]] [--force] < checkpoint.md',
+	'       repobuddy.mjs checkpoint delete <slug> [<repo path>] [--unstaged]',
 	'       repobuddy.mjs checkpoint mark-resumed <path> --harness <name> --session <id> [--pid <pid>]',
 	'       repobuddy.mjs checkpoint commit [<slug>...] [--drop <slug>...] [--allow <word>...] [--message <msg>]',
 ].join('\n')
@@ -74,34 +102,55 @@ function list(rest: string[]): void {
 
 function write(rest: string[], readInput: () => string): void {
 	let toHome = false
+	let force = false
+	let keepResumed = false
+	let resumedAt: string | undefined
 	const positional: string[] = []
-	for (const a of rest) {
+	for (let i = 0; i < rest.length; i++) {
+		const a = rest[i] as string
 		if (a === '--home') toHome = true
-		else if (a.startsWith('-')) usage(`unknown argument "${a}"`)
+		else if (a === '--force') force = true
+		else if (a === '--keep-resumed') keepResumed = true
+		else if (a === '--resumed-at') {
+			resumedAt = rest[++i]
+			if (resumedAt === undefined) usage(`missing value for ${a}`)
+		} else if (a.startsWith('-')) usage(`unknown argument "${a}"`)
 		else positional.push(a)
 	}
 	const [slug, repoPath, extra] = positional
 	if (slug === undefined) usage('missing slug')
 	if (extra !== undefined) usage(`unexpected argument "${extra}"`)
 	if (toHome && repoPath !== undefined) usage('give a repo path or --home, not both')
-	const path = writeCheckpoint({ slug, content: readInput(), repoPath, toHome })
+	if (keepResumed && resumedAt === undefined) usage('--keep-resumed needs --resumed-at')
+	const path = writeCheckpoint({
+		slug,
+		content: readInput(),
+		repoPath,
+		toHome,
+		resumedAt,
+		force,
+		...(keepResumed ? { keepResumed } : {}),
+	})
 	process.stdout.write(`${path}\n`)
 }
 
-function mark(rest: string[]): void {
+/** The one positional argument, `--harness`, `--session` and `--pid`, and the switches in `switches`. */
+function sessionArgs(rest: string[], what: string, switches: string[] = []) {
 	const flags: Record<string, string> = {}
-	let path: string | undefined
+	const on = new Set<string>()
+	let target: string | undefined
 	for (let i = 0; i < rest.length; i++) {
 		const a = rest[i] as string
 		if (a === '--harness' || a === '--session' || a === '--pid') {
 			const value = rest[++i]
 			if (value === undefined) usage(`missing value for ${a}`)
 			flags[a.slice(2)] = value
-		} else if (a.startsWith('-')) usage(`unknown argument "${a}"`)
-		else if (path === undefined) path = a
+		} else if (switches.includes(a)) on.add(a)
+		else if (a.startsWith('-')) usage(`unknown argument "${a}"`)
+		else if (target === undefined) target = a
 		else usage(`unexpected argument "${a}"`)
 	}
-	if (path === undefined) usage('missing checkpoint path')
+	if (target === undefined) usage(`missing ${what}`)
 	const { harness, session } = flags
 	if (!harness || !session) usage('--harness and --session are required')
 	let pid: number | undefined
@@ -109,8 +158,38 @@ function mark(rest: string[]): void {
 		pid = Number(flags['pid'])
 		if (!Number.isInteger(pid) || pid <= 0) usage(`--pid must be a process id, not "${flags['pid']}"`)
 	}
+	return { target, harness, session, pid, on }
+}
+
+function mark(rest: string[]): void {
+	const { target: path, harness, session, pid } = sessionArgs(rest, 'checkpoint path')
 	const { at } = markResumed({ path, harness, session, pid })
 	process.stdout.write(`${at}\n`)
+}
+
+function resume(rest: string[]): void {
+	const { target, harness, session, pid, on } = sessionArgs(rest, 'checkpoint slug or path', ['--confirmed', '--json'])
+	const result = resumeCheckpoint({ target, harness, session, pid, confirmed: on.has('--confirmed') })
+	if (on.has('--json')) {
+		const { row: _row, ...rest } = result
+		process.stdout.write(`${JSON.stringify(rest, null, 2)}\n`)
+	} else process.stdout.write(formatResume(result))
+}
+
+function remove(rest: string[]): void {
+	let unstaged = false
+	const positional: string[] = []
+	for (const a of rest) {
+		if (a === '--unstaged') unstaged = true
+		else if (a.startsWith('-')) usage(`unknown argument "${a}"`)
+		else positional.push(a)
+	}
+	const [slug, repoPath, extra] = positional
+	if (slug === undefined) usage('missing slug')
+	if (extra !== undefined) usage(`unexpected argument "${extra}"`)
+	for (const copy of deleteCheckpoint({ slug, repoPath, unstaged })) {
+		process.stdout.write(`${copy.how === 'git rm' ? 'git rm' : 'removed'} ${copy.path}\n`)
+	}
 }
 
 function commit(rest: string[]): void {
@@ -149,7 +228,9 @@ export async function main(
 	const [command, ...rest] = argv
 	try {
 		if (command === 'list') list(rest)
+		else if (command === 'resume') resume(rest)
 		else if (command === 'write') write(rest, readInput)
+		else if (command === 'delete') remove(rest)
 		else if (command === 'mark-resumed') mark(rest)
 		else if (command === 'commit') commit(rest)
 		else usage(command === undefined ? 'missing command' : `unknown command "${command}"`)
@@ -158,7 +239,7 @@ export async function main(
 			process.stderr.write(`repobuddy.mjs checkpoint ${command}: ${error.message}\n`)
 			process.exit(1)
 		}
-		if (error instanceof RedactionError) {
+		if (error instanceof RedactionError || error instanceof ResumedElsewhereError) {
 			process.stderr.write(`repobuddy.mjs checkpoint ${command}: ${error.message}\n`)
 			process.exit(1)
 		}

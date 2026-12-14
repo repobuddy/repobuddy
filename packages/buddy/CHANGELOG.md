@@ -1,5 +1,17 @@
 # repobuddy
 
+## 6.2.0
+
+### Minor Changes
+
+- d34e3e0: `checkpoint`: the CLI now runs the checks the skill ran by hand. `checkpoint resume <slug|path>` prints one verdict (continue here, `Branch <branch> is checked out at <path>.`, the branch not checked out, commits since the checkpoint with their `git log` range, an open `depends-on`, a missing `## Not in git` item, or a session that may still hold it) and writes the `resumed:` marker only on continue. `checkpoint delete <slug>` removes every copy and `git rm`s a committed one. `checkpoint write` sets `repo`, `branch`, `commit`, `created` and `updated` itself, and refuses to overwrite a checkpoint another session resumed since.
+- 52e1db9: `checkpoint list` and `checkpoint resume` treat an unfinished Cursor-style plan file as a checkpoint: `.cursor/plans/<slug>.plan.md` or `.agents/plans/<slug>.plan.md` with a todo that is not `completed`. The listing shows it with its todo count, first unfinished todo and `## NEXT` line, and `resume` opens it in place, writing no second copy. `save` on that plan's topic updates the plan's todos and `## NEXT` instead of writing a checkpoint.
+
+### Patch Changes
+
+- abd57f1: `checkpoint write --keep-resumed` keeps the session's `resumed:` block. The checkpoint skill uses it when it rewrites a resumed checkpoint mid-session, so the checkpoint still shows it is in use instead of looking paused.
+- bcc80a0: `llms-txt`: the README now states the URL rule by destination as `SKILL.md` does: a package copy that bundles no pages uses absolute URLs, and a copy served only from the site may use absolute or relative links.
+
 ## 6.1.0
 
 ### Minor Changes

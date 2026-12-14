@@ -52,7 +52,7 @@ Skills that need a deterministic step run a command through a forwarding script.
 
 ## Issues and questions
 
-The `epic`, `initiative`, `issue`, and `project-tracker` skills come from the
+The `epic`, `initiative`, `issue`, `pr`, and `project-tracker` skills come from the
 [`project-tracker`](https://github.com/cyber-uni/project-tracker) plugin, which installs with repobuddy.
 
 | Skill | Use it to |
@@ -60,6 +60,7 @@ The `epic`, `initiative`, `issue`, and `project-tracker` skills come from the
 | [`epic`](https://cyber-uni.github.io/project-tracker/skills/epic/) | Plan, revise, review, or hand off an epic and its child issues, or turn an issue or an initiative into an epic, on the tracker that holds epics |
 | [`initiative`](https://cyber-uni.github.io/project-tracker/skills/initiative/) | Set a goal and its metric, and file the epics that move it as shells, or put an epic under a new initiative |
 | [`issue`](https://cyber-uni.github.io/project-tracker/skills/issue/) | File a bug, feature, or task on the tracker for your repository, after a duplicate search |
+| [`pr`](https://cyber-uni.github.io/project-tracker/skills/pr/) | Push a finished branch, open its pull request or merge request, and report each check, without merging |
 | [`project-tracker`](https://cyber-uni.github.io/project-tracker/skills/project-tracker/) | Set up, show, change, and check which tracker holds each level and category of work |
 | [`to-question`](/repobuddy/skills/to-question/) | Word a question or unblock request for Slack, Jira, GitHub, email, and others |
 

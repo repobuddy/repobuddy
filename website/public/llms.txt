@@ -25,7 +25,7 @@ The `buddy` commands, their options, and guides for using them.
 - [buddy plugins list](https://repobuddy.github.io/repobuddy/cli/plugins-list.md): List the installed packages that carry the repobuddy keyword.
 - [buddy plugins search](https://repobuddy.github.io/repobuddy/cli/plugins-search.md): Search the npm registry for packages that carry the repobuddy keyword.
 - [buddy agent-readiness](https://repobuddy.github.io/repobuddy/cli/skill-scripts/agent-readiness.md): Score a repository or package for coding agents, and benchmark what agents cost in it.
-- [buddy checkpoint](https://repobuddy.github.io/repobuddy/cli/skill-scripts/checkpoint.md): List, write, mark resumed, and commit the checkpoints of the checkpoint skill.
+- [buddy checkpoint](https://repobuddy.github.io/repobuddy/cli/skill-scripts/checkpoint.md): List, resume, write, delete, mark resumed, and commit the checkpoints of the checkpoint skill.
 - [buddy detect-state](https://repobuddy.github.io/repobuddy/cli/skill-scripts/detect-state.md): Read a GitHub repository's settings and workflow files into a state file for the setup-github-repo skill.
 - [buddy env](https://repobuddy.github.io/repobuddy/cli/skill-scripts/env.md): Report the OS, package managers, git hosts, their CLIs, and MCP servers for the init-buddy skill.
 - [Skill script commands](https://repobuddy.github.io/repobuddy/cli/skill-scripts.md): Hidden buddy subcommands that run the scripts behind the repobuddy skills.
