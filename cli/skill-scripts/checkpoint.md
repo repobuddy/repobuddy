@@ -21,7 +21,7 @@ this command.
 ```sh
 buddy checkpoint list [<repo path>] [--json]
 buddy checkpoint resume <slug|path> --harness <name> --session <id> [--pid <pid>] [--confirmed] [--json]
-buddy checkpoint write <slug> [<repo path>] [--home] [--resumed-at <at>] [--force] < checkpoint.md
+buddy checkpoint write <slug> [<repo path>] [--home] [--resumed-at <at> [--keep-resumed]] [--force] < checkpoint.md
 buddy checkpoint delete <slug> [<repo path>] [--unstaged]
 buddy checkpoint mark-resumed <path> --harness <name> --session <id> [--pid <pid>]
 buddy checkpoint commit [<slug>...] [--drop <slug>...] [--allow <word>...] [--message <msg>]
@@ -133,7 +133,7 @@ creating the folder, and prints the path it wrote. An existing file of that slug
 
 It sets the front matter fields it can derive, replacing what the text gives: `repo` (the `origin` `owner/name`, or
 the main checkout's folder name), `branch` and `commit` from the repository's checkout, `updated` now, and `created`
-from the file it replaces, else the text, else now. It removes a `resumed:` block. In the home folder it keeps the
+from the file it replaces, else the text, else now. It removes a `resumed:` block, unless `--keep-resumed`. In the home folder it keeps the
 text's `repo`, `branch` and `commit`, with `none` for a missing branch or commit.
 
 | Argument | Type | Default | Effect |
@@ -142,6 +142,7 @@ text's `repo`, `branch` and `commit`, with `none` for a missing branch or commit
 | `<repo path>` | path | the current directory | A path in the repository to write to. |
 | `--home` | boolean | off | Writes to `~/.agents/repobuddy/checkpoints/` instead. Outside a repository, without a repo path, that folder is used anyway. |
 | `--resumed-at <at>` | timestamp | none | The `at` this session's `resume` printed. |
+| `--keep-resumed` | boolean | off | Keeps this session's `resumed:` block, for a rewrite while the session keeps working. Needs `--resumed-at`. |
 | `--force` | boolean | off | Writes even when another session resumed the file since. |
 
 When the file it replaces has a `resumed:` block whose `at` is not `--resumed-at`, another session resumed it since:
