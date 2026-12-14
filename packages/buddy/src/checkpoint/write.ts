@@ -2,10 +2,13 @@ import { spawnSync } from 'node:child_process'
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { homedir } from 'node:os'
 import { join, resolve } from 'node:path'
-import { NotARepoError, readRepo } from './list.js'
+import { NotARepoError, parseCheckpoint, type RepoInfo, readRepo } from './list.js'
 
 /** Raised for a slug or checkpoint text the skill's format does not allow. */
 export class InvalidCheckpointError extends Error {}
+
+/** Raised when another session resumed the checkpoint since this one did, so a write would overwrite its work. */
+export class ResumedElsewhereError extends Error {}
 
 const SLUG = /^[a-z0-9]+(-[a-z0-9]+)*$/
 
@@ -21,6 +24,17 @@ export interface WriteOptions {
 	cwd?: string | undefined
 	/** Default `os.homedir()`. */
 	home?: string | undefined
+	/** Default `new Date()`; stamps `updated`, and `created` on a new checkpoint. */
+	now?: Date | undefined
+	/** The `resumed.at` this session wrote when it resumed the checkpoint, if it did. */
+	resumedAt?: string | undefined
+	/** Overwrite even when another session resumed the checkpoint since. */
+	force?: boolean | undefined
+	/**
+	 * Keep the earlier file's `resumed:` block, for a session that rewrites the checkpoint it resumed while it
+	 * keeps working. Needs `resumedAt`, the `at` of that block.
+	 */
+	keepResumed?: boolean | undefined
 }
 
 /** Where `writeCheckpoint` puts a checkpoint: the repo's common git dir, or the home folder outside a repo. */
@@ -34,12 +48,28 @@ export function checkpointFolder(options: Omit<WriteOptions, 'slug' | 'content'>
 	return homeFolder
 }
 
+/** The `resumed:` block of a checkpoint's front matter, its indented lines included; empty when it has none. */
+function resumedBlock(text: string): string[] {
+	const lines = text.replace(/^\uFEFF/, '').split(/\r?\n/)
+	const end = lines.findIndex((l, i) => i > 0 && l.trim() === '---')
+	const start = lines.findIndex((l, i) => i > 0 && i < end && /^resumed:/.test(l))
+	if (start < 0) return []
+	let last = start
+	while (last + 1 < end && /^\s+\S/.test(lines[last + 1] as string)) last++
+	return lines.slice(start, last + 1)
+}
+
 /** Checks the text has the front matter and the `## NEXT` and `## Not in git` sections every checkpoint needs. */
-export function validateCheckpoint(content: string): void {
+function validateFrontMatter(content: string): string[] {
 	const lines = content.replace(/^﻿/, '').split(/\r?\n/)
 	if (lines[0]?.trim() !== '---' || !lines.some((l, i) => i > 0 && l.trim() === '---')) {
 		throw new InvalidCheckpointError('the checkpoint does not start with a `---` front matter block')
 	}
+	return lines
+}
+
+export function validateCheckpoint(content: string): void {
+	const lines = validateFrontMatter(content)
 	for (const heading of ['NEXT', 'Not in git']) {
 		if (!lines.some((l) => new RegExp(`^##\\s+${heading}\\b`).test(l))) {
 			throw new InvalidCheckpointError(`the checkpoint has no \`## ${heading}\` section`)
@@ -47,16 +77,90 @@ export function validateCheckpoint(content: string): void {
 	}
 }
 
-/** Writes a checkpoint as the skill's references/save.md describes, and returns its path. */
+/** The repo whose state a checkpoint records: the one the repo path is in, or `cwd`'s; null for the home folder. */
+function homeRepo(options: Omit<WriteOptions, 'slug' | 'content'>): RepoInfo | null {
+	if (options.toHome) return null
+	const cwd = resolve(options.cwd ?? process.cwd())
+	return readRepo(options.repoPath === undefined ? cwd : resolve(cwd, options.repoPath))
+}
+
+function gitOut(root: string, args: string[]): string {
+	const r = spawnSync('git', ['-C', root, ...args], { encoding: 'utf8' })
+	return r.status === 0 ? r.stdout.trim() : ''
+}
+
+/**
+ * Sets the front matter fields the CLI can derive, replacing what the text gives: from the home repo's
+ * checkout, `repo` (its origin `owner/name`, or its main checkout's folder name), `branch` and `commit`;
+ * `updated` now, and `created` from the earlier file, else the text, else now. It removes a `resumed:`
+ * block, since a paused file is not resumed, and puts back `keep` instead: the earlier file's block. Without a repo, it keeps the text's `repo`, `branch` and
+ * `commit`, and sets `branch` and `commit` to `none` when the text has none.
+ */
+function stampCheckpoint(
+	content: string,
+	repo: RepoInfo | null,
+	now: Date,
+	previous?: string,
+	keep: string[] = [],
+): string {
+	const lines = content.replace(/^\uFEFF/, '').split(/\r?\n/)
+	const end = lines.findIndex((l, i) => i > 0 && l.trim() === '---')
+	const given = parseCheckpoint(content).fields
+	const stamp = now.toISOString().replace(/\.\d{3}Z$/, 'Z')
+	const derived: Record<string, string> = repo
+		? {
+				repo: repo.origin ?? repo.mainName,
+				branch: gitOut(repo.root, ['branch', '--show-current']) || 'none',
+				commit: gitOut(repo.root, ['rev-parse', '--short', 'HEAD']) || 'none',
+			}
+		: { branch: given['branch'] || 'none', commit: given['commit'] || 'none' }
+	derived['created'] = (previous && parseCheckpoint(previous).fields['created']) || given['created'] || stamp
+	derived['updated'] = stamp
+	const front: string[] = []
+	for (let i = 1; i < end; i++) {
+		const line = lines[i] as string
+		const key = /^([\w-]+):/.exec(line)?.[1]
+		if (key === 'resumed' || (key !== undefined && key in derived)) {
+			while (i + 1 < end && /^\s+\S/.test(lines[i + 1] as string)) i++
+			continue
+		}
+		front.push(line)
+	}
+	for (const key of ['repo', 'branch', 'commit', 'created', 'updated']) {
+		if (derived[key] !== undefined) front.push(`${key}: ${derived[key]}`)
+	}
+	front.push(...keep)
+	const text = ['---', ...front, ...lines.slice(end)].join('\n')
+	return text.endsWith('\n') ? text : `${text}\n`
+}
+
+/**
+ * Writes a checkpoint as the skill's references/save.md describes, with the fields `stampCheckpoint`
+ * derives, and returns its path. When the file it replaces has a `resumed:` block whose `at` is not
+ * `resumedAt`, another session resumed it since: it throws `ResumedElsewhereError` unless `force`.
+ * With `keepResumed`, the file keeps the `resumed:` block whose `at` is `resumedAt`.
+ */
 export function writeCheckpoint(options: WriteOptions): string {
+	if (options.keepResumed && options.resumedAt === undefined) {
+		throw new InvalidCheckpointError('keeping the `resumed:` block needs the `at` this session resumed it at')
+	}
 	if (!SLUG.test(options.slug)) {
 		throw new InvalidCheckpointError(`"${options.slug}" is not a kebab-case slug such as flaky-login-test`)
 	}
 	validateCheckpoint(options.content)
 	const folder = checkpointFolder(options)
-	mkdirSync(folder, { recursive: true })
 	const path = join(folder, `${options.slug}.md`)
-	writeFileSync(path, options.content.endsWith('\n') ? options.content : `${options.content}\n`)
+	const previous = existsSync(path) ? readFileSync(path, 'utf8') : undefined
+	const resumed = previous === undefined ? undefined : parseCheckpoint(previous).resumed
+	if (resumed && resumed.at !== options.resumedAt && !options.force) {
+		throw new ResumedElsewhereError(
+			`another session resumed ${path} at ${resumed.at ?? 'an unknown time'}${options.resumedAt ? `, after this one (${options.resumedAt})` : ''}; ask before overwriting it, then run again with --force`,
+		)
+	}
+	const keep =
+		options.keepResumed && previous !== undefined && resumed?.at === options.resumedAt ? resumedBlock(previous) : []
+	mkdirSync(folder, { recursive: true })
+	writeFileSync(path, stampCheckpoint(options.content, homeRepo(options), options.now ?? new Date(), previous, keep))
 	return path
 }
 
@@ -85,7 +189,9 @@ export function markResumed(options: MarkOptions): { path: string; at: string } 
 	const path = resolve(options.path)
 	if (!existsSync(path)) throw new InvalidCheckpointError(`no checkpoint at ${path}`)
 	const text = readFileSync(path, 'utf8')
-	validateCheckpoint(text)
+	// A plan file (`<name>.plan.md`) resumes as a checkpoint but has its own sections: it needs only front matter.
+	if (path.endsWith('.plan.md')) validateFrontMatter(text)
+	else validateCheckpoint(text)
 	const at = (options.now ?? new Date()).toISOString().replace(/\.\d{3}Z$/, 'Z')
 	const block = ['resumed:', `  at: ${at}`, `  harness: ${options.harness}`, `  session: ${options.session}`]
 	if (options.pid !== undefined) {

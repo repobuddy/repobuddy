@@ -5,10 +5,18 @@ const listMock = jest.fn<(options: unknown) => CheckpointList>()
 const writeMock = jest.fn<(options: unknown) => string>()
 const markMock = jest.fn<(options: unknown) => { path: string; at: string }>()
 const commitMock = jest.fn<(options: unknown) => { commit: string; message: string; paths: string[] }>()
+const resumeMock = jest.fn<(options: unknown) => Record<string, unknown>>()
+const deleteMock = jest.fn<(options: unknown) => Array<{ path: string; how: string }>>()
 
 class NotARepoError extends Error {}
 class InvalidCheckpointError extends Error {}
 class RedactionError extends Error {}
+class ResumedElsewhereError extends Error {}
+jest.unstable_mockModule('../checkpoint/resume.js', () => ({
+	resumeCheckpoint: resumeMock,
+	formatResume: (result: { verdict: string }) => `verdict: ${result.verdict}\n`,
+}))
+jest.unstable_mockModule('../checkpoint/delete.js', () => ({ deleteCheckpoint: deleteMock }))
 jest.unstable_mockModule('../checkpoint/list.js', () => ({
 	listCheckpoints: listMock,
 	formatList: (list: CheckpointList) => `rows:${list.checkpoints.length}\n`,
@@ -22,6 +30,7 @@ jest.unstable_mockModule('../checkpoint/write.js', () => ({
 	writeCheckpoint: writeMock,
 	markResumed: markMock,
 	InvalidCheckpointError,
+	ResumedElsewhereError,
 }))
 
 const { main } = await import('./checkpoint.js')
@@ -34,6 +43,8 @@ beforeEach(() => {
 	writeMock.mockReset()
 	markMock.mockReset()
 	commitMock.mockReset()
+	resumeMock.mockReset()
+	deleteMock.mockReset()
 	stdout = []
 	stderr = []
 	jest.spyOn(process.stdout, 'write').mockImplementation((chunk: unknown) => {
@@ -71,6 +82,14 @@ test.each([
 	[['mark-resumed', 'a.md', 'b.md', '--harness', 'h', '--session', 's']],
 	[['mark-resumed', 'a.md', '--bogus']],
 	[['commit']],
+	[['resume']],
+	[['resume', 'a', '--harness', 'h']],
+	[['resume', 'a', '--harness', 'h', '--session', 's', '--bogus']],
+	[['write', 'a', '--resumed-at']],
+	[['write', 'a', '--keep-resumed']],
+	[['delete']],
+	[['delete', 'a', 'b', 'c']],
+	[['delete', 'a', '--bogus']],
 	[['commit', '--drop']],
 	[['commit', 'a', '--bogus']],
 	[['commit', 'a', '--message']],
@@ -112,10 +131,38 @@ test('rethrows any other error', async () => {
 test('write passes the slug, repo path and stdin, and prints the path', async () => {
 	writeMock.mockReturnValue('/repo/.git/repobuddy/checkpoints/fix-it.md')
 	await main(['write', 'fix-it', '../other'], () => 'TEXT')
-	expect(writeMock).toHaveBeenCalledWith({ slug: 'fix-it', content: 'TEXT', repoPath: '../other', toHome: false })
-	await main(['write', 'fix-it', '--home'], () => 'TEXT')
-	expect(writeMock).toHaveBeenLastCalledWith({ slug: 'fix-it', content: 'TEXT', repoPath: undefined, toHome: true })
+	expect(writeMock).toHaveBeenCalledWith({
+		slug: 'fix-it',
+		content: 'TEXT',
+		repoPath: '../other',
+		toHome: false,
+		resumedAt: undefined,
+		force: false,
+	})
+	await main(['write', 'fix-it', '--home', '--resumed-at', '2026-11-22T10:15:00Z', '--force'], () => 'TEXT')
+	expect(writeMock).toHaveBeenLastCalledWith({
+		slug: 'fix-it',
+		content: 'TEXT',
+		repoPath: undefined,
+		toHome: true,
+		resumedAt: '2026-11-22T10:15:00Z',
+		force: true,
+	})
 	expect(stdout.join('')).toBe('/repo/.git/repobuddy/checkpoints/fix-it.md\n'.repeat(2))
+})
+
+test('write passes --keep-resumed with --resumed-at', async () => {
+	writeMock.mockReturnValue('/repo/.git/repobuddy/checkpoints/fix-it.md')
+	await main(['write', 'fix-it', '--resumed-at', '2026-11-22T10:15:00Z', '--keep-resumed'], () => 'TEXT')
+	expect(writeMock).toHaveBeenCalledWith({
+		slug: 'fix-it',
+		content: 'TEXT',
+		repoPath: undefined,
+		toHome: false,
+		resumedAt: '2026-11-22T10:15:00Z',
+		force: false,
+		keepResumed: true,
+	})
 })
 
 test('write exits 2 on a checkpoint the format does not allow', async () => {
@@ -172,4 +219,47 @@ test('commit exits 1 when a copy would leak a path', async () => {
 	})
 	await expect(main(['commit', 'a'])).rejects.toThrow('exit:1')
 	expect(stderr.join('')).toBe('repobuddy.mjs checkpoint commit: the checkpoints hold what a commit would leak\n')
+})
+
+test('write exits 1 when another session resumed the checkpoint since', async () => {
+	writeMock.mockImplementation(() => {
+		throw new ResumedElsewhereError('another session resumed it')
+	})
+	await expect(main(['write', 'fix-it'], () => '')).rejects.toThrow('exit:1')
+	expect(stderr.join('')).toBe('repobuddy.mjs checkpoint write: another session resumed it\n')
+})
+
+test('resume passes the target and session, and prints the verdict', async () => {
+	resumeMock.mockReturnValue({ verdict: 'continue', row: { slug: 'a' } })
+	await main(['resume', 'a', '--harness', 'claude-code', '--session', 's1', '--pid', '42'])
+	expect(resumeMock).toHaveBeenCalledWith({
+		target: 'a',
+		harness: 'claude-code',
+		session: 's1',
+		pid: 42,
+		confirmed: false,
+	})
+	await main(['resume', 'a', '--harness', 'claude-code', '--session', 's1', '--confirmed', '--json'])
+	expect(resumeMock).toHaveBeenLastCalledWith({
+		target: 'a',
+		harness: 'claude-code',
+		session: 's1',
+		pid: undefined,
+		confirmed: true,
+	})
+	const [text, json] = [stdout[0], stdout.slice(1).join('')]
+	expect(text).toBe('verdict: continue\n')
+	expect(JSON.parse(json)).toEqual({ verdict: 'continue' })
+})
+
+test('delete passes the slug, repo path and --unstaged, and prints each copy removed', async () => {
+	deleteMock.mockReturnValue([
+		{ path: '/r/.git/repobuddy/checkpoints/a.md', how: 'rm' },
+		{ path: '/r/.agents/repobuddy/checkpoints/a.md', how: 'git rm' },
+	])
+	await main(['delete', 'a', '../other', '--unstaged'])
+	expect(deleteMock).toHaveBeenCalledWith({ slug: 'a', repoPath: '../other', unstaged: true })
+	expect(stdout.join('')).toBe(
+		'removed /r/.git/repobuddy/checkpoints/a.md\ngit rm /r/.agents/repobuddy/checkpoints/a.md\n',
+	)
 })

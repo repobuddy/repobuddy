@@ -19,6 +19,10 @@ never `cd`. `checkpoint resume` uses the same listing when it has to ask which c
      where `save` writes), this checkout's `.agents/repobuddy/checkpoints/` (a committed copy, or one an
      earlier version wrote), and the checkpoints in `~/.agents/repobuddy/checkpoints/` whose `repo:`
      names the repo;
+   - in a repo, also the unfinished plan files of this checkout: `.cursor/plans/<slug>.plan.md` (Cursor's
+     plan mode) and `.agents/plans/<slug>.plan.md` (SDD missions). A plan is unfinished while a todo in
+     its front matter is neither `completed` nor `cancelled`. Its row says `a plan`, with its todo count,
+     its first unfinished todo (`next todo`) and its `## NEXT` line; `kind` is `plan` in `--json`;
    - outside a repo: every checkpoint in `~/.agents/repobuddy/checkpoints/`. Each row then names its
      `repo:`, since the folder mixes repos, and none says where its branch is checked out. It then
      says that each repo keeps its own checkpoints, and lists the repos up to three folders under the
@@ -28,7 +32,7 @@ never `cd`. `checkpoint resume` uses the same listing when it has to ask which c
    names the older copy. Rows come newest `updated` first, each with the title and slug, the `branch`
    and where it is checked out (`here`, another worktree's path, or `not checked out`), `updated`, the
    `## NEXT` line, `waits on <slug>` for a live `depends-on`, and, for a checkpoint with a `resumed:`
-   block, its liveness note as **Resume marker** in [resume.md](resume.md) defines it. `in this checkout`
+   block, whether the session that resumed it is open, has ended, or cannot be told. `in this checkout`
    marks a row from the checkout's own folder; the next `save` on that topic moves it to the common dir.
 
    Exit 1 means the repo path is not in a git repo: say so and stop. Use `--json` only when you need a
@@ -45,11 +49,12 @@ never `cd`. `checkpoint resume` uses the same listing when it has to ask which c
 
 4. **Stop.** Name `<command> resume <slug>` as the way to open one, with `<command>` from
    [command.md](command.md). For another repo's list, or a repo found under the current folder,
-   resume hands off as step 1a of [resume.md](resume.md) describes; `list` only shows.
+   resume hands off with the move lines of [resume.md](resume.md); `list` only shows.
 
 ## Done when
 
-- **C8.** The reply shows every checkpoint once, each with its slug and its `## NEXT` line.
+- **C8.** The reply shows every checkpoint once, each with its slug and its `## NEXT` line, and each unfinished plan
+  file with its slug and first unfinished todo.
 - **C16.** Outside a repo, the reply says checkpoints live per repo and names each repo under the current folder that
   holds checkpoints, with those checkpoints' slugs.
 - **C9.** `list` opened none: no checkpoint gained a `resumed:` block, and no file changed.

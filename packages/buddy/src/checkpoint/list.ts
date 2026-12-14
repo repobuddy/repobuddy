@@ -1,11 +1,12 @@
 import { spawnSync } from 'node:child_process'
-import { type Dirent, existsSync, readdirSync, readFileSync } from 'node:fs'
+import { type Dirent, existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
 import { homedir } from 'node:os'
 import { basename, join, relative, resolve } from 'node:path'
 
-/** Where a checkpoint copy was found. The order is the tie-break order for a slug in two folders. */
-type CheckpointFolder = 'common' | 'checkout' | 'home'
-const FOLDER_RANK: Record<CheckpointFolder, number> = { common: 0, checkout: 1, home: 2 }
+/** Where a checkpoint copy was found. The order is the tie-break order for a slug in two folders.
+ *  `plan` is a plan folder of the checkout, `.cursor/plans/` or `.agents/plans/`, whose rows are plan files. */
+type CheckpointFolder = 'common' | 'checkout' | 'home' | 'plan'
+const FOLDER_RANK: Record<CheckpointFolder, number> = { common: 0, checkout: 1, home: 2, plan: 3 }
 
 export interface ResumedMarker {
 	at?: string | undefined
@@ -15,7 +16,12 @@ export interface ResumedMarker {
 	started?: string | undefined
 }
 
-/** The **Resume marker** answer from the checkpoint skill's references/resume.md. */
+/**
+ * Whether the session a `resumed:` block names still has the checkpoint open. `alive`: its pid runs
+ * that harness, started at the recorded time, and the harness's lookup says it runs that session now.
+ * `dead`: the pid is gone, or runs another program, start time or session. `unknown`: anything that
+ * cannot be checked, such as no pid, a harness with no lookup, or a marker in the committed file.
+ */
 export interface Liveness {
 	state: 'alive' | 'dead' | 'unknown'
 	/** Why the state is not `alive`, in a few words. */
@@ -27,7 +33,9 @@ export interface Liveness {
 	age?: string | undefined
 }
 
-interface CheckpointRow {
+export interface CheckpointRow {
+	/** `plan` for an unfinished plan file (`<name>.plan.md` with a `todos` list), which `resume` opens as a checkpoint. Absent for a checkpoint `save` wrote. */
+	kind?: 'plan' | undefined
 	slug: string
 	title: string
 	path: string
@@ -44,6 +52,12 @@ interface CheckpointRow {
 	/** The `depends-on` slugs that still have a checkpoint. */
 	waitsOn: string[]
 	liveness?: Liveness | undefined
+	/** A plan only: its `overview`. */
+	overview?: string | undefined
+	/** A plan only: the first todo that is not finished. */
+	todo?: string | undefined
+	/** A plan only: how many todos are finished, of how many. */
+	todos?: { done: number; total: number } | undefined
 	/** The other copies of this slug, which are older (or lost the tie). */
 	olderCopies: Array<{ path: string; folder: CheckpointFolder; updated?: string | undefined }>
 }
@@ -239,6 +253,71 @@ export function parseCheckpoint(text: string): ParsedCheckpoint {
 	return { fields, dependsOn, resumed, title, next }
 }
 
+interface PlanTodo {
+	id?: string | undefined
+	content: string
+	status: string
+}
+
+export interface ParsedPlan extends ParsedCheckpoint {
+	todos: PlanTodo[]
+}
+
+/** The todo states that leave nothing to do. Cursor marks a dropped todo `cancelled`. */
+const FINISHED_TODO = new Set(['completed', 'cancelled', 'canceled'])
+/** The plan `status` values that say the whole plan is over, whatever its todos say. */
+const FINISHED_PLAN = new Set(['completed', 'done', 'landed', 'cancelled', 'canceled', 'abandoned'])
+
+/** Reads a Cursor-style plan file: what `parseCheckpoint` reads, and the front matter's `todos` list
+ *  of `{ id, content, status }` maps, in block form. */
+export function parsePlan(text: string): ParsedPlan {
+	const parsed = parseCheckpoint(text)
+	const lines = text.replace(/^\uFEFF/, '').split(/\r?\n/)
+	const todos: PlanTodo[] = []
+	if (lines[0]?.trim() === '---') {
+		const end = lines.findIndex((l, i) => i > 0 && l.trim() === '---')
+		let inTodos = false
+		let item: Record<string, string> | undefined
+		const flush = () => {
+			if (item?.['content'] !== undefined) {
+				todos.push({ id: item['id'], content: item['content'], status: item['status'] ?? 'pending' })
+			}
+			item = undefined
+		}
+		for (const line of lines.slice(1, end === -1 ? lines.length : end)) {
+			if (!line.trim() || line.trim().startsWith('#')) continue
+			if (/^[\w-]+:/.test(line)) {
+				flush()
+				inTodos = /^todos:\s*$/.test(line)
+				continue
+			}
+			if (!inTodos) continue
+			const entry = /^\s*(-\s+)?([\w-]+):\s*(.*)$/.exec(line)
+			if (!entry) continue
+			if (entry[1]) {
+				flush()
+				item = {}
+			}
+			if (item) item[entry[2] as string] = unquote(entry[3] as string)
+		}
+		flush()
+	}
+	return { ...parsed, todos }
+}
+
+/** Whether a plan still has work: a todo that is not finished, and no plan `status` that ends it. */
+export function planUnfinished(plan: ParsedPlan): boolean {
+	if (FINISHED_PLAN.has(plan.fields['status'] ?? '')) return false
+	return plan.todos.some((t) => !FINISHED_TODO.has(t.status))
+}
+
+function readPlans(dir: string): string[] {
+	if (!existsSync(dir)) return []
+	return readdirSync(dir)
+		.filter((f) => f.endsWith('.plan.md'))
+		.sort()
+}
+
 function readFolder(dir: string): string[] {
 	if (!existsSync(dir)) return []
 	return readdirSync(dir)
@@ -270,7 +349,7 @@ const psProbe: ProcessProbe = (pid) => {
 
 const squash = (s: string) => s.replace(/\s+/g, ' ').trim()
 
-/** Works out the liveness of a `resumed:` block as references/resume.md "Resume marker" describes. */
+/** Works out the liveness of a `resumed:` block, as `Liveness` describes. */
 export function liveness(
 	marker: ResumedMarker,
 	opts: { committed: boolean; now: Date; probe: ProcessProbe; sessionLookup?: SessionLookup | undefined },
@@ -305,9 +384,135 @@ function committedWithMarker(root: string, path: string): boolean {
 	return r.status === 0 && /^resumed:/m.test(r.stdout)
 }
 
-function namesRepo(value: string | undefined, repo: RepoInfo): boolean {
+export function namesRepo(value: string | undefined, repo: RepoInfo): boolean {
 	if (!value) return false
 	return value === repo.origin || value === repo.mainName || value === basename(repo.root)
+}
+
+/** One copy of a checkpoint file, in one of the folders a checkpoint can be in. */
+interface CheckpointCopy {
+	slug: string
+	path: string
+	folder: CheckpointFolder
+	parsed: ParsedCheckpoint
+}
+
+/** What a row is worked out against: the repo listed, its worktrees, and the liveness probes. */
+interface RowContext {
+	repo: RepoInfo | null
+	tree: Array<{ path: string; branch?: string }>
+	/** The root of the checkout the command runs in. */
+	hereRoot: string | undefined
+	/** Whether a slug still has a checkpoint, for `waitsOn`. */
+	hasCheckpoint: (slug: string) => boolean
+	now: Date
+	probe: ProcessProbe
+	sessionLookup: SessionLookup
+}
+
+/** One row from the copies of one slug: the newest copy (the common dir's on a tie), the rest as older copies. */
+function toRow(group: CheckpointCopy[], context: RowContext): CheckpointRow {
+	const { repo } = context
+	const sorted = [...group].sort(
+		(a, b) =>
+			time(b.parsed.fields['updated']) - time(a.parsed.fields['updated']) ||
+			FOLDER_RANK[a.folder] - FOLDER_RANK[b.folder],
+	)
+	const [pick, ...older] = sorted as [CheckpointCopy, ...CheckpointCopy[]]
+	const { fields, dependsOn, resumed, title, next } = pick.parsed
+	const branch = fields['branch']
+	let checkedOut: string | null | undefined
+	if (repo && branch && branch !== 'none') {
+		const holder = context.tree.find((w) => w.branch === branch)
+		checkedOut = holder ? (holder.path === context.hereRoot ? 'here' : holder.path) : null
+	}
+	return {
+		slug: pick.slug,
+		title: title ?? pick.slug,
+		path: pick.path,
+		folder: pick.folder,
+		repo: fields['repo'],
+		namesThisRepo: repo && fields['repo'] ? namesRepo(fields['repo'], repo) : undefined,
+		branch,
+		checkedOut,
+		updated: fields['updated'],
+		next,
+		dependsOn,
+		waitsOn: dependsOn.filter((d) => context.hasCheckpoint(d)),
+		liveness: resumed
+			? liveness(resumed, {
+					committed: repo !== null && pick.folder === 'checkout' && committedWithMarker(repo.root, pick.path),
+					now: context.now,
+					probe: context.probe,
+					sessionLookup: context.sessionLookup,
+				})
+			: undefined,
+		olderCopies: older.map((o) => ({ path: o.path, folder: o.folder, updated: o.parsed.fields['updated'] })),
+	}
+}
+
+/** The row of a plan file (`<slug>.plan.md`), or undefined when the plan is finished, unless `anyState`.
+ *  It has no branch, commit or `depends-on`: it lives in the checkout that holds it. */
+function planRow(path: string, context: RowContext, anyState = false): CheckpointRow | undefined {
+	const plan = parsePlan(readFileSync(path, 'utf8'))
+	if (!anyState && !planUnfinished(plan)) return undefined
+	const slug = basename(path).slice(0, -'.plan.md'.length)
+	const { repo } = context
+	return {
+		kind: 'plan',
+		slug,
+		title: plan.fields['name'] || plan.title || slug,
+		path,
+		folder: 'plan',
+		updated: statSync(path)
+			.mtime.toISOString()
+			.replace(/\.\d{3}Z$/, 'Z'),
+		next: plan.next,
+		dependsOn: [],
+		waitsOn: [],
+		liveness: plan.resumed
+			? liveness(plan.resumed, {
+					committed: repo !== null && committedWithMarker(repo.root, path),
+					now: context.now,
+					probe: context.probe,
+					sessionLookup: context.sessionLookup,
+				})
+			: undefined,
+		overview: plan.fields['overview'] || undefined,
+		todo: plan.todos.find((t) => !FINISHED_TODO.has(t.status))?.content,
+		todos: { done: plan.todos.filter((t) => FINISHED_TODO.has(t.status)).length, total: plan.todos.length },
+		olderCopies: [],
+	}
+}
+
+/**
+ * The row of one checkpoint file that the listing does not hold, such as a path the user gave into
+ * another repo's common git dir, worked out against the repo `cwd` is in. `waitsOn` counts the
+ * listing's checkpoints.
+ */
+export function rowForFile(path: string, list: CheckpointList, options: ListOptions = {}): CheckpointRow {
+	const cwd = resolve(options.cwd ?? process.cwd())
+	const home = options.home ?? homedir()
+	const full = resolve(cwd, path)
+	const here = git(cwd, ['rev-parse', '--show-toplevel'])
+	const context: RowContext = {
+		repo: list.repo,
+		tree: list.repo ? worktrees(list.repo.root) : [],
+		hereRoot: here ? resolve(here) : undefined,
+		hasCheckpoint: (s) => list.checkpoints.some((r) => r.slug === s),
+		now: options.now ?? new Date(),
+		probe: options.probe ?? psProbe,
+		sessionLookup: options.sessionLookup ?? harnessSessionLookup(home, options.env),
+	}
+	// A plan given by its path opens even when its todos are all done: the user chose it.
+	if (full.endsWith('.plan.md')) return planRow(full, context, true) as CheckpointRow
+	const folder: CheckpointFolder = full.startsWith(join(home, '.agents', 'repobuddy', 'checkpoints'))
+		? 'home'
+		: list.repo && full.startsWith(join(list.repo.root, '.agents', 'repobuddy', 'checkpoints'))
+			? 'checkout'
+			: 'common'
+	const slug = basename(full).replace(/\.md$/, '')
+	return toRow([{ slug, path: full, folder, parsed: parseCheckpoint(readFileSync(full, 'utf8')) }], context)
 }
 
 /** Lists the checkpoints as the checkpoint skill's references/list.md describes. Writes nothing. */
@@ -328,11 +533,14 @@ export function listCheckpoints(options: ListOptions = {}): CheckpointList {
 				{ folder: 'common', path: join(repo.commonDir, 'repobuddy', 'checkpoints') },
 				{ folder: 'checkout', path: join(repo.root, '.agents', 'repobuddy', 'checkpoints') },
 				{ folder: 'home', path: homeFolder },
+				{ folder: 'plan', path: join(repo.root, '.cursor', 'plans') },
+				{ folder: 'plan', path: join(repo.root, '.agents', 'plans') },
 			]
 		: [{ folder: 'home', path: homeFolder }]
 
-	const copies: Array<{ slug: string; path: string; folder: CheckpointFolder; parsed: ParsedCheckpoint }> = []
+	const copies: CheckpointCopy[] = []
 	for (const { folder, path } of folders) {
+		if (folder === 'plan') continue
 		for (const file of readFolder(path)) {
 			const full = join(path, file)
 			const parsed = parseCheckpoint(readFileSync(full, 'utf8'))
@@ -341,51 +549,28 @@ export function listCheckpoints(options: ListOptions = {}): CheckpointList {
 		}
 	}
 
-	const bySlug = new Map<string, typeof copies>()
+	const bySlug = new Map<string, CheckpointCopy[]>()
 	for (const copy of copies) bySlug.set(copy.slug, [...(bySlug.get(copy.slug) ?? []), copy])
 
-	const tree = repo ? worktrees(repo.root) : []
 	const here = git(cwd, ['rev-parse', '--show-toplevel'])
-	const hereRoot = here ? resolve(here) : undefined
+	const context: RowContext = {
+		repo,
+		tree: repo ? worktrees(repo.root) : [],
+		hereRoot: here ? resolve(here) : undefined,
+		hasCheckpoint: (slug) => bySlug.has(slug),
+		now,
+		probe,
+		sessionLookup,
+	}
 
 	const rows: CheckpointRow[] = []
-	for (const [slug, group] of bySlug) {
-		const sorted = [...group].sort(
-			(a, b) =>
-				time(b.parsed.fields['updated']) - time(a.parsed.fields['updated']) ||
-				FOLDER_RANK[a.folder] - FOLDER_RANK[b.folder],
-		)
-		const [pick, ...older] = sorted as [(typeof copies)[number], ...typeof copies]
-		const { fields, dependsOn, resumed, title, next } = pick.parsed
-		const branch = fields['branch']
-		let checkedOut: string | null | undefined
-		if (repo && branch && branch !== 'none') {
-			const holder = tree.find((w) => w.branch === branch)
-			checkedOut = holder ? (holder.path === hereRoot ? 'here' : holder.path) : null
+	for (const group of bySlug.values()) rows.push(toRow(group, context))
+	for (const { folder, path } of folders) {
+		if (folder !== 'plan') continue
+		for (const file of readPlans(path)) {
+			const row = planRow(join(path, file), context)
+			if (row) rows.push(row)
 		}
-		rows.push({
-			slug,
-			title: title ?? slug,
-			path: pick.path,
-			folder: pick.folder,
-			repo: fields['repo'],
-			namesThisRepo: repo && fields['repo'] ? namesRepo(fields['repo'], repo) : undefined,
-			branch,
-			checkedOut,
-			updated: fields['updated'],
-			next,
-			dependsOn,
-			waitsOn: dependsOn.filter((d) => bySlug.has(d)),
-			liveness: resumed
-				? liveness(resumed, {
-						committed: repo !== null && pick.folder === 'checkout' && committedWithMarker(repo.root, pick.path),
-						now,
-						probe,
-						sessionLookup,
-					})
-				: undefined,
-			olderCopies: older.map((o) => ({ path: o.path, folder: o.folder, updated: o.parsed.fields['updated'] })),
-		})
 	}
 	rows.sort((a, b) => time(b.updated) - time(a.updated) || a.slug.localeCompare(b.slug))
 	if (repo) return { repo, folders, checkpoints: rows }
@@ -439,6 +624,7 @@ const FOLDER_LABEL: Record<CheckpointFolder, string> = {
 	common: 'common git dir',
 	checkout: 'this checkout',
 	home: 'home folder',
+	plan: 'plan folder',
 }
 
 function livenessNote(l: Liveness): string {
@@ -453,7 +639,7 @@ export function formatList(list: CheckpointList): string {
 	const out: string[] = []
 	if (list.checkpoints.length === 0) out.push(`No checkpoints in ${list.folders.map((f) => f.path).join(', ')}.`)
 	for (const row of list.checkpoints) {
-		out.push(`${row.title} (${row.slug})`)
+		out.push(`${row.title} (${row.slug})${row.kind === 'plan' ? ', a plan' : ''}`)
 		// Outside a repo the home folder mixes every repo's checkpoints, so say whose each one is.
 		if (list.repo === null) out.push(`  repo: ${row.repo ?? 'none'}`)
 		if (row.branch !== undefined) {
@@ -468,11 +654,13 @@ export function formatList(list: CheckpointList): string {
 			out.push(`  branch: ${row.branch}${where}`)
 		}
 		if (row.updated) out.push(`  updated: ${row.updated}`)
+		if (row.todos) out.push(`  todos: ${row.todos.done} of ${row.todos.total} done`)
+		if (row.todo) out.push(`  next todo: ${row.todo}`)
 		if (row.next) out.push(`  next: ${row.next}`)
 		for (const slug of row.waitsOn) out.push(`  waits on ${slug}`)
 		if (row.liveness) out.push(`  ${livenessNote(row.liveness)}`)
 		if (row.folder === 'checkout') out.push('  in this checkout')
-		if (row.folder === 'home') out.push(`  in ${row.path}`)
+		if (row.folder === 'home' || row.folder === 'plan') out.push(`  in ${row.path}`)
 		for (const o of row.olderCopies) out.push(`  older copy in the ${FOLDER_LABEL[o.folder]}: ${o.path}`)
 	}
 	if (list.nearby) out.push(...formatNearby(list.nearby))
