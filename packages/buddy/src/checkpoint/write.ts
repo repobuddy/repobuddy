@@ -30,6 +30,11 @@ export interface WriteOptions {
 	resumedAt?: string | undefined
 	/** Overwrite even when another session resumed the checkpoint since. */
 	force?: boolean | undefined
+	/**
+	 * Keep the earlier file's `resumed:` block, for a session that rewrites the checkpoint it resumed while it
+	 * keeps working. Needs `resumedAt`, the `at` of that block.
+	 */
+	keepResumed?: boolean | undefined
 }
 
 /** Where `writeCheckpoint` puts a checkpoint: the repo's common git dir, or the home folder outside a repo. */
@@ -41,6 +46,17 @@ export function checkpointFolder(options: Omit<WriteOptions, 'slug' | 'content'>
 	if (repo) return join(repo.commonDir, 'repobuddy', 'checkpoints')
 	if (options.repoPath !== undefined) throw new NotARepoError(`${options.repoPath} is not in a git repository`)
 	return homeFolder
+}
+
+/** The `resumed:` block of a checkpoint's front matter, its indented lines included; empty when it has none. */
+function resumedBlock(text: string): string[] {
+	const lines = text.replace(/^\uFEFF/, '').split(/\r?\n/)
+	const end = lines.findIndex((l, i) => i > 0 && l.trim() === '---')
+	const start = lines.findIndex((l, i) => i > 0 && i < end && /^resumed:/.test(l))
+	if (start < 0) return []
+	let last = start
+	while (last + 1 < end && /^\s+\S/.test(lines[last + 1] as string)) last++
+	return lines.slice(start, last + 1)
 }
 
 /** Checks the text has the front matter and the `## NEXT` and `## Not in git` sections every checkpoint needs. */
@@ -77,10 +93,16 @@ function gitOut(root: string, args: string[]): string {
  * Sets the front matter fields the CLI can derive, replacing what the text gives: from the home repo's
  * checkout, `repo` (its origin `owner/name`, or its main checkout's folder name), `branch` and `commit`;
  * `updated` now, and `created` from the earlier file, else the text, else now. It removes a `resumed:`
- * block, since a paused file is not resumed. Without a repo, it keeps the text's `repo`, `branch` and
+ * block, since a paused file is not resumed, and puts back `keep` instead: the earlier file's block. Without a repo, it keeps the text's `repo`, `branch` and
  * `commit`, and sets `branch` and `commit` to `none` when the text has none.
  */
-function stampCheckpoint(content: string, repo: RepoInfo | null, now: Date, previous?: string): string {
+function stampCheckpoint(
+	content: string,
+	repo: RepoInfo | null,
+	now: Date,
+	previous?: string,
+	keep: string[] = [],
+): string {
 	const lines = content.replace(/^\uFEFF/, '').split(/\r?\n/)
 	const end = lines.findIndex((l, i) => i > 0 && l.trim() === '---')
 	const given = parseCheckpoint(content).fields
@@ -107,6 +129,7 @@ function stampCheckpoint(content: string, repo: RepoInfo | null, now: Date, prev
 	for (const key of ['repo', 'branch', 'commit', 'created', 'updated']) {
 		if (derived[key] !== undefined) front.push(`${key}: ${derived[key]}`)
 	}
+	front.push(...keep)
 	const text = ['---', ...front, ...lines.slice(end)].join('\n')
 	return text.endsWith('\n') ? text : `${text}\n`
 }
@@ -115,8 +138,12 @@ function stampCheckpoint(content: string, repo: RepoInfo | null, now: Date, prev
  * Writes a checkpoint as the skill's references/save.md describes, with the fields `stampCheckpoint`
  * derives, and returns its path. When the file it replaces has a `resumed:` block whose `at` is not
  * `resumedAt`, another session resumed it since: it throws `ResumedElsewhereError` unless `force`.
+ * With `keepResumed`, the file keeps the `resumed:` block whose `at` is `resumedAt`.
  */
 export function writeCheckpoint(options: WriteOptions): string {
+	if (options.keepResumed && options.resumedAt === undefined) {
+		throw new InvalidCheckpointError('keeping the `resumed:` block needs the `at` this session resumed it at')
+	}
 	if (!SLUG.test(options.slug)) {
 		throw new InvalidCheckpointError(`"${options.slug}" is not a kebab-case slug such as flaky-login-test`)
 	}
@@ -130,8 +157,10 @@ export function writeCheckpoint(options: WriteOptions): string {
 			`another session resumed ${path} at ${resumed.at ?? 'an unknown time'}${options.resumedAt ? `, after this one (${options.resumedAt})` : ''}; ask before overwriting it, then run again with --force`,
 		)
 	}
+	const keep =
+		options.keepResumed && previous !== undefined && resumed?.at === options.resumedAt ? resumedBlock(previous) : []
 	mkdirSync(folder, { recursive: true })
-	writeFileSync(path, stampCheckpoint(options.content, homeRepo(options), options.now ?? new Date(), previous))
+	writeFileSync(path, stampCheckpoint(options.content, homeRepo(options), options.now ?? new Date(), previous, keep))
 	return path
 }
 

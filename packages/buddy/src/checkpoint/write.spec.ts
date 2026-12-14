@@ -156,6 +156,36 @@ describe('writeCheckpoint', () => {
 		expect(parsed.resumed).toBeUndefined()
 	})
 
+	it("keeps this session's resumed block with keepResumed", () => {
+		const { root, home } = makeRepo()
+		const path = writeCheckpoint({ slug: 'fix-it', content: TEXT, cwd: root, home })
+		const { at } = markResumed({
+			path,
+			harness: 'claude-code',
+			session: 's1',
+			pid: 42,
+			now: new Date('2026-11-22T09:00:00Z'),
+			startOf: () => 'Sun Nov 22 08:59:00 2026',
+		})
+		writeCheckpoint({ slug: 'fix-it', content: TEXT, cwd: root, home, resumedAt: at, keepResumed: true })
+		expect(parseCheckpoint(readFileSync(path, 'utf8')).resumed).toEqual({
+			at,
+			harness: 'claude-code',
+			session: 's1',
+			pid: '42',
+			started: 'Sun Nov 22 08:59:00 2026',
+		})
+		writeCheckpoint({ slug: 'fix-it', content: TEXT, cwd: root, home, resumedAt: at })
+		expect(parseCheckpoint(readFileSync(path, 'utf8')).resumed).toBeUndefined()
+	})
+
+	it('needs resumedAt to keep the resumed block', () => {
+		const { root, home } = makeRepo()
+		expect(() => writeCheckpoint({ slug: 'fix-it', content: TEXT, cwd: root, home, keepResumed: true })).toThrow(
+			InvalidCheckpointError,
+		)
+	})
+
 	it('refuses to overwrite a checkpoint another session resumed since, unless forced', () => {
 		const { root, home } = makeRepo()
 		const path = writeCheckpoint({ slug: 'fix-it', content: TEXT, cwd: root, home })

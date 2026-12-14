@@ -79,7 +79,7 @@ fresh session anywhere can continue: *enough to continue, nothing to relitigate.
    a file tool (some refuse to write under `.git/`):
 
    ```sh
-   node <this-skill-dir>/scripts/repobuddy.mjs checkpoint write <slug> [<path in its home repo>] [--home] [--resumed-at <at>] <<'CHECKPOINT'
+   node <this-skill-dir>/scripts/repobuddy.mjs checkpoint write <slug> [<path in its home repo>] [--home] [--resumed-at <at> [--keep-resumed]] <<'CHECKPOINT'
    <the checkpoint>
    CHECKPOINT
    ```
@@ -87,7 +87,8 @@ fresh session anywhere can continue: *enough to continue, nothing to relitigate.
    It sets `repo`, `branch` and `commit` from the home repo's checkout, `updated` to now and keeps
    `created`, removes a `resumed:` block, and prints the path. Exit 2 means a bad slug or a missing front
    matter, `## NEXT` or `## Not in git`: fix the text and run it again. Pass `--resumed-at` with the `at`
-   this session's resume printed. Exit 1 says another session resumed the file since: warn the user and
+   this session's resume printed, and `--keep-resumed` too only to rewrite it mid-session as resume's step 6
+   does: it keeps the `resumed:` block. Exit 1 says another session resumed the file since: warn the user and
    ask before running it again with `--force`; with no one to ask, merge, force, and say so.
 
    **Merge into a matched checkpoint; don't overwrite it.** Read it first, and keep its settled decisions
