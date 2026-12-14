@@ -132,7 +132,7 @@ For an SDD mission topic it hands off to cyber-sdd's `pause-mission` and `resume
 
 ## Requirements
 
-`git`, and Node.js for `list` and `resume`: they run `buddy checkpoint list` through the skill's `scripts/repobuddy.mjs`,
+`git`, and Node.js for every subcommand: they run `buddy checkpoint` (`list`, `resume`, `write`, `delete`, `commit`) through the skill's `scripts/repobuddy.mjs`,
 which uses the installed `repobuddy` package, or `npx -y repobuddy@<version>` (network on first run) outside it. Moving a live session to another repo uses `/cd` in Claude Code (v2.1.246+) and
 Codex (0.150.0+); Copilot CLI has `/cd` without a documented instruction reload; Gemini CLI and Cursor need a fresh
 session started in the repo. Exact lines are in the skill's `references/harness/`.

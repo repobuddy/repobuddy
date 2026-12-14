@@ -4,7 +4,14 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { describe, expect, it } from '@jest/globals'
 import { NotARepoError, parseCheckpoint } from './list.js'
-import { checkpointFolder, InvalidCheckpointError, markResumed, validateCheckpoint, writeCheckpoint } from './write.js'
+import {
+	checkpointFolder,
+	InvalidCheckpointError,
+	markResumed,
+	ResumedElsewhereError,
+	validateCheckpoint,
+	writeCheckpoint,
+} from './write.js'
 
 function sh(cwd: string, ...args: string[]) {
 	return execFileSync('git', args, { cwd, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }).trim()
@@ -84,9 +91,16 @@ describe('checkpointFolder', () => {
 describe('writeCheckpoint', () => {
 	it('writes the text to <common dir>/repobuddy/checkpoints/<slug>.md, creating the folder', () => {
 		const { root, home } = makeRepo()
-		const path = writeCheckpoint({ slug: 'fix-it', content: TEXT, cwd: root, home })
+		const now = new Date('2026-11-22T10:00:00.500Z')
+		const path = writeCheckpoint({ slug: 'fix-it', content: TEXT, cwd: root, home, now })
 		expect(path).toBe(join(root, '.git', 'repobuddy', 'checkpoints', 'fix-it.md'))
-		expect(readFileSync(path, 'utf8')).toBe(TEXT)
+		const commit = sh(root, 'rev-parse', '--short', 'HEAD')
+		expect(readFileSync(path, 'utf8')).toBe(
+			TEXT.replace(
+				'branch: main\nupdated: 2026-11-22\n',
+				`repo: app\nbranch: main\ncommit: ${commit}\ncreated: 2026-11-22T10:00:00Z\nupdated: 2026-11-22T10:00:00Z\n`,
+			),
+		)
 		expect(sh(root, 'status', '--porcelain')).toBe('')
 	})
 
@@ -100,6 +114,77 @@ describe('writeCheckpoint', () => {
 			home,
 		})
 		expect(readFileSync(path, 'utf8')).toContain('Run it again.\n\n## Not in git\n\nnothing\n')
+	})
+
+	it('derives repo, branch and commit from the checkout, keeps created, and removes a resumed block', () => {
+		const { base, root, home } = makeRepo()
+		sh(root, 'remote', 'add', 'origin', 'git@github.com:acme/app.git')
+		const linked = join(base, 'linked')
+		sh(root, 'worktree', 'add', '-q', '-b', 'side', linked)
+		const given = TEXT.replace(
+			'branch: main\n',
+			'focus: it\nrepo: wrong\nbranch: wrong\ncommit: 0000000\ncreated: 2026-01-01\nresumed:\n  at: 2026-11-22T09:00:00Z\n',
+		)
+		const first = writeCheckpoint({
+			slug: 'fix-it',
+			content: TEXT,
+			cwd: linked,
+			home,
+			now: new Date('2026-11-20T00:00:00Z'),
+		})
+		writeFileSync(
+			first,
+			`${readFileSync(first, 'utf8').replace('---\n\n#', 'resumed:\n  at: 2026-11-22T09:00:00Z\n---\n\n#')}`,
+		)
+		const path = writeCheckpoint({
+			slug: 'fix-it',
+			content: given,
+			cwd: linked,
+			home,
+			now: new Date('2026-11-22T10:00:00Z'),
+			resumedAt: '2026-11-22T09:00:00Z',
+		})
+		const parsed = parseCheckpoint(readFileSync(path, 'utf8'))
+		expect(parsed.fields).toEqual({
+			focus: 'it',
+			repo: 'acme/app',
+			branch: 'side',
+			commit: sh(linked, 'rev-parse', '--short', 'HEAD'),
+			created: '2026-11-20T00:00:00Z',
+			updated: '2026-11-22T10:00:00Z',
+		})
+		expect(parsed.resumed).toBeUndefined()
+	})
+
+	it('refuses to overwrite a checkpoint another session resumed since, unless forced', () => {
+		const { root, home } = makeRepo()
+		const path = writeCheckpoint({ slug: 'fix-it', content: TEXT, cwd: root, home })
+		markResumed({ path, harness: 'claude-code', session: 'other', now: new Date('2026-11-22T11:00:00Z') })
+		expect(() => writeCheckpoint({ slug: 'fix-it', content: TEXT, cwd: root, home })).toThrow(ResumedElsewhereError)
+		expect(() =>
+			writeCheckpoint({ slug: 'fix-it', content: TEXT, cwd: root, home, resumedAt: '2026-11-22T10:00:00Z' }),
+		).toThrow(/after this one \(2026-11-22T10:00:00Z\)/)
+		writeCheckpoint({ slug: 'fix-it', content: TEXT, cwd: root, home, force: true })
+		expect(parseCheckpoint(readFileSync(path, 'utf8')).resumed).toBeUndefined()
+	})
+
+	it('keeps the given fields in the home folder, with none for a missing branch and commit', () => {
+		const { root, home } = makeRepo()
+		const path = writeCheckpoint({
+			slug: 'fix-it',
+			content: '---\nrepo: acme/far\n---\n\n## NEXT\n\nGo.\n\n## Not in git\n\nnothing',
+			cwd: root,
+			home,
+			toHome: true,
+			now: new Date('2026-11-22T10:00:00Z'),
+		})
+		expect(parseCheckpoint(readFileSync(path, 'utf8')).fields).toEqual({
+			repo: 'acme/far',
+			branch: 'none',
+			commit: 'none',
+			created: '2026-11-22T10:00:00Z',
+			updated: '2026-11-22T10:00:00Z',
+		})
 	})
 
 	it.each(['Fix-It', 'fix_it', '../fix', 'fix-', ''])('rejects the slug %j', (slug) => {
@@ -130,7 +215,7 @@ describe('markResumed', () => {
 			pid: '42',
 			started: 'Sun Nov 22 10:00:00 2026',
 		})
-		expect(readFileSync(path, 'utf8')).toContain('updated: 2026-11-22\nresumed:\n  at: 2026-11-22T10:15:00Z\n')
+		expect(readFileSync(path, 'utf8')).toMatch(/\nupdated: \S+\nresumed:\n {2}at: 2026-11-22T10:15:00Z\n/)
 	})
 
 	it('replaces an older block and keeps the body', () => {
@@ -139,7 +224,8 @@ describe('markResumed', () => {
 			'---\n\n#',
 			'resumed:\n  at: 2026-01-01T00:00:00Z\n  harness: codex\n  session: old\n---\n\n#',
 		)
-		const path = writeCheckpoint({ slug: 'fix-it', content: old, cwd: root, home })
+		const path = writeCheckpoint({ slug: 'fix-it', content: TEXT, cwd: root, home })
+		writeFileSync(path, old)
 		markResumed({ path, harness: 'claude-code', session: 's2', now })
 		const text = readFileSync(path, 'utf8')
 		expect(text.match(/^resumed:/gm)).toHaveLength(1)

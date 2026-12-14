@@ -15,7 +15,12 @@ export interface ResumedMarker {
 	started?: string | undefined
 }
 
-/** The **Resume marker** answer from the checkpoint skill's references/resume.md. */
+/**
+ * Whether the session a `resumed:` block names still has the checkpoint open. `alive`: its pid runs
+ * that harness, started at the recorded time, and the harness's lookup says it runs that session now.
+ * `dead`: the pid is gone, or runs another program, start time or session. `unknown`: anything that
+ * cannot be checked, such as no pid, a harness with no lookup, or a marker in the committed file.
+ */
 export interface Liveness {
 	state: 'alive' | 'dead' | 'unknown'
 	/** Why the state is not `alive`, in a few words. */
@@ -27,7 +32,7 @@ export interface Liveness {
 	age?: string | undefined
 }
 
-interface CheckpointRow {
+export interface CheckpointRow {
 	slug: string
 	title: string
 	path: string
@@ -270,7 +275,7 @@ const psProbe: ProcessProbe = (pid) => {
 
 const squash = (s: string) => s.replace(/\s+/g, ' ').trim()
 
-/** Works out the liveness of a `resumed:` block as references/resume.md "Resume marker" describes. */
+/** Works out the liveness of a `resumed:` block, as `Liveness` describes. */
 export function liveness(
 	marker: ResumedMarker,
 	opts: { committed: boolean; now: Date; probe: ProcessProbe; sessionLookup?: SessionLookup | undefined },
@@ -305,9 +310,98 @@ function committedWithMarker(root: string, path: string): boolean {
 	return r.status === 0 && /^resumed:/m.test(r.stdout)
 }
 
-function namesRepo(value: string | undefined, repo: RepoInfo): boolean {
+export function namesRepo(value: string | undefined, repo: RepoInfo): boolean {
 	if (!value) return false
 	return value === repo.origin || value === repo.mainName || value === basename(repo.root)
+}
+
+/** One copy of a checkpoint file, in one of the folders a checkpoint can be in. */
+interface CheckpointCopy {
+	slug: string
+	path: string
+	folder: CheckpointFolder
+	parsed: ParsedCheckpoint
+}
+
+/** What a row is worked out against: the repo listed, its worktrees, and the liveness probes. */
+interface RowContext {
+	repo: RepoInfo | null
+	tree: Array<{ path: string; branch?: string }>
+	/** The root of the checkout the command runs in. */
+	hereRoot: string | undefined
+	/** Whether a slug still has a checkpoint, for `waitsOn`. */
+	hasCheckpoint: (slug: string) => boolean
+	now: Date
+	probe: ProcessProbe
+	sessionLookup: SessionLookup
+}
+
+/** One row from the copies of one slug: the newest copy (the common dir's on a tie), the rest as older copies. */
+function toRow(group: CheckpointCopy[], context: RowContext): CheckpointRow {
+	const { repo } = context
+	const sorted = [...group].sort(
+		(a, b) =>
+			time(b.parsed.fields['updated']) - time(a.parsed.fields['updated']) ||
+			FOLDER_RANK[a.folder] - FOLDER_RANK[b.folder],
+	)
+	const [pick, ...older] = sorted as [CheckpointCopy, ...CheckpointCopy[]]
+	const { fields, dependsOn, resumed, title, next } = pick.parsed
+	const branch = fields['branch']
+	let checkedOut: string | null | undefined
+	if (repo && branch && branch !== 'none') {
+		const holder = context.tree.find((w) => w.branch === branch)
+		checkedOut = holder ? (holder.path === context.hereRoot ? 'here' : holder.path) : null
+	}
+	return {
+		slug: pick.slug,
+		title: title ?? pick.slug,
+		path: pick.path,
+		folder: pick.folder,
+		repo: fields['repo'],
+		namesThisRepo: repo && fields['repo'] ? namesRepo(fields['repo'], repo) : undefined,
+		branch,
+		checkedOut,
+		updated: fields['updated'],
+		next,
+		dependsOn,
+		waitsOn: dependsOn.filter((d) => context.hasCheckpoint(d)),
+		liveness: resumed
+			? liveness(resumed, {
+					committed: repo !== null && pick.folder === 'checkout' && committedWithMarker(repo.root, pick.path),
+					now: context.now,
+					probe: context.probe,
+					sessionLookup: context.sessionLookup,
+				})
+			: undefined,
+		olderCopies: older.map((o) => ({ path: o.path, folder: o.folder, updated: o.parsed.fields['updated'] })),
+	}
+}
+
+/**
+ * The row of one checkpoint file that the listing does not hold, such as a path the user gave into
+ * another repo's common git dir, worked out against the repo `cwd` is in. `waitsOn` counts the
+ * listing's checkpoints.
+ */
+export function rowForFile(path: string, list: CheckpointList, options: ListOptions = {}): CheckpointRow {
+	const cwd = resolve(options.cwd ?? process.cwd())
+	const home = options.home ?? homedir()
+	const full = resolve(cwd, path)
+	const here = git(cwd, ['rev-parse', '--show-toplevel'])
+	const folder: CheckpointFolder = full.startsWith(join(home, '.agents', 'repobuddy', 'checkpoints'))
+		? 'home'
+		: list.repo && full.startsWith(join(list.repo.root, '.agents', 'repobuddy', 'checkpoints'))
+			? 'checkout'
+			: 'common'
+	const slug = basename(full).replace(/\.md$/, '')
+	return toRow([{ slug, path: full, folder, parsed: parseCheckpoint(readFileSync(full, 'utf8')) }], {
+		repo: list.repo,
+		tree: list.repo ? worktrees(list.repo.root) : [],
+		hereRoot: here ? resolve(here) : undefined,
+		hasCheckpoint: (s) => list.checkpoints.some((r) => r.slug === s),
+		now: options.now ?? new Date(),
+		probe: options.probe ?? psProbe,
+		sessionLookup: options.sessionLookup ?? harnessSessionLookup(home, options.env),
+	})
 }
 
 /** Lists the checkpoints as the checkpoint skill's references/list.md describes. Writes nothing. */
@@ -331,7 +425,7 @@ export function listCheckpoints(options: ListOptions = {}): CheckpointList {
 			]
 		: [{ folder: 'home', path: homeFolder }]
 
-	const copies: Array<{ slug: string; path: string; folder: CheckpointFolder; parsed: ParsedCheckpoint }> = []
+	const copies: CheckpointCopy[] = []
 	for (const { folder, path } of folders) {
 		for (const file of readFolder(path)) {
 			const full = join(path, file)
@@ -341,52 +435,22 @@ export function listCheckpoints(options: ListOptions = {}): CheckpointList {
 		}
 	}
 
-	const bySlug = new Map<string, typeof copies>()
+	const bySlug = new Map<string, CheckpointCopy[]>()
 	for (const copy of copies) bySlug.set(copy.slug, [...(bySlug.get(copy.slug) ?? []), copy])
 
-	const tree = repo ? worktrees(repo.root) : []
 	const here = git(cwd, ['rev-parse', '--show-toplevel'])
-	const hereRoot = here ? resolve(here) : undefined
+	const context: RowContext = {
+		repo,
+		tree: repo ? worktrees(repo.root) : [],
+		hereRoot: here ? resolve(here) : undefined,
+		hasCheckpoint: (slug) => bySlug.has(slug),
+		now,
+		probe,
+		sessionLookup,
+	}
 
 	const rows: CheckpointRow[] = []
-	for (const [slug, group] of bySlug) {
-		const sorted = [...group].sort(
-			(a, b) =>
-				time(b.parsed.fields['updated']) - time(a.parsed.fields['updated']) ||
-				FOLDER_RANK[a.folder] - FOLDER_RANK[b.folder],
-		)
-		const [pick, ...older] = sorted as [(typeof copies)[number], ...typeof copies]
-		const { fields, dependsOn, resumed, title, next } = pick.parsed
-		const branch = fields['branch']
-		let checkedOut: string | null | undefined
-		if (repo && branch && branch !== 'none') {
-			const holder = tree.find((w) => w.branch === branch)
-			checkedOut = holder ? (holder.path === hereRoot ? 'here' : holder.path) : null
-		}
-		rows.push({
-			slug,
-			title: title ?? slug,
-			path: pick.path,
-			folder: pick.folder,
-			repo: fields['repo'],
-			namesThisRepo: repo && fields['repo'] ? namesRepo(fields['repo'], repo) : undefined,
-			branch,
-			checkedOut,
-			updated: fields['updated'],
-			next,
-			dependsOn,
-			waitsOn: dependsOn.filter((d) => bySlug.has(d)),
-			liveness: resumed
-				? liveness(resumed, {
-						committed: repo !== null && pick.folder === 'checkout' && committedWithMarker(repo.root, pick.path),
-						now,
-						probe,
-						sessionLookup,
-					})
-				: undefined,
-			olderCopies: older.map((o) => ({ path: o.path, folder: o.folder, updated: o.parsed.fields['updated'] })),
-		})
-	}
+	for (const group of bySlug.values()) rows.push(toRow(group, context))
 	rows.sort((a, b) => time(b.updated) - time(a.updated) || a.slug.localeCompare(b.slug))
 	if (repo) return { repo, folders, checkpoints: rows }
 	return { repo, folders, checkpoints: rows, nearby: { under: cwd, repos: nearbyRepos(cwd, options.scanDepth ?? 3) } }
