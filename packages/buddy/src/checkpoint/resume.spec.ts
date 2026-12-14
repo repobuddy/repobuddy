@@ -195,9 +195,11 @@ describe('resumeCheckpoint', () => {
 	it('opens a path the listing does not hold, from another repo', () => {
 		const { root, home } = makeRepo()
 		const other = makeRepo()
-		const path = save(other.root, 'far', { repo: 'elsewhere', branch: 'main' })
+		save(root, 'near', { repo: 'app', branch: 'none' })
+		const path = save(other.root, 'far', { repo: 'elsewhere', branch: 'main', 'depends-on': '[near, gone]' })
 		const result = run(root, home, path)
 		expect(result).toMatchObject({ verdict: 'other-repo', slug: 'far', path })
+		expect(result.row?.waitsOn).toEqual(['near'])
 	})
 
 	it('opens the older copy a path names', () => {
