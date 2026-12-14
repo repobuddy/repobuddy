@@ -55,6 +55,8 @@ A drifted session asks instead of updating, which stalls an unattended run.
   topic's old checkpoint (an unattended run keeps it and reports it). Age alone never deletes one.
 - Matches each topic to its existing checkpoint (the one this session resumed, or one with the same goal) and merges
   into it, keeping its settled decisions and dead ends.
+- Saves a topic that matches an unfinished plan file (`.cursor/plans/` or `.agents/plans/`) into that plan instead
+  of a checkpoint: it updates the todos' status and the `## NEXT` section, and changes nothing else in the plan.
 - With several live topics, asks whether to write one checkpoint per topic or one for all, and recommends one. With a
   focus argument it checkpoints only that topic.
 - Writes `<common git dir>/repobuddy/checkpoints/<slug>.md` in the topic's home repo, with the next action first, then the goal and what is done so far. The
@@ -63,7 +65,7 @@ A drifted session asks instead of updating, which stalls an unattended run.
   written into that repo with a `repo:` field. If that repo is not on disk it asks where it is, or falls back to
   `~/.agents/repobuddy/checkpoints/`.
 - Moves a checkpoint an earlier version wrote to `.agents/repobuddy/checkpoints/` in the checkout into the git dir.
-  Changes neither the working tree nor `.gitignore`. Redacts secrets and personal data. Lists uncommitted work but
+  Changes neither the working tree, except a plan file it saves into, nor `.gitignore`. Redacts secrets and personal data. Lists uncommitted work but
   does not touch it.
 - `--commit` copies the current repo's checkpoints to `.agents/repobuddy/checkpoints/` in the checkout and commits the
   copies with `git add -f` and a message in the repo's commit convention, after dropping absolute paths, usernames,
@@ -79,6 +81,8 @@ A drifted session asks instead of updating, which stalls an unattended run.
   hand-off and no `cd`.
 - Each row has the title, the branch and the worktree it is checked out in, the `updated` date, next step, `waits on <slug>` and, for a resumed checkpoint, whether
   its session is still alive. With none, it says so and stops.
+- Also lists this checkout's unfinished plan files, `.cursor/plans/*.plan.md` and `.agents/plans/*.plan.md`, with
+  their first unfinished todo and next step. A plan whose todos are all done is left out.
 
 ### resume
 
@@ -91,6 +95,8 @@ A drifted session asks instead of updating, which stalls an unattended run.
   that worktree, gives the line to resume there, and stops. When no worktree has it, it says the branch has to be
   checked out and leaves how to you. It never switches branches, and a tool that manages worktrees or sessions can
   act on those stop lines from its own side.
+- Opens an unfinished plan file like a checkpoint, in place: its summary comes from the plan's name, overview, todos
+  and `## NEXT`, and it writes no second copy of it.
 - Flags new commits and state that was not in git. If the new commits already
   met the goal, it asks whether to delete the checkpoint.
 - Reloads the working method and settled decisions, avoids retrying listed dead ends, and runs the next step.

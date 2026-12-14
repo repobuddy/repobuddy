@@ -124,6 +124,8 @@ A drifted session asks instead of updating, which stalls an unattended run.</p>
 topic’s old checkpoint (an unattended run keeps it and reports it). Age alone never deletes one.</li>
 <li>Matches each topic to its existing checkpoint (the one this session resumed, or one with the same goal) and merges
 into it, keeping its settled decisions and dead ends.</li>
+<li>Saves a topic that matches an unfinished plan file (<code dir="auto">.cursor/plans/</code> or <code dir="auto">.agents/plans/</code>) into that plan instead
+of a checkpoint: it updates the todos’ status and the <code dir="auto">## NEXT</code> section, and changes nothing else in the plan.</li>
 <li>With several live topics, asks whether to write one checkpoint per topic or one for all, and recommends one. With a
 focus argument it checkpoints only that topic.</li>
 <li>Writes <code dir="auto">&lt;common git dir&gt;/repobuddy/checkpoints/&lt;slug&gt;.md</code> in the topic’s home repo, with the next action first, then the goal and what is done so far. The
@@ -132,7 +134,7 @@ checkpoint, and removing a worktree or running <code dir="auto">git clean -fdx</
 written into that repo with a <code dir="auto">repo:</code> field. If that repo is not on disk it asks where it is, or falls back to
 <code dir="auto">~/.agents/repobuddy/checkpoints/</code>.</li>
 <li>Moves a checkpoint an earlier version wrote to <code dir="auto">.agents/repobuddy/checkpoints/</code> in the checkout into the git dir.
-Changes neither the working tree nor <code dir="auto">.gitignore</code>. Redacts secrets and personal data. Lists uncommitted work but
+Changes neither the working tree, except a plan file it saves into, nor <code dir="auto">.gitignore</code>. Redacts secrets and personal data. Lists uncommitted work but
 does not touch it.</li>
 <li><code dir="auto">--commit</code> copies the current repo’s checkpoints to <code dir="auto">.agents/repobuddy/checkpoints/</code> in the checkout and commits the
 copies with <code dir="auto">git add -f</code> and a message in the repo’s commit convention, after dropping absolute paths, usernames,
@@ -148,6 +150,8 @@ stays uncommitted.</li>
 hand-off and no <code dir="auto">cd</code>.</li>
 <li>Each row has the title, the branch and the worktree it is checked out in, the <code dir="auto">updated</code> date, next step, <code dir="auto">waits on &lt;slug&gt;</code> and, for a resumed checkpoint, whether
 its session is still alive. With none, it says so and stops.</li>
+<li>Also lists this checkout’s unfinished plan files, <code dir="auto">.cursor/plans/*.plan.md</code> and <code dir="auto">.agents/plans/*.plan.md</code>, with
+their first unfinished todo and next step. A plan whose todos are all done is left out.</li>
 </ul>
 <div class="sl-heading-wrapper level-h3"><h3 id="resume">resume</h3><a class="sl-anchor-link" href="#resume"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “resume”</span></a></div>
 <ul>
@@ -160,6 +164,8 @@ A checkpoint without <code dir="auto">## Done so far</code>, written by an earli
 that worktree, gives the line to resume there, and stops. When no worktree has it, it says the branch has to be
 checked out and leaves how to you. It never switches branches, and a tool that manages worktrees or sessions can
 act on those stop lines from its own side.</li>
+<li>Opens an unfinished plan file like a checkpoint, in place: its summary comes from the plan’s name, overview, todos
+and <code dir="auto">## NEXT</code>, and it writes no second copy of it.</li>
 <li>Flags new commits and state that was not in git. If the new commits already
 met the goal, it asks whether to delete the checkpoint.</li>
 <li>Reloads the working method and settled decisions, avoids retrying listed dead ends, and runs the next step.</li>
