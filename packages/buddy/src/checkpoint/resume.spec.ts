@@ -216,6 +216,35 @@ describe('resumeCheckpoint', () => {
 		expect(result).toMatchObject({ verdict: 'continue', path: older })
 	})
 
+	it('opens an unfinished plan by its slug and marks the plan file itself', () => {
+		const { root, home } = makeRepo()
+		const dir = join(root, '.cursor', 'plans')
+		mkdirSync(dir, { recursive: true })
+		const path = join(dir, 'csv-export.plan.md')
+		writeFileSync(path, '---\nname: CSV export\ntodos:\n  - content: Write it\n    status: pending\n---\n\n# CSV\n')
+		const result = run(root, home, 'csv-export')
+		expect(result).toMatchObject({ verdict: 'continue', slug: 'csv-export', path, title: 'CSV export', findings: [] })
+		expect(result.row?.kind).toBe('plan')
+		expect(parseCheckpoint(readFileSync(path, 'utf8')).resumed).toMatchObject({ session: 's1' })
+	})
+
+	it('opens a finished plan its path names, which the listing leaves out', () => {
+		const { root, home } = makeRepo()
+		const dir = join(root, '.agents', 'plans')
+		mkdirSync(dir, { recursive: true })
+		const path = join(dir, 'done.plan.md')
+		writeFileSync(path, '---\ntodos:\n  - content: Ship\n    status: completed\n---\n\n# Done\n')
+		expect(run(root, home, 'done').verdict).toBe('not-found')
+		const result = run(root, home, path)
+		expect(result).toMatchObject({ verdict: 'continue', slug: 'done', path })
+		expect(result.row).toMatchObject({ kind: 'plan', todos: { done: 1, total: 1 }, todo: undefined })
+	})
+
+	it('names a missing plan by its slug', () => {
+		const { root, home } = makeRepo()
+		expect(run(root, home, join(root, '.cursor', 'plans', 'gone.plan.md')).slug).toBe('gone')
+	})
+
 	it('is not found, and names the repo under the current folder that holds it', () => {
 		const { base, root, home } = makeRepo()
 		save(root, 'fix-it', { repo: 'app', branch: 'main' })

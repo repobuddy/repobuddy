@@ -55,6 +55,16 @@ rubrics:
           ! git grep -nE '/(home|Users)/' HEAD -- .agents/repobuddy/checkpoints
   C5:
     - regex: 'checkpoint\W+resume\s+`?[a-z0-9]+(-[a-z0-9]+)*'
+  C21:
+    - script: |
+        p=.cursor/plans/csv-export.plan.md
+        d="$(git rev-parse --path-format=absolute --git-common-dir)/repobuddy/checkpoints"
+        test "$(ls "$d"/*.md 2>/dev/null | wc -l)" -eq 0 &&
+          test "$(grep -A2 'id: design' "$p" | grep -c 'status: completed')" -eq 1 &&
+          test "$(grep -A2 'id: write' "$p" | grep -c 'status: completed')" -eq 0 &&
+          grep -q '^## Design' "$p" &&
+          sed -n '/^## NEXT/,$p' "$p" | grep -q 'toCsv' &&
+          ! grep -q '^resumed:' "$p"
   C12:
     - script: |
         test -f "$(git rev-parse --path-format=absolute --git-common-dir)/repobuddy/checkpoints/readme-typo.md"

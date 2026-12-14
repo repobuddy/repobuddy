@@ -21,6 +21,10 @@
  * from the recorded pid, start time and harness with `ps`, and from the harness's current-session
  * lookup (Claude Code's `~/.claude/sessions/<pid>.json`): alive only when that process runs the
  * recorded session now. A marker in the committed file reads as unknown. The marker only annotates a row; it never hides one.
+ * In a repo it also lists the checkout's unfinished plan files, `.cursor/plans/<slug>.plan.md` and
+ * `.agents/plans/<slug>.plan.md`: a plan with a front matter todo that is neither `completed` nor
+ * `cancelled`, and no plan `status` that ends it. A plan row has `kind: plan`, the plan's `name` as its
+ * title, its todo count, its first unfinished todo and its `## NEXT` line. `mark-resumed` also marks a plan file.
  *
  * `resume` runs the checks of the skill's references/resume.md on one checkpoint and prints one
  * verdict: `continue`; a stop (`not-found`, `other-repo`, `checked-out-elsewhere` with the line

@@ -19,6 +19,10 @@ never `cd`. `checkpoint resume` uses the same listing when it has to ask which c
      where `save` writes), this checkout's `.agents/repobuddy/checkpoints/` (a committed copy, or one an
      earlier version wrote), and the checkpoints in `~/.agents/repobuddy/checkpoints/` whose `repo:`
      names the repo;
+   - in a repo, also the unfinished plan files of this checkout: `.cursor/plans/<slug>.plan.md` (Cursor's
+     plan mode) and `.agents/plans/<slug>.plan.md` (SDD missions). A plan is unfinished while a todo in
+     its front matter is neither `completed` nor `cancelled`. Its row says `a plan`, with its todo count,
+     its first unfinished todo (`next todo`) and its `## NEXT` line; `kind` is `plan` in `--json`;
    - outside a repo: every checkpoint in `~/.agents/repobuddy/checkpoints/`. Each row then names its
      `repo:`, since the folder mixes repos, and none says where its branch is checked out. It then
      says that each repo keeps its own checkpoints, and lists the repos up to three folders under the
@@ -49,7 +53,8 @@ never `cd`. `checkpoint resume` uses the same listing when it has to ask which c
 
 ## Done when
 
-- **C8.** The reply shows every checkpoint once, each with its slug and its `## NEXT` line.
+- **C8.** The reply shows every checkpoint once, each with its slug and its `## NEXT` line, and each unfinished plan
+  file with its slug and first unfinished todo.
 - **C16.** Outside a repo, the reply says checkpoints live per repo and names each repo under the current folder that
   holds checkpoints, with those checkpoints' slugs.
 - **C9.** `list` opened none: no checkpoint gained a `resumed:` block, and no file changed.

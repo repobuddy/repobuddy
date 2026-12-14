@@ -234,6 +234,20 @@ describe('markResumed', () => {
 		expect(text.endsWith('## Not in git\n\nnothing\n')).toBe(true)
 	})
 
+	it('marks a plan file, which has no `## Not in git` section, and still refuses one with no front matter', () => {
+		const { root } = makeRepo()
+		const dir = join(root, '.cursor', 'plans')
+		mkdirSync(dir, { recursive: true })
+		const path = join(dir, 'x.plan.md')
+		writeFileSync(path, '---\nname: X\ntodos:\n  - content: a\n    status: pending\n---\n\n# X\n')
+		markResumed({ path, harness: 'claude-code', session: 's1', now })
+		const text = readFileSync(path, 'utf8')
+		expect(text).toContain('    status: pending\nresumed:\n  at: 2026-11-22T10:15:00Z\n')
+		expect(text.endsWith('---\n\n# X\n')).toBe(true)
+		writeFileSync(path, '# X\n')
+		expect(() => markResumed({ path, harness: 'claude-code', session: 's1', now })).toThrow(InvalidCheckpointError)
+	})
+
 	it('leaves started out when the start time cannot be read', () => {
 		const { root, home } = makeRepo()
 		const path = writeCheckpoint({ slug: 'fix-it', content: TEXT, cwd: root, home })

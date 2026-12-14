@@ -44,11 +44,16 @@ export function checkpointFolder(options: Omit<WriteOptions, 'slug' | 'content'>
 }
 
 /** Checks the text has the front matter and the `## NEXT` and `## Not in git` sections every checkpoint needs. */
-export function validateCheckpoint(content: string): void {
+function validateFrontMatter(content: string): string[] {
 	const lines = content.replace(/^﻿/, '').split(/\r?\n/)
 	if (lines[0]?.trim() !== '---' || !lines.some((l, i) => i > 0 && l.trim() === '---')) {
 		throw new InvalidCheckpointError('the checkpoint does not start with a `---` front matter block')
 	}
+	return lines
+}
+
+export function validateCheckpoint(content: string): void {
+	const lines = validateFrontMatter(content)
 	for (const heading of ['NEXT', 'Not in git']) {
 		if (!lines.some((l) => new RegExp(`^##\\s+${heading}\\b`).test(l))) {
 			throw new InvalidCheckpointError(`the checkpoint has no \`## ${heading}\` section`)
@@ -155,7 +160,9 @@ export function markResumed(options: MarkOptions): { path: string; at: string } 
 	const path = resolve(options.path)
 	if (!existsSync(path)) throw new InvalidCheckpointError(`no checkpoint at ${path}`)
 	const text = readFileSync(path, 'utf8')
-	validateCheckpoint(text)
+	// A plan file (`<name>.plan.md`) resumes as a checkpoint but has its own sections: it needs only front matter.
+	if (path.endsWith('.plan.md')) validateFrontMatter(text)
+	else validateCheckpoint(text)
 	const at = (options.now ?? new Date()).toISOString().replace(/\.\d{3}Z$/, 'Z')
 	const block = ['resumed:', `  at: ${at}`, `  harness: ${options.harness}`, `  session: ${options.session}`]
 	if (options.pid !== undefined) {

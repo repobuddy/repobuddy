@@ -44,6 +44,11 @@ buddy checkpoint commit [<slug>...] [--drop <slug>...] [--allow <word>...] [--me
   - `.agents/repobuddy/checkpoints/` in the checkout. Rows from it say `in this checkout`.
   - `~/.agents/repobuddy/checkpoints/`, keeping only checkpoints whose `repo:` names the repository: its `origin`
     `owner/name`, the folder name of its main checkout, or the folder name of the checkout.
+- Inside a repository it also lists the checkout's unfinished plan files: `.cursor/plans/<slug>.plan.md` (Cursor's
+  plan mode) and `.agents/plans/<slug>.plan.md` (SDD missions). A plan is unfinished while a todo in its front matter
+  is neither `completed` nor `cancelled`, and its `status` is not one that ends it, such as `landed`. Its row says
+  `a plan`, with the plan's `name` (or title), its todo count, its first unfinished todo, its `## NEXT` line, and its
+  path; its `updated` is the file's modification time, and `--json` gives it `kind: plan`.
 - Outside a repository, it reads only `~/.agents/repobuddy/checkpoints/` and lists every checkpoint there. That
   folder can hold several repositories' checkpoints, so each row adds `repo: <repo>` (`none` when the file has no
   `repo:`), and no row says where its branch is checked out. Without `git` on the path, every directory counts as
@@ -162,7 +167,7 @@ It exits `2` when the slug is not kebab-case or no copy exists.
 
 ## `mark-resumed`
 
-It writes this block at the end of the checkpoint's front matter, replacing an older one, and prints the `at`:
+It writes this block at the end of the checkpoint's front matter, or a plan file's (`<slug>.plan.md`), replacing an older one, and prints the `at`:
 
 ```yaml
 resumed:
