@@ -13,6 +13,8 @@ import {
 	originName,
 	type ProcessProbe,
 	parseCheckpoint,
+	parsePlan,
+	planUnfinished,
 	type SessionLookup,
 } from './list.js'
 
@@ -87,6 +89,82 @@ describe('parseCheckpoint', () => {
 		const parsed = parseCheckpoint('---\nbranch: x\n---\n\nno heading\n')
 		expect(parsed.title).toBeUndefined()
 		expect(parsed.next).toBeUndefined()
+	})
+})
+
+const CURSOR_PLAN = [
+	'---',
+	'name: Add the export',
+	'overview: "Export the report as CSV."',
+	'todos:',
+	'  - id: parse',
+	'    content: Parse the rows',
+	'    status: completed',
+	'  - id: write',
+	"    content: 'Write the CSV'",
+	'    status: pending',
+	'  - id: drop',
+	'    content: Old idea',
+	'    status: cancelled',
+	'isProject: false',
+	'---',
+	'',
+	'# Export plan',
+	'',
+	'## NEXT',
+	'',
+	'Write `toCsv` in src/csv.ts.',
+	'',
+].join('\n')
+
+/** An SDD plan: no ids, a top-level dash list, and a `status`. */
+const sddPlan = (status: string, todo: string) =>
+	`---\nstatus: ${status}\ntodos:\n- content: Spec it\n  status: completed\n- content: Build it\n  status: ${todo}\n---\n\n# Mission\n`
+
+describe('parsePlan', () => {
+	it("reads Cursor's name, overview and todos with ids, and the NEXT line", () => {
+		const plan = parsePlan(CURSOR_PLAN)
+		expect(plan.fields).toMatchObject({
+			name: 'Add the export',
+			overview: 'Export the report as CSV.',
+			isProject: 'false',
+		})
+		expect(plan.todos).toEqual([
+			{ id: 'parse', content: 'Parse the rows', status: 'completed' },
+			{ id: 'write', content: 'Write the CSV', status: 'pending' },
+			{ id: 'drop', content: 'Old idea', status: 'cancelled' },
+		])
+		expect(plan.title).toBe('Export plan')
+		expect(plan.next).toBe('Write `toCsv` in src/csv.ts.')
+	})
+
+	it('reads an SDD plan whose todos have no ids, and a todo without a status as pending', () => {
+		expect(parsePlan(sddPlan('active', 'pending')).todos).toEqual([
+			{ id: undefined, content: 'Spec it', status: 'completed' },
+			{ id: undefined, content: 'Build it', status: 'pending' },
+		])
+		expect(parsePlan('---\ntodos:\n  - content: a\n---\n').todos).toEqual([
+			{ id: undefined, content: 'a', status: 'pending' },
+		])
+	})
+
+	it('has no todos without front matter or a todos list', () => {
+		expect(parsePlan('# Plan\n').todos).toEqual([])
+		expect(parsePlan('---\nname: x\n---\n').todos).toEqual([])
+	})
+})
+
+describe('planUnfinished', () => {
+	it('is unfinished while a todo is pending or in progress, with none in progress too', () => {
+		expect(planUnfinished(parsePlan(sddPlan('active', 'pending')))).toBe(true)
+		expect(planUnfinished(parsePlan(sddPlan('in-progress', 'in_progress')))).toBe(true)
+	})
+
+	it('is finished when every todo is completed or cancelled, when it has no todos, or when its status ends it', () => {
+		expect(planUnfinished(parsePlan(sddPlan('active', 'completed')))).toBe(false)
+		expect(planUnfinished(parsePlan(sddPlan('active', 'cancelled')))).toBe(false)
+		expect(planUnfinished(parsePlan('---\nname: x\n---\n'))).toBe(false)
+		expect(planUnfinished(parsePlan(sddPlan('landed', 'pending')))).toBe(false)
 	})
 })
 
@@ -437,6 +515,57 @@ describe('listCheckpoints', () => {
 		}
 	})
 
+	it('lists the unfinished plans in .cursor/plans and .agents/plans, and skips finished ones', () => {
+		const { root, home } = makeRepo()
+		write(commonFolder(root), 'saved', checkpoint({ branch: 'main', updated: '2000-01-01' }, 'Saved', 'Do A.'))
+		const cursor = join(root, '.cursor', 'plans')
+		const agents = join(root, '.agents', 'plans')
+		mkdirSync(cursor, { recursive: true })
+		mkdirSync(agents, { recursive: true })
+		writeFileSync(join(cursor, 'export.plan.md'), CURSOR_PLAN)
+		writeFileSync(join(agents, 'mission.plan.md'), sddPlan('active', 'pending'))
+		writeFileSync(join(agents, 'landed.plan.md'), sddPlan('active', 'completed'))
+		writeFileSync(join(agents, 'notes.md'), sddPlan('active', 'pending'))
+
+		const list = listCheckpoints({ cwd: root, home, now: NOW, probe: neverProbe })
+		expect(list.folders.filter((f) => f.folder === 'plan').map((f) => f.path)).toEqual([cursor, agents])
+		const plans = list.checkpoints.filter((c) => c.kind === 'plan')
+		expect(plans.map((c) => c.slug).sort()).toEqual(['export', 'mission'])
+		expect(plans.find((c) => c.slug === 'export')).toMatchObject({
+			title: 'Add the export',
+			path: join(cursor, 'export.plan.md'),
+			folder: 'plan',
+			overview: 'Export the report as CSV.',
+			todo: 'Write the CSV',
+			todos: { done: 2, total: 3 },
+			next: 'Write `toCsv` in src/csv.ts.',
+			liveness: undefined,
+		})
+		expect(plans.find((c) => c.slug === 'mission')).toMatchObject({
+			title: 'Mission',
+			todo: 'Build it',
+			next: undefined,
+		})
+		expect(plans[0]?.updated).toMatch(/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ$/)
+		expect(list.checkpoints[list.checkpoints.length - 1]?.slug).toBe('saved')
+		expect(list.checkpoints[list.checkpoints.length - 1]?.kind).toBeUndefined()
+	})
+
+	it("works out an unfinished plan's resume marker", () => {
+		const { root, home } = makeRepo()
+		const agents = join(root, '.agents', 'plans')
+		mkdirSync(agents, { recursive: true })
+		writeFileSync(
+			join(agents, 'mission.plan.md'),
+			sddPlan('active', 'pending').replace(
+				'---\n\n#',
+				'resumed:\n  at: 2026-11-22T09:00:00Z\n  harness: codex\n---\n\n#',
+			),
+		)
+		const [row] = listCheckpoints({ cwd: root, home, now: NOW, probe: neverProbe }).checkpoints
+		expect(row?.liveness).toMatchObject({ state: 'unknown', age: '3h' })
+	})
+
 	it('has no nearby in a repo', () => {
 		const { root, home } = makeRepo()
 		expect(listCheckpoints({ cwd: root, home, now: NOW }).nearby).toBeUndefined()
@@ -521,6 +650,40 @@ describe('formatList', () => {
 				'    updated: 2026-11-02',
 				'    next: x',
 				'  B (b)',
+				'',
+			].join('\n'),
+		)
+	})
+
+	it('renders a plan row with its todos', () => {
+		const text = formatList({
+			repo: { root: '/r', commonDir: '/r/.git', mainName: 'r' },
+			folders: [],
+			checkpoints: [
+				{
+					kind: 'plan',
+					slug: 'export',
+					title: 'Add the export',
+					path: '/r/.cursor/plans/export.plan.md',
+					folder: 'plan',
+					updated: '2026-11-02T10:00:00Z',
+					next: 'Write it.',
+					dependsOn: [],
+					waitsOn: [],
+					todo: 'Write the CSV',
+					todos: { done: 1, total: 2 },
+					olderCopies: [],
+				},
+			],
+		})
+		expect(text).toBe(
+			[
+				'Add the export (export), a plan',
+				'  updated: 2026-11-02T10:00:00Z',
+				'  todos: 1 of 2 done',
+				'  next todo: Write the CSV',
+				'  next: Write it.',
+				'  in /r/.cursor/plans/export.plan.md',
 				'',
 			].join('\n'),
 		)

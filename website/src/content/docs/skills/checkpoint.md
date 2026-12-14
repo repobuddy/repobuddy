@@ -80,6 +80,8 @@ A drifted session asks instead of updating, which stalls an unattended run.
   hand-off and no `cd`.
 - Each row has the title, the branch and the worktree it is checked out in, the `updated` date, next step, `waits on <slug>` and, for a resumed checkpoint, whether
   its session is still alive. With none, it says so and stops.
+- Also lists this checkout's unfinished plan files, `.cursor/plans/*.plan.md` and `.agents/plans/*.plan.md`, with
+  their first unfinished todo and next step. A plan whose todos are all done is left out.
 
 ### resume
 
@@ -92,6 +94,8 @@ A drifted session asks instead of updating, which stalls an unattended run.
   that worktree, gives the line to resume there, and stops. When no worktree has it, it says the branch has to be
   checked out and leaves how to you. It never switches branches, and a tool that manages worktrees or sessions can
   act on those stop lines from its own side.
+- Opens an unfinished plan file like a checkpoint, in place: its summary comes from the plan's name, overview, todos
+  and `## NEXT`, and it writes no second copy of it.
 - Flags new commits and state that was not in git. If the new commits already
   met the goal, it asks whether to delete the checkpoint.
 - Reloads the working method and settled decisions, avoids retrying listed dead ends, and runs the next step.

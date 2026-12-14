@@ -13,9 +13,8 @@ Continue a checkpoint's work from its `## NEXT`, without going back over what it
       even if only one exists, hand back the move lines below, and stop.
    3. Run the listing of [list.md](list.md). One checkpoint: use it. More: show them and ask which; a
       branch match is a hint to mention, not a choice. Outside a repo, for the nearby repo the user picks,
-      hand back the move lines and stop. None, but an `.agents/plans/*.plan.md` has todos `in_progress`:
-      it is an SDD mission, so use `resume-mission`, or read that plan's `## NEXT`. Neither: say so and
-      stop; outside a repo, add that checkpoints live per repo, so a session outside one does not see them.
+      hand back the move lines and stop. An unfinished plan file is a row too (see **A plan** in step 2).
+      None: say so and stop; outside a repo, add that checkpoints live per repo, so a session outside one does not see them.
 
    **Move lines.** Never `cd` into another repo and continue: the session keeps this folder's AGENTS.md,
    skills and permissions. Give the lines from the reference for the current harness only:
@@ -48,6 +47,13 @@ Continue a checkpoint's work from its `## NEXT`, without going back over what it
    `## Remaining topics`), and **Next** (`## NEXT`, with any `## Open questions` item that blocks it).
    Keep mechanics out of it (branch and rebase state, commit ids, the marker); after it, report only what
    the user must know or decide.
+
+   **A plan.** A row with `kind: plan` is a Cursor-style plan, `.cursor/plans/<slug>.plan.md` or an SDD
+   mission's `.agents/plans/<slug>.plan.md`, with a todo not yet `completed`. `checkpoint resume` opens
+   it like a checkpoint and writes the marker into the plan file: the plan stays the record, so never
+   write a second copy with `checkpoint write`. Draw the summary from it instead: **The work** from its
+   `name` (or title) and `overview`, **Done** and **Left** from its `todos` by `status`, and **Next**
+   from its `## NEXT`, or its first unfinished todo when it has none.
 
    **Then act on the verdict.** Each line keeps its exact wording, so a tool wrapping this skill can act
    on it: repeat a stop line as printed.
@@ -87,7 +93,8 @@ Continue a checkpoint's work from its `## NEXT`, without going back over what it
    instruction, reading only the `## Touched` files each action needs, and committing each coherent unit.
 
 6. **Keep the checkpoint current.** When a decision settles or a question resolves, rewrite it with
-   `checkpoint write`, as step 6 of [save.md](save.md) does, passing `--resumed-at`.
+   `checkpoint write`, as step 6 of [save.md](save.md) does, passing `--resumed-at`. Leave a plan's
+   todos and `## NEXT` to the tool that owns it, and never delete one in step 7.
 
 7. **Delete it when the goal is met, not before.** Move what is worth keeping into a commit message, an
    ADR or an issue, then ask before deleting it, naming its slug and why its goal is met; with no one to

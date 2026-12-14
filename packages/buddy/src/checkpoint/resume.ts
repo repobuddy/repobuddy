@@ -124,7 +124,9 @@ function repoLabel(repo: RepoInfo): string {
  */
 export function resumeCheckpoint(options: ResumeOptions): ResumeResult {
 	const list = listCheckpoints(options)
-	const slug = isPath(options.target) ? options.target.replace(/^.*[\\/]/, '').replace(/\.md$/, '') : options.target
+	const slug = isPath(options.target)
+		? options.target.replace(/^.*[\\/]/, '').replace(/(\.plan)?\.md$/, '')
+		: options.target
 	const row = findRow(list, options.target, options)
 	const findings: Finding[] = []
 	const unchecked: string[] = []
