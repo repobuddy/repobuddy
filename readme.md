@@ -23,6 +23,7 @@
 | [`init-buddy`] | Set up the machine for the repo's git host — detects the OS and existing MCP servers, then installs and logs in `gh`, `glab`, `tea`, `fj`, or `az`, and proposes a starting harness allow list |
 | [`merge-dep-prs`] | Merge pending dependency update PRs — gates each merge on whether CI reached what the change can break, diagnoses CI failures, never merges release PRs |
 | [`min-release-age`] | Exempt one package version from the minimum-release-age gate, restore it when the version ages past the window, and schedule the cleanup in CI |
+| [`pr`] | From the [`project-tracker`] plugin: push a finished branch, open its pull request or merge request, and report each check with the log of a failing one — never merges |
 | [`project-tracker`] | From the `project-tracker` plugin: record which tracker holds each level and category of work — bugs on GitHub, epics elsewhere — and check the routing still resolves, so `issue` files where the team decided |
 | [`review-api`] | Review a library's public API for consistency and completeness against its own conventions — drift, sibling-justified gaps, docs vs exports |
 | [`scaffold`] | Create a new repository or package from a recipe a plugin ships — lists the installed recipes, asks the recipe's inputs, runs the host's setup skill, and writes nothing before you confirm the plan |
@@ -181,6 +182,7 @@ npx skills add repobuddy/buddy-changesets
 [`epic`]: https://cyber-uni.github.io/project-tracker/skills/epic/
 [`initiative`]: https://cyber-uni.github.io/project-tracker/skills/initiative/
 [`issue`]: https://cyber-uni.github.io/project-tracker/skills/issue/
+[`pr`]: https://cyber-uni.github.io/project-tracker/skills/pr/
 [`project-tracker`]: https://cyber-uni.github.io/project-tracker/skills/project-tracker/
 [`llms-txt`]: ./packages/buddy/skills/llms-txt/SKILL.md
 [`init-buddy`]: ./packages/buddy/skills/init-buddy/SKILL.md
