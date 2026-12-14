@@ -253,7 +253,7 @@ export function parseCheckpoint(text: string): ParsedCheckpoint {
 	return { fields, dependsOn, resumed, title, next }
 }
 
-export interface PlanTodo {
+interface PlanTodo {
 	id?: string | undefined
 	content: string
 	status: string
