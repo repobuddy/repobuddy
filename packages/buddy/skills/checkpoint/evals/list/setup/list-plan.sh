@@ -66,3 +66,6 @@ todos:
 
 ## NEXT — landed
 MD
+
+# C9 compares the plan files with this state after the run.
+sha256sum .cursor/plans/csv-export.plan.md .agents/plans/readme-badges.plan.md > .git/case-plans
