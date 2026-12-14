@@ -1,14 +1,17 @@
 ---
 title: buddy checkpoint
-description: List, write, mark resumed, and commit the checkpoints of the checkpoint skill.
+description: List, resume, write, delete, mark resumed, and commit the checkpoints of the checkpoint skill.
 ---
 
 `buddy checkpoint` does the file work of the [`checkpoint` skill](/repobuddy/skills/checkpoint/):
 
 - `list` lists a repository's checkpoints. The skill's `list` subcommand runs it and shows its output, and `resume`
   runs it when it has to ask which checkpoint to open. It reads files and git state and writes nothing.
-- `write` writes a checkpoint. The skill's `save` runs it.
-- `mark-resumed` writes the `resumed:` marker into a checkpoint. The skill's `resume` runs it.
+- `resume` checks a checkpoint against the repository, prints one verdict, and marks it resumed when the verdict is
+  `continue`. The skill's `resume` runs it.
+- `write` writes a checkpoint, filling in the front matter fields it can derive. The skill's `save` runs it.
+- `delete` removes every copy of a checkpoint. The skill's `resume` and `save` run it once a topic is done.
+- `mark-resumed` writes the `resumed:` marker into a checkpoint without the checks.
 - `commit` commits copies of checkpoints in the checkout. The skill's `save --commit` runs it.
 
 Checkpoints live under `.git/`, where some harnesses' file tools refuse to write, so the skill writes them through
@@ -18,7 +21,9 @@ this command.
 
 ```sh
 buddy checkpoint list [<repo path>] [--json]
-buddy checkpoint write <slug> [<repo path>] [--home] < checkpoint.md
+buddy checkpoint resume <slug|path> --harness <name> --session <id> [--pid <pid>] [--confirmed] [--json]
+buddy checkpoint write <slug> [<repo path>] [--home] [--resumed-at <at>] [--force] < checkpoint.md
+buddy checkpoint delete <slug> [<repo path>] [--unstaged]
 buddy checkpoint mark-resumed <path> --harness <name> --session <id> [--pid <pid>]
 buddy checkpoint commit [<slug>...] [--drop <slug>...] [--allow <word>...] [--message <msg>]
 ```
@@ -82,19 +87,78 @@ checkpoint carries `slug`, `title`, `path`, `folder`, `repo`, `namesThisRepo`, `
 when the checkpoint has no `repo:`. Outside a repository it also has `nearby`: `under`, the directory searched, and
 `repos`, each with `root`, `commonDir`, and `checkpoints` (`slug`, `title`, `path`, `branch`, `updated`, `next`).
 
+## `resume`
+
+It finds the checkpoint as `list` does (a slug, or the path of a checkpoint file, which may be in another
+repository), runs the checks below in order, and prints one verdict. It writes the `resumed:` marker, as
+`mark-resumed` does, only when the verdict is `continue`.
+
+| Verdict | When | Stops the resume |
+| --- | --- | --- |
+| `not-found` | No folder holds the slug. Outside a repository, the line names a repository below the current directory that holds it. | yes |
+| `other-repo` | The checkpoint's `repo:` names another repository. | yes |
+| `checked-out-elsewhere` | Another worktree has the checkpoint's `branch` checked out. Prints `Branch <branch> is checked out at <path>.` | yes |
+| `not-checked-out` | No worktree has the branch checked out. Prints `Branch <branch> is not checked out in any worktree of this repo.` | yes |
+| `in-use` | A `resumed:` block whose session is alive, or whose liveness is unknown. | until `--confirmed` |
+| `depends-on` | A `depends-on` slug still has a checkpoint. | until `--confirmed` |
+| `commits-since` | The branch has commits after `commit:`, with the range to pass to `git log`, or `commit:` is not in its history. | until `--confirmed` |
+| `missing-not-in-git` | A `## Not in git` line written as `git status --short` prints it names a path `git status` does not list. | until `--confirmed` |
+| `continue` | None of the above, or only those `--confirmed` accepts. | no |
+
+The two branch lines are a contract for tools that wrap the skill, and keep that wording. A `## Not in git` item that
+is not a status line, such as a running process, is printed as `check by hand`.
+
+| Argument | Type | Default | Effect |
+| --- | --- | --- | --- |
+| `<slug\|path>` | slug or path | required | The checkpoint to resume. |
+| `--harness`, `--session`, `--pid` | | | As for `mark-resumed`. `--harness` and `--session` are required. |
+| `--confirmed` | boolean | off | The user agreed to go on past the verdicts that only ask, so it writes the marker. |
+| `--json` | boolean | off | Prints the result as JSON: `verdict`, `stop`, `slug`, `path`, `title`, `branch`, `findings` (each with `kind` and `message`), `unchecked`, and `resumedAt`. |
+
+```
+verdict: commits-since
+2 commits since the checkpoint: git log 1a2b3c4..HEAD --oneline
+path: /work/app/.git/repobuddy/checkpoints/flaky-login-test.md
+not resumed: ask the user, then run again with --confirmed
+```
+
 ## `write`
 
 It reads the whole checkpoint file from stdin and writes it to `<common git dir>/repobuddy/checkpoints/<slug>.md`,
 creating the folder, and prints the path it wrote. An existing file of that slug is replaced.
+
+It sets the front matter fields it can derive, replacing what the text gives: `repo` (the `origin` `owner/name`, or
+the main checkout's folder name), `branch` and `commit` from the repository's checkout, `updated` now, and `created`
+from the file it replaces, else the text, else now. It removes a `resumed:` block. In the home folder it keeps the
+text's `repo`, `branch` and `commit`, with `none` for a missing branch or commit.
 
 | Argument | Type | Default | Effect |
 | --- | --- | --- | --- |
 | `<slug>` | kebab-case name | required | The file name, such as `flaky-login-test`. |
 | `<repo path>` | path | the current directory | A path in the repository to write to. |
 | `--home` | boolean | off | Writes to `~/.agents/repobuddy/checkpoints/` instead. Outside a repository, without a repo path, that folder is used anyway. |
+| `--resumed-at <at>` | timestamp | none | The `at` this session's `resume` printed. |
+| `--force` | boolean | off | Writes even when another session resumed the file since. |
+
+When the file it replaces has a `resumed:` block whose `at` is not `--resumed-at`, another session resumed it since:
+it writes nothing and exits `1`, unless `--force`.
 
 It writes nothing and exits `2` when the slug is not kebab-case, or the text has no `---` front matter, no
 `## NEXT` section, or no `## Not in git` section.
+
+## `delete`
+
+It removes every copy of a checkpoint and prints each path, as `removed <path>` or `git rm <path>`: the common git
+dir's, the checkout's, and the home folder's when its `repo:` names the repository (outside a repository, the home
+folder's). A committed copy in the checkout is removed with `git rm`, so the deletion is staged.
+
+| Argument | Type | Default | Effect |
+| --- | --- | --- | --- |
+| `<slug>` | kebab-case name | required | The checkpoint to delete. |
+| `<repo path>` | path | the current directory | A path in the repository whose checkpoint to delete. |
+| `--unstaged` | boolean | off | Removes a committed copy with plain `rm`, leaving the deletion unstaged. |
+
+It exits `2` when the slug is not kebab-case or no copy exists.
 
 ## `mark-resumed`
 
@@ -143,9 +207,9 @@ It exits `2` when no slug or drop is named, a named checkpoint is missing, or no
 
 | Code | When |
 | --- | --- |
-| `0` | The listing, the path written, or the `at` was printed. An empty listing is a success. |
-| `1` | The repo path is not in a git repository, or a checkpoint `commit` would leak a path or name. |
-| `2` | A missing or unknown subcommand, a missing or unknown argument, or a checkpoint the format does not allow. |
+| `0` | The listing, a `resume` verdict (any verdict), the path written or removed, or the `at` was printed. An empty listing is a success. |
+| `1` | The repo path is not in a git repository, a checkpoint `commit` would leak a path or name, or `write` would overwrite another session's resume. |
+| `2` | A missing or unknown subcommand, a missing or unknown argument, a checkpoint the format does not allow, or no copy to `delete`. |
 
 ## Related
 

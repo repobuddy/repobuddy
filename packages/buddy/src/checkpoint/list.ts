@@ -15,7 +15,12 @@ export interface ResumedMarker {
 	started?: string | undefined
 }
 
-/** The **Resume marker** answer from the checkpoint skill's references/resume.md. */
+/**
+ * Whether the session a `resumed:` block names still has the checkpoint open. `alive`: its pid runs
+ * that harness, started at the recorded time, and the harness's lookup says it runs that session now.
+ * `dead`: the pid is gone, or runs another program, start time or session. `unknown`: anything that
+ * cannot be checked, such as no pid, a harness with no lookup, or a marker in the committed file.
+ */
 export interface Liveness {
 	state: 'alive' | 'dead' | 'unknown'
 	/** Why the state is not `alive`, in a few words. */
@@ -270,7 +275,7 @@ const psProbe: ProcessProbe = (pid) => {
 
 const squash = (s: string) => s.replace(/\s+/g, ' ').trim()
 
-/** Works out the liveness of a `resumed:` block as references/resume.md "Resume marker" describes. */
+/** Works out the liveness of a `resumed:` block, as `Liveness` describes. */
 export function liveness(
 	marker: ResumedMarker,
 	opts: { committed: boolean; now: Date; probe: ProcessProbe; sessionLookup?: SessionLookup | undefined },
