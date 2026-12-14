@@ -75,7 +75,7 @@ function gitOut(root: string, args: string[]): string {
  * block, since a paused file is not resumed. Without a repo, it keeps the text's `repo`, `branch` and
  * `commit`, and sets `branch` and `commit` to `none` when the text has none.
  */
-export function stampCheckpoint(content: string, repo: RepoInfo | null, now: Date, previous?: string): string {
+function stampCheckpoint(content: string, repo: RepoInfo | null, now: Date, previous?: string): string {
 	const lines = content.replace(/^\uFEFF/, '').split(/\r?\n/)
 	const end = lines.findIndex((l, i) => i > 0 && l.trim() === '---')
 	const given = parseCheckpoint(content).fields

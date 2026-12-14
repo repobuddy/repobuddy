@@ -4,7 +4,7 @@ import { homedir } from 'node:os'
 import { basename, join, relative, resolve } from 'node:path'
 
 /** Where a checkpoint copy was found. The order is the tie-break order for a slug in two folders. */
-export type CheckpointFolder = 'common' | 'checkout' | 'home'
+type CheckpointFolder = 'common' | 'checkout' | 'home'
 const FOLDER_RANK: Record<CheckpointFolder, number> = { common: 0, checkout: 1, home: 2 }
 
 export interface ResumedMarker {
@@ -316,7 +316,7 @@ export function namesRepo(value: string | undefined, repo: RepoInfo): boolean {
 }
 
 /** One copy of a checkpoint file, in one of the folders a checkpoint can be in. */
-export interface CheckpointCopy {
+interface CheckpointCopy {
 	slug: string
 	path: string
 	folder: CheckpointFolder

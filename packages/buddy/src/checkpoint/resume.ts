@@ -16,7 +16,7 @@ import { markResumed } from './write.js'
  * One check result of `checkpoint resume`. The first four stop the resume: the user or a wrapper has
  * to act before it can continue here. The rest need the user's yes, given back with `--confirmed`.
  */
-export type Finding =
+type Finding =
 	| { kind: 'not-found'; message: string; nearby: Array<{ root: string; path: string }> }
 	| { kind: 'other-repo'; message: string; repo: string }
 	| { kind: 'checked-out-elsewhere'; message: string; branch: string; checkout: string }
@@ -26,7 +26,7 @@ export type Finding =
 	| { kind: 'commits-since'; message: string; range: string; count: number | null }
 	| { kind: 'missing-not-in-git'; message: string; missing: string[] }
 
-export type Verdict = Finding['kind'] | 'continue'
+type Verdict = Finding['kind'] | 'continue'
 
 const STOPS: ReadonlyArray<Verdict> = ['not-found', 'other-repo', 'checked-out-elsewhere', 'not-checked-out']
 
