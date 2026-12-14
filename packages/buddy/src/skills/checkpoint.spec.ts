@@ -86,6 +86,7 @@ test.each([
 	[['resume', 'a', '--harness', 'h']],
 	[['resume', 'a', '--harness', 'h', '--session', 's', '--bogus']],
 	[['write', 'a', '--resumed-at']],
+	[['write', 'a', '--keep-resumed']],
 	[['delete']],
 	[['delete', 'a', 'b', 'c']],
 	[['delete', 'a', '--bogus']],
@@ -148,6 +149,20 @@ test('write passes the slug, repo path and stdin, and prints the path', async ()
 		force: true,
 	})
 	expect(stdout.join('')).toBe('/repo/.git/repobuddy/checkpoints/fix-it.md\n'.repeat(2))
+})
+
+test('write passes --keep-resumed with --resumed-at', async () => {
+	writeMock.mockReturnValue('/repo/.git/repobuddy/checkpoints/fix-it.md')
+	await main(['write', 'fix-it', '--resumed-at', '2026-11-22T10:15:00Z', '--keep-resumed'], () => 'TEXT')
+	expect(writeMock).toHaveBeenCalledWith({
+		slug: 'fix-it',
+		content: 'TEXT',
+		repoPath: undefined,
+		toHome: false,
+		resumedAt: '2026-11-22T10:15:00Z',
+		force: false,
+		keepResumed: true,
+	})
 })
 
 test('write exits 2 on a checkpoint the format does not allow', async () => {
