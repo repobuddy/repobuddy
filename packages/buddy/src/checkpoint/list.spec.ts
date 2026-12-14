@@ -15,6 +15,7 @@ import {
 	parseCheckpoint,
 	parsePlan,
 	planUnfinished,
+	rowForFile,
 	type SessionLookup,
 } from './list.js'
 
@@ -146,6 +147,20 @@ describe('parsePlan', () => {
 		expect(parsePlan('---\ntodos:\n  - content: a\n---\n').todos).toEqual([
 			{ id: undefined, content: 'a', status: 'pending' },
 		])
+	})
+
+	it('skips blank, comment and non-key lines, and keys before the first dash, and reads an unclosed front matter', () => {
+		const text = [
+			'---',
+			'todos:',
+			'',
+			'  # a note',
+			'  content: orphan',
+			'  - just text',
+			'  - content: a',
+			'    status: in_progress',
+		].join('\n')
+		expect(parsePlan(text).todos).toEqual([{ id: undefined, content: 'a', status: 'in_progress' }])
 	})
 
 	it('has no todos without front matter or a todos list', () => {
@@ -551,6 +566,15 @@ describe('listCheckpoints', () => {
 		expect(list.checkpoints[list.checkpoints.length - 1]?.kind).toBeUndefined()
 	})
 
+	it('titles a plan with neither a name nor a heading by its slug', () => {
+		const { root, home } = makeRepo()
+		const dir = join(root, '.agents', 'plans')
+		mkdirSync(dir, { recursive: true })
+		writeFileSync(join(dir, 'bare.plan.md'), '---\ntodos:\n  - content: a\n---\n')
+		const [row] = listCheckpoints({ cwd: root, home, now: NOW, probe: neverProbe }).checkpoints
+		expect(row).toMatchObject({ kind: 'plan', slug: 'bare', title: 'bare', overview: undefined })
+	})
+
 	it("works out an unfinished plan's resume marker", () => {
 		const { root, home } = makeRepo()
 		const agents = join(root, '.agents', 'plans')
@@ -564,6 +588,15 @@ describe('listCheckpoints', () => {
 		)
 		const [row] = listCheckpoints({ cwd: root, home, now: NOW, probe: neverProbe }).checkpoints
 		expect(row?.liveness).toMatchObject({ state: 'unknown', age: '3h' })
+	})
+
+	it('reads the row of a home checkpoint file the listing does not hold', () => {
+		const { root, home } = makeRepo()
+		write(homeFolder(home), 'elsewhere', checkpoint({ repo: 'other/repo', updated: '2026-11-21' }, 'Other', 'Do D.'))
+		const list = listCheckpoints({ cwd: root, home, now: NOW, probe: neverProbe })
+		expect(list.checkpoints).toEqual([])
+		const row = rowForFile(join(homeFolder(home), 'elsewhere.md'), list, { cwd: root, home, now: NOW })
+		expect(row).toMatchObject({ slug: 'elsewhere', folder: 'home', namesThisRepo: false, next: 'Do D.' })
 	})
 
 	it('has no nearby in a repo', () => {

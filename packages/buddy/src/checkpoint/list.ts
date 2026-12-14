@@ -298,7 +298,7 @@ export function parsePlan(text: string): ParsedPlan {
 				flush()
 				item = {}
 			}
-			if (item) item[entry[2] as string] = unquote(entry[3] ?? '')
+			if (item) item[entry[2] as string] = unquote(entry[3] as string)
 		}
 		flush()
 	}
