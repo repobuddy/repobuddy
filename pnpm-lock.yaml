@@ -283,8 +283,8 @@ importers:
         specifier: ^2.17.0
         version: 2.17.0(clibuilder@12.4.1(js-yaml@4.3.3))
       cyber-mux:
-        specifier: ^0.12.0
-        version: 0.12.0(clibuilder@12.4.1(js-yaml@4.3.3))
+        specifier: ^0.14.0
+        version: 0.14.0(clibuilder@12.4.1(js-yaml@4.3.3))
       jest:
         specifier: ^30.0.0
         version: 30.5.2(@types/node@26.6.11)(supports-color@8.1.1)
@@ -4603,9 +4603,19 @@ packages:
       clibuilder:
         optional: true
 
-  cyber-mux@0.12.0:
-    resolution: {integrity: sha512-sEStYZyDsPE3sEFWvYK0FnXcE5P79pPoNQOt+EMxiOsEPm/ERg8MdFKjxZYDNNePWqhVNmjaDV7hCzWdwsCL2Q==}
-    engines: {node: '>=22'}
+  cyber-agentkit@2.27.0:
+    resolution: {integrity: sha512-YdSr4lkMvQIiWywD+P8hqYDaJAnGJ/zlk3J68XEHQnwRYAInqIPiz3h4/DxoYm+wlJJ0fkisw5JmRdR5xdwkPw==}
+    engines: {node: ^22.12 || >=24}
+    hasBin: true
+    peerDependencies:
+      clibuilder: ^12.2.0
+    peerDependenciesMeta:
+      clibuilder:
+        optional: true
+
+  cyber-mux@0.14.0:
+    resolution: {integrity: sha512-qg6y1c2e0eUeUy6vMFeFFLRXUNXQa07WcTjBF6hRSbJBnR/jtynQVYp6DJQR+q4j0htdLAd1Hooyn9yOGtyidg==}
+    engines: {node: ^22.12 || >=24}
     hasBin: true
     peerDependencies:
       clibuilder: ^12.2.0
@@ -11149,9 +11159,13 @@ snapshots:
     optionalDependencies:
       clibuilder: 12.4.1(js-yaml@4.3.3)
 
-  cyber-mux@0.12.0(clibuilder@12.4.1(js-yaml@4.3.3)):
+  cyber-agentkit@2.27.0(clibuilder@12.4.1(js-yaml@4.3.3)):
+    optionalDependencies:
+      clibuilder: 12.4.1(js-yaml@4.3.3)
+
+  cyber-mux@0.14.0(clibuilder@12.4.1(js-yaml@4.3.3)):
     dependencies:
-      cyber-agentkit: 2.17.0(clibuilder@12.4.1(js-yaml@4.3.3))
+      cyber-agentkit: 2.27.0(clibuilder@12.4.1(js-yaml@4.3.3))
     optionalDependencies:
       clibuilder: 12.4.1(js-yaml@4.3.3)
 
