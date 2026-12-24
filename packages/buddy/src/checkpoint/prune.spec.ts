@@ -1,11 +1,13 @@
 import { execFileSync } from 'node:child_process'
-import { existsSync, mkdirSync, mkdtempSync, realpathSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, realpathSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { describe, expect, it, jest } from '@jest/globals'
+import { completeCheckpoint } from './complete.js'
 import { branchMerged, type MergedPullRequest, type PullRequestLookup } from './merged.js'
 import { formatPrune, pruneCheckpoints } from './prune.js'
-import { InvalidCheckpointError } from './write.js'
+import { storeRoot } from './store.js'
+import { InvalidCheckpointError, writeCheckpoint } from './write.js'
 
 function sh(cwd: string, ...args: string[]) {
 	return execFileSync('git', args, { cwd, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }).trim()
@@ -238,5 +240,42 @@ describe('branchMerged', () => {
 
 			expect(lookup).toHaveBeenCalledWith('github.acme.com/o/app', 'topic')
 		})
+	})
+})
+
+describe('checkpoints in the home store', () => {
+	const body = '# T\n\n## NEXT\n\nGo.\n\n## Dead ends\n\n- Polling races.\n\n## Not in git\n\nnothing\n'
+	const text = `---\n---\n\n${body}`
+
+	it('are completed, continued and pruned where the store keeps them', () => {
+		const { root, home, cwd } = makeRepo()
+		const old = writeCheckpoint({ slug: 'old', content: text, cwd, home })
+		expect(old.startsWith(storeRoot(home))).toBe(true)
+
+		expect(completeCheckpoint({ slug: 'old', cwd, home }).path).toBe(old)
+		const next = writeCheckpoint({
+			slug: 'next',
+			content: '---\n---\n\n## NEXT\n\nGo.\n\n## Not in git\n\nnothing\n',
+			continues: ['old'],
+			cwd,
+			home,
+		})
+		const result = pruneCheckpoints({ cwd, home, yes: true, lookup: noHost })
+
+		expect(readFileSync(next, 'utf8')).toContain('- Polling races.')
+		expect(result.deleted).toEqual([{ slug: 'old', copies: [{ path: old, how: 'rm' }] }])
+		expect([existsSync(old), existsSync(next)]).toEqual([false, true])
+		expect(existsSync(join(root, '.git', 'repobuddy'))).toBe(false)
+	})
+
+	it('are pruned with the copy an earlier version left in the common git dir', () => {
+		const { root, home, cwd } = makeRepo()
+		const common = put(root, 'topic', 'updated: 2026-11-01\n')
+		const stored = writeCheckpoint({ slug: 'other', content: text, cwd, home }).replace(/other\.md$/, 'topic.md')
+		writeFileSync(stored, `---\n${DONE}updated: 2026-12-01\n---\n\n${body}`)
+
+		pruneCheckpoints({ cwd, home, yes: true, lookup: noHost })
+
+		expect([existsSync(common), existsSync(stored)]).toEqual([false, false])
 	})
 })
