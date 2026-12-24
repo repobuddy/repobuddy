@@ -2,7 +2,7 @@ import { spawnSync } from 'node:child_process'
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { homedir } from 'node:os'
 import { join, resolve } from 'node:path'
-import { NotARepoError, parseCheckpoint, type RepoInfo, readRepo, savedCopies } from './list.js'
+import { listCheckpoints, NotARepoError, parseCheckpoint, type RepoInfo, readRepo, savedCopies } from './list.js'
 import { storeFolder, storeRoot } from './store.js'
 
 /** Raised for a slug or checkpoint text the skill's format does not allow. */
@@ -36,6 +36,8 @@ export interface WriteOptions {
 	 * keeps working. Needs `resumedAt`, the `at` of that block.
 	 */
 	keepResumed?: boolean | undefined
+	/** Slugs of the checkpoints this one continues: their settled decisions and dead ends are merged into it. */
+	continues?: string[] | undefined
 }
 
 /** Where `writeCheckpoint` puts a checkpoint: the repo's folder in the home store, or the store's root
@@ -167,10 +169,84 @@ export function writeCheckpoint(options: WriteOptions): string {
 	}
 	const keep =
 		options.keepResumed && previous !== undefined && resumed?.at === options.resumedAt ? resumedBlock(previous) : []
+	const content = (options.continues ?? []).reduce((text, slug) => {
+		if (slug === options.slug) throw new InvalidCheckpointError(`${slug} cannot continue itself`)
+		return carryOver(text, continued(slug, options))
+	}, options.content)
 	mkdirSync(folder, { recursive: true })
-	writeFileSync(path, stampCheckpoint(options.content, repo, options.now ?? new Date(), previous, keep))
+	writeFileSync(path, stampCheckpoint(content, repo, options.now ?? new Date(), previous, keep))
 	for (const old of copies) if (old !== path) rmSync(old)
 	return path
+}
+
+/** The text of the checkpoint `slug`, from the copy `resume` would open. */
+function continued(slug: string, options: WriteOptions): string {
+	const list = listCheckpoints({ repoPath: options.repoPath, cwd: options.cwd, home: options.home })
+	const row = list.checkpoints.find((r) => r.slug === slug && r.kind === undefined)
+	if (!row) throw new InvalidCheckpointError(`no checkpoint ${slug} to continue`)
+	return readFileSync(row.path, 'utf8')
+}
+
+/** The sections a continuing checkpoint keeps, each with the sections of the format that come after it. */
+const CARRIED = [
+	{ heading: 'Settled decisions', before: ['Dead ends', 'Open questions', 'Working method'] },
+	{ heading: 'Dead ends', before: ['Open questions', 'Working method'] },
+]
+const AFTER_CARRIED = ['Touched', 'Not in git', 'Suggested skills']
+
+/** Where the `## <heading>` section's content is: from the line after the heading to the next `##` or the end. */
+function section(lines: string[], heading: string): { start: number; end: number } | undefined {
+	const at = lines.findIndex((l) => new RegExp(`^##\\s+${heading}\\b`).test(l))
+	if (at === -1) return undefined
+	let end = at + 1
+	while (end < lines.length && !/^#{1,2}\s/.test(lines[end] as string)) end++
+	return { start: at + 1, end }
+}
+
+/** The entries of a section: each list item or paragraph, with the lines that continue it. */
+function entries(lines: string[]): string[] {
+	const found: string[][] = []
+	let open = false
+	for (const line of lines) {
+		if (!line.trim()) {
+			open = false
+			continue
+		}
+		if (/^(?:[-*]|\d+\.)\s/.test(line) || (!open && !/^\s/.test(line)) || found.length === 0) found.push([line])
+		else found[found.length - 1]?.push(line)
+		open = true
+	}
+	return found.map((e) => e.join('\n'))
+}
+
+const sameEntry = (entry: string) =>
+	entry
+		.replace(/^(?:[-*]|\d+\.)\s+/, '')
+		.replace(/\s+/g, ' ')
+		.trim()
+
+/** `text` with the settled decisions and dead ends of `from` that it does not have yet. */
+export function carryOver(text: string, from: string): string {
+	const lines = text.replace(/\r\n/g, '\n').replace(/\n+$/, '').split('\n')
+	const source = from.replace(/\r\n/g, '\n').split('\n')
+	for (const { heading, before } of CARRIED) {
+		const given = section(source, heading)
+		if (!given) continue
+		const own = section(lines, heading)
+		const known = new Set(own ? entries(lines.slice(own.start, own.end)).map(sameEntry) : [])
+		const added = entries(source.slice(given.start, given.end)).filter((e) => !known.has(sameEntry(e)))
+		if (added.length === 0) continue
+		if (own) {
+			let end = own.end
+			while (end > own.start && !lines[end - 1]?.trim()) end--
+			lines.splice(end, 0, ...(end === own.start ? [''] : []), ...added)
+		} else {
+			const next = [...before, ...AFTER_CARRIED].map((h) => section(lines, h)).find((s) => s !== undefined)
+			const at = next ? next.start - 1 : lines.length
+			lines.splice(at, 0, ...(next ? [] : ['']), `## ${heading}`, '', ...added, ...(next ? [''] : []))
+		}
+	}
+	return `${lines.join('\n')}\n`
 }
 
 export interface MarkOptions {

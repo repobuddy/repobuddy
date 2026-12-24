@@ -4,7 +4,7 @@
  *
  *   node scripts/repobuddy.mjs checkpoint list [<repo path>] [--all] [--json]
  *   node scripts/repobuddy.mjs checkpoint resume <slug|path> --harness <name> --session <id> [--pid <pid>] [--confirmed] [--json]
- *   node scripts/repobuddy.mjs checkpoint write <slug> [<repo path>] [--home] [--resumed-at <at> [--keep-resumed]] [--force] < checkpoint.md
+ *   node scripts/repobuddy.mjs checkpoint write <slug> [<repo path>] [--home] [--resumed-at <at> [--keep-resumed]] [--continues <slug>]... [--force] < checkpoint.md
  *   node scripts/repobuddy.mjs checkpoint delete <slug> [<repo path>] [--unstaged]
  *   node scripts/repobuddy.mjs checkpoint complete <slug> [<repo path>] [--resumed-at <at>] [--force]
  *   node scripts/repobuddy.mjs checkpoint mark-resumed <path> --harness <name> --session <id> [--pid <pid>]
@@ -46,8 +46,9 @@
  * so a checkpoint from an earlier version moves. It sets `repo`, `branch`, `commit`, `created` and `updated` itself, removes a `resumed:` block, and
  * refuses (exit 1) when the file it replaces was resumed by another session than the one whose
  * `--resumed-at` is given, unless `--force`. `--keep-resumed`, with `--resumed-at`, keeps that
- * session's `resumed:` block instead, for a rewrite while the session keeps working. It prints the
- * path written.
+ * session's `resumed:` block instead, for a rewrite while the session keeps working. Each
+ * `--continues <slug>` names a checkpoint this one carries on from: its `## Settled decisions` and
+ * `## Dead ends` entries that the text lacks are merged in. It prints the path written.
  *
  * `delete` removes every copy of a checkpoint: the store folder's, the common git dir's, the checkout's
  * (`git rm` when it is committed, plain `rm` with `--unstaged`), and the store root's when its `repo:`
@@ -87,7 +88,7 @@ import { InvalidCheckpointError, markResumed, ResumedElsewhereError, writeCheckp
 const USAGE = [
 	'usage: repobuddy.mjs checkpoint list [<repo path>] [--all] [--json]',
 	'       repobuddy.mjs checkpoint resume <slug|path> --harness <name> --session <id> [--pid <pid>] [--confirmed] [--json]',
-	'       repobuddy.mjs checkpoint write <slug> [<repo path>] [--home] [--resumed-at <at> [--keep-resumed]] [--force] < checkpoint.md',
+	'       repobuddy.mjs checkpoint write <slug> [<repo path>] [--home] [--resumed-at <at> [--keep-resumed]] [--continues <slug>]... [--force] < checkpoint.md',
 	'       repobuddy.mjs checkpoint delete <slug> [<repo path>] [--unstaged]',
 	'       repobuddy.mjs checkpoint complete <slug> [<repo path>] [--resumed-at <at>] [--force]',
 	'       repobuddy.mjs checkpoint mark-resumed <path> --harness <name> --session <id> [--pid <pid>]',
@@ -120,6 +121,7 @@ function write(rest: string[], readInput: () => string): void {
 	let keepResumed = false
 	let resumedAt: string | undefined
 	const positional: string[] = []
+	const continues: string[] = []
 	for (let i = 0; i < rest.length; i++) {
 		const a = rest[i] as string
 		if (a === '--home') toHome = true
@@ -128,6 +130,10 @@ function write(rest: string[], readInput: () => string): void {
 		else if (a === '--resumed-at') {
 			resumedAt = rest[++i]
 			if (resumedAt === undefined) usage(`missing value for ${a}`)
+		} else if (a === '--continues') {
+			const old = rest[++i]
+			if (old === undefined) usage(`missing value for ${a}`)
+			continues.push(old)
 		} else if (a.startsWith('-')) usage(`unknown argument "${a}"`)
 		else positional.push(a)
 	}
@@ -144,6 +150,7 @@ function write(rest: string[], readInput: () => string): void {
 		resumedAt,
 		force,
 		...(keepResumed ? { keepResumed } : {}),
+		...(continues.length > 0 ? { continues } : {}),
 	})
 	process.stdout.write(`${path}\n`)
 }

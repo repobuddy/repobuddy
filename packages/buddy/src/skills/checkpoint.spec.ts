@@ -289,3 +289,15 @@ test.each([[['complete']], [['complete', 'a', 'b', 'c']], [['complete', 'a', '--
 		expect(completeMock).not.toHaveBeenCalled()
 	},
 )
+
+test('write takes a --continues for each checkpoint carried on', async () => {
+	writeMock.mockReturnValue('/r/new.md')
+
+	await main(['write', 'new', '--continues', 'a', '--continues', 'b'], () => 'text')
+
+	expect(writeMock).toHaveBeenCalledWith(expect.objectContaining({ continues: ['a', 'b'] }))
+})
+
+test('write --continues needs a slug', async () => {
+	await expect(main(['write', 'new', '--continues'], () => 'text')).rejects.toThrow('exit:2')
+})
