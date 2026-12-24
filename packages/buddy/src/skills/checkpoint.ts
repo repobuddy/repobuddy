@@ -2,19 +2,24 @@
  * The checkpoint skill's file work: list the checkpoints, resume one, write one, delete one, and
  * commit copies.
  *
- *   node scripts/repobuddy.mjs checkpoint list [<repo path>] [--json]
+ *   node scripts/repobuddy.mjs checkpoint list [<repo path>] [--all] [--json]
  *   node scripts/repobuddy.mjs checkpoint resume <slug|path> --harness <name> --session <id> [--pid <pid>] [--confirmed] [--json]
  *   node scripts/repobuddy.mjs checkpoint write <slug> [<repo path>] [--home] [--resumed-at <at> [--keep-resumed]] [--force] < checkpoint.md
  *   node scripts/repobuddy.mjs checkpoint delete <slug> [<repo path>] [--unstaged]
  *   node scripts/repobuddy.mjs checkpoint mark-resumed <path> --harness <name> --session <id> [--pid <pid>]
  *   node scripts/repobuddy.mjs checkpoint commit [<slug>...] [--drop <slug>...] [--allow <word>...] [--message <msg>]
  *
- * `list` writes nothing. Inside a git repo, or given a path in one, it reads the repo's common git dir
- * (`<common dir>/repobuddy/checkpoints/`), the checkout's `.agents/repobuddy/checkpoints/`, and the
- * checkpoints in `~/.agents/repobuddy/checkpoints/` whose `repo:` names the repo (its origin
- * `owner/name`, its main checkout's folder name, or this checkout's folder name). Outside a repo it
- * reads only `~/.agents/repobuddy/checkpoints/`. A slug in more than one folder is listed once, from
- * the copy with the newest `updated` (the common dir's on a tie); the others are named as older copies.
+ * Checkpoints live under `~/.agents/repobuddy/checkpoints/` (checkpoint/store.ts): a repo's in
+ * `<host>/<path>/` of its `origin` remote, or `local/<folder>-<hash>/` without one; those of no repo in
+ * the root.
+ *
+ * `list` writes nothing. Inside a git repo, or given a path in one, it reads the repo's store folder,
+ * the common git dir's `repobuddy/checkpoints/` (where earlier versions wrote), the checkout's
+ * `.agents/repobuddy/checkpoints/`, and the checkpoints in the store's root whose `repo:` names the repo
+ * (its origin `owner/name`, its main checkout's folder name, or this checkout's folder name). Outside a
+ * repo it reads only the store's root. `--all` adds every other repo's store folder and the rest of the
+ * root. A slug in more than one folder of a repo is listed once, from the copy with the newest `updated`
+ * (the store's on a tie); the others are named as older copies.
  * Each row has the title, slug, `branch` and where it is checked out (`here`, another worktree's path,
  * or not checked out), `updated`, the `## NEXT` line, `waits on <slug>` for each `depends-on` that
  * still has a checkpoint, and for a `resumed:` block its liveness: alive, dead, or unknown, worked out
@@ -34,25 +39,25 @@
  * `missing-not-in-git`), which `--confirmed` accepts. It writes the `resumed:` marker, as
  * `mark-resumed` does, only on `continue`.
  *
- * `write` reads the whole checkpoint file from stdin and writes it to
- * `<common dir>/repobuddy/checkpoints/<slug>.md` of the repo (the current one, or the one the path is
- * in), or to `~/.agents/repobuddy/checkpoints/<slug>.md` with `--home` or outside a repo. The file
- * tools of some harnesses refuse to write under `.git/`, so the skill writes through this command. It
- * sets `repo`, `branch`, `commit`, `created` and `updated` itself, removes a `resumed:` block, and
+ * `write` reads the whole checkpoint file from stdin and writes it to `<slug>.md` in the store folder of
+ * the repo (the current one, or the one the path is in), or in the store's root with `--home` or outside a
+ * repo. It removes the copies of the slug in the common git dir and the store's root that name the repo,
+ * so a checkpoint from an earlier version moves. It sets `repo`, `branch`, `commit`, `created` and `updated` itself, removes a `resumed:` block, and
  * refuses (exit 1) when the file it replaces was resumed by another session than the one whose
  * `--resumed-at` is given, unless `--force`. `--keep-resumed`, with `--resumed-at`, keeps that
  * session's `resumed:` block instead, for a rewrite while the session keeps working. It prints the
  * path written.
  *
- * `delete` removes every copy of a checkpoint: the common git dir's, the checkout's (`git rm` when it
- * is committed, plain `rm` with `--unstaged`), and the home folder's when its `repo:` names the repo.
+ * `delete` removes every copy of a checkpoint: the store folder's, the common git dir's, the checkout's
+ * (`git rm` when it is committed, plain `rm` with `--unstaged`), and the store root's when its `repo:`
+ * names the repo.
  * It prints each path removed.
  *
  * `mark-resumed` writes the `resumed:` block (`at` now in UTC, `harness`, `session`, and with `--pid`
  * the pid and its start time from `ps`) into a checkpoint's front matter, replacing an older one, and
  * prints the `at`.
  *
- * `commit` copies each named checkpoint from the common git dir to `.agents/repobuddy/checkpoints/`
+ * `commit` copies each named checkpoint from the home store to `.agents/repobuddy/checkpoints/`
  * in the checkout, checks the copies for absolute paths, the home folder, the user name and the host
  * name (`--allow` passes a word that is a hit by coincidence), force-adds them, `git rm`s each
  * `--drop` copy, and commits only those paths with the `--message` given, written in the repo's
@@ -74,7 +79,7 @@ import { formatResume, resumeCheckpoint } from '../checkpoint/resume.js'
 import { InvalidCheckpointError, markResumed, ResumedElsewhereError, writeCheckpoint } from '../checkpoint/write.js'
 
 const USAGE = [
-	'usage: repobuddy.mjs checkpoint list [<repo path>] [--json]',
+	'usage: repobuddy.mjs checkpoint list [<repo path>] [--all] [--json]',
 	'       repobuddy.mjs checkpoint resume <slug|path> --harness <name> --session <id> [--pid <pid>] [--confirmed] [--json]',
 	'       repobuddy.mjs checkpoint write <slug> [<repo path>] [--home] [--resumed-at <at> [--keep-resumed]] [--force] < checkpoint.md',
 	'       repobuddy.mjs checkpoint delete <slug> [<repo path>] [--unstaged]',
@@ -89,14 +94,16 @@ function usage(message: string): never {
 
 function list(rest: string[]): void {
 	let json = false
+	let all = false
 	let repoPath: string | undefined
 	for (const a of rest) {
 		if (a === '--json') json = true
+		else if (a === '--all') all = true
 		else if (a.startsWith('-')) usage(`unknown argument "${a}"`)
 		else if (repoPath === undefined) repoPath = a
 		else usage(`unexpected argument "${a}"`)
 	}
-	const result = listCheckpoints(repoPath === undefined ? {} : { repoPath })
+	const result = listCheckpoints({ ...(repoPath === undefined ? {} : { repoPath }), ...(all ? { all } : {}) })
 	process.stdout.write(json ? `${JSON.stringify(result, null, 2)}\n` : formatList(result))
 }
 

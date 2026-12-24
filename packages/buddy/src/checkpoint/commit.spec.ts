@@ -11,6 +11,8 @@ function sh(cwd: string, ...args: string[]) {
 	return execFileSync('git', args, { cwd, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }).trim()
 }
 
+/** An empty home, so a test never reads the store of the machine it runs on. */
+const home = mkdtempSync(join(tmpdir(), 'checkpoint-commit-home-'))
 const identity = { home: '/srv/people/sam', user: 'samwise', host: 'shire-box' }
 
 function makeRepo() {
@@ -59,7 +61,7 @@ describe('commitCheckpoints', () => {
 		writeFileSync(join(root, 'README.md'), 'changed\n')
 		writeFileSync(join(root, 'staged.txt'), 'staged\n')
 		sh(root, 'add', 'staged.txt')
-		const result = commitCheckpoints({ slugs: ['fix-it', 'docs'], cwd: root, identity })
+		const result = commitCheckpoints({ home, slugs: ['fix-it', 'docs'], cwd: root, identity })
 		expect(result.message).toBe('docs: checkpoint fix-it, docs')
 		expect(sh(root, 'log', '-1', '--format=%s')).toBe('docs: checkpoint fix-it, docs')
 		expect(sh(root, 'show', '--name-only', '--format=', 'HEAD').split('\n').sort()).toEqual([
@@ -75,7 +77,9 @@ describe('commitCheckpoints', () => {
 		const root = makeRepo()
 		save(root, 'fix-it')
 		const message = 'chore(checkpoint): save fix-it'
-		expect(commitCheckpoints({ slugs: ['fix-it'], message: `${message}\n`, cwd: root, identity }).message).toBe(message)
+		expect(commitCheckpoints({ home, slugs: ['fix-it'], message: `${message}\n`, cwd: root, identity }).message).toBe(
+			message,
+		)
 		expect(sh(root, 'log', '-1', '--format=%s')).toBe(message)
 	})
 
@@ -83,7 +87,7 @@ describe('commitCheckpoints', () => {
 		const root = makeRepo()
 		save(root, 'fix-it')
 		const head = sh(root, 'rev-parse', 'HEAD')
-		expect(() => commitCheckpoints({ slugs: ['fix-it'], message: '  ', cwd: root, identity })).toThrow(
+		expect(() => commitCheckpoints({ home, slugs: ['fix-it'], message: '  ', cwd: root, identity })).toThrow(
 			'the commit message is empty',
 		)
 		expect(sh(root, 'rev-parse', 'HEAD')).toBe(head)
@@ -93,22 +97,22 @@ describe('commitCheckpoints', () => {
 		const root = makeRepo()
 		writeFileSync(join(root, '.git', 'info', 'exclude'), '.agents/\n')
 		save(root, 'fix-it')
-		commitCheckpoints({ slugs: ['fix-it'], cwd: root, identity })
+		commitCheckpoints({ home, slugs: ['fix-it'], cwd: root, identity })
 		expect(sh(root, 'ls-files', '.agents')).toBe('.agents/repobuddy/checkpoints/fix-it.md')
 	})
 
 	it('drops a committed copy in the same commit, or alone', () => {
 		const root = makeRepo()
 		save(root, 'old')
-		commitCheckpoints({ slugs: ['old'], cwd: root, identity })
+		commitCheckpoints({ home, slugs: ['old'], cwd: root, identity })
 		save(root, 'fix-it')
-		commitCheckpoints({ slugs: ['fix-it'], drops: ['old'], cwd: root, identity })
+		commitCheckpoints({ home, slugs: ['fix-it'], drops: ['old'], cwd: root, identity })
 		expect(sh(root, 'show', '--no-renames', '--name-status', '--format=', 'HEAD').split('\n').sort()).toEqual([
 			'A\t.agents/repobuddy/checkpoints/fix-it.md',
 			'D\t.agents/repobuddy/checkpoints/old.md',
 		])
 		expect(existsSync(join(root, '.agents', 'repobuddy', 'checkpoints', 'old.md'))).toBe(false)
-		const result = commitCheckpoints({ slugs: [], drops: ['fix-it'], cwd: root, identity })
+		const result = commitCheckpoints({ home, slugs: [], drops: ['fix-it'], cwd: root, identity })
 		expect(result.message).toBe('docs: drop checkpoint fix-it')
 		expect(sh(root, 'ls-files', '.agents')).toBe('')
 	})
@@ -116,7 +120,7 @@ describe('commitCheckpoints', () => {
 	it('commits nothing when a copy would leak a path', () => {
 		const root = makeRepo()
 		save(root, 'fix-it', 'Open /home/someone/app/x.js.')
-		expect(() => commitCheckpoints({ slugs: ['fix-it'], cwd: root, identity })).toThrow(RedactionError)
+		expect(() => commitCheckpoints({ home, slugs: ['fix-it'], cwd: root, identity })).toThrow(RedactionError)
 		expect(sh(root, 'rev-list', '--count', 'HEAD')).toBe('1')
 		expect(existsSync(join(root, '.agents'))).toBe(false)
 	})
@@ -127,7 +131,7 @@ describe('commitCheckpoints', () => {
 		['a drop that was never committed', { slugs: [], drops: ['nope'] }],
 	])('throws InvalidCheckpointError for %s', (_name, opts) => {
 		const root = makeRepo()
-		expect(() => commitCheckpoints({ ...opts, cwd: root, identity })).toThrow(InvalidCheckpointError)
+		expect(() => commitCheckpoints({ home, ...opts, cwd: root, identity })).toThrow(InvalidCheckpointError)
 	})
 
 	it('throws with git output when the commit fails, such as on a rejecting hook', () => {
@@ -137,7 +141,9 @@ describe('commitCheckpoints', () => {
 		writeFileSync(join(hooks, 'pre-commit'), '#!/bin/sh\necho rejected >&2\nexit 1\n', { mode: 0o755 })
 		sh(root, 'config', 'core.hooksPath', hooks)
 		save(root, 'fix-it')
-		expect(() => commitCheckpoints({ slugs: ['fix-it'], cwd: root, identity })).toThrow(/git commit failed: rejected/)
+		expect(() => commitCheckpoints({ home, slugs: ['fix-it'], cwd: root, identity })).toThrow(
+			/git commit failed: rejected/,
+		)
 	})
 
 	it('checks no home folder when it is unknown', () => {
@@ -146,13 +152,13 @@ describe('commitCheckpoints', () => {
 
 	it('throws NotARepoError outside a repo', () => {
 		const dir = realpathSync(mkdtempSync(join(tmpdir(), 'checkpoint-commit-')))
-		expect(() => commitCheckpoints({ slugs: ['x'], cwd: dir, identity })).toThrow(NotARepoError)
+		expect(() => commitCheckpoints({ home, slugs: ['x'], cwd: dir, identity })).toThrow(NotARepoError)
 	})
 
 	it('reads the identity of the current user by default', () => {
 		const root = makeRepo()
 		save(root, 'fix-it')
-		expect(commitCheckpoints({ slugs: ['fix-it'], cwd: root }).message).toBe('docs: checkpoint fix-it')
+		expect(commitCheckpoints({ home, slugs: ['fix-it'], cwd: root }).message).toBe('docs: checkpoint fix-it')
 		expect(readFileSync(join(root, '.agents', 'repobuddy', 'checkpoints', 'fix-it.md'), 'utf8')).toContain('Run it.')
 	})
 })

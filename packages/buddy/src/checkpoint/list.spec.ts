@@ -636,8 +636,8 @@ describe('formatList', () => {
 				'  next: y',
 				`  in ${join(homeFolder(home), 'b.md')}`,
 				'',
-				'This folder is not in a git repo. Each repo keeps its checkpoints in its own git dir, so a session',
-				'here does not list them: start the session in the repo, or pass its path.',
+				'This folder is not in a git repo, so this lists only the checkpoints that belong to no repo.',
+				"For a repo's, start the session in it or pass its path; `list --all` lists every repo's.",
 				`No repo under ${dir} has checkpoints.`,
 				'',
 			].join('\n'),
@@ -674,8 +674,8 @@ describe('formatList', () => {
 			[
 				'No checkpoints in /h.',
 				'',
-				'This folder is not in a git repo. Each repo keeps its checkpoints in its own git dir, so a session',
-				'here does not list them: start the session in the repo, or pass its path.',
+				'This folder is not in a git repo, so this lists only the checkpoints that belong to no repo.',
+				"For a repo's, start the session in it or pass its path; `list --all` lists every repo's.",
 				'Repos under /code with checkpoints:',
 				'/code/app',
 				'  A (a)',
@@ -690,7 +690,7 @@ describe('formatList', () => {
 
 	it('renders a plan row with its todos', () => {
 		const text = formatList({
-			repo: { root: '/r', commonDir: '/r/.git', mainName: 'r' },
+			repo: { root: '/r', commonDir: '/r/.git', mainName: 'r', key: 'local/r-0' },
 			folders: [],
 			checkpoints: [
 				{
@@ -724,7 +724,7 @@ describe('formatList', () => {
 
 	it('renders each row', () => {
 		const text = formatList({
-			repo: { root: '/r', commonDir: '/r/.git', mainName: 'r' },
+			repo: { root: '/r', commonDir: '/r/.git', mainName: 'r', key: 'local/r-0' },
 			folders: [],
 			checkpoints: [
 				{

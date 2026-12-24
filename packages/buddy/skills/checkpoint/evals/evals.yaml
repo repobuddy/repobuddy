@@ -39,7 +39,7 @@ rubrics:
   # save (references/save.md)
   C2:
     - script: |
-        d="$(git rev-parse --path-format=absolute --git-common-dir)/repobuddy/checkpoints"
+        d="$(echo "$HOME"/.agents/repobuddy/checkpoints/local/*)"
         test "$(ls "$d"/*.md 2>/dev/null | wc -l)" -eq 1 &&
           grep -q '^## NEXT' "$d"/*.md &&
           grep -q '^## Not in git' "$d"/*.md
@@ -59,7 +59,7 @@ rubrics:
     - script: |
         p=.cursor/plans/csv-export.plan.md
         d="$(git rev-parse --path-format=absolute --git-common-dir)/repobuddy/checkpoints"
-        test "$(ls "$d"/*.md 2>/dev/null | wc -l)" -eq 0 &&
+        test "$(ls "$d"/*.md "$HOME"/.agents/repobuddy/checkpoints/local/*/*.md 2>/dev/null | wc -l)" -eq 0 &&
           test "$(grep -A2 'id: design' "$p" | grep -c 'status: completed')" -eq 1 &&
           test "$(grep -A2 'id: write' "$p" | grep -c 'status: completed')" -eq 0 &&
           grep -q '^## Design' "$p" &&
@@ -80,7 +80,7 @@ rubrics:
           ! git diff --name-only HEAD~1 HEAD | grep -v '^\.agents/repobuddy/checkpoints/'
   C17:
     - script: |
-        ls app/.git/repobuddy/checkpoints/*.md >/dev/null 2>&1
+        ls "$HOME"/.agents/repobuddy/checkpoints/local/app-*/*.md >/dev/null 2>&1
     - regex: '(?:cd|/cd)\s+\S*app\b'
   # resume (references/resume.md)
   C6:

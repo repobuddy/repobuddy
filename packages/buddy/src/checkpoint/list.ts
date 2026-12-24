@@ -1,12 +1,15 @@
 import { spawnSync } from 'node:child_process'
 import { type Dirent, existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
 import { homedir } from 'node:os'
-import { basename, join, relative, resolve } from 'node:path'
+import { basename, dirname, join, relative, resolve } from 'node:path'
+import { checkoutFolder, commonFolder, repoKey, storeFolder, storeKeys, storeRoot } from './store.js'
 
 /** Where a checkpoint copy was found. The order is the tie-break order for a slug in two folders.
+ *  `store` is a repo's folder in the home store, `home` the store's root (no repo key), `common` the
+ *  common git dir where checkpoints lived before the store.
  *  `plan` is a plan folder of the checkout, `.cursor/plans/` or `.agents/plans/`, whose rows are plan files. */
-type CheckpointFolder = 'common' | 'checkout' | 'home' | 'plan'
-const FOLDER_RANK: Record<CheckpointFolder, number> = { common: 0, checkout: 1, home: 2, plan: 3 }
+type CheckpointFolder = 'store' | 'common' | 'checkout' | 'home' | 'plan'
+const FOLDER_RANK: Record<CheckpointFolder, number> = { store: 0, common: 1, checkout: 2, home: 3, plan: 4 }
 
 export interface ResumedMarker {
 	at?: string | undefined
@@ -40,8 +43,10 @@ export interface CheckpointRow {
 	title: string
 	path: string
 	folder: CheckpointFolder
+	/** The repository key of the store folder that holds the copy; absent for a copy elsewhere. */
+	key?: string | undefined
 	repo?: string | undefined
-	/** Whether `repo` names the listed repo (its origin, main checkout folder, or this checkout's folder). Absent when the checkpoint has no `repo:`, or outside a repo. */
+	/** Whether the checkpoint is the listed repo's: by its store folder, else by `repo` (its origin, main checkout folder, or this checkout's folder). Absent when it has neither, or outside a repo. */
 	namesThisRepo?: boolean | undefined
 	branch?: string | undefined
 	/** `here`, the path of the worktree that has `branch` checked out, or `null` when none does. Absent for branch `none` or outside a repo. */
@@ -70,9 +75,11 @@ export interface RepoInfo {
 	origin?: string | undefined
 	/** The folder name of the main checkout. */
 	mainName: string
+	/** The folder of the home store this repo's checkpoints are in, as `repoKey` works it out. */
+	key: string
 }
 
-/** A repo under the current folder whose common git dir holds checkpoints. */
+/** A repo under the current folder that has checkpoints. */
 interface NearbyRepo {
 	/** The checkout found under the current folder. */
 	root: string
@@ -91,8 +98,8 @@ export interface CheckpointList {
 	repo: RepoInfo | null
 	folders: Array<{ folder: CheckpointFolder; path: string }>
 	checkpoints: CheckpointRow[]
-	/** Outside a repo only: the repos under the current folder that hold checkpoints, which a session
-	 *  here cannot read, since each repo keeps its own in its common git dir. */
+	/** Outside a repo only: the repos under the current folder that have checkpoints, to resume from a
+	 *  session started there. */
 	nearby?: { under: string; repos: NearbyRepo[] } | undefined
 }
 
@@ -105,6 +112,8 @@ export type SessionLookup = (harness: string, pid: number) => string | undefined
 export interface ListOptions {
 	/** A path inside the repo to list. Without it, the repo `cwd` is in, or the home folder outside one. */
 	repoPath?: string | undefined
+	/** Add every other repository's checkpoints in the home store. */
+	all?: boolean | undefined
 	/** Default `process.cwd()`. */
 	cwd?: string | undefined
 	/** Default `os.homedir()`. */
@@ -160,7 +169,13 @@ export function readRepo(dir: string): RepoInfo | null {
 	const url = git(dir, ['remote', 'get-url', 'origin'])
 	const origin = url ? originName(url) : undefined
 	const main = worktrees(dir)[0]?.path ?? root
-	return { root: resolve(root), commonDir: resolve(commonDir), origin, mainName: basename(main) }
+	return {
+		root: resolve(root),
+		commonDir: resolve(commonDir),
+		origin,
+		mainName: basename(main),
+		key: repoKey(url, main),
+	}
 }
 
 /** `owner/name` from a remote URL: the last two path segments, without `.git`. */
@@ -320,8 +335,10 @@ function readPlans(dir: string): string[] {
 
 function readFolder(dir: string): string[] {
 	if (!existsSync(dir)) return []
-	return readdirSync(dir)
-		.filter((f) => f.endsWith('.md'))
+	// Files only: a host folder of the store may end in `.md`.
+	return readdirSync(dir, { withFileTypes: true })
+		.filter((e) => !e.isDirectory() && e.name.endsWith('.md'))
+		.map((e) => e.name)
 		.sort()
 }
 
@@ -394,7 +411,50 @@ interface CheckpointCopy {
 	slug: string
 	path: string
 	folder: CheckpointFolder
+	key?: string | undefined
 	parsed: ParsedCheckpoint
+}
+
+/** Newest `updated` first; on a tie, the folder order. */
+const byNewest = (a: CheckpointCopy, b: CheckpointCopy) =>
+	time(b.parsed.fields['updated']) - time(a.parsed.fields['updated']) || FOLDER_RANK[a.folder] - FOLDER_RANK[b.folder]
+
+/** The checkpoint files of one folder. */
+function readCopies(folder: CheckpointFolder, dir: string, key?: string): CheckpointCopy[] {
+	return readFolder(dir).map((file) => {
+		const path = join(dir, file)
+		return {
+			slug: file.slice(0, -'.md'.length),
+			path,
+			folder,
+			key,
+			parsed: parseCheckpoint(readFileSync(path, 'utf8')),
+		}
+	})
+}
+
+/** The copies of a repo's checkpoints: the store's, the common git dir's, this checkout's, and those in
+ *  the store's root whose `repo:` names the repo. */
+function repoCopies(home: string, repo: RepoInfo): CheckpointCopy[] {
+	return [
+		...readCopies('store', storeFolder(home, repo.key), repo.key),
+		...readCopies('common', commonFolder(repo.commonDir)),
+		...readCopies('checkout', checkoutFolder(repo.root)),
+		...readCopies('home', storeRoot(home)).filter((c) => namesRepo(c.parsed.fields['repo'], repo)),
+	]
+}
+
+/** The copies `save` moves or `commit` copies from: the repo's, outside the checkout, newest first. */
+export function savedCopies(home: string, repo: RepoInfo, slug: string): CheckpointCopy[] {
+	return repoCopies(home, repo)
+		.filter((c) => c.slug === slug && c.folder !== 'checkout')
+		.sort(byNewest)
+}
+
+function bySlugMap(copies: CheckpointCopy[]): Map<string, CheckpointCopy[]> {
+	const map = new Map<string, CheckpointCopy[]>()
+	for (const copy of copies) map.set(copy.slug, [...(map.get(copy.slug) ?? []), copy])
+	return map
 }
 
 /** What a row is worked out against: the repo listed, its worktrees, and the liveness probes. */
@@ -413,16 +473,14 @@ interface RowContext {
 /** One row from the copies of one slug: the newest copy (the common dir's on a tie), the rest as older copies. */
 function toRow(group: CheckpointCopy[], context: RowContext): CheckpointRow {
 	const { repo } = context
-	const sorted = [...group].sort(
-		(a, b) =>
-			time(b.parsed.fields['updated']) - time(a.parsed.fields['updated']) ||
-			FOLDER_RANK[a.folder] - FOLDER_RANK[b.folder],
-	)
+	const sorted = [...group].sort(byNewest)
 	const [pick, ...older] = sorted as [CheckpointCopy, ...CheckpointCopy[]]
 	const { fields, dependsOn, resumed, title, next } = pick.parsed
 	const branch = fields['branch']
 	let checkedOut: string | null | undefined
-	if (repo && branch && branch !== 'none') {
+	// A store folder says whose the checkpoint is; elsewhere only its `repo:` does.
+	const otherKey = repo !== null && pick.key !== undefined && pick.key !== repo.key
+	if (repo && !otherKey && branch && branch !== 'none') {
 		const holder = context.tree.find((w) => w.branch === branch)
 		checkedOut = holder ? (holder.path === context.hereRoot ? 'here' : holder.path) : null
 	}
@@ -431,8 +489,10 @@ function toRow(group: CheckpointCopy[], context: RowContext): CheckpointRow {
 		title: title ?? pick.slug,
 		path: pick.path,
 		folder: pick.folder,
+		key: pick.key,
 		repo: fields['repo'],
-		namesThisRepo: repo && fields['repo'] ? namesRepo(fields['repo'], repo) : undefined,
+		namesThisRepo:
+			repo && pick.key !== undefined ? !otherKey : repo && fields['repo'] ? namesRepo(fields['repo'], repo) : undefined,
 		branch,
 		checkedOut,
 		updated: fields['updated'],
@@ -506,13 +566,17 @@ export function rowForFile(path: string, list: CheckpointList, options: ListOpti
 	}
 	// A plan given by its path opens even when its todos are all done: the user chose it.
 	if (full.endsWith('.plan.md')) return planRow(full, context, true) as CheckpointRow
-	const folder: CheckpointFolder = full.startsWith(join(home, '.agents', 'repobuddy', 'checkpoints'))
-		? 'home'
-		: list.repo && full.startsWith(join(list.repo.root, '.agents', 'repobuddy', 'checkpoints'))
-			? 'checkout'
-			: 'common'
+	const parent = dirname(full)
+	const root = storeRoot(home)
+	let folder: CheckpointFolder = 'common'
+	let key: string | undefined
+	if (parent === root) folder = 'home'
+	else if (full.startsWith(join(root, '/'))) {
+		folder = 'store'
+		key = relative(root, parent).split('\\').join('/')
+	} else if (list.repo && parent === checkoutFolder(list.repo.root)) folder = 'checkout'
 	const slug = basename(full).replace(/\.md$/, '')
-	return toRow([{ slug, path: full, folder, parsed: parseCheckpoint(readFileSync(full, 'utf8')) }], context)
+	return toRow([{ slug, path: full, folder, key, parsed: parseCheckpoint(readFileSync(full, 'utf8')) }], context)
 }
 
 /** Lists the checkpoints as the checkpoint skill's references/list.md describes. Writes nothing. */
@@ -522,7 +586,6 @@ export function listCheckpoints(options: ListOptions = {}): CheckpointList {
 	const now = options.now ?? new Date()
 	const probe = options.probe ?? psProbe
 	const sessionLookup = options.sessionLookup ?? harnessSessionLookup(home, options.env)
-	const homeFolder = join(home, '.agents', 'repobuddy', 'checkpoints')
 
 	const target = options.repoPath ? resolve(cwd, options.repoPath) : cwd
 	const repo = readRepo(target)
@@ -530,60 +593,63 @@ export function listCheckpoints(options: ListOptions = {}): CheckpointList {
 
 	const folders: CheckpointList['folders'] = repo
 		? [
-				{ folder: 'common', path: join(repo.commonDir, 'repobuddy', 'checkpoints') },
-				{ folder: 'checkout', path: join(repo.root, '.agents', 'repobuddy', 'checkpoints') },
-				{ folder: 'home', path: homeFolder },
+				{ folder: 'store', path: storeFolder(home, repo.key) },
+				{ folder: 'common', path: commonFolder(repo.commonDir) },
+				{ folder: 'checkout', path: checkoutFolder(repo.root) },
+				{ folder: 'home', path: storeRoot(home) },
 				{ folder: 'plan', path: join(repo.root, '.cursor', 'plans') },
 				{ folder: 'plan', path: join(repo.root, '.agents', 'plans') },
 			]
-		: [{ folder: 'home', path: homeFolder }]
+		: [{ folder: 'home', path: storeRoot(home) }]
 
-	const copies: CheckpointCopy[] = []
-	for (const { folder, path } of folders) {
-		if (folder === 'plan') continue
-		for (const file of readFolder(path)) {
-			const full = join(path, file)
-			const parsed = parseCheckpoint(readFileSync(full, 'utf8'))
-			if (repo && folder === 'home' && !namesRepo(parsed.fields['repo'], repo)) continue
-			copies.push({ slug: file.slice(0, -'.md'.length), path: full, folder, parsed })
+	// One group of slugs per repo: a slug names one checkpoint only within its repo.
+	const groups = [bySlugMap(repo ? repoCopies(home, repo) : readCopies('home', storeRoot(home)))]
+	if (options.all) {
+		const listed = new Set([...(groups[0] as Map<string, CheckpointCopy[]>).values()].flat().map((c) => c.path))
+		for (const key of storeKeys(home)) {
+			if (key === repo?.key) continue
+			groups.push(bySlugMap(readCopies('store', storeFolder(home, key), key)))
+		}
+		if (repo) {
+			groups.push(bySlugMap(readCopies('home', storeRoot(home)).filter((c) => !listed.has(c.path))))
 		}
 	}
 
-	const bySlug = new Map<string, CheckpointCopy[]>()
-	for (const copy of copies) bySlug.set(copy.slug, [...(bySlug.get(copy.slug) ?? []), copy])
-
 	const here = git(cwd, ['rev-parse', '--show-toplevel'])
-	const context: RowContext = {
+	const context: Omit<RowContext, 'hasCheckpoint'> = {
 		repo,
 		tree: repo ? worktrees(repo.root) : [],
 		hereRoot: here ? resolve(here) : undefined,
-		hasCheckpoint: (slug) => bySlug.has(slug),
 		now,
 		probe,
 		sessionLookup,
 	}
 
 	const rows: CheckpointRow[] = []
-	for (const group of bySlug.values()) rows.push(toRow(group, context))
+	for (const bySlug of groups) {
+		const hasCheckpoint = (slug: string) => bySlug.has(slug)
+		for (const group of bySlug.values()) rows.push(toRow(group, { ...context, hasCheckpoint }))
+	}
 	for (const { folder, path } of folders) {
 		if (folder !== 'plan') continue
 		for (const file of readPlans(path)) {
-			const row = planRow(join(path, file), context)
+			const row = planRow(join(path, file), { ...context, hasCheckpoint: () => false })
 			if (row) rows.push(row)
 		}
 	}
 	rows.sort((a, b) => time(b.updated) - time(a.updated) || a.slug.localeCompare(b.slug))
-	if (repo) return { repo, folders, checkpoints: rows }
-	return { repo, folders, checkpoints: rows, nearby: { under: cwd, repos: nearbyRepos(cwd, options.scanDepth ?? 3) } }
+	if (repo || options.all) return { repo, folders, checkpoints: rows }
+	const nearby = { under: cwd, repos: nearbyRepos(cwd, home, options.scanDepth ?? 3) }
+	return { repo, folders, checkpoints: rows, nearby }
 }
 
 /** The most folders `nearbyRepos` reads, so a listing from a large folder such as `~` stays quick. */
 const SCAN_LIMIT = 5000
 
-/** The repos below `dir`, at most `depth` levels down, whose common git dir holds checkpoints. It
- *  skips hidden folders and `node_modules`, does not descend into a repo, and lists each common dir
+/** The repos below `dir`, at most `depth` levels down, that have checkpoints in the store or their
+ *  common git dir. It skips hidden folders and `node_modules`, does not descend into a repo, and lists each common dir
  *  once, so the worktrees of one repo show as the first checkout found. */
-function nearbyRepos(dir: string, depth: number): NearbyRepo[] {
+function nearbyRepos(dir: string, home: string, depth: number): NearbyRepo[] {
 	const found: NearbyRepo[] = []
 	const seen = new Set<string>()
 	let budget = SCAN_LIMIT
@@ -601,10 +667,15 @@ function nearbyRepos(dir: string, depth: number): NearbyRepo[] {
 			const commonDir = resolve(common)
 			if (seen.has(commonDir)) return
 			seen.add(commonDir)
-			const checkpoints = readFolder(join(commonDir, 'repobuddy', 'checkpoints')).map((file) => {
-				const path = join(commonDir, 'repobuddy', 'checkpoints', file)
-				const { fields, title, next } = parseCheckpoint(readFileSync(path, 'utf8'))
-				const slug = file.slice(0, -'.md'.length)
+			const repo = readRepo(folder)
+			if (!repo) return
+			const copies = [
+				...readCopies('store', storeFolder(home, repo.key), repo.key),
+				...readCopies('common', commonFolder(commonDir)),
+			]
+			const checkpoints = [...bySlugMap(copies).values()].map((group) => {
+				const [{ slug, path, parsed }] = group.sort(byNewest) as [CheckpointCopy]
+				const { fields, title, next } = parsed
 				return { slug, title: title ?? slug, path, branch: fields['branch'], updated: fields['updated'], next }
 			})
 			checkpoints.sort((a, b) => time(b.updated) - time(a.updated) || a.slug.localeCompare(b.slug))
@@ -621,6 +692,7 @@ function nearbyRepos(dir: string, depth: number): NearbyRepo[] {
 }
 
 const FOLDER_LABEL: Record<CheckpointFolder, string> = {
+	store: 'home store',
 	common: 'common git dir',
 	checkout: 'this checkout',
 	home: 'home folder',
@@ -640,8 +712,9 @@ export function formatList(list: CheckpointList): string {
 	if (list.checkpoints.length === 0) out.push(`No checkpoints in ${list.folders.map((f) => f.path).join(', ')}.`)
 	for (const row of list.checkpoints) {
 		out.push(`${row.title} (${row.slug})${row.kind === 'plan' ? ', a plan' : ''}`)
-		// Outside a repo the home folder mixes every repo's checkpoints, so say whose each one is.
-		if (list.repo === null) out.push(`  repo: ${row.repo ?? 'none'}`)
+		// Say whose it is when the listing mixes repos: outside a repo, or another repo's in an `--all` listing.
+		const other = list.repo === null || (row.kind !== 'plan' && row.namesThisRepo === false)
+		if (other) out.push(`  repo: ${row.key ?? row.repo ?? 'none'}`)
 		if (row.branch !== undefined) {
 			const where =
 				row.checkedOut === undefined
@@ -660,7 +733,8 @@ export function formatList(list: CheckpointList): string {
 		for (const slug of row.waitsOn) out.push(`  waits on ${slug}`)
 		if (row.liveness) out.push(`  ${livenessNote(row.liveness)}`)
 		if (row.folder === 'checkout') out.push('  in this checkout')
-		if (row.folder === 'home' || row.folder === 'plan') out.push(`  in ${row.path}`)
+		if (row.folder === 'home' || row.folder === 'plan' || (row.folder === 'store' && other))
+			out.push(`  in ${row.path}`)
 		for (const o of row.olderCopies) out.push(`  older copy in the ${FOLDER_LABEL[o.folder]}: ${o.path}`)
 	}
 	if (list.nearby) out.push(...formatNearby(list.nearby))
@@ -671,8 +745,8 @@ export function formatList(list: CheckpointList): string {
 function formatNearby(nearby: NonNullable<CheckpointList['nearby']>): string[] {
 	const out = [
 		'',
-		'This folder is not in a git repo. Each repo keeps its checkpoints in its own git dir, so a session',
-		'here does not list them: start the session in the repo, or pass its path.',
+		'This folder is not in a git repo, so this lists only the checkpoints that belong to no repo.',
+		"For a repo's, start the session in it or pass its path; `list --all` lists every repo's.",
 	]
 	if (nearby.repos.length === 0) {
 		out.push(`No repo under ${nearby.under} has checkpoints.`)

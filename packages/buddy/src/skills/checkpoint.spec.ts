@@ -107,6 +107,12 @@ test('passes the repo path and prints the listing', async () => {
 	expect(stdout.join('')).toBe('rows:0\nrows:0\n')
 })
 
+test('lists every repository with --all', async () => {
+	listMock.mockReturnValue(empty)
+	await main(['list', '--all'])
+	expect(listMock).toHaveBeenLastCalledWith({ all: true })
+})
+
 test('prints JSON with --json', async () => {
 	listMock.mockReturnValue(empty)
 	await main(['list', '--json'])

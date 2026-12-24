@@ -1,7 +1,7 @@
 ---
 name: checkpoint
 description: "Saves a session's work into topic checkpoints, resumes one, or lists them, in this repo or another. Say \"save a checkpoint\", \"pause this\", \"pick up where we left off\", or \"what checkpoints do I have\"."
-argument-hint: "save [<what to focus on>] [--commit] | resume [<slug> | <path> | <repo path>] | list [<repo path>] | help"
+argument-hint: "save [<what to focus on>] [--commit] | resume [<slug> | <path> | <repo path>] | list [<repo path>] [--all] | help"
 ---
 
 # Checkpoint
@@ -15,7 +15,7 @@ here.
 |---|---|---|
 | `save [<what to focus on>] [--commit]` | The user wants to stop and pick the work up later, in another session, harness, machine, or repo | [references/save.md](references/save.md) |
 | `resume [<slug> \| <path> \| <repo path>]` | The user wants to continue work a checkpoint holds, or to see another repo's checkpoints | [references/resume.md](references/resume.md) |
-| `list [<repo path>]` | The user wants to see the checkpoints, not open one | [references/list.md](references/list.md) |
+| `list [<repo path>] [--all]` | The user wants to see the checkpoints, not open one | [references/list.md](references/list.md) |
 | `help` | The user asks what the skill does, or invokes it bare in a session with work in a repo that already has checkpoints | the **Help** section below |
 
 ## References
@@ -72,13 +72,14 @@ harness invokes it, from [references/command.md](references/command.md), in plac
   login test`.
 - `checkpoint resume [<slug> | <path> | <repo path>]`: opens a checkpoint and continues from its next step without
   reopening settled decisions. Example: `/checkpoint resume flaky-login-test`.
-- `checkpoint list [<repo path>]`: shows the checkpoints (this repo's, or the given repo's) with their next
-  steps, and stops without opening one. Example: `/checkpoint list`.
+- `checkpoint list [<repo path>] [--all]`: shows the checkpoints (this repo's, the given repo's, or with `--all`
+  every repo's) with their next steps, and stops without opening one. Example: `/checkpoint list --all`.
 - `checkpoint help`: this list.
 
-Checkpoints live in the repo's common git dir, at `<common dir>/repobuddy/checkpoints/<slug>.md`, so
-a plain clone, the main checkout and every linked worktree share them; outside a repo, at
-`~/.agents/repobuddy/checkpoints/`. `--commit` copies the ones written to the current repo to
+Checkpoints live in your home folder, at `~/.agents/repobuddy/checkpoints/<repo key>/<slug>.md`, so every
+clone and worktree of a repo shares them and they outlive all of them. The key is the `origin` remote's host
+and path, such as `github.com/acme/app`; without one, `local/<folder>-<hash of its path>`. Outside a repo
+they sit directly in `checkpoints/`. `--commit` copies the ones written to the current repo to
 `.agents/repobuddy/checkpoints/` in the checkout and commits the copies. `resume` continues in the
 checkout that has the checkpoint's branch: here, or it names the worktree that holds the branch and
 stops.

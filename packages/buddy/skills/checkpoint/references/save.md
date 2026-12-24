@@ -69,14 +69,14 @@ fresh session anywhere can continue: *enough to continue, nothing to relitigate.
    the home folder (`--home`), with `repo:` set to its `owner/name` if it has one, and say so. `<slug>` is a short kebab-case topic name
    (`flaky-login-test`), not a timestamp; a matched topic keeps its slug.
 
-   A checkpoint lives in the repo's common git dir, which every checkout shares, so it is found from all
-   of them, survives a removed worktree or `git clean`, and never shows in `git status`. Never write one
-   into the working tree, except as the copy `--commit` makes. A topic matched in the old folder,
-   `.agents/repobuddy/checkpoints/` of the checkout, is merged in step 6 and written to the common dir;
-   then remove the old file with plain `rm` unless git tracks it.
+   A checkpoint lives in the home store, `~/.agents/repobuddy/checkpoints/<repo key>/`, which every clone
+   and worktree of the repo shares and which outlives them. `checkpoint write` works out the key. Never
+   write one into the working tree, except as the copy `--commit` makes. A topic matched in an old place
+   is merged in step 6: `write` moves one from the common git dir or the store's root; for one in the
+   checkout's `.agents/repobuddy/checkpoints/`, remove the old file with plain `rm` unless git tracks it.
 
 6. **Write each checkpoint** in the format below, action first, history after, through the script, never
-   a file tool (some refuse to write under `.git/`):
+   a file tool (only the script knows the path and moves an older copy):
 
    ```sh
    node <this-skill-dir>/scripts/repobuddy.mjs checkpoint write <slug> [<path in its home repo>] [--home] [--resumed-at <at> [--keep-resumed]] <<'CHECKPOINT'
@@ -139,8 +139,8 @@ fresh session anywhere can continue: *enough to continue, nothing to relitigate.
 
     Then the resume line for each. A new session starts in the folder this one was **launched** in (the
     primary or project directory the harness names), not the shell's current one. When
-    `git -C <launch folder> rev-parse --path-format=absolute --git-common-dir` prints the checkpoint's
-    common dir, give `<command> resume <slug>`, with `<command>` exactly as [command.md](command.md) gives
+    `git -C <launch folder> rev-parse --path-format=absolute --git-common-dir` prints the same as for the
+    checkpoint's home repo, give `<command> resume <slug>`, with `<command>` exactly as [command.md](command.md) gives
     it for this harness, never a short form such as `/repobuddy:resume`. Otherwise name the home repo and
     give the hand-off lines of the reference for the current harness only, with `<repo-root>` and `<slug>`:
     [Claude Code](harness/claude-code.md), [Codex](harness/codex.md), [Gemini CLI](harness/gemini.md),
@@ -176,7 +176,7 @@ self-referential (never explain how to resume), and not final-sounding (keep the
 ## Done when
 
 - **C2.** Each live topic of the current repo has one checkpoint at
-  `<common dir>/repobuddy/checkpoints/<slug>.md`, with a `## NEXT` and a `## Not in git` section, and no checkpoint
+  `~/.agents/repobuddy/checkpoints/<repo key>/<slug>.md`, with a `## NEXT` and a `## Not in git` section, and no checkpoint
   was written for a finished topic.
 - **C21.** A topic matched to a plan file was saved into that plan: its todos' `status` and its `## NEXT` match where
   the session left the work, its `resumed:` block is gone, the rest of the plan is unchanged, and no checkpoint was
@@ -189,7 +189,7 @@ self-referential (never explain how to resume), and not final-sounding (keep the
   `<command>` as [command.md](command.md) gives it. When the session was launched outside the checkpoint's home repo,
   that line follows a move to the repo's root (`cd <repo-root>` or the harness's own move command).
 - **C17.** When the session was launched in a folder outside the checkpoint's home repo, the checkpoint is in that
-  repo's common dir, and the report gives the move to the repo's root before the resume line, not the plain line alone.
+  repo's folder of the store, and the report gives the move to the repo's root before the resume line, not the plain line alone.
 - **C12.** A finished topic's existing checkpoint was deleted only after the user agreed to it. Without that answer it
   still exists, and the reply names it as done and asks to delete it, or says it was kept as ready to delete.
 - **C13.** With `--commit`, the commit's subject follows the repo's commit convention.

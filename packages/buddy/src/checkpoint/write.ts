@@ -1,8 +1,9 @@
 import { spawnSync } from 'node:child_process'
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { homedir } from 'node:os'
 import { join, resolve } from 'node:path'
-import { NotARepoError, parseCheckpoint, type RepoInfo, readRepo } from './list.js'
+import { NotARepoError, parseCheckpoint, type RepoInfo, readRepo, savedCopies } from './list.js'
+import { storeFolder, storeRoot } from './store.js'
 
 /** Raised for a slug or checkpoint text the skill's format does not allow. */
 export class InvalidCheckpointError extends Error {}
@@ -18,7 +19,7 @@ export interface WriteOptions {
 	content: string
 	/** A path in the repo to write to. Without it, the repo `cwd` is in. */
 	repoPath?: string | undefined
-	/** Write to `~/.agents/repobuddy/checkpoints/` instead of a repo. */
+	/** Write to the store's root, `~/.agents/repobuddy/checkpoints/`, under no repo. */
 	toHome?: boolean | undefined
 	/** Default `process.cwd()`. */
 	cwd?: string | undefined
@@ -37,15 +38,16 @@ export interface WriteOptions {
 	keepResumed?: boolean | undefined
 }
 
-/** Where `writeCheckpoint` puts a checkpoint: the repo's common git dir, or the home folder outside a repo. */
+/** Where `writeCheckpoint` puts a checkpoint: the repo's folder in the home store, or the store's root
+ *  outside a repo. */
 export function checkpointFolder(options: Omit<WriteOptions, 'slug' | 'content'> = {}): string {
-	const cwd = resolve(options.cwd ?? process.cwd())
-	const homeFolder = join(options.home ?? homedir(), '.agents', 'repobuddy', 'checkpoints')
-	if (options.toHome) return homeFolder
-	const repo = readRepo(options.repoPath === undefined ? cwd : resolve(cwd, options.repoPath))
-	if (repo) return join(repo.commonDir, 'repobuddy', 'checkpoints')
-	if (options.repoPath !== undefined) throw new NotARepoError(`${options.repoPath} is not in a git repository`)
-	return homeFolder
+	const home = options.home ?? homedir()
+	const repo = homeRepo(options)
+	if (repo) return storeFolder(home, repo.key)
+	if (!options.toHome && options.repoPath !== undefined) {
+		throw new NotARepoError(`${options.repoPath} is not in a git repository`)
+	}
+	return storeRoot(home)
 }
 
 /** The `resumed:` block of a checkpoint's front matter, its indented lines included; empty when it has none. */
@@ -77,7 +79,7 @@ export function validateCheckpoint(content: string): void {
 	}
 }
 
-/** The repo whose state a checkpoint records: the one the repo path is in, or `cwd`'s; null for the home folder. */
+/** The repo whose state a checkpoint records: the one the repo path is in, or `cwd`'s; null with `toHome`. */
 function homeRepo(options: Omit<WriteOptions, 'slug' | 'content'>): RepoInfo | null {
 	if (options.toHome) return null
 	const cwd = resolve(options.cwd ?? process.cwd())
@@ -138,6 +140,8 @@ function stampCheckpoint(
  * Writes a checkpoint as the skill's references/save.md describes, with the fields `stampCheckpoint`
  * derives, and returns its path. When the file it replaces has a `resumed:` block whose `at` is not
  * `resumedAt`, another session resumed it since: it throws `ResumedElsewhereError` unless `force`.
+ * The file it replaces is the newest copy of the slug: the store's, or one in an old place (the common
+ * git dir, the store's root), which the write then removes, so the checkpoint moves to the repo's folder.
  * With `keepResumed`, the file keeps the `resumed:` block whose `at` is `resumedAt`.
  */
 export function writeCheckpoint(options: WriteOptions): string {
@@ -150,17 +154,21 @@ export function writeCheckpoint(options: WriteOptions): string {
 	validateCheckpoint(options.content)
 	const folder = checkpointFolder(options)
 	const path = join(folder, `${options.slug}.md`)
-	const previous = existsSync(path) ? readFileSync(path, 'utf8') : undefined
+	const repo = homeRepo(options)
+	const copies = repo ? savedCopies(options.home ?? homedir(), repo, options.slug).map((c) => c.path) : []
+	const replaced = copies[0] ?? (existsSync(path) ? path : undefined)
+	const previous = replaced === undefined ? undefined : readFileSync(replaced, 'utf8')
 	const resumed = previous === undefined ? undefined : parseCheckpoint(previous).resumed
 	if (resumed && resumed.at !== options.resumedAt && !options.force) {
 		throw new ResumedElsewhereError(
-			`another session resumed ${path} at ${resumed.at ?? 'an unknown time'}${options.resumedAt ? `, after this one (${options.resumedAt})` : ''}; ask before overwriting it, then run again with --force`,
+			`another session resumed ${replaced} at ${resumed.at ?? 'an unknown time'}${options.resumedAt ? `, after this one (${options.resumedAt})` : ''}; ask before overwriting it, then run again with --force`,
 		)
 	}
 	const keep =
 		options.keepResumed && previous !== undefined && resumed?.at === options.resumedAt ? resumedBlock(previous) : []
 	mkdirSync(folder, { recursive: true })
-	writeFileSync(path, stampCheckpoint(options.content, homeRepo(options), options.now ?? new Date(), previous, keep))
+	writeFileSync(path, stampCheckpoint(options.content, repo, options.now ?? new Date(), previous, keep))
+	for (const old of copies) if (old !== path) rmSync(old)
 	return path
 }
 

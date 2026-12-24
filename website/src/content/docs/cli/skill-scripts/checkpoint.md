@@ -14,13 +14,27 @@ description: List, resume, write, delete, mark resumed, and commit the checkpoin
 - `mark-resumed` writes the `resumed:` marker into a checkpoint without the checks.
 - `commit` commits copies of checkpoints in the checkout. The skill's `save --commit` runs it.
 
-Checkpoints live under `.git/`, where some harnesses' file tools refuse to write, so the skill writes them through
-this command.
+The skill writes checkpoints through this command, which knows where each one goes.
+
+## Where checkpoints live
+
+All of them are under `~/.agents/repobuddy/checkpoints/`:
+
+| Repository | Folder |
+| --- | --- |
+| `origin` on a server | `<host>/<path>/`, such as `github.com/acme/app/`, lowercase, without user, port or `.git` |
+| no `origin`, or one that is a local path or `file:` URL | `local/<main checkout folder>-<hash of its path>/` |
+| none (outside a repository, or `write --home`) | the root itself |
+
+Every clone and worktree with the same `origin` shares one folder. A renamed or transferred remote keeps the key
+while `origin` still has the old URL. Once the URL changes, the commands use the new folder and move nothing:
+`list --all` still shows the old one, and moving its files to the new folder carries them over. A repository with no
+`origin` keeps its key when deleted and made again at the same path, not when moved.
 
 ## Usage
 
 ```sh
-buddy checkpoint list [<repo path>] [--json]
+buddy checkpoint list [<repo path>] [--all] [--json]
 buddy checkpoint resume <slug|path> --harness <name> --session <id> [--pid <pid>] [--confirmed] [--json]
 buddy checkpoint write <slug> [<repo path>] [--home] [--resumed-at <at> [--keep-resumed]] [--force] < checkpoint.md
 buddy checkpoint delete <slug> [<repo path>] [--unstaged]
@@ -35,30 +49,33 @@ buddy checkpoint commit [<slug>...] [--drop <slug>...] [--allow <word>...] [--me
 | Argument | Type | Default | Effect |
 | --- | --- | --- | --- |
 | `<repo path>` | path | the current directory | A path in the repository to list. |
+| `--all` | boolean | off | Adds every other repository's checkpoints in the home store. |
 | `--json` | boolean | off | Prints the listing as JSON instead of text. |
 
 ### Behavior
 
-- Inside a git repository, or given a path in one, it reads three folders:
-  - `<common git dir>/repobuddy/checkpoints/`, shared by every checkout of the repository.
-  - `.agents/repobuddy/checkpoints/` in the checkout. Rows from it say `in this checkout`.
-  - `~/.agents/repobuddy/checkpoints/`, keeping only checkpoints whose `repo:` names the repository: its `origin`
-    `owner/name`, the folder name of its main checkout, or the folder name of the checkout.
+- Inside a git repository, or given a path in one, it reads four folders:
+  - the repository's folder in the home store;
+  - `<common git dir>/repobuddy/checkpoints/`, where earlier versions wrote;
+  - `.agents/repobuddy/checkpoints/` in the checkout. Rows from it say `in this checkout`;
+  - `~/.agents/repobuddy/checkpoints/` itself, keeping only checkpoints whose `repo:` names the repository: its
+    `origin` `owner/name`, the folder name of its main checkout, or the folder name of the checkout.
 - Inside a repository it also lists the checkout's unfinished plan files: `.cursor/plans/<slug>.plan.md` (Cursor's
   plan mode) and `.agents/plans/<slug>.plan.md` (SDD missions). A plan is unfinished while a todo in its front matter
   is neither `completed` nor `cancelled`, and its `status` is not one that ends it, such as `landed`. Its row says
   `a plan`, with the plan's `name` (or title), its todo count, its first unfinished todo, its `## NEXT` line, and its
   path; its `updated` is the file's modification time, and `--json` gives it `kind: plan`.
-- Outside a repository, it reads only `~/.agents/repobuddy/checkpoints/` and lists every checkpoint there. That
-  folder can hold several repositories' checkpoints, so each row adds `repo: <repo>` (`none` when the file has no
-  `repo:`), and no row says where its branch is checked out. Without `git` on the path, every directory counts as
-  outside a repository.
-- Outside a repository, it also looks up to three folders below the current directory for repositories whose common
-  git dir holds checkpoints. It skips hidden folders and `node_modules`, does not look inside a repository, and
-  lists each common git dir once. After the rows it says that each repository keeps its own checkpoints, then names
-  each repository found with its checkpoints, or says none was found.
-- A slug found in more than one folder is listed once, from the copy with the newest `updated`. On a tie the common
-  git dir's copy wins. The row names the other copies as older.
+- Outside a repository, it reads only the files directly in `~/.agents/repobuddy/checkpoints/`. Each row adds
+  `repo: <repo>` (`none` when the file has no `repo:`), and no row says where its branch is checked out. Without
+  `git` on the path, every directory counts as outside a repository.
+- Outside a repository, it also looks up to three folders below the current directory for repositories that have
+  checkpoints. It skips hidden folders and `node_modules`, does not look inside a repository, and lists each common
+  git dir once. After the rows it names each repository found with its checkpoints, or says none was found.
+- `--all` adds every other repository's folder in the store, and the rest of the files directly in it. Those rows
+  say `repo: <key>` and give the file's path, and there is no nearby search. It cannot find a checkpoint still in
+  another repository's common git dir.
+- A slug found in more than one folder is listed once, from the copy with the newest `updated`. On a tie the store's
+  copy wins. The row names the other copies as older.
 - Rows are sorted by `updated`, newest first.
 - Each row has the title, the slug, the `branch` and where it is checked out (`here`, another worktree's path, or
   `not checked out`), the `updated` date, and the first line under `## NEXT`.
@@ -87,9 +104,9 @@ With no checkpoints, it prints `No checkpoints in <folders>.` and exits `0`. Out
 repositories below the current directory follows that line or the rows.
 
 With `--json`, stdout is an object with `repo` (`null` outside a repository), `folders`, and `checkpoints`. Each
-checkpoint carries `slug`, `title`, `path`, `folder`, `repo`, `namesThisRepo`, `branch`, `checkedOut`, `updated`, `next`, `dependsOn`,
-`waitsOn`, `liveness`, and `olderCopies`. `namesThisRepo` says whether the checkpoint's `repo:` names this repository; it is absent
-when the checkpoint has no `repo:`. Outside a repository it also has `nearby`: `under`, the directory searched, and
+checkpoint carries `slug`, `title`, `path`, `folder`, `key` (for a copy in a store folder), `repo`, `namesThisRepo`, `branch`, `checkedOut`, `updated`, `next`, `dependsOn`,
+`waitsOn`, `liveness`, and `olderCopies`. `namesThisRepo` says whether the checkpoint is this repository's, by its store folder, else by its `repo:`;
+it is absent when it has neither. Outside a repository it also has `nearby`: `under`, the directory searched, and
 `repos`, each with `root`, `commonDir`, and `checkpoints` (`slug`, `title`, `path`, `branch`, `updated`, `next`).
 
 ## `resume`
@@ -101,7 +118,7 @@ repository), runs the checks below in order, and prints one verdict. It writes t
 | Verdict | When | Stops the resume |
 | --- | --- | --- |
 | `not-found` | No folder holds the slug. Outside a repository, the line names a repository below the current directory that holds it. | yes |
-| `other-repo` | The checkpoint's `repo:` names another repository. | yes |
+| `other-repo` | The checkpoint is in another repository's store folder, or its `repo:` names another repository. | yes |
 | `checked-out-elsewhere` | Another worktree has the checkpoint's `branch` checked out. Prints `Branch <branch> is checked out at <path>.` | yes |
 | `not-checked-out` | No worktree has the branch checked out. Prints `Branch <branch> is not checked out in any worktree of this repo.` | yes |
 | `in-use` | A `resumed:` block whose session is alive, or whose liveness is unknown. | until `--confirmed` |
@@ -123,25 +140,27 @@ is not a status line, such as a running process, is printed as `check by hand`.
 ```
 verdict: commits-since
 2 commits since the checkpoint: git log 1a2b3c4..HEAD --oneline
-path: /work/app/.git/repobuddy/checkpoints/flaky-login-test.md
+path: /home/me/.agents/repobuddy/checkpoints/github.com/acme/app/flaky-login-test.md
 not resumed: ask the user, then run again with --confirmed
 ```
 
 ## `write`
 
-It reads the whole checkpoint file from stdin and writes it to `<common git dir>/repobuddy/checkpoints/<slug>.md`,
-creating the folder, and prints the path it wrote. An existing file of that slug is replaced.
+It reads the whole checkpoint file from stdin and writes it to `<slug>.md` in the repository's store folder,
+creating the folder, and prints the path it wrote. An existing file of that slug is replaced. A copy in the common
+git dir, or one directly in the store whose `repo:` names the repository, is replaced too and removed, so a
+checkpoint an earlier version wrote moves.
 
 It sets the front matter fields it can derive, replacing what the text gives: `repo` (the `origin` `owner/name`, or
 the main checkout's folder name), `branch` and `commit` from the repository's checkout, `updated` now, and `created`
-from the file it replaces, else the text, else now. It removes a `resumed:` block, unless `--keep-resumed`. In the home folder it keeps the
+from the file it replaces, else the text, else now. It removes a `resumed:` block, unless `--keep-resumed`. With no repository it keeps the
 text's `repo`, `branch` and `commit`, with `none` for a missing branch or commit.
 
 | Argument | Type | Default | Effect |
 | --- | --- | --- | --- |
 | `<slug>` | kebab-case name | required | The file name, such as `flaky-login-test`. |
 | `<repo path>` | path | the current directory | A path in the repository to write to. |
-| `--home` | boolean | off | Writes to `~/.agents/repobuddy/checkpoints/` instead. Outside a repository, without a repo path, that folder is used anyway. |
+| `--home` | boolean | off | Writes directly to `~/.agents/repobuddy/checkpoints/`, under no repository. Outside a repository, without a repo path, that folder is used anyway. |
 | `--resumed-at <at>` | timestamp | none | The `at` this session's `resume` printed. |
 | `--keep-resumed` | boolean | off | Keeps this session's `resumed:` block, for a rewrite while the session keeps working. Needs `--resumed-at`. |
 | `--force` | boolean | off | Writes even when another session resumed the file since. |
@@ -154,9 +173,10 @@ It writes nothing and exits `2` when the slug is not kebab-case, or the text has
 
 ## `delete`
 
-It removes every copy of a checkpoint and prints each path, as `removed <path>` or `git rm <path>`: the common git
-dir's, the checkout's, and the home folder's when its `repo:` names the repository (outside a repository, the home
-folder's). A committed copy in the checkout is removed with `git rm`, so the deletion is staged.
+It removes every copy of a checkpoint and prints each path, as `removed <path>` or `git rm <path>`: the store
+folder's, the common git dir's, the checkout's, and the one directly in the store when its `repo:` names the
+repository (outside a repository, that one only). A committed copy in the checkout is removed with `git rm`, so the
+deletion is staged.
 
 | Argument | Type | Default | Effect |
 | --- | --- | --- | --- |
@@ -190,7 +210,7 @@ It exits `2` when the file is missing or is not a checkpoint.
 
 ## `commit`
 
-It copies each named checkpoint from `<common git dir>/repobuddy/checkpoints/` to `.agents/repobuddy/checkpoints/` in
+It copies each named checkpoint from the home store (or the common git dir, when that copy is newer) to `.agents/repobuddy/checkpoints/` in
 the checkout, force-adds the copies (the folder may be excluded), removes each `--drop` copy with `git rm`, and commits
 only those paths. Other staged or unstaged changes stay out of the commit. The message is the `--message` given, which
 the skill writes in the repo's commit convention, or by default `docs: checkpoint <slug>, <slug>`, or

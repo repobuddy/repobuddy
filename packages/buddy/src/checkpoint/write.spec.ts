@@ -1,9 +1,10 @@
 import { execFileSync } from 'node:child_process'
 import { mkdirSync, mkdtempSync, readFileSync, realpathSync, writeFileSync } from 'node:fs'
-import { tmpdir } from 'node:os'
+import { homedir, tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { describe, expect, it } from '@jest/globals'
-import { NotARepoError, parseCheckpoint } from './list.js'
+import { NotARepoError, parseCheckpoint, readRepo } from './list.js'
+import { storeFolder } from './store.js'
 import {
 	checkpointFolder,
 	InvalidCheckpointError,
@@ -38,6 +39,8 @@ function makeRepo() {
 	return { base, root, home }
 }
 
+const repoStore = (root: string, home: string) => storeFolder(home, readRepo(root)?.key as string)
+
 const TEXT =
 	'---\nbranch: main\nupdated: 2026-11-22\n---\n\n# Fix it\n\n## NEXT — resume here\n\nRun it.\n\n## Not in git\n\nnothing\n'
 
@@ -57,16 +60,16 @@ describe('validateCheckpoint', () => {
 })
 
 describe('checkpointFolder', () => {
-	it('is the common git dir from a linked worktree too', () => {
+	it("is the repo's store folder from a linked worktree too", () => {
 		const { base, root, home } = makeRepo()
 		const linked = join(base, 'linked')
 		sh(root, 'worktree', 'add', '-q', '-b', 'side', linked)
-		expect(checkpointFolder({ cwd: linked, home })).toBe(join(root, '.git', 'repobuddy', 'checkpoints'))
+		expect(checkpointFolder({ cwd: linked, home })).toBe(repoStore(root, home))
 	})
 
 	it('is the repo the path is in', () => {
 		const { base, root, home } = makeRepo()
-		expect(checkpointFolder({ cwd: base, repoPath: 'app', home })).toBe(join(root, '.git', 'repobuddy', 'checkpoints'))
+		expect(checkpointFolder({ cwd: base, repoPath: 'app', home })).toBe(repoStore(root, home))
 	})
 
 	it('is the home folder with toHome, or outside a repo', () => {
@@ -77,9 +80,7 @@ describe('checkpointFolder', () => {
 	})
 
 	it('defaults to the repo the current directory is in', () => {
-		expect(checkpointFolder()).toBe(
-			join(sh(process.cwd(), 'rev-parse', '--path-format=absolute', '--git-common-dir'), 'repobuddy', 'checkpoints'),
-		)
+		expect(checkpointFolder()).toBe(repoStore(process.cwd(), homedir()))
 	})
 
 	it('throws NotARepoError for a repo path outside a repo', () => {
@@ -89,11 +90,11 @@ describe('checkpointFolder', () => {
 })
 
 describe('writeCheckpoint', () => {
-	it('writes the text to <common dir>/repobuddy/checkpoints/<slug>.md, creating the folder', () => {
+	it("writes the text to <slug>.md in the repo's store folder, creating it", () => {
 		const { root, home } = makeRepo()
 		const now = new Date('2026-11-22T10:00:00.500Z')
 		const path = writeCheckpoint({ slug: 'fix-it', content: TEXT, cwd: root, home, now })
-		expect(path).toBe(join(root, '.git', 'repobuddy', 'checkpoints', 'fix-it.md'))
+		expect(path).toBe(join(repoStore(root, home), 'fix-it.md'))
 		const commit = sh(root, 'rev-parse', '--short', 'HEAD')
 		expect(readFileSync(path, 'utf8')).toBe(
 			TEXT.replace(

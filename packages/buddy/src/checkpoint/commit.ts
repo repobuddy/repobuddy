@@ -1,8 +1,9 @@
 import { spawnSync } from 'node:child_process'
-import { copyFileSync, existsSync, mkdirSync, readFileSync } from 'node:fs'
+import { copyFileSync, mkdirSync, readFileSync } from 'node:fs'
 import { homedir, hostname, userInfo } from 'node:os'
 import { join, relative, resolve } from 'node:path'
-import { NotARepoError, readRepo } from './list.js'
+import { NotARepoError, readRepo, savedCopies } from './list.js'
+import { checkoutFolder, storeFolder } from './store.js'
 import { InvalidCheckpointError } from './write.js'
 
 /** Raised when a checkpoint copy holds a path or name that would leak once committed. */
@@ -13,7 +14,7 @@ export class RedactionError extends Error {
 }
 
 export interface CommitOptions {
-	/** The checkpoints to copy from the common git dir and commit. */
+	/** The checkpoints to copy from the home store and commit. */
 	slugs: string[]
 	/** The committed copies to delete in the same commit. */
 	drops?: string[] | undefined
@@ -23,6 +24,8 @@ export interface CommitOptions {
 	allow?: string[] | undefined
 	/** The checkout to commit in. */
 	cwd: string
+	/** The home folder that holds the store. Default `os.homedir()`. */
+	home?: string | undefined
 	/** Default the current home folder, user name and host name. */
 	identity?: { home: string; user: string; host: string } | undefined
 }
@@ -63,7 +66,7 @@ export function redactionHits(
 
 /**
  * Commits copies of checkpoints, as step 9 of the skill's references/save.md describes: copies each
- * from the common git dir to `.agents/repobuddy/checkpoints/<slug>.md` in the checkout, checks the
+ * from the home store (or an old place, when that copy is newer) to `.agents/repobuddy/checkpoints/<slug>.md` in the checkout, checks the
  * copies for paths and names a commit would leak, force-adds them (the folder may be excluded), and
  * commits only those paths, with the drops, under `message`, by default `docs: checkpoint <slugs>` or
  * `docs: drop checkpoint <slugs>`.
@@ -78,13 +81,17 @@ export function commitCheckpoints(options: CommitOptions): CommitResult {
 	if (options.message !== undefined && options.message.trim() === '')
 		throw new InvalidCheckpointError('the commit message is empty')
 	const identity = options.identity ?? { home: homedir(), user: userInfo().username, host: hostname() }
-	const from = join(repo.commonDir, 'repobuddy', 'checkpoints')
-	const to = join(repo.root, '.agents', 'repobuddy', 'checkpoints')
+	const home = options.home ?? homedir()
+	const to = checkoutFolder(repo.root)
 
 	const hits: string[] = []
+	const sources = new Map<string, string>()
 	for (const slug of options.slugs) {
-		const source = join(from, `${slug}.md`)
-		if (!existsSync(source)) throw new InvalidCheckpointError(`no checkpoint ${slug} in ${from}`)
+		const source = savedCopies(home, repo, slug)[0]?.path
+		if (source === undefined) {
+			throw new InvalidCheckpointError(`no checkpoint ${slug} in ${storeFolder(home, repo.key)}`)
+		}
+		sources.set(slug, source)
 		hits.push(...redactionHits(`${slug}.md`, readFileSync(source, 'utf8'), identity, options.allow))
 	}
 	if (hits.length > 0) throw new RedactionError(hits)
@@ -93,7 +100,7 @@ export function commitCheckpoints(options: CommitOptions): CommitResult {
 	const paths: string[] = []
 	for (const slug of options.slugs) {
 		const target = join(to, `${slug}.md`)
-		copyFileSync(join(from, `${slug}.md`), target)
+		copyFileSync(sources.get(slug) as string, target)
 		paths.push(relative(repo.root, target))
 	}
 	if (paths.length > 0) git(repo.root, ['add', '-f', '--', ...paths])

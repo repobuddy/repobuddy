@@ -3,6 +3,7 @@ import { existsSync, readFileSync, rmSync } from 'node:fs'
 import { homedir } from 'node:os'
 import { join, relative, resolve } from 'node:path'
 import { NotARepoError, namesRepo, parseCheckpoint, readRepo } from './list.js'
+import { checkoutFolder, commonFolder, storeFolder, storeRoot } from './store.js'
 import { InvalidCheckpointError } from './write.js'
 
 const SLUG = /^[a-z0-9]+(-[a-z0-9]+)*$/
@@ -27,8 +28,8 @@ export interface DeletedCopy {
 
 /**
  * Deletes every copy of a checkpoint, as step 7 of the skill's references/resume.md describes: the
- * repo's common git dir, this checkout's `.agents/repobuddy/checkpoints/`, and the home folder's copy
- * when its `repo:` names the repo (outside a repo, the home folder's). A committed copy is removed
+ * repo's folder in the home store, its common git dir, this checkout's `.agents/repobuddy/checkpoints/`,
+ * and the copy in the store's root when its `repo:` names the repo (outside a repo, that one only). A committed copy is removed
  * with `git rm`, so its deletion is staged for the work's final commit.
  */
 export function deleteCheckpoint(options: DeleteOptions): DeletedCopy[] {
@@ -40,16 +41,18 @@ export function deleteCheckpoint(options: DeleteOptions): DeletedCopy[] {
 	const repo = readRepo(target)
 	if (!repo && options.repoPath !== undefined) throw new NotARepoError(`${target} is not in a git repo`)
 	const file = `${options.slug}.md`
-	const homeCopy = join(options.home ?? homedir(), '.agents', 'repobuddy', 'checkpoints', file)
+	const home = options.home ?? homedir()
+	const homeCopy = join(storeRoot(home), file)
 	const deleted: DeletedCopy[] = []
 
 	if (repo) {
-		const common = join(repo.commonDir, 'repobuddy', 'checkpoints', file)
-		if (existsSync(common)) {
-			rmSync(common)
-			deleted.push({ path: common, how: 'rm' })
+		for (const copy of [join(storeFolder(home, repo.key), file), join(commonFolder(repo.commonDir), file)]) {
+			if (existsSync(copy)) {
+				rmSync(copy)
+				deleted.push({ path: copy, how: 'rm' })
+			}
 		}
-		const checkout = join(repo.root, '.agents', 'repobuddy', 'checkpoints', file)
+		const checkout = join(checkoutFolder(repo.root), file)
 		const rel = relative(repo.root, checkout).split('\\').join('/')
 		const tracked =
 			spawnSync('git', ['-C', repo.root, 'ls-files', '--error-unmatch', '--', rel], { encoding: 'utf8' }).status === 0
