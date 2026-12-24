@@ -24,7 +24,7 @@ Skipped: written before the research step. The harness built-ins it differs from
 ```
 /checkpoint save [<what the next session should focus on>] [--commit]
 /checkpoint resume [<checkpoint slug> | <path> | <repo path>]
-/checkpoint list [<repo path>]
+/checkpoint list [<repo path>] [--all]
 /checkpoint help
 ```
 
@@ -121,11 +121,10 @@ an empty point does nothing. The default is [`checkpoint.extensions.default.md`]
    whether to write one checkpoint per topic or keep them in one, with a recommendation. With one live
    topic it doesn't ask. With a focus argument it checkpoints only that topic and names the others it
    left out. In a run with no one to ask, it takes the recommendation and says why.
-4. Writes each checkpoint to `<common git dir>/repobuddy/checkpoints/<slug>.md` of the topic's
-   **home repo**, the repo its work changes. The common git dir (`git rev-parse --git-common-dir`) is
-   shared by a plain clone, the main checkout and every linked worktree, so a checkpoint written in
-   one is seen from all of them, and removing a worktree or running `git clean -fdx` doesn't delete
-   it. That is usually the current repo; for a topic about
+4. Writes each checkpoint to `~/.agents/repobuddy/checkpoints/<repo key>/<slug>.md` in your home folder,
+   under the key of the topic's **home repo**, the repo its work changes (see
+   [Where checkpoints live](#where-checkpoints-live)). Every clone and worktree of the repo sees it, and
+   deleting or re-cloning the repo doesn't delete it. That is usually the current repo; for a topic about
    another repo, the checkpoint goes into that repo, with its branch, commit and paths taken from
    there and a `repo:` field naming it. If that repo isn't on disk, it asks where it is (or, with no
    one to ask, falls back to `~/.agents/repobuddy/checkpoints/` and says so). An existing checkpoint
@@ -139,9 +138,9 @@ an empty point does nothing. The default is [`checkpoint.extensions.default.md`]
    the next session should use. A section with nothing to say is left out. Split checkpoints each
    stand alone: shared context is copied into each, and a topic that has to wait for another names it
    in `depends-on`, which `resume` shows as `waits on <slug>`.
-5. Never touches your working tree or `.gitignore`: the checkpoints sit in the git dir, so they
-   never show up in `git status`. A checkpoint an earlier version wrote to
-   `.agents/repobuddy/checkpoints/` in the checkout is moved to the git dir the next time its topic is
+5. Never touches your working tree or `.gitignore`: the checkpoints sit outside the repo, so they
+   never show up in `git status`. A checkpoint an earlier version wrote to the common git dir, or to
+   `.agents/repobuddy/checkpoints/` in the checkout, is moved to the store the next time its topic is
    checkpointed.
 6. Redacts secrets and personal data. With `--commit`, it also drops absolute paths, usernames and
    hostnames, and greps the checkpoints for them before committing.
@@ -166,16 +165,18 @@ the checkpoint current as it works. "Update the checkpoint" routes to `save`.
 ## `list`
 
 Shows the checkpoints and stops. It never opens or continues one. It runs `buddy checkpoint list` through the
-skill's `scripts/repobuddy.mjs`, so the folders, order and liveness check are the same on every run. It covers the checkpoints in this
-repo's common git dir, a committed or older copy in this checkout's `.agents/repobuddy/checkpoints/`,
-and the checkpoints in `~/.agents/repobuddy/checkpoints/` whose `repo:` names this repo; outside a repo, the home folder, followed by the repos up to three folders below that hold checkpoints, since a session outside a repo cannot read them; given a repo path, that repo's checkpoints, with no
+skill's `scripts/repobuddy.mjs`, so the folders, order and liveness check are the same on every run. It covers this
+repo's checkpoints: those in the home store, any an earlier version left in the common git dir or directly in
+`~/.agents/repobuddy/checkpoints/`, and a committed copy in this checkout's `.agents/repobuddy/checkpoints/`.
+`--all` adds every other repo's checkpoints in the store. Outside a repo it shows those of no repo, followed by
+the repos up to three folders below that have checkpoints; given a repo path, that repo's checkpoints, with no
 hand-off and no `cd`. Rows are newest first, each with title, branch and the worktree it is checked out in, `updated` date, next step,
 `waits on <slug>` and, for a resumed checkpoint, whether its session is still alive. With none, it says so
 and stops. `resume` uses the same listing when it asks which one to open.
 
 ## `resume`
 
-1. Finds the checkpoint in the repo's common git dir, from whichever checkout you are in, including
+1. Finds the repo's checkpoint, from whichever clone or checkout you are in, including
    one a session in another repo paused here. It uses the one you named, or the only one there. When there are several, it lists
    them newest first, with title, branch and next step, and asks, even if one matches your current
    branch. A checkpoint that waits on another topic is marked `waits on <slug>`. Run outside a repo,
@@ -228,10 +229,32 @@ in [`references/harness/`](references/harness/).
 With no checkpoint but an in-progress SDD mission plan, it hands off to cyber-sdd's `resume-mission`
 (when installed).
 
+## Where checkpoints live
+
+All of them are under `~/.agents/repobuddy/checkpoints/`:
+
+| Repo | Folder |
+| --- | --- |
+| `origin` on a server | `<host>/<path>/`, such as `github.com/acme/app/`, lowercase, without user, port or `.git` |
+| no `origin`, or one that is a local path | `local/<main checkout folder>-<hash of its path>/` |
+| no repo (or `save` for a repo not on disk) | the root itself |
+
+- Every clone and worktree with the same `origin` shares one folder. The host is part of the key, so the same
+  `owner/name` on two hosts stays apart, and a fork has its own folder.
+- The key follows the URL of `origin` as git resolves it (`url.insteadOf` applies; an SSH host alias is taken as
+  written).
+- **A renamed or transferred remote** keeps the key while `origin` still has the old URL. Once you change the URL,
+  `list` shows the new, empty folder: nothing is moved or deleted for you. `list --all` still shows the old one;
+  move its files to the new folder to carry on.
+- A repo with no `origin` keeps its checkpoints when deleted and made again at the same path, not when moved.
+  Adding an `origin` later changes its key in the same way as a rename.
+- Deleting a repo leaves its checkpoints behind.
+
 ## Worktrees and other tooling
 
 Checkpoints work the same in a plain clone, the main checkout and a linked worktree, and the skill
-assumes none of them. A checkpoint belongs to the repo, and its branch says where to continue.
+assumes none of them. Two clones of a repo share its checkpoints; a branch checked out only in the other
+clone reads as not checked out here. A checkpoint belongs to the repo, and its branch says where to continue.
 
 The skill reports where the branch is and doesn't go there. When the branch is checked out somewhere
 else, `resume` stops with `Branch <branch> is checked out at <path>.`; when no worktree has it, it

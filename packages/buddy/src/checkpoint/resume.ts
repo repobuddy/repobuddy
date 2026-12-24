@@ -148,8 +148,12 @@ export function resumeCheckpoint(options: ResumeOptions): ResumeResult {
 	if (row.namesThisRepo === false && repo) {
 		findings.push({
 			kind: 'other-repo',
-			message: `Checkpoint ${row.slug} is for repo ${row.repo}, not ${repoLabel(repo)}.`,
-			repo: row.repo as string,
+			// Two hosts can hold the same `owner/name`, so then only the store keys tell them apart.
+			message:
+				row.key === undefined
+					? `Checkpoint ${row.slug} is for repo ${row.repo}, not ${repoLabel(repo)}.`
+					: `Checkpoint ${row.slug} is for repo ${row.key}, not ${repo.key}.`,
+			repo: row.key ?? (row.repo as string),
 		})
 	} else if (row.branch && row.checkedOut !== undefined && row.checkedOut !== 'here') {
 		if (row.checkedOut === null) {
