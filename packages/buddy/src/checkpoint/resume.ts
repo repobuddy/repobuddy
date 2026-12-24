@@ -22,6 +22,7 @@ type Finding =
 	| { kind: 'checked-out-elsewhere'; message: string; branch: string; checkout: string }
 	| { kind: 'not-checked-out'; message: string; branch: string }
 	| { kind: 'in-use'; message: string; state: 'alive' | 'unknown'; session?: string | undefined }
+	| { kind: 'completed'; message: string; completed: string }
 	| { kind: 'depends-on'; message: string; waitsOn: string[] }
 	| { kind: 'commits-since'; message: string; range: string; count: number | null }
 	| { kind: 'missing-not-in-git'; message: string; missing: string[] }
@@ -184,6 +185,13 @@ export function resumeCheckpoint(options: ResumeOptions): ResumeResult {
 						: `Resumed ${ago}, not paused since: it may be open in another session, or that session ended (${row.liveness.reason}).`,
 				state,
 				session: row.liveness.session,
+			})
+		}
+		if (row.completed !== undefined) {
+			findings.push({
+				kind: 'completed',
+				message: `Marked completed at ${row.completed}; resuming it reopens it.`,
+				completed: row.completed,
 			})
 		}
 		if (row.waitsOn.length > 0) {

@@ -6,6 +6,7 @@ const writeMock = jest.fn<(options: unknown) => string>()
 const markMock = jest.fn<(options: unknown) => { path: string; at: string }>()
 const commitMock = jest.fn<(options: unknown) => { commit: string; message: string; paths: string[] }>()
 const resumeMock = jest.fn<(options: unknown) => Record<string, unknown>>()
+const completeMock = jest.fn<(options: unknown) => { path: string; at: string }>()
 const deleteMock = jest.fn<(options: unknown) => Array<{ path: string; how: string }>>()
 
 class NotARepoError extends Error {}
@@ -16,6 +17,7 @@ jest.unstable_mockModule('../checkpoint/resume.js', () => ({
 	resumeCheckpoint: resumeMock,
 	formatResume: (result: { verdict: string }) => `verdict: ${result.verdict}\n`,
 }))
+jest.unstable_mockModule('../checkpoint/complete.js', () => ({ completeCheckpoint: completeMock }))
 jest.unstable_mockModule('../checkpoint/delete.js', () => ({ deleteCheckpoint: deleteMock }))
 jest.unstable_mockModule('../checkpoint/list.js', () => ({
 	listCheckpoints: listMock,
@@ -45,6 +47,7 @@ beforeEach(() => {
 	commitMock.mockReset()
 	resumeMock.mockReset()
 	deleteMock.mockReset()
+	completeMock.mockReset()
 	stdout = []
 	stderr = []
 	jest.spyOn(process.stdout, 'write').mockImplementation((chunk: unknown) => {
@@ -269,3 +272,20 @@ test('delete passes the slug, repo path and --unstaged, and prints each copy rem
 		'removed /r/.git/repobuddy/checkpoints/a.md\ngit rm /r/.agents/repobuddy/checkpoints/a.md\n',
 	)
 })
+
+test('complete marks the checkpoint and prints its path', async () => {
+	completeMock.mockReturnValue({ path: '/r/topic.md', at: '2026-12-24T10:00:00Z' })
+
+	await main(['complete', 'topic', '/r', '--resumed-at', 't1', '--force'])
+
+	expect(completeMock).toHaveBeenCalledWith({ slug: 'topic', repoPath: '/r', resumedAt: 't1', force: true })
+	expect(stdout.join('')).toBe('completed /r/topic.md\n')
+})
+
+test.each([[['complete']], [['complete', 'a', 'b', 'c']], [['complete', 'a', '--resumed-at']], [['complete', '--x']]])(
+	'%j is bad usage',
+	async (argv) => {
+		await expect(main(argv)).rejects.toThrow('exit:2')
+		expect(completeMock).not.toHaveBeenCalled()
+	},
+)

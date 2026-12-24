@@ -95,7 +95,7 @@ function gitOut(root: string, args: string[]): string {
  * Sets the front matter fields the CLI can derive, replacing what the text gives: from the home repo's
  * checkout, `repo` (its origin `owner/name`, or its main checkout's folder name), `branch` and `commit`;
  * `updated` now, and `created` from the earlier file, else the text, else now. It removes a `resumed:`
- * block, since a paused file is not resumed, and puts back `keep` instead: the earlier file's block. Without a repo, it keeps the text's `repo`, `branch` and
+ * block, since a paused file is not resumed, `status` and `completed`, since a rewrite reopens it, and puts back `keep` instead: the earlier file's block. Without a repo, it keeps the text's `repo`, `branch` and
  * `commit`, and sets `branch` and `commit` to `none` when the text has none.
  */
 function stampCheckpoint(
@@ -122,7 +122,8 @@ function stampCheckpoint(
 	for (let i = 1; i < end; i++) {
 		const line = lines[i] as string
 		const key = /^([\w-]+):/.exec(line)?.[1]
-		if (key === 'resumed' || (key !== undefined && key in derived)) {
+		// A rewritten checkpoint has live work again, so it loses `status` and `completed`.
+		if (key === 'resumed' || key === 'status' || key === 'completed' || (key !== undefined && key in derived)) {
 			while (i + 1 < end && /^\s+\S/.test(lines[i + 1] as string)) i++
 			continue
 		}
@@ -189,6 +190,23 @@ const psStart = (pid: number): string | undefined => {
 	return r.status === 0 && r.stdout.trim() ? r.stdout.trim() : undefined
 }
 
+/** The text with the front matter fields in `drop` removed, their indented lines included, and `add` appended. */
+export function replaceFrontMatter(text: string, drop: string[], add: string[]): string {
+	const lines = text.replace(/^\uFEFF/, '').split('\n')
+	const end = lines.findIndex((l, i) => i > 0 && l.trim() === '---')
+	const front: string[] = []
+	for (let i = 1; i < end; i++) {
+		const line = lines[i] as string
+		const key = /^([\w-]+):/.exec(line)?.[1]
+		if (key !== undefined && drop.includes(key)) {
+			while (i + 1 < end && /^\s+\S/.test(lines[i + 1] as string)) i++
+			continue
+		}
+		front.push(line)
+	}
+	return ['---', ...front, ...add, ...lines.slice(end)].join('\n')
+}
+
 /**
  * Writes the `resumed:` block into a checkpoint's front matter, replacing an older one, as the skill's
  * references/resume.md describes. Returns the block's `at`, which `save` compares on the next pause.
@@ -207,17 +225,8 @@ export function markResumed(options: MarkOptions): { path: string; at: string } 
 		const started = (options.startOf ?? psStart)(options.pid)
 		if (started) block.push(`  started: ${started}`)
 	}
-	const lines = text.replace(/^﻿/, '').split('\n')
-	const end = lines.findIndex((l, i) => i > 0 && l.trim() === '---')
-	const front: string[] = []
-	for (let i = 1; i < end; i++) {
-		const line = lines[i] as string
-		if (/^resumed:/.test(line)) {
-			while (i + 1 < end && /^\s+\S/.test(lines[i + 1] as string)) i++
-			continue
-		}
-		front.push(line)
-	}
-	writeFileSync(path, ['---', ...front, ...block, ...lines.slice(end)].join('\n'))
+	// A plan's `status` is its own; a checkpoint's says it is completed, which resuming it ends.
+	const drop = path.endsWith('.plan.md') ? ['resumed'] : ['resumed', 'status', 'completed']
+	writeFileSync(path, replaceFrontMatter(text, drop, block))
 	return { path, at }
 }

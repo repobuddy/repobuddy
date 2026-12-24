@@ -52,9 +52,11 @@ export interface CheckpointRow {
 	/** `here`, the path of the worktree that has `branch` checked out, or `null` when none does. Absent for branch `none` or outside a repo. */
 	checkedOut?: string | null | undefined
 	updated?: string | undefined
+	/** When the checkpoint was marked completed (`status: completed`); `unknown time` when it has no `completed:`. */
+	completed?: string | undefined
 	next?: string | undefined
 	dependsOn: string[]
-	/** The `depends-on` slugs that still have a checkpoint. */
+	/** The `depends-on` slugs that still have an unfinished checkpoint. */
 	waitsOn: string[]
 	liveness?: Liveness | undefined
 	/** A plan only: its `overview`. */
@@ -470,6 +472,11 @@ interface RowContext {
 	sessionLookup: SessionLookup
 }
 
+/** `completed:` of a checkpoint whose `status` is `completed`; undefined for one that is not. */
+function completedAt(fields: Record<string, string>): string | undefined {
+	return fields['status'] === 'completed' ? fields['completed'] || 'unknown time' : undefined
+}
+
 /** One row from the copies of one slug: the newest copy (the common dir's on a tie), the rest as older copies. */
 function toRow(group: CheckpointCopy[], context: RowContext): CheckpointRow {
 	const { repo } = context
@@ -496,6 +503,7 @@ function toRow(group: CheckpointCopy[], context: RowContext): CheckpointRow {
 		branch,
 		checkedOut,
 		updated: fields['updated'],
+		completed: completedAt(fields),
 		next,
 		dependsOn,
 		waitsOn: dependsOn.filter((d) => context.hasCheckpoint(d)),
@@ -559,7 +567,7 @@ export function rowForFile(path: string, list: CheckpointList, options: ListOpti
 		repo: list.repo,
 		tree: list.repo ? worktrees(list.repo.root) : [],
 		hereRoot: here ? resolve(here) : undefined,
-		hasCheckpoint: (s) => list.checkpoints.some((r) => r.slug === s),
+		hasCheckpoint: (s) => list.checkpoints.some((r) => r.slug === s && r.completed === undefined),
 		now: options.now ?? new Date(),
 		probe: options.probe ?? psProbe,
 		sessionLookup: options.sessionLookup ?? harnessSessionLookup(home, options.env),
@@ -628,7 +636,11 @@ export function listCheckpoints(options: ListOptions = {}): CheckpointList {
 	const rows: CheckpointRow[] = []
 	for (const bySlug of groups) {
 		const hasCheckpoint = (slug: string) => bySlug.has(slug)
-		for (const group of bySlug.values()) rows.push(toRow(group, { ...context, hasCheckpoint }))
+		const group = [...bySlug.values()].map((copies) => toRow(copies, { ...context, hasCheckpoint }))
+		// A completed checkpoint is nothing to wait for.
+		const finished = new Set(group.filter((r) => r.completed !== undefined).map((r) => r.slug))
+		for (const row of group) row.waitsOn = row.waitsOn.filter((slug) => !finished.has(slug))
+		rows.push(...group)
 	}
 	for (const { folder, path } of folders) {
 		if (folder !== 'plan') continue
@@ -727,6 +739,7 @@ export function formatList(list: CheckpointList): string {
 			out.push(`  branch: ${row.branch}${where}`)
 		}
 		if (row.updated) out.push(`  updated: ${row.updated}`)
+		if (row.completed) out.push(`  completed: ${row.completed}`)
 		if (row.todos) out.push(`  todos: ${row.todos.done} of ${row.todos.total} done`)
 		if (row.todo) out.push(`  next todo: ${row.todo}`)
 		if (row.next) out.push(`  next: ${row.next}`)

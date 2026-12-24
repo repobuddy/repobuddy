@@ -6,6 +6,7 @@
  *   node scripts/repobuddy.mjs checkpoint resume <slug|path> --harness <name> --session <id> [--pid <pid>] [--confirmed] [--json]
  *   node scripts/repobuddy.mjs checkpoint write <slug> [<repo path>] [--home] [--resumed-at <at> [--keep-resumed]] [--force] < checkpoint.md
  *   node scripts/repobuddy.mjs checkpoint delete <slug> [<repo path>] [--unstaged]
+ *   node scripts/repobuddy.mjs checkpoint complete <slug> [<repo path>] [--resumed-at <at>] [--force]
  *   node scripts/repobuddy.mjs checkpoint mark-resumed <path> --harness <name> --session <id> [--pid <pid>]
  *   node scripts/repobuddy.mjs checkpoint commit [<slug>...] [--drop <slug>...] [--allow <word>...] [--message <msg>]
  *
@@ -53,6 +54,10 @@
  * names the repo.
  * It prints each path removed.
  *
+ * `complete` marks a checkpoint completed: it writes `status: completed` and `completed:` (now, UTC)
+ * into the front matter, removes a `resumed:` block, and keeps the file. It refuses (exit 1) as `write`
+ * does when another session resumed it. A later `write` or resume of that slug removes the two fields.
+ *
  * `mark-resumed` writes the `resumed:` block (`at` now in UTC, `harness`, `session`, and with `--pid`
  * the pid and its start time from `ps`) into a checkpoint's front matter, replacing an older one, and
  * prints the `at`.
@@ -73,6 +78,7 @@
 
 import { readFileSync } from 'node:fs'
 import { commitCheckpoints, RedactionError } from '../checkpoint/commit.js'
+import { completeCheckpoint } from '../checkpoint/complete.js'
 import { deleteCheckpoint } from '../checkpoint/delete.js'
 import { formatList, listCheckpoints, NotARepoError } from '../checkpoint/list.js'
 import { formatResume, resumeCheckpoint } from '../checkpoint/resume.js'
@@ -83,6 +89,7 @@ const USAGE = [
 	'       repobuddy.mjs checkpoint resume <slug|path> --harness <name> --session <id> [--pid <pid>] [--confirmed] [--json]',
 	'       repobuddy.mjs checkpoint write <slug> [<repo path>] [--home] [--resumed-at <at> [--keep-resumed]] [--force] < checkpoint.md',
 	'       repobuddy.mjs checkpoint delete <slug> [<repo path>] [--unstaged]',
+	'       repobuddy.mjs checkpoint complete <slug> [<repo path>] [--resumed-at <at>] [--force]',
 	'       repobuddy.mjs checkpoint mark-resumed <path> --harness <name> --session <id> [--pid <pid>]',
 	'       repobuddy.mjs checkpoint commit [<slug>...] [--drop <slug>...] [--allow <word>...] [--message <msg>]',
 ].join('\n')
@@ -199,6 +206,26 @@ function remove(rest: string[]): void {
 	}
 }
 
+function complete(rest: string[]): void {
+	let force = false
+	let resumedAt: string | undefined
+	const positional: string[] = []
+	for (let i = 0; i < rest.length; i++) {
+		const a = rest[i] as string
+		if (a === '--force') force = true
+		else if (a === '--resumed-at') {
+			resumedAt = rest[++i]
+			if (resumedAt === undefined) usage(`missing value for ${a}`)
+		} else if (a.startsWith('-')) usage(`unknown argument "${a}"`)
+		else positional.push(a)
+	}
+	const [slug, repoPath, extra] = positional
+	if (slug === undefined) usage('missing slug')
+	if (extra !== undefined) usage(`unexpected argument "${extra}"`)
+	const done = completeCheckpoint({ slug, repoPath, resumedAt, force })
+	process.stdout.write(`completed ${done.path}\n`)
+}
+
 function commit(rest: string[]): void {
 	const slugs: string[] = []
 	const drops: string[] = []
@@ -238,6 +265,7 @@ export async function main(
 		else if (command === 'resume') resume(rest)
 		else if (command === 'write') write(rest, readInput)
 		else if (command === 'delete') remove(rest)
+		else if (command === 'complete') complete(rest)
 		else if (command === 'mark-resumed') mark(rest)
 		else if (command === 'commit') commit(rest)
 		else usage(command === undefined ? 'missing command' : `unknown command "${command}"`)
