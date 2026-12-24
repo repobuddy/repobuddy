@@ -18,7 +18,7 @@ the earlier `pause-session` and `resume-session` skills. The old names were remo
 ```
 /checkpoint save [<what the next session should focus on>] [--commit]
 /checkpoint resume [<checkpoint slug> | <path> | <repo path>]
-/checkpoint list [<repo path>]
+/checkpoint list [<repo path>] [--all]
 /checkpoint prune [<repo path>] [--dry-run]
 /checkpoint help
 ```
@@ -62,14 +62,14 @@ A drifted session asks instead of updating, which stalls an unattended run.
   of a checkpoint: it updates the todos' status and the `## NEXT` section, and changes nothing else in the plan.
 - With several live topics, asks whether to write one checkpoint per topic or one for all, and recommends one. With a
   focus argument it checkpoints only that topic.
-- Writes `<common git dir>/repobuddy/checkpoints/<slug>.md` in the topic's home repo, with the next action first, then the goal and what is done so far. The
-  common git dir is shared by a plain clone, the main checkout and every linked worktree, so every checkout sees the
-  checkpoint, and removing a worktree or running `git clean -fdx` leaves it in place. A topic about another repo is
-  written into that repo with a `repo:` field. If that repo is not on disk it asks where it is, or falls back to
-  `~/.agents/repobuddy/checkpoints/`.
-- Moves a checkpoint an earlier version wrote to `.agents/repobuddy/checkpoints/` in the checkout into the git dir.
-  Changes neither the working tree, except a plan file it saves into, nor `.gitignore`. Redacts secrets and personal data. Lists uncommitted work but
-  does not touch it.
+- Writes `~/.agents/repobuddy/checkpoints/<repo key>/<slug>.md` for the topic's home repo, with the next action
+  first, then the goal and what is done so far. Every clone and worktree of the repo sees it, and it survives
+  deleting or re-cloning the repo. [Where checkpoints live](https://repobuddy.github.io/repobuddy/pr-preview/pr-1094/cli/skill-scripts/checkpoint/#where-checkpoints-live)
+  says how the key is made. A topic about another repo is written under that repo's key with a `repo:` field. If
+  that repo is not on disk it asks where it is, or writes to `~/.agents/repobuddy/checkpoints/` itself.
+- Moves a checkpoint an earlier version wrote to the common git dir, or to `.agents/repobuddy/checkpoints/` in the
+  checkout, into the store. Changes neither the working tree, except a plan file it saves into, nor `.gitignore`.
+  Redacts secrets and personal data. Lists uncommitted work but does not touch it.
 - `--commit` copies the current repo's checkpoints to `.agents/repobuddy/checkpoints/` in the checkout and commits the
   copies with `git add -f` and a message in the repo's commit convention, after dropping absolute paths, usernames,
   and hostnames. A checkpoint in another repo
@@ -79,9 +79,9 @@ A drifted session asks instead of updating, which stalls an unattended run.
 
 - Shows the checkpoints and stops. It never opens or continues one. It runs
   [`buddy checkpoint list`](https://repobuddy.github.io/repobuddy/pr-preview/pr-1094/cli/skill-scripts/checkpoint/), which `resume` also runs to find a checkpoint.
-- Covers the checkpoints in this repo's common git dir, a committed or older copy in this checkout's
-  `.agents/repobuddy/checkpoints/`, and the ones in `~/.agents/repobuddy/checkpoints/` whose `repo:` names this repo. Outside a repo it shows the home folder. Given a repo path, it shows that repo's checkpoints, with no
-  hand-off and no `cd`.
+- Covers this repo's checkpoints: those in the home store, older ones an earlier version wrote, and a committed copy
+  in this checkout. `--all` adds every other repo's. Outside a repo it shows those of no repo and names the nearby
+  repos that have some. Given a repo path, it shows that repo's checkpoints, with no hand-off and no `cd`.
 - Each row has the title, the branch and the worktree it is checked out in, the `updated` date, next step, `waits on <slug>` and, for a resumed checkpoint, whether
   its session is still alive. With none, it says so and stops.
 - Also lists this checkout's unfinished plan files, `.cursor/plans/*.plan.md` and `.agents/plans/*.plan.md`, with
