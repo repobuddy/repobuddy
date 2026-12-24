@@ -1,6 +1,6 @@
 ---
 title: buddy checkpoint
-description: List, resume, write, delete, mark resumed, and commit the checkpoints of the checkpoint skill.
+description: List, resume, write, complete, prune, delete, mark resumed, and commit the checkpoints of the checkpoint skill.
 ---
 
 `buddy checkpoint` does the file work of the [`checkpoint` skill](/repobuddy/skills/checkpoint/):
@@ -10,7 +10,9 @@ description: List, resume, write, delete, mark resumed, and commit the checkpoin
 - `resume` checks a checkpoint against the repository, prints one verdict, and marks it resumed when the verdict is
   `continue`. The skill's `resume` runs it.
 - `write` writes a checkpoint, filling in the front matter fields it can derive. The skill's `save` runs it.
-- `delete` removes every copy of a checkpoint. The skill's `resume` and `save` run it once a topic is done.
+- `complete` marks a checkpoint completed and keeps the file. The skill runs it when a finished one has no leftovers.
+- `prune` deletes completed checkpoints. The skill's `prune` runs it.
+- `delete` removes every copy of a checkpoint, completed or not.
 - `mark-resumed` writes the `resumed:` marker into a checkpoint without the checks.
 - `commit` commits copies of checkpoints in the checkout. The skill's `save --commit` runs it.
 
@@ -36,7 +38,9 @@ while `origin` still has the old URL. Once the URL changes, the commands use the
 ```sh
 buddy checkpoint list [<repo path>] [--all] [--json]
 buddy checkpoint resume <slug|path> --harness <name> --session <id> [--pid <pid>] [--confirmed] [--json]
-buddy checkpoint write <slug> [<repo path>] [--home] [--resumed-at <at> [--keep-resumed]] [--force] < checkpoint.md
+buddy checkpoint write <slug> [<repo path>] [--home] [--resumed-at <at> [--keep-resumed]] [--continues <slug>]... [--force] < checkpoint.md
+buddy checkpoint complete <slug> [<repo path>] [--resumed-at <at>] [--force]
+buddy checkpoint prune [<repo path>] [--dry-run] [--yes] [--only <slug>]... [--json]
 buddy checkpoint delete <slug> [<repo path>] [--unstaged]
 buddy checkpoint mark-resumed <path> --harness <name> --session <id> [--pid <pid>]
 buddy checkpoint commit [<slug>...] [--drop <slug>...] [--allow <word>...] [--message <msg>]
@@ -122,7 +126,8 @@ repository), runs the checks below in order, and prints one verdict. It writes t
 | `checked-out-elsewhere` | Another worktree has the checkpoint's `branch` checked out. Prints `Branch <branch> is checked out at <path>.` | yes |
 | `not-checked-out` | No worktree has the branch checked out. Prints `Branch <branch> is not checked out in any worktree of this repo.` | yes |
 | `in-use` | A `resumed:` block whose session is alive, or whose liveness is unknown. | until `--confirmed` |
-| `depends-on` | A `depends-on` slug still has a checkpoint. | until `--confirmed` |
+| `completed` | The checkpoint has `status: completed`. Resuming it removes the mark. | until `--confirmed` |
+| `depends-on` | A `depends-on` slug still has an unfinished checkpoint. | until `--confirmed` |
 | `commits-since` | The branch has commits after `commit:`, with the range to pass to `git log`, or `commit:` is not in its history. | until `--confirmed` |
 | `missing-not-in-git` | A `## Not in git` line written as `git status --short` prints it names a path `git status` does not list. | until `--confirmed` |
 | `continue` | None of the above, or only those `--confirmed` accepts. | no |
@@ -153,7 +158,8 @@ checkpoint an earlier version wrote moves.
 
 It sets the front matter fields it can derive, replacing what the text gives: `repo` (the `origin` `owner/name`, or
 the main checkout's folder name), `branch` and `commit` from the repository's checkout, `updated` now, and `created`
-from the file it replaces, else the text, else now. It removes a `resumed:` block, unless `--keep-resumed`. With no repository it keeps the
+from the file it replaces, else the text, else now. It removes a `resumed:` block, unless `--keep-resumed`, and `status` and `completed`, since a rewrite reopens the
+checkpoint. With no repository it keeps the
 text's `repo`, `branch` and `commit`, with `none` for a missing branch or commit.
 
 | Argument | Type | Default | Effect |
@@ -163,6 +169,7 @@ text's `repo`, `branch` and `commit`, with `none` for a missing branch or commit
 | `--home` | boolean | off | Writes directly to `~/.agents/repobuddy/checkpoints/`, under no repository. Outside a repository, without a repo path, that folder is used anyway. |
 | `--resumed-at <at>` | timestamp | none | The `at` this session's `resume` printed. |
 | `--keep-resumed` | boolean | off | Keeps this session's `resumed:` block, for a rewrite while the session keeps working. Needs `--resumed-at`. |
+| `--continues <slug>` | kebab-case name, repeatable | none | A checkpoint this one carries on from: its `## Settled decisions` and `## Dead ends` entries the text lacks are merged in. |
 | `--force` | boolean | off | Writes even when another session resumed the file since. |
 
 When the file it replaces has a `resumed:` block whose `at` is not `--resumed-at`, another session resumed it since:
@@ -170,6 +177,45 @@ it writes nothing and exits `1`, unless `--force`.
 
 It writes nothing and exits `2` when the slug is not kebab-case, or the text has no `---` front matter, no
 `## NEXT` section, or no `## Not in git` section.
+
+## `complete`
+
+It writes `status: completed` and `completed:` (now, UTC) into the front matter of the copy `resume` would open,
+removes a `resumed:` block, keeps the file, and prints `completed <path>`. It does not judge whether the work is done:
+the skill's leftovers pass does that first.
+
+| Argument | Type | Default | Effect |
+| --- | --- | --- | --- |
+| `<slug>` | kebab-case name | required | The checkpoint to mark. |
+| `<repo path>` | path | the current directory | A path in the repository whose checkpoint to mark. |
+| `--resumed-at <at>` | timestamp | none | The `at` this session's `resume` printed. |
+| `--force` | boolean | off | Marks it even when another session resumed it since. |
+
+It exits `1` when another session resumed the file, and `2` when there is no such checkpoint.
+
+## `prune`
+
+It lists the checkpoints with `status: completed`, and those without it whose branch is merged into the default branch.
+With `--yes` it deletes every copy of each completed one. It never deletes an unmarked one, whatever its age or branch,
+and never lists plan files. A committed copy's deletion is left unstaged.
+
+| Argument | Type | Default | Effect |
+| --- | --- | --- | --- |
+| `<repo path>` | path | the current directory | A path in the repository to prune. |
+| `--dry-run` | boolean | off | Deletes nothing, even with `--yes`. |
+| `--yes` | boolean | off | Deletes the completed checkpoints. Without it, nothing is deleted. |
+| `--only <slug>` | kebab-case name, repeatable | all completed | Deletes only these. A slug that is not completed exits `2` and deletes nothing. |
+| `--json` | boolean | off | Prints the result as JSON. |
+
+A branch counts as merged when:
+
+- its tip came into the default branch through a merge commit;
+- merging it would leave the default branch unchanged, as after a squash merge (needs git 2.38 or later);
+- or, on a GitHub remote, `gh pr list` finds a merged pull request for it, opened from this repository, merged after the
+  checkpoint was created, and holding everything the branch holds.
+
+A deleted branch is judged by the checkpoint's `commit:` for the first two. A branch with no commit of its own does not
+count, and neither does one merged by fast-forward, which looks the same. When `gh` cannot be asked, the output says so.
 
 ## `delete`
 
@@ -235,7 +281,7 @@ It exits `2` when no slug or drop is named, a named checkpoint is missing, or no
 | --- | --- |
 | `0` | The listing, a `resume` verdict (any verdict), the path written or removed, or the `at` was printed. An empty listing is a success. |
 | `1` | The repo path is not in a git repository, a checkpoint `commit` would leak a path or name, or `write` would overwrite another session's resume. |
-| `2` | A missing or unknown subcommand, a missing or unknown argument, a checkpoint the format does not allow, or no copy to `delete`. |
+| `2` | A missing or unknown subcommand, a missing or unknown argument, a checkpoint the format does not allow, no copy to `delete`, no checkpoint to `complete` or continue, or a `--only` slug that is not completed. |
 
 ## Related
 

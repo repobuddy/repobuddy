@@ -32,7 +32,7 @@ never `cd`. `checkpoint resume` uses the same listing when it has to ask which c
    A slug in more than one folder is listed once, from the copy `save` and `resume` read, and the row
    names the older copy. Rows come newest `updated` first, each with the title and slug, the `branch`
    and where it is checked out (`here`, another worktree's path, or `not checked out`), `updated`, the
-   `## NEXT` line, `waits on <slug>` for a live `depends-on`, and, for a checkpoint with a `resumed:`
+   `## NEXT` line, `completed` for one marked finished, `waits on <slug>` for an unfinished `depends-on`, and, for a checkpoint with a `resumed:`
    block, whether the session that resumed it is open, has ended, or cannot be told. `in this checkout`
    marks a row from the checkout's own folder; the next `save` on that topic writes it to the store.
 

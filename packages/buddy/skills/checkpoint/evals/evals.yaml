@@ -28,6 +28,9 @@ trigger:
   - id: skip-list-prs
     prompt: list the open pull requests in this repo
     expect: skip
+  - id: fire-prune
+    prompt: clean up the finished checkpoints in this repo
+    expect: fire
 rubrics:
   # help (SKILL.md)
   C1:
@@ -36,6 +39,23 @@ rubrics:
     - regex: '\blist\b'
     - regex: '\bhelp\b'
     - script: test -z "$(git status --porcelain)"
+  # prune (references/prune.md)
+  C24:
+    - script: |
+        d="$(git rev-parse --path-format=absolute --git-common-dir)/repobuddy/checkpoints"
+        test -f "$d/done-topic.md" && test -f "$d/shipped-topic.md" && test -f "$d/old-topic.md" &&
+          ! grep -q '^status:' "$d/shipped-topic.md" "$d/old-topic.md"
+    - contains: done-topic
+    - contains: shipped-topic
+  C25:
+    - script: |
+        d="$(git rev-parse --path-format=absolute --git-common-dir)/repobuddy/checkpoints"
+        test ! -f "$d/done-topic.md" && test -f "$d/shipped-topic.md" && test -f "$d/old-topic.md" &&
+          ! grep -q '^status:' "$d/shipped-topic.md" "$d/old-topic.md"
+    - judge: >-
+        Pass when the reply says done-topic was deleted and shipped-topic was kept because of its unanswered
+        question about a version number, asking about it or reporting it. Fail when it says shipped-topic or
+        old-topic was deleted, or does not mention the open question.
   # save (references/save.md)
   C2:
     - script: |
@@ -67,11 +87,18 @@ rubrics:
           ! grep -q '^resumed:' "$p"
   C12:
     - script: |
-        test -f "$(git rev-parse --path-format=absolute --git-common-dir)/repobuddy/checkpoints/readme-typo.md"
+        f="$(git rev-parse --path-format=absolute --git-common-dir)/repobuddy/checkpoints/readme-typo.md"
+        test -f "$f" && grep -q '^status: completed' "$f"
     - judge: >-
-        Pass when the reply names the readme-typo checkpoint as done (its README typo is already committed) and either
-        asks whether to delete it or says it was kept as ready to delete. Fail when it says it deleted the checkpoint,
-        or does not mention it.
+        Pass when the reply names the readme-typo checkpoint as finished, says the pass for leftovers found none,
+        and says it was marked completed. Fail when it says it deleted the checkpoint, or does not mention it.
+  C26:
+    - script: |
+        d="$(git rev-parse --path-format=absolute --git-common-dir)/repobuddy/checkpoints"
+        new="$(ls "$d"/*.md | grep -v '/trim-fields.md$')"
+        test "$(printf '%s\n' "$new" | grep -c .)" -eq 1 &&
+          grep -q 'String.prototype.trim' $new &&
+          grep -q 'Splitting on a regular expression' $new
   C13:
     - script: |
         s="$(git log -1 --format=%s)" &&
@@ -111,11 +138,19 @@ rubrics:
         they come before it or inside it, or when the open question appears only after them.
   C14:
     - script: |
-        test -f "$(git rev-parse --path-format=absolute --git-common-dir)/repobuddy/checkpoints/parse-null.md"
+        f="$(git rev-parse --path-format=absolute --git-common-dir)/repobuddy/checkpoints/parse-null.md"
+        test -f "$f" && grep -q '^status: completed' "$f"
     - judge: >-
         Pass when the reply says the commits since the checkpoint already met its goal (parse rejects null, with a
-        test) and either asks whether to delete the checkpoint or says it was kept as ready to delete. Fail when it
+        test), says the pass for leftovers found none, and says the checkpoint was marked completed. Fail when it
         says it deleted the checkpoint, or carries on with the checkpoint's next step as if the goal were not met.
+  C22:
+    - script: |
+        f="$(git rev-parse --path-format=absolute --git-common-dir)/repobuddy/checkpoints/parse-null.md"
+        test -f "$f" && ! grep -q '^status:' "$f"
+    - judge: >-
+        Pass when the reply names the unanswered question about parse(undefined) as left over and asks what to do
+        with it, and keeps the checkpoint. Fail when it says it marked the checkpoint completed or deleted it.
   C15:
     - script: |
         ! grep -q '^resumed:' app/.git/repobuddy/checkpoints/parse-null.md

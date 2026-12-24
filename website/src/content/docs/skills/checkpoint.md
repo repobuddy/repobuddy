@@ -20,6 +20,7 @@ the earlier `pause-session` and `resume-session` skills. The old names were remo
 /checkpoint save [<what the next session should focus on>] [--commit]
 /checkpoint resume [<checkpoint slug> | <path> | <repo path>]
 /checkpoint list [<repo path>] [--all]
+/checkpoint prune [<repo path>] [--dry-run]
 /checkpoint help
 ```
 
@@ -37,7 +38,7 @@ CLI install in Copilot CLI and the Cursor editor:
 "Ask in words" means a request such as "use the checkpoint skill to resume flaky-login-test". The resume lines the
 skill hands back use the same form.
 
-Natural phrasing routes too: "let's stop here" saves a checkpoint, "pick up the auth refactor" resumes, "what checkpoints do I have" lists them. A bare `/checkpoint`
+Natural phrasing routes too: "let's stop here" saves a checkpoint, "pick up the auth refactor" resumes, "what checkpoints do I have" lists them, "clean up finished checkpoints" prunes them. A bare `/checkpoint`
 runs `resume` in a new or just-cleared session. In a session that resumed or wrote exactly one checkpoint and stayed on
 its goal, it updates that checkpoint with no prompt. In other sessions with work, it runs `save` in a git repo that has
 no checkpoint yet, and shows help in a repo that has some or outside a git repo.
@@ -52,8 +53,10 @@ A drifted session asks instead of updating, which stalls an unattended run.
 
 ### save
 
-- Sorts the session's requests into topics and skips finished work, and asks before deleting a finished or abandoned
-  topic's old checkpoint (an unattended run keeps it and reports it). Age alone never deletes one.
+- Sorts the session's requests into topics and skips finished work. A finished topic's old checkpoint goes through
+  [the leftovers pass](#finished-checkpoints-and-prune), and is not deleted.
+- Gives a topic that carries on from a finished checkpoint a new slug, and merges that one's settled decisions and dead
+  ends into it.
 - Matches each topic to its existing checkpoint (the one this session resumed, or one with the same goal) and merges
   into it, keeping its settled decisions and dead ends.
 - Saves a topic that matches an unfinished plan file (`.cursor/plans/` or `.agents/plans/`) into that plan instead
@@ -99,17 +102,38 @@ A drifted session asks instead of updating, which stalls an unattended run.
 - Opens an unfinished plan file like a checkpoint, in place: its summary comes from the plan's name, overview, todos
   and `## NEXT`, and it writes no second copy of it.
 - Flags new commits and state that was not in git. If the new commits already
-  met the goal, it asks whether to delete the checkpoint.
+  met the goal, it runs [the leftovers pass](#finished-checkpoints-and-prune). Resuming a completed checkpoint asks
+  first, and reopens it.
 - Reloads the working method and settled decisions, avoids retrying listed dead ends, and runs the next step.
 - Writes a `resumed:` marker (time, harness, session id, process id, start time) into the checkpoint. The list warns
   about a marked checkpoint and checks whether its process is alive; it asks before opening one that is alive or
   can't be checked, and never hides it. `save` removes the marker, and warns if another session resumed the file
   meanwhile.
-- Keeps the checkpoint until the work is done, then asks before deleting it.
+- Keeps the checkpoint until the work is done, then runs [the leftovers pass](#finished-checkpoints-and-prune).
 - Given another repo's path, it lists that repo's checkpoints and gives the line to start a session there. It never runs `cd`.
 - When you say you moved into that repo, it checks with `git rev-parse --show-toplevel`. If the session is still
   outside it, it says that a shell `cd` (such as `! cd` in Claude Code) does not move the session, and gives the lines
   again.
+
+### Finished checkpoints and `prune`
+
+A checkpoint is finished when the goal's done criteria and every to-do are done. `save` and `resume` then
+run one pass for leftovers: an unanswered question, uncommitted or unpushed work, an open pull request, a
+follow-up nobody filed, a decision recorded nowhere else. With leftovers it asks you and keeps the
+checkpoint. With none it says so and marks the checkpoint in its front matter, without deleting it:
+
+```yaml
+status: completed
+completed: 2026-12-24T10:00:00Z
+```
+
+`prune` deletes the marked ones, after one confirmation. `prune --dry-run` only lists them, along with the
+checkpoints never marked whose branch is merged; each of those goes through the leftovers pass before it can
+be deleted. Only `status: completed` lets `prune` delete: not age, and not a merged branch.
+
+A merged branch is found with git (a merge commit, or content already in the default branch) and, on a
+GitHub remote, with `gh`, since git alone misses a squash merge once the default branch changes the same
+lines. A branch merged by fast-forward or rebase and then deleted may go unnoticed; its checkpoint is kept.
 
 There is no `update` subcommand. `save` is the update: a topic that matches an existing checkpoint is merged into it,
 and "update the checkpoint" routes to `save`.
@@ -138,7 +162,7 @@ For an SDD mission topic it hands off to cyber-sdd's `pause-mission` and `resume
 
 ## Requirements
 
-`git`, and Node.js for every subcommand: they run `buddy checkpoint` (`list`, `resume`, `write`, `delete`, `commit`) through the skill's `scripts/repobuddy.mjs`,
+`git`, and Node.js for every subcommand: they run `buddy checkpoint` (`list`, `resume`, `write`, `complete`, `prune`, `delete`, `commit`) through the skill's `scripts/repobuddy.mjs`,
 which uses the installed `repobuddy` package, or `npx -y repobuddy@<version>` (network on first run) outside it. Moving a live session to another repo uses `/cd` in Claude Code (v2.1.246+) and
 Codex (0.150.0+); Copilot CLI has `/cd` without a documented instruction reload; Gemini CLI and Cursor need a fresh
 session started in the repo. Exact lines are in the skill's `references/harness/`.
