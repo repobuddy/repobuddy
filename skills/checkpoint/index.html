@@ -67,7 +67,7 @@ the earlier <code dir="auto">pause-session</code> and <code dir="auto">resume-se
 <li>A session in one repo drifted into work on another.</li>
 </ul>
 <div class="sl-heading-wrapper level-h2"><h2 id="invoke">Invoke</h2><a class="sl-anchor-link" href="#invoke"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Invoke”</span></a></div>
-<div class="expressive-code"><link rel="stylesheet" href="/repobuddy/_astro/ec.w36nc.css"><script type="module" src="/repobuddy/_astro/ec.0vx5m.js"></script><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="plaintext"><code><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">/checkpoint save [&lt;what the next session should focus on&gt;] [--commit]</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">/checkpoint resume [&lt;checkpoint slug&gt; | &lt;path&gt; | &lt;repo path&gt;]</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">/checkpoint list [&lt;repo path&gt;]</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">/checkpoint help</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="/checkpoint save [<what the next session should focus on>] [--commit]/checkpoint resume [<checkpoint slug> | <path> | <repo path>]/checkpoint list [<repo path>]/checkpoint help"><div></div></button></div></figure></div>
+<div class="expressive-code"><link rel="stylesheet" href="/repobuddy/_astro/ec.w36nc.css"><script type="module" src="/repobuddy/_astro/ec.0vx5m.js"></script><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="plaintext"><code><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">/checkpoint save [&lt;what the next session should focus on&gt;] [--commit]</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">/checkpoint resume [&lt;checkpoint slug&gt; | &lt;path&gt; | &lt;repo path&gt;]</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">/checkpoint list [&lt;repo path&gt;] [--all]</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">/checkpoint help</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="/checkpoint save [<what the next session should focus on>] [--commit]/checkpoint resume [<checkpoint slug> | <path> | <repo path>]/checkpoint list [<repo path>] [--all]/checkpoint help"><div></div></button></div></figure></div>
 <p>Type the skill’s name the way your harness invokes it. The lines above use <code dir="auto">/checkpoint</code>, which is right for a Skills
 CLI install in Copilot CLI and the Cursor editor:</p>
 <table>
@@ -128,14 +128,14 @@ into it, keeping its settled decisions and dead ends.</li>
 of a checkpoint: it updates the todos’ status and the <code dir="auto">## NEXT</code> section, and changes nothing else in the plan.</li>
 <li>With several live topics, asks whether to write one checkpoint per topic or one for all, and recommends one. With a
 focus argument it checkpoints only that topic.</li>
-<li>Writes <code dir="auto">&lt;common git dir&gt;/repobuddy/checkpoints/&lt;slug&gt;.md</code> in the topic’s home repo, with the next action first, then the goal and what is done so far. The
-common git dir is shared by a plain clone, the main checkout and every linked worktree, so every checkout sees the
-checkpoint, and removing a worktree or running <code dir="auto">git clean -fdx</code> leaves it in place. A topic about another repo is
-written into that repo with a <code dir="auto">repo:</code> field. If that repo is not on disk it asks where it is, or falls back to
-<code dir="auto">~/.agents/repobuddy/checkpoints/</code>.</li>
-<li>Moves a checkpoint an earlier version wrote to <code dir="auto">.agents/repobuddy/checkpoints/</code> in the checkout into the git dir.
-Changes neither the working tree, except a plan file it saves into, nor <code dir="auto">.gitignore</code>. Redacts secrets and personal data. Lists uncommitted work but
-does not touch it.</li>
+<li>Writes <code dir="auto">~/.agents/repobuddy/checkpoints/&lt;repo key&gt;/&lt;slug&gt;.md</code> for the topic’s home repo, with the next action
+first, then the goal and what is done so far. Every clone and worktree of the repo sees it, and it survives
+deleting or re-cloning the repo. <a href="/repobuddy/cli/skill-scripts/checkpoint/#where-checkpoints-live">Where checkpoints live</a>
+says how the key is made. A topic about another repo is written under that repo’s key with a <code dir="auto">repo:</code> field. If
+that repo is not on disk it asks where it is, or writes to <code dir="auto">~/.agents/repobuddy/checkpoints/</code> itself.</li>
+<li>Moves a checkpoint an earlier version wrote to the common git dir, or to <code dir="auto">.agents/repobuddy/checkpoints/</code> in the
+checkout, into the store. Changes neither the working tree, except a plan file it saves into, nor <code dir="auto">.gitignore</code>.
+Redacts secrets and personal data. Lists uncommitted work but does not touch it.</li>
 <li><code dir="auto">--commit</code> copies the current repo’s checkpoints to <code dir="auto">.agents/repobuddy/checkpoints/</code> in the checkout and commits the
 copies with <code dir="auto">git add -f</code> and a message in the repo’s commit convention, after dropping absolute paths, usernames,
 and hostnames. A checkpoint in another repo
@@ -145,9 +145,9 @@ stays uncommitted.</li>
 <ul>
 <li>Shows the checkpoints and stops. It never opens or continues one. It runs
 <a href="/repobuddy/cli/skill-scripts/checkpoint/"><code dir="auto">buddy checkpoint list</code></a>, which <code dir="auto">resume</code> also runs to find a checkpoint.</li>
-<li>Covers the checkpoints in this repo’s common git dir, a committed or older copy in this checkout’s
-<code dir="auto">.agents/repobuddy/checkpoints/</code>, and the ones in <code dir="auto">~/.agents/repobuddy/checkpoints/</code> whose <code dir="auto">repo:</code> names this repo. Outside a repo it shows the home folder. Given a repo path, it shows that repo’s checkpoints, with no
-hand-off and no <code dir="auto">cd</code>.</li>
+<li>Covers this repo’s checkpoints: those in the home store, older ones an earlier version wrote, and a committed copy
+in this checkout. <code dir="auto">--all</code> adds every other repo’s. Outside a repo it shows those of no repo and names the nearby
+repos that have some. Given a repo path, it shows that repo’s checkpoints, with no hand-off and no <code dir="auto">cd</code>.</li>
 <li>Each row has the title, the branch and the worktree it is checked out in, the <code dir="auto">updated</code> date, next step, <code dir="auto">waits on &lt;slug&gt;</code> and, for a resumed checkpoint, whether
 its session is still alive. With none, it says so and stops.</li>
 <li>Also lists this checkout’s unfinished plan files, <code dir="auto">.cursor/plans/*.plan.md</code> and <code dir="auto">.agents/plans/*.plan.md</code>, with
