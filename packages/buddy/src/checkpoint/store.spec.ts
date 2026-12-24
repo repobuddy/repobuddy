@@ -99,6 +99,12 @@ describe('repoKey', () => {
 	})
 })
 
+describe('storeKeys', () => {
+	it('has none before anything is stored', () => {
+		expect(storeKeys(tempDir())).toEqual([])
+	})
+})
+
 describe('a repository with no remote', () => {
 	it('shares one key across its worktrees, and keeps it when deleted and made again in place', () => {
 		const { base, home, root } = setup('')
