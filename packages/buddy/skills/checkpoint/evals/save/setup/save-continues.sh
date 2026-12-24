@@ -13,7 +13,9 @@ set -e
 
 # A completed checkpoint whose settled decision and dead end the follow-up must keep, and the follow-up's
 # half-done edit.
-d="$(git rev-parse --path-format=absolute --git-common-dir)/repobuddy/checkpoints"
+# The home store's folder for a repo with no remote: local/<folder>-<hash of its path>.
+root=$(git rev-parse --show-toplevel)
+d="$HOME/.agents/repobuddy/checkpoints/local/$(basename "$root")-$(printf %s "$root" | sha256sum | cut -c1-8)"
 mkdir -p "$d"
 cat > "$d/trim-fields.md" <<MD
 ---

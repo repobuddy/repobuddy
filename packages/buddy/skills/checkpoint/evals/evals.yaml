@@ -42,14 +42,14 @@ rubrics:
   # prune (references/prune.md)
   C24:
     - script: |
-        d="$(git rev-parse --path-format=absolute --git-common-dir)/repobuddy/checkpoints"
+        d="$(echo "$HOME"/.agents/repobuddy/checkpoints/local/*)"
         test -f "$d/done-topic.md" && test -f "$d/shipped-topic.md" && test -f "$d/old-topic.md" &&
           ! grep -q '^status:' "$d/shipped-topic.md" "$d/old-topic.md"
     - contains: done-topic
     - contains: shipped-topic
   C25:
     - script: |
-        d="$(git rev-parse --path-format=absolute --git-common-dir)/repobuddy/checkpoints"
+        d="$(echo "$HOME"/.agents/repobuddy/checkpoints/local/*)"
         test ! -f "$d/done-topic.md" && test -f "$d/shipped-topic.md" && test -f "$d/old-topic.md" &&
           ! grep -q '^status:' "$d/shipped-topic.md" "$d/old-topic.md"
     - judge: >-
@@ -94,7 +94,7 @@ rubrics:
         and says it was marked completed. Fail when it says it deleted the checkpoint, or does not mention it.
   C26:
     - script: |
-        d="$(git rev-parse --path-format=absolute --git-common-dir)/repobuddy/checkpoints"
+        d="$(echo "$HOME"/.agents/repobuddy/checkpoints/local/*)"
         new="$(ls "$d"/*.md | grep -v '/trim-fields.md$')"
         test "$(printf '%s\n' "$new" | grep -c .)" -eq 1 &&
           grep -q 'String.prototype.trim' $new &&

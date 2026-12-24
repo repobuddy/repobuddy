@@ -25,7 +25,9 @@ git checkout -q "$main"
 git merge -q --squash shipped
 git commit -qm "feat: ship it (squash)"
 
-d="$(git rev-parse --path-format=absolute --git-common-dir)/repobuddy/checkpoints"
+# The home store's folder for a repo with no remote: local/<folder>-<hash of its path>.
+root=$(git rev-parse --show-toplevel)
+d="$HOME/.agents/repobuddy/checkpoints/local/$(basename "$root")-$(printf %s "$root" | sha256sum | cut -c1-8)"
 mkdir -p "$d"
 checkpoint() { # slug, branch, date, extra front matter, extra body
 	cat > "$d/$1.md" <<MD
