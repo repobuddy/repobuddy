@@ -16,7 +16,7 @@ export interface PruneOptions extends ListOptions {
 	lookup?: PullRequestLookup | undefined
 }
 
-export interface PruneRow {
+interface PruneRow {
 	slug: string
 	title: string
 	path: string

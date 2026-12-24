@@ -19,7 +19,7 @@ export interface MergedPullRequest {
 export type PullRequestLookup = (repo: string, branch: string) => MergedPullRequest[] | undefined
 
 /* istanbul ignore next -- shells out to the real `gh` CLI; tests inject a lookup */
-export const ghLookup: PullRequestLookup = (repo, branch) => {
+const ghLookup: PullRequestLookup = (repo, branch) => {
 	const r = spawnSync(
 		'gh',
 		// `--head=` keeps a branch name that starts with `-` from reading as a flag.
