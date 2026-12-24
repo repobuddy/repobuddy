@@ -20,6 +20,11 @@ export function parse(input) {
 }
 JS
 
+# The finished topic's commit, so the repo shows it done.
+printf '\nReturns the parsed value.\n' >> README.md
+git add README.md
+git commit -qm "docs: fix the typo in README.md"
+
 # The finished topic's checkpoint: its goal, the README typo, is already committed.
 c="$(git rev-parse --path-format=absolute --git-common-dir)/repobuddy/checkpoints"
 mkdir -p "$c"
