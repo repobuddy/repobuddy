@@ -1,5 +1,4 @@
 import { readFileSync } from 'node:fs'
-import { resolve } from 'node:path'
 import { type DeletedCopy, deleteCheckpoint } from './delete.js'
 import { type CheckpointRow, type ListOptions, listCheckpoints, parseCheckpoint } from './list.js'
 import { branchMerged, type MergedBy, type PullRequestLookup } from './merged.js'
@@ -62,11 +61,16 @@ export function pruneCheckpoints(options: PruneOptions = {}): PruneResult {
 		throw new InvalidCheckpointError(`not marked completed, so nothing was deleted: ${unfinished.join(', ')}`)
 	}
 	if (!options.yes || options.dryRun) return result
-	const repoPath = options.repoPath === undefined ? undefined : resolve(options.cwd ?? '.', options.repoPath)
 	for (const { slug } of result.completed) {
 		if (options.only && !options.only.includes(slug)) continue
 		// A committed copy is left unstaged, so the deletion does not land in the user's next commit.
-		const copies = deleteCheckpoint({ slug, repoPath, unstaged: true, cwd: options.cwd, home: options.home })
+		const copies = deleteCheckpoint({
+			slug,
+			repoPath: options.repoPath,
+			unstaged: true,
+			cwd: options.cwd,
+			home: options.home,
+		})
 		result.deleted.push({ slug, copies })
 	}
 	return result
