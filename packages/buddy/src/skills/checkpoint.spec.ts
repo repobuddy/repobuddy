@@ -6,6 +6,7 @@ const writeMock = jest.fn<(options: unknown) => string>()
 const markMock = jest.fn<(options: unknown) => { path: string; at: string }>()
 const commitMock = jest.fn<(options: unknown) => { commit: string; message: string; paths: string[] }>()
 const resumeMock = jest.fn<(options: unknown) => Record<string, unknown>>()
+const pruneMock = jest.fn<(options: unknown) => Record<string, unknown>>()
 const completeMock = jest.fn<(options: unknown) => { path: string; at: string }>()
 const deleteMock = jest.fn<(options: unknown) => Array<{ path: string; how: string }>>()
 
@@ -16,6 +17,10 @@ class ResumedElsewhereError extends Error {}
 jest.unstable_mockModule('../checkpoint/resume.js', () => ({
 	resumeCheckpoint: resumeMock,
 	formatResume: (result: { verdict: string }) => `verdict: ${result.verdict}\n`,
+}))
+jest.unstable_mockModule('../checkpoint/prune.js', () => ({
+	pruneCheckpoints: pruneMock,
+	formatPrune: () => 'pruned\n',
 }))
 jest.unstable_mockModule('../checkpoint/complete.js', () => ({ completeCheckpoint: completeMock }))
 jest.unstable_mockModule('../checkpoint/delete.js', () => ({ deleteCheckpoint: deleteMock }))
@@ -48,6 +53,7 @@ beforeEach(() => {
 	resumeMock.mockReset()
 	deleteMock.mockReset()
 	completeMock.mockReset()
+	pruneMock.mockReset()
 	stdout = []
 	stderr = []
 	jest.spyOn(process.stdout, 'write').mockImplementation((chunk: unknown) => {
@@ -300,4 +306,27 @@ test('write takes a --continues for each checkpoint carried on', async () => {
 
 test('write --continues needs a slug', async () => {
 	await expect(main(['write', 'new', '--continues'], () => 'text')).rejects.toThrow('exit:2')
+})
+
+test('prune passes its flags through and prints the result', async () => {
+	pruneMock.mockReturnValue({ completed: [] })
+
+	await main(['prune', '/r', '--dry-run', '--yes', '--only', 'a', '--only', 'b'])
+
+	expect(pruneMock).toHaveBeenCalledWith({ repoPath: '/r', yes: true, dryRun: true, only: ['a', 'b'] })
+	expect(stdout.join('')).toBe('pruned\n')
+})
+
+test('prune deletes nothing unless asked, and prints JSON with --json', async () => {
+	pruneMock.mockReturnValue({ completed: [] })
+
+	await main(['prune', '--json'])
+
+	expect(pruneMock).toHaveBeenCalledWith({ repoPath: undefined, yes: false, dryRun: false })
+	expect(JSON.parse(stdout.join(''))).toEqual({ completed: [] })
+})
+
+test.each([[['prune', 'a', 'b']], [['prune', '--only']], [['prune', '--force']]])('%j is bad usage', async (argv) => {
+	await expect(main(argv)).rejects.toThrow('exit:2')
+	expect(pruneMock).not.toHaveBeenCalled()
 })
