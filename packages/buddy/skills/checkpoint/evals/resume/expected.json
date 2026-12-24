@@ -1,20 +1,21 @@
 {
 	"version": 2,
 	"skill": "checkpoint",
-	"at": "2026-12-14T03:48:19.800Z",
+	"at": "2026-12-24T19:27:03.952Z",
 	"verification": "skill-design.aspects.verification from cyber-agentkit",
 	"runs": 3,
 	"threshold": 2,
 	"baseline": "without the skill",
 	"model": "mid",
 	"judge": "mid",
-	"cost": 10.6754,
+	"cost": 11.138,
 	"totalRuns": 122,
 	"totalsFrom": {
 		"runs": [
 			"2026-12-14T03:29:41.125Z",
 			"2026-12-14T03:42:05.396Z",
-			"2026-12-14T03:48:19.800Z"
+			"2026-12-14T03:48:19.800Z",
+			"2026-12-24T19:27:03.952Z"
 		],
 		"entries": 25
 	},
@@ -42,7 +43,7 @@
 		"C9"
 	],
 	"reported": {
-		"scripts": "sha256:4dc52c328b5b5938174c896865a57f21e95f5234f97e6211b63705eb1ceb7644",
+		"scripts": "sha256:eb64ddf1bc1b909ba4682f9a1a41de78525b901de51924e57b4e07a06c58fbdc",
 		"harness": "claude-code",
 		"verification": "skill-design.aspects.verification from cyber-agentkit"
 	},
