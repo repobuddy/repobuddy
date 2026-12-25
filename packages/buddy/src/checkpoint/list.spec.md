@@ -29,7 +29,7 @@ flowchart TD
   P -->|E9: outside a repository| o9[holds]
 ```
 
-- **E1** (induced) in a repository, or given a path in one, it reads the store folder of the key, the common git dir's `repobuddy/checkpoints/`, the checkout's `.agents/repobuddy/checkpoints/`, and the files in the store's root whose `repo:` is the origin `owner/name`, the main checkout's folder name, or this checkout's folder name; outside one, only the root.
+- **E1** (induced) in a repository, or given a path in one, it reads the store folder of the key, the common git dir's `repobuddy/checkpoints/`, the checkout's `.agents/repobuddy/checkpoints/`, and the files in the store's root whose `repo:` names the repository (with a host, `<host>/<path>`, on that host only; bare, the origin `owner/name` on any host), the main checkout's folder name, or this checkout's folder name; outside one, only the root.
   <!-- ail sdd.from: list -->
 - **E2** (induced) a given path that is in no repository throws, and `--all` adds every other key's folder and the rest of the root.
   <!-- ail sdd.from: list -->

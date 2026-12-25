@@ -803,11 +803,6 @@ which calls one module.
 - **R105.1** (induced) caller -> skill: [skill intent](../../../skills/checkpoint/checkpoint.spec.md#intent).
   <!-- ail sdd.from: skill -->
 
-## R106
-
-- **R106.1** (induced) caller -> skill: [skill intent](../../../skills/checkpoint/checkpoint.spec.md#intent).
-  <!-- ail sdd.from: skill -->
-
 ## R107
 
 - **R107.1** (induced) caller -> skill: [skill intent](../../../skills/checkpoint/checkpoint.spec.md#intent).
@@ -1179,6 +1174,53 @@ which calls one module.
 - **R160.2** (induced) caller -> command: [command intent](../../../src/skills/checkpoint.spec.md#intent).
   <!-- ail sdd.from: command -->
 
+## R164
+
+- **R164.1** (induced) caller -> skill: [skill intent](../../../skills/checkpoint/checkpoint.spec.md#intent).
+  <!-- ail sdd.from: skill -->
+
+## R168
+
+- **R168.1** (induced) caller -> skill: [skill intent](../../../skills/checkpoint/checkpoint.spec.md#intent).
+  <!-- ail sdd.from: skill -->
+
+## R169
+
+- **R169.1** (induced) caller -> write: [write intent](../../../src/checkpoint/write.spec.md#intent).
+  <!-- ail sdd.from: write -->
+- **R169.2** (induced) caller -> write: integration test `src/checkpoint/repo-host.spec.ts` `is added to an owner/name checkpoint when it is next written`.
+  <!-- ail sdd.from: write -->
+
+## R170
+
+- **R170.1** (induced) caller -> list: [list intent](../../../src/checkpoint/list.spec.md#intent).
+  <!-- ail sdd.from: list -->
+- **R170.2** (induced) caller -> resume: [resume intent](../../../src/checkpoint/resume.spec.md#intent).
+  <!-- ail sdd.from: resume -->
+- **R170.3** (induced) caller -> write: [write intent](../../../src/checkpoint/write.spec.md#intent).
+  <!-- ail sdd.from: write -->
+- **R170.4** (induced) caller -> list: integration test `src/checkpoint/repo-host.spec.ts` `is not listed, shown, resumed, moved, pruned or deleted by the same name on another host`.
+  <!-- ail sdd.from: list -->
+- **R170.5** (induced) caller -> list: integration test `src/checkpoint/repo-host.spec.ts` `is listed, resumed and moved in its own repo`.
+  <!-- ail sdd.from: list -->
+
+## R171
+
+- **R171.1** (induced) caller -> list: [list intent](../../../src/checkpoint/list.spec.md#intent).
+  <!-- ail sdd.from: list -->
+
+## R172
+
+- **R172.1** (induced) caller -> write: [write intent](../../../src/checkpoint/write.spec.md#intent).
+  <!-- ail sdd.from: write -->
+- **R172.2** (induced) caller -> write: integration test `src/checkpoint/repo-host.spec.ts` `is added to an owner/name checkpoint when it is next written`.
+  <!-- ail sdd.from: write -->
+
+## R173
+
+- **R173.1** (induced) caller -> skill: [skill intent](../../../skills/checkpoint/checkpoint.spec.md#intent).
+  <!-- ail sdd.from: skill -->
+
 ## Untraced
 
 - R14
@@ -1186,3 +1228,9 @@ which calls one module.
 - R84
 - R153
 - R161
+- R162
+- R163
+- R165
+- R166
+- R167
+- R106

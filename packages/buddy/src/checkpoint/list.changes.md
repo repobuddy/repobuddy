@@ -6,6 +6,8 @@ The record of the statements of `list.spec.md`.
 
 Induced 2026-12-24 from list at 4383ce92. The code is the evidence.
 
+Follows repobuddy#1098, merged into main: matching by host, read 2026-12-24. Updated through the command: text.
+
 ## E2
 
 Induced 2026-12-24 from list at 4383ce92. The code is the evidence.

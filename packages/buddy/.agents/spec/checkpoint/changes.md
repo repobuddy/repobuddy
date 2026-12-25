@@ -668,6 +668,8 @@ Cold judge N8, 2026-12-24. Updated through the command: text.
 
 Split 2026-12-24 so each criterion passes or fails on one rule. Updated through the command: text; added sdd.from E14.
 
+Cold judge round four, N1: asking belongs to the not-on-disk edges. Updated through the command: added sdd.from E66; added sdd.from E67; removed sdd.from E14.
+
 ## R63
 
 Induced 2026-12-24 from save, write at 4383ce92; added on cold judge F1.
@@ -1612,6 +1614,10 @@ Taken from R14, what main does; whether it stays is Q6.
 
 Follows the redrawn decision graph, cold judge round three, 2026-12-24. Updated through the command: added sdd.from E77; removed sdd.from E7.
 
+Cyberlegion thread repobuddy-checkpoint-spec, message 1798185149323-cc4264, relaying the words typed in the session on 2026-12-24: "q13 yes, and I assume you are referring to dirty session. q15 allow both. most likely user would like to delete all completed checkpoints. yse to others". Its q13 asked: "Keep today's help; if only completed checkpoints are left, ask to delete them." main meets this. Updated through the command: state induced to directed; added sdd.decided-by Council 2026-12-24.
+
+Traced the edited branches, 2026-12-24: the help leaf reached from E7 is this rule. Updated through the command: added sdd.from E7.
+
 ## R82
 
 Taken from R14, what main does; whether it stays is Q6.
@@ -1620,9 +1626,13 @@ Follows the redrawn decision graph, cold judge round three, 2026-12-24. Updated 
 
 Cold judge round three, 2026-12-24, checked against the skill text and code. P4, P1. Updated through the command: text.
 
+Cyberlegion thread repobuddy-checkpoint-spec, message 1798185149323-cc4264, relaying the words typed in the session on 2026-12-24: "q13 yes, and I assume you are referring to dirty session. q15 allow both. most likely user would like to delete all completed checkpoints. yse to others". Its q13 asked: "Keep today's help; if only completed checkpoints are left, ask to delete them." Narrowed: the only-completed case is its own directed criterion. Updated through the command: text.
+
 ## R83
 
 Cyberlegion thread repobuddy-checkpoint-spec, message 1798183611711-604af3, relaying the words typed in the session on 2026-12-24: "q10: if it found checkpoint is finished or no uncompleted, ask delete." It answered whether the README is wrong that resume asks to delete finished work, so it is placed on resume. main does not meet this: resume marks the work completed and keeps it, and never asks to delete.
+
+Cyberlegion thread repobuddy-checkpoint-spec, message 1798185149323-cc4264, relaying the words typed in the session on 2026-12-24: "q13 yes, and I assume you are referring to dirty session. q15 allow both. most likely user would like to delete all completed checkpoints. yse to others". Its q14 asked: "Only when nothing is left over, after marking completed. For a completed one opened by name, offer to reopen it first." main does not meet this: it never asks. Updated through the command: text; added sdd.from E81.
 
 ## R84
 
@@ -1726,6 +1736,8 @@ Split 2026-12-24 so each criterion passes or fails on one rule. Taken from R61.
 
 Cold judge round three, 2026-12-24, checked against the skill text and code. P6. Updated through the command: text.
 
+Cyberlegion thread repobuddy-checkpoint-spec, message 1798185149323-cc4264, relaying the words typed in the session on 2026-12-24: "q13 yes, and I assume you are referring to dirty session. q15 allow both. most likely user would like to delete all completed checkpoints. yse to others". Its q17 asked: "One each." main does not meet this for certain: the save step also lets short topics be kept as one. Updated through the command: state induced to directed; text; added sdd.decided-by Council 2026-12-24.
+
 ## R107
 
 Split 2026-12-24 so each criterion passes or fails on one rule. Taken from R61.
@@ -1737,6 +1749,8 @@ Split 2026-12-24 so each criterion passes or fails on one rule. Taken from R62.
 Cold judge round three, 2026-12-24, checked against the skill text and code. P2. Updated through the command: text; added sdd.from E66.
 
 Follows the redrawn decision graph, cold judge round three, 2026-12-24. Updated through the command: added sdd.from E67.
+
+Cold judge round four, N1: restores the rule an edit had overwritten with a copy of R62. Updated through the command: text; added sdd.from E68; removed sdd.from E66; removed sdd.from E67.
 
 ## R109
 
@@ -2075,10 +2089,6 @@ Induced 2026-12-24 from skill at 4383ce92: how the code is split.
 Induced 2026-12-24 from skill at 4383ce92: how the code is split.
 
 ## R105.1
-
-Induced 2026-12-24 from skill at 4383ce92: how the code is split.
-
-## R106.1
 
 Induced 2026-12-24 from skill at 4383ce92: how the code is split.
 
@@ -2486,6 +2496,8 @@ Cold judge round three, 2026-12-24, checked against the skill text and code. P1.
 
 Cold judge round three, 2026-12-24, checked against the skill text and code. P4.
 
+Cyberlegion thread repobuddy-checkpoint-spec, message 1798185149323-cc4264, relaying the words typed in the session on 2026-12-24: "q13 yes, and I assume you are referring to dirty session. q15 allow both. most likely user would like to delete all completed checkpoints. yse to others". Its q13 asked: "Keep today's help; if only completed checkpoints are left, ask to delete them." Also cold judge round four, N2: adds the exception R81 has. main meets this. Updated through the command: state induced to directed; text; added sdd.from E77; added sdd.decided-by Council 2026-12-24.
+
 ## R158
 
 Cold judge round three, 2026-12-24, checked against the skill text and code. P7.
@@ -2541,3 +2553,103 @@ Induced 2026-12-24 from commit at 4383ce92: how the code is split.
 ## R160.2
 
 Induced 2026-12-24 from command at 4383ce92: how the code is split.
+
+## R162
+
+Cyberlegion thread repobuddy-checkpoint-spec, message 1798185149323-cc4264, relaying the words typed in the session on 2026-12-24: "q13 yes, and I assume you are referring to dirty session. q15 allow both. most likely user would like to delete all completed checkpoints. yse to others". Its q13 asked: "Keep today's help; if only completed checkpoints are left, ask to delete them." main does not meet this: it runs a save that finds nothing.
+
+## R163
+
+Cyberlegion thread repobuddy-checkpoint-spec, message 1798185149323-cc4264, relaying the words typed in the session on 2026-12-24: "q13 yes, and I assume you are referring to dirty session. q15 allow both. most likely user would like to delete all completed checkpoints. yse to others". Its q14 asked: "Only when nothing is left over, after marking completed. For a completed one opened by name, offer to reopen it first." main does not meet this: it marks, and never asks.
+
+## R164
+
+Cyberlegion thread repobuddy-checkpoint-spec, message 1798185149323-cc4264, relaying the words typed in the session on 2026-12-24: "q13 yes, and I assume you are referring to dirty session. q15 allow both. most likely user would like to delete all completed checkpoints. yse to others". Its q14 asked: "Only when nothing is left over, after marking completed. For a completed one opened by name, offer to reopen it first." main meets this, since it never asks.
+
+## R165
+
+Cyberlegion thread repobuddy-checkpoint-spec, message 1798185149323-cc4264, relaying the words typed in the session on 2026-12-24: "q13 yes, and I assume you are referring to dirty session. q15 allow both. most likely user would like to delete all completed checkpoints. yse to others". Its q14 asked: "Only when nothing is left over, after marking completed. For a completed one opened by name, offer to reopen it first." main does not meet this: it offers to reopen and stops on a no.
+
+## R166
+
+Cyberlegion thread repobuddy-checkpoint-spec, message 1798185149323-cc4264, relaying the words typed in the session on 2026-12-24: "q13 yes, and I assume you are referring to dirty session. q15 allow both. most likely user would like to delete all completed checkpoints. yse to others". Its q15 asked: "Ask once for all completed checkpoints, or let you pick? List them by name and delete the ones you agree to." The answer differs from the recommendation: allow both. The relayer reads "most likely" as making all the first choice; that order is not recorded as decided. main does not meet this.
+
+## R167
+
+Cyberlegion thread repobuddy-checkpoint-spec, message 1798185149323-cc4264, relaying the words typed in the session on 2026-12-24: "q13 yes, and I assume you are referring to dirty session. q15 allow both. most likely user would like to delete all completed checkpoints. yse to others". Its q15 asked: "Ask once for all completed checkpoints, or let you pick? List them by name and delete the ones you agree to." The answer differs from the recommendation: allow both. main does not meet this.
+
+## R168
+
+Cyberlegion thread repobuddy-checkpoint-spec, message 1798185149323-cc4264, relaying the words typed in the session on 2026-12-24: "q13 yes, and I assume you are referring to dirty session. q15 allow both. most likely user would like to delete all completed checkpoints. yse to others". Its q16 asked: "Delete nothing." main meets this, since resume and a bare call delete nothing.
+
+## R169
+
+Follows https://github.com/repobuddy/repobuddy/pull/1098, merged into main, read 2026-12-24.
+
+## R170
+
+Follows https://github.com/repobuddy/repobuddy/pull/1098, merged into main, read 2026-12-24.
+
+## R171
+
+Follows https://github.com/repobuddy/repobuddy/pull/1098, merged into main, read 2026-12-24.
+
+## R172
+
+Follows https://github.com/repobuddy/repobuddy/pull/1098, merged into main, read 2026-12-24.
+
+## R173
+
+Follows https://github.com/repobuddy/repobuddy/pull/1098, merged into main, read 2026-12-24.
+
+## R164.1
+
+Induced 2026-12-24 from skill at 4383ce92: how the code is split.
+
+## R168.1
+
+Induced 2026-12-24 from skill at 4383ce92: how the code is split.
+
+## R169.1
+
+Induced 2026-12-24 from write at 4383ce92: how the code is split.
+
+## R169.2
+
+Induced 2026-12-24 from write at 4383ce92: how the code is split.
+
+## R170.1
+
+Induced 2026-12-24 from list at 4383ce92: how the code is split.
+
+## R170.2
+
+Induced 2026-12-24 from resume at 4383ce92: how the code is split.
+
+## R170.3
+
+Induced 2026-12-24 from write at 4383ce92: how the code is split.
+
+## R170.4
+
+Induced 2026-12-24 from list at 4383ce92: how the code is split.
+
+## R170.5
+
+Induced 2026-12-24 from list at 4383ce92: how the code is split.
+
+## R171.1
+
+Induced 2026-12-24 from list at 4383ce92: how the code is split.
+
+## R172.1
+
+Induced 2026-12-24 from write at 4383ce92: how the code is split.
+
+## R172.2
+
+Induced 2026-12-24 from write at 4383ce92: how the code is split.
+
+## R173.1
+
+Induced 2026-12-24 from skill at 4383ce92: how the code is split.
