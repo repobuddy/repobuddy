@@ -119,6 +119,7 @@ describe('resume given nothing', () => {
 		put(storeRoot(home), 'i', body({}))
 		const result = run(join(base, 'repos'), home)
 		expect(formatResume(result)).toContain(join(base, 'repos', 'app'))
+		expect(result.steps[0]).toContain('checkpoint handoff <slug> <repo root>')
 	})
 })
 
