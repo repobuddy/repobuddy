@@ -257,39 +257,6 @@ This capability writes each unfinished topic down as a checkpoint kept in the de
 - Extensions (induced) none, help only lists the actions and asks.
   <!-- ail sdd.from: skill -->
 
-## Decision graph
-
-The skill named with nothing else asked, first row that holds (R14):
-
-| Work done in this session | Stayed on one checkpoint's goal | Checkpoint or plan file left unfinished | Done |
-| --- | --- | --- | --- |
-| no | any | any | resume |
-| yes | yes | any | update that checkpoint |
-| yes | no | no | save |
-| yes | no | yes | show the help and ask |
-
-Saving one topic:
-
-| Work left | In an unfinished plan file | Resumed by another session since | Developer | Done |
-| --- | --- | --- | --- | --- |
-| no | any | any | any | named as finished, no new checkpoint |
-| yes | yes | any | any | saved into the plan |
-| yes | no | no | any | one checkpoint written |
-| yes | no | yes | agrees | overwritten |
-| yes | no | yes | declines | not overwritten |
-| yes | no | yes | no one to ask | the two merged, written, and said so |
-
-Resuming, first row that holds:
-
-| Checkpoint to open | Names | Its branch | Warning (in use, completed, waiting, behind commits, not in git missing) | Developer | Done |
-| --- | --- | --- | --- | --- | --- |
-| none | any | any | any | any | said so, nothing reconstructed |
-| found | another repository | any | any | any | lines to continue there |
-| found | this repository | elsewhere or nowhere | any | any | stopped, the branch named |
-| found | this repository | here | some | does not agree | not resumed |
-| found | this repository | here | some | agrees | marked resumed and continued |
-| found | this repository | here | none | any | marked resumed and continued |
-
 ## Criteria
 
 ### UC1
