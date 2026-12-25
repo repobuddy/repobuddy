@@ -76,9 +76,13 @@ Induced 2026-12-24 from list-ref, list at 4383ce92. Read out of what is on main;
 
 Induced 2026-12-24 from complete-ref, prune-ref, repobuddy#1091 at 4383ce92. Read out of what is on main; the Council has not stated or approved it.
 
+Cold judge F7, 2026-12-24. Updated through the command: text.
+
 ## G5
 
 Induced 2026-12-24 from save, resume-ref at 4383ce92. Read out of what is on main; the Council has not stated or approved it.
+
+Cold judge F9, 2026-12-24. Updated through the command: text.
 
 ## G6
 
@@ -108,6 +112,8 @@ Induced 2026-12-24 from prune, repobuddy#1091 at 4383ce92. Read out of what is o
 
 Induced 2026-12-24 from store, readme at 4383ce92. Read out of what is on main; the Council has not stated or approved it.
 
+Cold judge F6, 2026-12-24. Updated through the command: text.
+
 ## N6
 
 Induced 2026-12-24 from readme at 4383ce92. Read out of what is on main; the Council has not stated or approved it.
@@ -115,6 +121,10 @@ Induced 2026-12-24 from readme at 4383ce92. Read out of what is on main; the Cou
 ## UC1
 
 Induced 2026-12-24 from save, write at 4383ce92.
+
+Cold judge F27: saving is what lets work outlive its checkout. Updated through the command: added sdd.serves G2.
+
+Cold judge F27. Updated through the command: added sdd.serves G5; added sdd.serves G7.
 
 ## UC1.1
 
@@ -132,9 +142,13 @@ Induced 2026-12-24 from save at 4383ce92. Read out of what is on main; the Counc
 
 Induced 2026-12-24 from write, save at 4383ce92. Read out of what is on main; the Council has not stated or approved it.
 
+Cold judge F11, 2026-12-24. Updated through the command: text.
+
 ## UC2
 
 Induced 2026-12-24 from resume-ref, resume at 4383ce92.
+
+Cold judge F27. Updated through the command: added sdd.serves G7; added sdd.serves G5.
 
 ## UC2.1
 
@@ -224,13 +238,19 @@ Induced 2026-12-24 from skill at 4383ce92.
 
 Induced 2026-12-24 from save at 4383ce92. Read out of what is on main; the Council has not stated or approved it.
 
+Cold judge F20, 2026-12-24. Updated through the command: text.
+
 ## R2
 
 Induced 2026-12-24 from save at 4383ce92. Read out of what is on main; the Council has not stated or approved it.
 
+Cold judge F8, 2026-12-24. Updated through the command: text.
+
 ## R3
 
 Induced 2026-12-24 from save, write at 4383ce92. Read out of what is on main; the Council has not stated or approved it.
+
+Cold judge F22, 2026-12-24. Updated through the command: text.
 
 ## R4
 
@@ -247,6 +267,8 @@ Induced 2026-12-24 from save, write at 4383ce92. Read out of what is on main; th
 ## R7
 
 Induced 2026-12-24 from save at 4383ce92. Read out of what is on main; the Council has not stated or approved it.
+
+Cold judge F21, 2026-12-24. Updated through the command: text.
 
 ## R8
 
@@ -268,6 +290,8 @@ Induced 2026-12-24 from save at 4383ce92. Read out of what is on main; the Counc
 
 Induced 2026-12-24 from save at 4383ce92. Read out of what is on main; the Council has not stated or approved it.
 
+Cold judge F9, 2026-12-24. Updated through the command: text.
+
 ## R13
 
 Induced 2026-12-24 from save at 4383ce92. Read out of what is on main; the Council has not stated or approved it.
@@ -276,9 +300,13 @@ Induced 2026-12-24 from save at 4383ce92. Read out of what is on main; the Counc
 
 Induced 2026-12-24 from skill at 4383ce92. Read out of what is on main; the Council has not stated or approved it.
 
+Cold judge F19, 2026-12-24. Updated through the command: text.
+
 ## R15
 
 Induced 2026-12-24 from store at 4383ce92. Read out of what is on main; the Council has not stated or approved it.
+
+Cold judge F17, 2026-12-24. Updated through the command: text.
 
 ## R16
 
@@ -299,6 +327,8 @@ Induced 2026-12-24 from write, store at 4383ce92. Read out of what is on main; t
 ## R20
 
 Induced 2026-12-24 from write, save at 4383ce92. Read out of what is on main; the Council has not stated or approved it.
+
+Cold judge F23, 2026-12-24. Updated through the command: text.
 
 ## R21
 
@@ -376,6 +406,8 @@ Induced 2026-12-24 from list at 4383ce92. Read out of what is on main; the Counc
 
 Induced 2026-12-24 from list at 4383ce92. Read out of what is on main; the Council has not stated or approved it.
 
+Cold judge F10, 2026-12-24. Updated through the command: text.
+
 ## R40
 
 Induced 2026-12-24 from list at 4383ce92. Read out of what is on main; the Council has not stated or approved it.
@@ -400,6 +432,8 @@ Induced 2026-12-24 from complete-ref at 4383ce92. Read out of what is on main; t
 
 Induced 2026-12-24 from complete at 4383ce92. Read out of what is on main; the Council has not stated or approved it.
 
+Cold judge F24, 2026-12-24. Updated through the command: text.
+
 ## R46
 
 Induced 2026-12-24 from resume-ref, list, write at 4383ce92. Read out of what is on main; the Council has not stated or approved it.
@@ -408,17 +442,25 @@ Induced 2026-12-24 from resume-ref, list, write at 4383ce92. Read out of what is
 
 Induced 2026-12-24 from prune, prune-ref at 4383ce92. Read out of what is on main; the Council has not stated or approved it.
 
+Cold judge F13, 2026-12-24. Updated through the command: text.
+
 ## R48
 
 Induced 2026-12-24 from prune, delete at 4383ce92. Read out of what is on main; the Council has not stated or approved it.
+
+Cold judge F18, 2026-12-24. Updated through the command: text.
 
 ## R49
 
 Induced 2026-12-24 from prune, merged at 4383ce92. Read out of what is on main; the Council has not stated or approved it.
 
+Cold judge F16, 2026-12-24. Updated through the command: text.
+
 ## R50
 
 Induced 2026-12-24 from prune, merged at 4383ce92. Read out of what is on main; the Council has not stated or approved it.
+
+Cold judge F15, 2026-12-24. Updated through the command: text.
 
 ## R51
 
@@ -428,6 +470,8 @@ Induced 2026-12-24 from prune at 4383ce92. Read out of what is on main; the Coun
 
 Induced 2026-12-24 from delete, cli at 4383ce92. Read out of what is on main; the Council has not stated or approved it.
 
+Cold judge F18, 2026-12-24. Updated through the command: text.
+
 ## R53
 
 Induced 2026-12-24 from commit at 4383ce92. Read out of what is on main; the Council has not stated or approved it.
@@ -435,6 +479,8 @@ Induced 2026-12-24 from commit at 4383ce92. Read out of what is on main; the Cou
 ## R54
 
 Induced 2026-12-24 from commit at 4383ce92. Read out of what is on main; the Council has not stated or approved it.
+
+Cold judge F14, 2026-12-24. Updated through the command: text.
 
 ## R55
 
@@ -451,3 +497,87 @@ Induced 2026-12-24 from extensions, save at 4383ce92. Read out of what is on mai
 ## R58
 
 Induced 2026-12-24 from extensions, resume-ref at 4383ce92. Read out of what is on main; the Council has not stated or approved it.
+
+## R59
+
+Induced 2026-12-24 from prune-ref at 4383ce92; added on cold judge F13.
+
+## R60
+
+Induced 2026-12-24 from save at 4383ce92; added on cold judge F3.
+
+## R61
+
+Induced 2026-12-24 from save at 4383ce92; added on cold judge F1.
+
+## R62
+
+Induced 2026-12-24 from save at 4383ce92; added on cold judge F1.
+
+## R63
+
+Induced 2026-12-24 from save, write at 4383ce92; added on cold judge F1.
+
+## R64
+
+Induced 2026-12-24 from resume-ref at 4383ce92; added on cold judge F1.
+
+## R65
+
+Induced 2026-12-24 from resume-ref at 4383ce92; added on cold judge F1.
+
+## R66
+
+Induced 2026-12-24 from list-ref, list at 4383ce92; added on cold judge F1.
+
+## R67
+
+Induced 2026-12-24 from list, cli at 4383ce92; added on cold judge F1.
+
+## R68
+
+Induced 2026-12-24 from list at 4383ce92; added on cold judge F1.
+
+## R69
+
+Induced 2026-12-24 from show at 4383ce92; added on cold judge F1.
+
+## R70
+
+Induced 2026-12-24 from complete-ref at 4383ce92; added on cold judge F1.
+
+## R71
+
+Induced 2026-12-24 from complete, complete-ref at 4383ce92; added on cold judge F1.
+
+## R72
+
+Induced 2026-12-24 from prune, prune-ref at 4383ce92; added on cold judge F1.
+
+## R73
+
+Induced 2026-12-24 from prune-ref at 4383ce92; added on cold judge F1.
+
+## R74
+
+Induced 2026-12-24 from commit at 4383ce92; added on cold judge F1.
+
+## R75
+
+Induced 2026-12-24 from save at 4383ce92; added on cold judge F1.
+
+## R76
+
+Induced 2026-12-24 from commit at 4383ce92; added on cold judge F5.
+
+## R77
+
+Induced 2026-12-24 from skill at 4383ce92; added on cold judge F1.
+
+## R78
+
+Induced 2026-12-24 from extensions at 4383ce92; added on cold judge F4.
+
+## N7
+
+Induced 2026-12-24 from the skill README; added on cold judge F16.
