@@ -1,6 +1,10 @@
 {
 	"version": 1,
 	"files": {
+		".agents/spec/checkpoint/realization.md": {
+			"statements": {},
+			"retired": []
+		},
 		".agents/spec/checkpoint/spec.md": {
 			"statements": {
 				"A1": {
@@ -342,6 +346,15 @@
 					]
 				},
 				"N6": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "readme",
+							"resolved": []
+						}
+					]
+				},
+				"N7": {
 					"references": [
 						{
 							"list": "sdd.from",
@@ -1383,6 +1396,351 @@
 						}
 					]
 				},
+				"R59": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "UC6",
+							"resolved": [
+								".agents/spec/checkpoint/spec.md#UC6"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "prune-ref",
+							"resolved": []
+						}
+					]
+				},
+				"R60": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "UC1",
+							"resolved": [
+								".agents/spec/checkpoint/spec.md#UC1"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "save",
+							"resolved": []
+						}
+					]
+				},
+				"R61": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "UC1",
+							"resolved": [
+								".agents/spec/checkpoint/spec.md#UC1"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "save",
+							"resolved": []
+						}
+					]
+				},
+				"R62": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "UC1",
+							"resolved": [
+								".agents/spec/checkpoint/spec.md#UC1"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "save",
+							"resolved": []
+						}
+					]
+				},
+				"R63": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "UC1",
+							"resolved": [
+								".agents/spec/checkpoint/spec.md#UC1"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "save",
+							"resolved": []
+						},
+						{
+							"list": "sdd.from",
+							"item": "write",
+							"resolved": []
+						}
+					]
+				},
+				"R64": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "UC2",
+							"resolved": [
+								".agents/spec/checkpoint/spec.md#UC2"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "resume-ref",
+							"resolved": []
+						}
+					]
+				},
+				"R65": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "UC2",
+							"resolved": [
+								".agents/spec/checkpoint/spec.md#UC2"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "resume-ref",
+							"resolved": []
+						}
+					]
+				},
+				"R66": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "UC3",
+							"resolved": [
+								".agents/spec/checkpoint/spec.md#UC3"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "list-ref",
+							"resolved": []
+						},
+						{
+							"list": "sdd.from",
+							"item": "list",
+							"resolved": []
+						}
+					]
+				},
+				"R67": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "UC3",
+							"resolved": [
+								".agents/spec/checkpoint/spec.md#UC3"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "list",
+							"resolved": []
+						},
+						{
+							"list": "sdd.from",
+							"item": "cli",
+							"resolved": []
+						}
+					]
+				},
+				"R68": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "UC3",
+							"resolved": [
+								".agents/spec/checkpoint/spec.md#UC3"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "list",
+							"resolved": []
+						}
+					]
+				},
+				"R69": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "UC4",
+							"resolved": [
+								".agents/spec/checkpoint/spec.md#UC4"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "show",
+							"resolved": []
+						}
+					]
+				},
+				"R70": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "UC5",
+							"resolved": [
+								".agents/spec/checkpoint/spec.md#UC5"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "complete-ref",
+							"resolved": []
+						}
+					]
+				},
+				"R71": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "UC5",
+							"resolved": [
+								".agents/spec/checkpoint/spec.md#UC5"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "complete",
+							"resolved": []
+						},
+						{
+							"list": "sdd.from",
+							"item": "complete-ref",
+							"resolved": []
+						}
+					]
+				},
+				"R72": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "UC6",
+							"resolved": [
+								".agents/spec/checkpoint/spec.md#UC6"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "prune",
+							"resolved": []
+						},
+						{
+							"list": "sdd.from",
+							"item": "prune-ref",
+							"resolved": []
+						}
+					]
+				},
+				"R73": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "UC6",
+							"resolved": [
+								".agents/spec/checkpoint/spec.md#UC6"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "prune-ref",
+							"resolved": []
+						}
+					]
+				},
+				"R74": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "UC7",
+							"resolved": [
+								".agents/spec/checkpoint/spec.md#UC7"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "commit",
+							"resolved": []
+						}
+					]
+				},
+				"R75": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "UC7",
+							"resolved": [
+								".agents/spec/checkpoint/spec.md#UC7"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "save",
+							"resolved": []
+						}
+					]
+				},
+				"R76": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "UC7",
+							"resolved": [
+								".agents/spec/checkpoint/spec.md#UC7"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "commit",
+							"resolved": []
+						}
+					]
+				},
+				"R77": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "UC8",
+							"resolved": [
+								".agents/spec/checkpoint/spec.md#UC8"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "skill",
+							"resolved": []
+						}
+					]
+				},
+				"R78": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "UC2",
+							"resolved": [
+								".agents/spec/checkpoint/spec.md#UC2"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "extensions",
+							"resolved": []
+						}
+					]
+				},
 				"UC1": {
 					"references": [
 						{
@@ -1400,6 +1758,27 @@
 							"item": "G1",
 							"resolved": [
 								".agents/spec/checkpoint/spec.md#G1"
+							]
+						},
+						{
+							"list": "sdd.serves",
+							"item": "G2",
+							"resolved": [
+								".agents/spec/checkpoint/spec.md#G2"
+							]
+						},
+						{
+							"list": "sdd.serves",
+							"item": "G5",
+							"resolved": [
+								".agents/spec/checkpoint/spec.md#G5"
+							]
+						},
+						{
+							"list": "sdd.serves",
+							"item": "G7",
+							"resolved": [
+								".agents/spec/checkpoint/spec.md#G7"
 							]
 						}
 					]
@@ -1462,6 +1841,20 @@
 							"item": "G1",
 							"resolved": [
 								".agents/spec/checkpoint/spec.md#G1"
+							]
+						},
+						{
+							"list": "sdd.serves",
+							"item": "G7",
+							"resolved": [
+								".agents/spec/checkpoint/spec.md#G7"
+							]
+						},
+						{
+							"list": "sdd.serves",
+							"item": "G5",
+							"resolved": [
+								".agents/spec/checkpoint/spec.md#G5"
 							]
 						}
 					]
@@ -1748,6 +2141,10 @@
 					]
 				}
 			},
+			"retired": []
+		},
+		".agents/spec/checkpoint/verdicts.md": {
+			"statements": {},
 			"retired": []
 		},
 		".agents/spec/cli-shell/README.md": {
