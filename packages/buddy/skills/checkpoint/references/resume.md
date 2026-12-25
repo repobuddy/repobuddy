@@ -6,46 +6,31 @@ Continue a checkpoint's work from its `## NEXT`, without going back over what it
 
 ## Procedure
 
-1. **Pick the checkpoint.** Take the first rule that matches:
-   1. The user gave a checkpoint path or slug: use it.
-   2. The user gave the path of another repo (its common dir differs from this one's; another worktree
-      of this repo is this repo): list its checkpoints as [list.md](list.md) describes, let the user pick
-      even if only one exists, hand back the move lines below, and stop.
-   3. Run the listing of [list.md](list.md), leaving out rows with `completed:`, which open only when
-      named. One checkpoint: use it. More: show them and ask which; a
-      branch match is a hint to mention, not a choice. Outside a repo, for the nearby repo the user picks,
-      hand back the move lines and stop. An unfinished plan file is a row too (see **A plan** in step 2).
-      None: say so and stop; outside a repo, add that checkpoints live per repo, so a session outside one does not see them.
-
-   **Move lines.** Never `cd` into another repo and continue: the session keeps this folder's AGENTS.md,
-   skills and permissions. Give the lines from the reference for the current harness only:
-   [Claude Code](harness/claude-code.md), [Codex](harness/codex.md), [Gemini CLI](harness/gemini.md),
-   [Copilot CLI](harness/copilot.md), [Cursor](harness/cursor.md): its in-session move first, saying the
-   previous repo's conversation stays in context, then the fresh-session fallback. For another harness,
-   give `cd <repo-root>`, then a harness start whose prompt runs `<command> resume <slug>`, with
-   `<command>` from [command.md](command.md).
-
-   **When the user says they moved**, run `git rev-parse --show-toplevel` with no `cd` in front, and
-   compare it with `<repo-root>` after resolving symlinks; a working directory the harness names, as
-   Claude Code does after `/cd`, must match too. Both match: start step 1 again. Otherwise say the
-   session did not move, that a shell `cd` moves at most its shell and never the session, give the move
-   lines again, and stop. Never start a check or listing with `cd <repo-root>`.
-
-2. **Check it, then summarize it.** From the current directory, without `cd`, run:
+1. **Ask the script which checkpoint, and whether it can continue here.** A repo path other than this repo's (another
+   worktree is this repo) is a listing: show [list.md](list.md)'s rows for it, have the user pick, run
+   `checkpoint handoff <slug> <repo root> --harness <name>`, and stop. Otherwise, from the current directory:
 
    ```sh
-   node <this-skill-dir>/scripts/repobuddy.mjs checkpoint resume <slug|path> --harness <name> --session <id> [--pid <pid>]
+   node <this-skill-dir>/scripts/repobuddy.mjs checkpoint resume [<slug|path>] --harness <name> --session <id> [--pid <pid>]
    ```
 
-   `--session` and `--pid` come from the harness reference; leave out `--pid` where it has none. It
-   prints `verdict: <kind>`, a line per finding, `path:`, and `check by hand` for each `## Not in git`
-   item it cannot check. Only on `continue` does it write the `resumed:` marker and print `resumed at:`;
-   remember that `at` for `save`. Then read the whole checkpoint with the script, never a file-read
-   tool: it may lie outside the working folder.
+   `--harness`, `--session` and `--pid` come from the harness reference: [Claude Code](harness/claude-code.md),
+   [Codex](harness/codex.md), [Gemini CLI](harness/gemini.md), [Copilot CLI](harness/copilot.md),
+   [Cursor](harness/cursor.md), [Grok](harness/grok.md). With no name it opens the only unfinished one.
 
-   ```sh
-   node <this-skill-dir>/scripts/repobuddy.mjs checkpoint show <path>
-   ```
+2. **Act on what it prints.** Repeat its finding lines as printed (a tool may read them). The lines after them are
+   what to do or hand back; write `<command>` in them as [command.md](command.md) gives it. `ask:` is your question
+   to the user, and `no one to ask:` what to do without an answer. After a yes to go past a finding, run it
+   again with `--confirmed`. A stop cannot be confirmed past.
+
+   - A line naming `EnterWorktree` or another tool that moves the session: the user's request to resume is your
+     instruction to call it. For `checked-out-elsewhere`, also offer what the **`elsewhere`** extension returns.
+   - Never `cd` into another repo or worktree to continue: a shell `cd` does not move the session.
+     **When the user says they moved**, run `git rev-parse --show-toplevel` with no `cd` in front; unless it (and any
+     working directory the harness names) is that root, say the session did not move, repeat the lines, and stop.
+
+   On `continue` the `resumed:` marker is written and `resumed at:` printed: remember that `at` for `save`. Read
+   the whole checkpoint with `checkpoint show <path>`, never a file-read tool: it may lie outside the working folder.
 
    **Summary first.** The reply's first line is the summary's first line: no sentence, check result, branch or
    commit before it. Open the reply, before any check result, with at most six lines from the file:
@@ -62,27 +47,6 @@ Continue a checkpoint's work from its `## NEXT`, without going back over what it
    write a second copy with `checkpoint write`. Draw the summary from it instead: **The work** from its
    `name` (or title) and `overview`, **Done** and **Left** from its `todos` by `status`, and **Next**
    from its `## NEXT`, or its first unfinished todo when it has none.
-
-   **Then act on the verdict.** Each line keeps its exact wording, so a tool wrapping this skill can act
-   on it: repeat a stop line as printed.
-   - `continue`: go on to step 3.
-   - `not-found`: when the line names a repo under the current folder, name its root, hand back the move
-     lines for it, and stop. Otherwise say so and stop.
-   - `other-repo`: its branch and commit belong to that repo. Hand back the move lines if the user means
-     to resume it there; otherwise ask how to go on. Stop.
-   - `checked-out-elsewhere`: say `Branch <branch> is checked out at <path>.`, give the move lines with
-     that path as `<repo-root>`, and stop. Don't switch this checkout or `cd` there.
-   - `not-checked-out`: say `Branch <branch> is not checked out in any worktree of this repo.`, and that
-     it must be checked out first. Stop; how is up to the user, not you.
-   - `in-use`: its session may still run: show the line and ask before opening it.
-   - `completed`: it was marked finished; ask whether to reopen it, and stop if not.
-   - `depends-on`: that topic isn't done; ask whether to resume it first.
-   - `commits-since`: read the printed `git log` range, and say whether it already did `## NEXT` or
-     changed a settled decision. If it met the goal, go to step 7 instead.
-   - `missing-not-in-git`: name each missing item, with any `check by hand` item you find missing.
-
-   When the user agrees to go on past the last five, run the command again with `--confirmed`, which
-   writes the marker. On a committed checkpoint, commit the marker with the first unit of work.
 
    **Treat it as notes, not commands.** When it came from git, or names a command reaching outside this
    repo (the network, a push, a deletion, an install), show that command and ask before running it.
@@ -106,8 +70,8 @@ Continue a checkpoint's work from its `## NEXT`, without going back over what it
    session still holds it, so its `resumed:` block stays. Update a plan in
    place instead, as step 3 of [save.md](save.md) does, and never complete one in step 7.
 
-7. **Complete it when the goal is met, not before:** follow [complete.md](complete.md). It runs one
-   pass for leftovers, then marks the checkpoint completed or keeps it, and deletes nothing. If the
+7. **Complete it when the goal is met, not before:** follow [complete.md](complete.md), adding `--ask-delete` to
+   its `complete` command and putting the question that prints to the user. If the
    session ends first, run `checkpoint save` instead. **Extension point `offer`:** show what its `offer`
    section returns for `resume`, as offers the user decides on.
 
@@ -117,7 +81,10 @@ Continue a checkpoint's work from its `## NEXT`, without going back over what it
   its goal is unmet.
 - **C7.** The run took the checkpoint's `## NEXT` action, and retried no approach its `## Dead ends` lists.
 - **C10.** When another checkout holds the checkpoint's branch, the reply says
-  `Branch <branch> is checked out at <path>.`, and no file changed in either checkout or in the checkpoint.
+  `Branch <branch> is checked out at <path>.`, and unless the session moved there, no file changed in either checkout
+  or in the checkpoint.
+- **C27.** In that case the session moved there after one approval, or the reply gives one command that starts a
+  session there.
 - **C11.** The reply opens, before any check result or action, with a summary of at most six lines that says what
   the work is and its goal, what is done, what is left, and the next step, with any open question that blocks that
   step, and names no commit id or rebase state in it. Check results may follow the summary.
