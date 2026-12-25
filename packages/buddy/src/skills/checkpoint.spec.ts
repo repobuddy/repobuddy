@@ -7,6 +7,7 @@ const markMock = jest.fn<(options: unknown) => { path: string; at: string }>()
 const commitMock = jest.fn<(options: unknown) => { commit: string; message: string; paths: string[] }>()
 const resumeMock = jest.fn<(options: unknown) => Record<string, unknown>>()
 const pruneMock = jest.fn<(options: unknown) => Record<string, unknown>>()
+const showMock = jest.fn<(options: unknown) => { path: string; content: string }>()
 const completeMock = jest.fn<(options: unknown) => { path: string; at: string }>()
 const deleteMock = jest.fn<(options: unknown) => Array<{ path: string; how: string }>>()
 
@@ -22,6 +23,7 @@ jest.unstable_mockModule('../checkpoint/prune.js', () => ({
 	pruneCheckpoints: pruneMock,
 	formatPrune: () => 'pruned\n',
 }))
+jest.unstable_mockModule('../checkpoint/show.js', () => ({ showCheckpoint: showMock }))
 jest.unstable_mockModule('../checkpoint/complete.js', () => ({ completeCheckpoint: completeMock }))
 jest.unstable_mockModule('../checkpoint/delete.js', () => ({ deleteCheckpoint: deleteMock }))
 jest.unstable_mockModule('../checkpoint/list.js', () => ({
@@ -53,6 +55,7 @@ beforeEach(() => {
 	resumeMock.mockReset()
 	deleteMock.mockReset()
 	completeMock.mockReset()
+	showMock.mockReset()
 	pruneMock.mockReset()
 	stdout = []
 	stderr = []
@@ -329,4 +332,27 @@ test('prune deletes nothing unless asked, and prints JSON with --json', async ()
 test.each([[['prune', 'a', 'b']], [['prune', '--only']], [['prune', '--force']]])('%j is bad usage', async (argv) => {
 	await expect(main(argv)).rejects.toThrow('exit:2')
 	expect(pruneMock).not.toHaveBeenCalled()
+})
+
+test('show prints the path and the whole checkpoint', async () => {
+	showMock.mockReturnValue({ path: '/r/topic.md', content: '# Topic\n' })
+
+	await main(['show', 'topic', '/r'])
+
+	expect(showMock).toHaveBeenCalledWith({ target: 'topic', repoPath: '/r' })
+	expect(stdout.join('')).toBe('path: /r/topic.md\n\n# Topic\n')
+})
+
+test('show of an unknown checkpoint exits non-zero with the reason', async () => {
+	showMock.mockImplementation(() => {
+		throw new InvalidCheckpointError('no checkpoint none')
+	})
+
+	await expect(main(['show', 'none'])).rejects.toThrow('exit:2')
+	expect(stderr.join('')).toContain('no checkpoint none')
+})
+
+test.each([[['show']], [['show', 'a', 'b', 'c']], [['show', '--x']]])('%j is bad usage', async (argv) => {
+	await expect(main(argv)).rejects.toThrow('exit:2')
+	expect(showMock).not.toHaveBeenCalled()
 })
