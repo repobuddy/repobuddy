@@ -36,7 +36,7 @@ A developer stops with work unfinished: the session ends, its context fills, or 
 
 This capability writes each unfinished topic down as a checkpoint kept in the developer's home folder, and lets a later session, in any harness, clone or worktree, find it, check it against the repository, and go on from the next action. It also finishes and clears away checkpoints whose work is done. It is delivered as the `checkpoint` skill and the `buddy checkpoint` command.
 
-The criteria describe what `main` does, except R14, R153, R162, R83, R84, R163, R165, R166, R167, R106, R161, R24, R39, R82, R46, R174, R175, R176, R177, R178, R179, R181, R182, R183, R184, R185, R186, R65, R81, R157, R189, R190, R191, R194, R42 and R193, which the Council decided on 2026-12-24 and 2026-12-25 and `main` does not meet yet.
+The criteria describe what `main` does, except R14, R153, R162, R83, R84, R163, R165, R166, R167, R106, R161, R24, R39, R82, R46, R174, R175, R176, R177, R178, R179, R181, R182, R183, R184, R185, R186, R65, R81, R157, R189, R190, R191, R194, R42, R193 and R156, which the Council decided on 2026-12-24 and 2026-12-25 and `main` does not meet yet.
 
 ## Key terms
 
@@ -140,7 +140,7 @@ The criteria describe what `main` does, except R14, R153, R162, R83, R84, R163, 
   <!-- ail sdd.from: resume-ref, resume -->
 - Entry node (induced) `resumeAsk`
   <!-- ail sdd.from: resume-ref -->
-- Entry points (induced) the checkpoint skill's `resume` (primary); the `buddy checkpoint resume` command.
+- Entry points (induced) the checkpoint skill's `resume` (primary); the `buddy checkpoint resume` and `mark-resumed` commands, the second for a tool (A3).
   <!-- ail sdd.from: resume-ref, resume -->
 - Inputs (induced) a checkpoint's name or file, another repository's path, or nothing.
   <!-- ail sdd.from: resume-ref, resume -->
@@ -197,7 +197,7 @@ The criteria describe what `main` does, except R14, R153, R162, R83, R84, R163, 
 - Success (induced) the whole text is returned with where it was read from, and nothing changes.
   <!-- ail sdd.from: show, readme -->
 - Extensions:
-  - **UC4.1** (induced) No checkpoint or unfinished plan file has the name, or the file is neither: it is refused.
+  - **UC4.1** (induced) No checkpoint or unfinished plan file has the name, or the file given is neither a checkpoint nor a plan file: it is refused.
     <!-- ail sdd.from: show -->
 
 ### **UC5** (induced) — Finish saved work (A1)
@@ -336,15 +336,18 @@ flowchart TD
   place -->|E15: yes| planned{Held in an unfinished plan file?}
   planned -->|E16: yes| inPlan[saved into the plan]
   planned -->|E17: no| match{Does it match an existing checkpoint?}
+  planned -->|E125: unclear| someone
   match -->|E117: clearly or clearly not| claimed{Resumed by another session since?}
   match -->|E118: unclear| someone{Someone to answer?}
-  someone -->|E119: the developer says| claimed
+  someone -->|E119: a checkpoint, or a new one| claimed
+  someone -->|E126: the plan file| inPlan
   someone -->|E120: no one to ask| asNew[written as a new checkpoint, and said so]
   claimed -->|E18: no| complete{Text holds what is required?}
   claimed -->|E19: yes, developer agrees| complete
   claimed -->|E20: yes, developer declines| notOverwritten[not overwritten]
   claimed -->|E21: yes, no one to ask| merged[the two merged and written]
   complete -->|E22: no| refusedWrite[refused, nothing written]
+  complete -->|E124: it continues from a name with no checkpoint| refusedWrite
   complete -->|E23: yes| written[checkpoint written]
 ```
 
@@ -412,7 +415,7 @@ Reading one checkpoint:
 
 ```mermaid
 flowchart TD
-  showAsk{Name or file matches a checkpoint or unfinished plan file?}
+  showAsk{A name of a checkpoint or unfinished plan file, or a path of a checkpoint or plan file?}
   showAsk -->|E44: no| showRefused[refused]
   showAsk -->|E45: yes| shown[whole text returned]
   showAsk -->|E94: an unfinished plan file and an unfinished checkpoint of one name| bothShown[both returned with their paths]
@@ -455,6 +458,7 @@ Committing:
 ```mermaid
 flowchart TD
   commitAsk{What is committed?}
+  commitAsk -->|E123: a name with no checkpoint| noSuch[refused, nothing committed]
   commitAsk -->|E60: a checkpoint of another repository or none| staysOut[stays uncommitted, developer told]
   commitAsk -->|E61: this repository's| leak{Would a copy leak a path or name?}
   commitAsk -->|E64: a removal asked by a tool| isThere{Any named copy committed?}
@@ -606,10 +610,12 @@ flowchart TD
   <!-- ail sdd.from: UC1, save, write -->
 - **R198** (induced) With the skill named and nothing else asked, a session with no work left to save that holds two or more unfinished checkpoints it resumed or wrote, or one whose goal its work strayed from, saves as `save` does in a repository with no unfinished checkpoint or plan file.
   <!-- ail sdd.from: UC1, skill, E114, E116 -->
-- **R199** (induced) When it is unclear whether a topic matches an existing checkpoint, save asks the developer, when someone can answer.
-  <!-- ail sdd.from: UC1, save, E118, E119 -->
+- **R199** (induced) When it is unclear whether a topic matches an existing checkpoint or unfinished plan file, save asks the developer, when someone can answer.
+  <!-- ail sdd.from: UC1, save, E118, E119, E125, E126 -->
 - **R200** (induced) With no one to answer an unclear match, save writes a new checkpoint and says so.
-  <!-- ail sdd.from: UC1, save, E118, E120 -->
+  <!-- ail sdd.from: UC1, save, E118, E120, E125 -->
+- **R206** (induced) Writing a checkpoint that continues from a name no checkpoint has is refused, and nothing is written.
+  <!-- ail sdd.from: UC1, write, E124 -->
 
 ### UC2
 
@@ -623,7 +629,7 @@ flowchart TD
   <!-- ail sdd.from: UC2, resume, E29; sdd.decided-by: Council 2026-12-25 -->
 - **R25** (induced) When the branch of a checkpoint of this repository is checked out in another worktree, or in no checkout, the resume stops and names the branch, and the path that has it when one does.
   <!-- ail sdd.from: UC2, resume, readme, E31 -->
-- **R26** (induced) A checkpoint whose resumed mark may belong to a live session is not marked resumed until the developer agrees.
+- **R26** (induced) A resume does not mark a checkpoint whose resumed mark may belong to a live session resumed until the developer agrees.
   <!-- ail sdd.from: UC2, resume, E34, E35, E36, E86 -->
 - **R27** (induced) A recorded item the capability cannot check, such as a running process, is named for the session to check.
   <!-- ail sdd.from: UC2, resume -->
@@ -665,13 +671,13 @@ flowchart TD
   <!-- ail sdd.from: UC2, resume, readme, E31 -->
 - **R116** (induced) A stop on a branch cannot be overridden.
   <!-- ail sdd.from: UC2, resume, readme, E31 -->
-- **R117** (induced) A completed checkpoint is not marked resumed until the developer agrees.
+- **R117** (induced) A resume does not mark a completed checkpoint resumed until the developer agrees.
   <!-- ail sdd.from: UC2, resume, E70, E82, E83 -->
-- **R118** (induced) A checkpoint that depends on an unfinished one is not marked resumed until the developer agrees.
+- **R118** (induced) A resume does not mark a checkpoint that depends on an unfinished one resumed until the developer agrees.
   <!-- ail sdd.from: UC2, resume, E34, E35, E86 -->
-- **R119** (induced) A checkpoint whose branch has new or rewritten history is not marked resumed until the developer agrees.
+- **R119** (induced) A resume does not mark a checkpoint whose branch has new or rewritten history resumed until the developer agrees.
   <!-- ail sdd.from: UC2, resume, E34, E35, E86 -->
-- **R120** (induced) A checkpoint missing a recorded uncommitted change is not marked resumed until the developer agrees.
+- **R120** (induced) A resume does not mark a checkpoint missing a recorded uncommitted change resumed until the developer agrees.
   <!-- ail sdd.from: UC2, resume, E34, E35, E86 -->
 - **R121** (induced) The opening summary of a resume gives the work and its goal, what is done, what is left, and the next step with any open question that blocks it.
   <!-- ail sdd.from: UC2, resume-ref -->
@@ -695,7 +701,7 @@ flowchart TD
   <!-- ail sdd.from: UC2, resume-ref, E37, E81; sdd.decided-by: Council 2026-12-24 -->
 - **R164** (directed) With something left over, resume does not ask whether to delete the checkpoint.
   <!-- ail sdd.from: UC2, resume-ref, E71; sdd.decided-by: Council 2026-12-24 -->
-- **R165** (directed) A completed checkpoint opened by name, one that no unfinished plan file shares, is offered for reopening before its deletion is asked about.
+- **R165** (directed) A completed checkpoint opened by name, one that no unfinished plan file shares and no stop applies to, is offered for reopening before its deletion is asked about.
   <!-- ail sdd.from: UC2, resume-ref, E70, E82, E83; sdd.decided-by: Council 2026-12-24, Council 2026-12-25 -->
 - **R166** (directed) The question whether to delete completed checkpoints offers to delete all of them at once.
   <!-- ail sdd.from: UC2, resume-ref, E39, E80; sdd.decided-by: Council 2026-12-24 -->
@@ -735,6 +741,10 @@ flowchart TD
   <!-- ail sdd.from: UC2, resume-ref, E110; sdd.decided-by: Council 2026-12-25 -->
 - **R194** (directed) Resuming a name that an unfinished plan file and a completed checkpoint share opens the plan.
   <!-- ail sdd.from: UC2, resume-ref, E113; sdd.decided-by: Council 2026-12-25 -->
+- **R207** (induced) A tool can mark a named checkpoint or plan file resumed without the checks a resume runs.
+  <!-- ail sdd.from: UC2, cli -->
+- **R208** (induced) Resuming a finished plan file by its path opens it.
+  <!-- ail sdd.from: UC2, resume, E25 -->
 
 ### UC3
 
@@ -772,7 +782,7 @@ flowchart TD
   <!-- ail sdd.from: UC3, list -->
 - **R136** (induced) Outside every repository, the list names the repositories a bounded depth below the current folder that have checkpoints, unless every repository is asked for.
   <!-- ail sdd.from: UC3, list, E41 -->
-- **R201** (induced) A plan file and a checkpoint of one name are listed as two rows.
+- **R201** (induced) An unfinished plan file and a checkpoint of one name are listed as two rows.
   <!-- ail sdd.from: UC3, list -->
 
 ### UC4
@@ -880,6 +890,8 @@ flowchart TD
   <!-- ail sdd.from: UC7, commit, E64, E78 -->
 - **R160** (induced) A commit of removals alone is refused when none of the named checkpoints is committed.
   <!-- ail sdd.from: UC7, commit, E79 -->
+- **R205** (induced) Committing a name that has no checkpoint is refused, and nothing is committed.
+  <!-- ail sdd.from: UC7, commit, E123 -->
 
 ### UC8
 

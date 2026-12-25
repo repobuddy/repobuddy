@@ -180,6 +180,8 @@ Induced 2026-12-24 from resume-ref, resume at 4383ce92.
 
 Cold judge F27. Updated through the command: added sdd.serves G7; added sdd.serves G5.
 
+Cyberlegion thread repobuddy-checkpoint-spec, message 1798241404083-ae4d9c, 2026-12-25. Fixed after the last judge round, which did not pass, and not judged. F2. Updated through the command: text.
+
 ## UC2.1
 
 Induced 2026-12-24 from resume-ref at 4383ce92. Read out of what is on main; the Council has not stated or approved it. Replaced the line of UC2: "- Extensions (induced) none yet".
@@ -227,6 +229,8 @@ Induced 2026-12-24 from show at 4383ce92. Read out of what is on main; the Counc
 Cold judge N10, 2026-12-24. Updated through the command: text.
 
 Cyberlegion thread repobuddy-checkpoint-spec, message 1798239295808-d614c4, 2026-12-25: F5. Updated through the command: text.
+
+Cyberlegion thread repobuddy-checkpoint-spec, message 1798241404083-ae4d9c, 2026-12-25. Fixed after the last judge round, which did not pass, and not judged. F7. Updated through the command: text.
 
 ## UC5
 
@@ -463,6 +467,8 @@ Induced 2026-12-24 from resume at 4383ce92. Read out of what is on main; the Cou
 Split 2026-12-24 so each criterion passes or fails on one rule. Updated through the command: text; added sdd.from E34; added sdd.from E35; added sdd.from E36.
 
 Cold judge findings of 2026-12-24, fixed 2026-12-25: F6: follows the redrawn graph. Updated through the command: added sdd.from E86.
+
+Cyberlegion thread repobuddy-checkpoint-spec, message 1798241404083-ae4d9c, 2026-12-25. Fixed after the last judge round, which did not pass, and not judged. F2: the rule is of a resume; mark-resumed writes the mark without it. Updated through the command: text.
 
 ## R27
 
@@ -1824,11 +1830,15 @@ Split 2026-12-24 so each criterion passes or fails on one rule. Taken from R26.
 
 Cold judge findings of 2026-12-24, fixed 2026-12-25: F6: cites the branch the graph sends a completed checkpoint through. Updated through the command: added sdd.from E70; added sdd.from E82; added sdd.from E83; removed sdd.from E34; removed sdd.from E35.
 
+Cyberlegion thread repobuddy-checkpoint-spec, message 1798241404083-ae4d9c, 2026-12-25. Fixed after the last judge round, which did not pass, and not judged. F2: the rule is of a resume; mark-resumed writes the mark without it. Updated through the command: text.
+
 ## R118
 
 Split 2026-12-24 so each criterion passes or fails on one rule. Taken from R26.
 
 Cold judge finding N4, 2026-12-25: cites the branch a reopened checkpoint takes to the same question. Updated through the command: added sdd.from E86.
+
+Cyberlegion thread repobuddy-checkpoint-spec, message 1798241404083-ae4d9c, 2026-12-25. Fixed after the last judge round, which did not pass, and not judged. F2: the rule is of a resume; mark-resumed writes the mark without it. Updated through the command: text.
 
 ## R119
 
@@ -1836,11 +1846,15 @@ Split 2026-12-24 so each criterion passes or fails on one rule. Taken from R26.
 
 Cold judge finding N4, 2026-12-25: cites the branch a reopened checkpoint takes to the same question. Updated through the command: added sdd.from E86.
 
+Cyberlegion thread repobuddy-checkpoint-spec, message 1798241404083-ae4d9c, 2026-12-25. Fixed after the last judge round, which did not pass, and not judged. F2: the rule is of a resume; mark-resumed writes the mark without it. Updated through the command: text.
+
 ## R120
 
 Split 2026-12-24 so each criterion passes or fails on one rule. Taken from R26.
 
 Cold judge finding N4, 2026-12-25: cites the branch a reopened checkpoint takes to the same question. Updated through the command: added sdd.from E86.
+
+Cyberlegion thread repobuddy-checkpoint-spec, message 1798241404083-ae4d9c, 2026-12-25. Fixed after the last judge round, which did not pass, and not judged. F2: the rule is of a resume; mark-resumed writes the mark without it. Updated through the command: text.
 
 ## R121
 
@@ -2580,10 +2594,6 @@ Induced 2026-12-24 from skill at 4383ce92: how the code is split.
 
 Induced 2026-12-24 from prune at 4383ce92: how the code is split.
 
-## R156.1
-
-Induced 2026-12-24 from skill at 4383ce92: how the code is split.
-
 ## R158.1
 
 Induced 2026-12-24 from skill at 4383ce92: how the code is split.
@@ -2631,6 +2641,8 @@ Cyberlegion thread repobuddy-checkpoint-spec, message 1798185149323-cc4264, rela
 Cyberlegion thread repobuddy-checkpoint-spec, message 1798185149323-cc4264, relaying the words typed in the session on 2026-12-24: "q13 yes, and I assume you are referring to dirty session. q15 allow both. most likely user would like to delete all completed checkpoints. yse to others". Its q14 asked: "Only when nothing is left over, after marking completed. For a completed one opened by name, offer to reopen it first." main does not meet this: it offers to reopen and stops on a no.
 
 Cyberlegion thread repobuddy-checkpoint-spec, message 1798239327336-7889f0, 2026-12-25: q40, the Council's words "q40 ok", to "No: a completed checkpoint doesn't count, just like a finished plan, so the plan opens." Updated through the command: text; added sdd.decided-by Council 2026-12-25.
+
+Cyberlegion thread repobuddy-checkpoint-spec, message 1798241404083-ae4d9c, 2026-12-25. Fixed after the last judge round, which did not pass, and not judged. F3: main's order, the branch stop comes first. The limit is induced from main; the rest keeps its state. Updated through the command: text.
 
 ## R166
 
@@ -2906,13 +2918,19 @@ Cyberlegion thread repobuddy-checkpoint-spec, message 1798240296323-26f5f1, 2026
 
 Cyberlegion thread repobuddy-checkpoint-spec, message 1798240296323-26f5f1, 2026-12-25: N3: what main does, save.md step 1.
 
+Cyberlegion thread repobuddy-checkpoint-spec, message 1798241404083-ae4d9c, 2026-12-25. Fixed after the last judge round, which did not pass, and not judged. F5: main, save.md step 1. Updated through the command: text; added sdd.from E125; added sdd.from E126.
+
 ## R200
 
 Cyberlegion thread repobuddy-checkpoint-spec, message 1798240296323-26f5f1, 2026-12-25: N3: what main does, save.md step 1.
 
+Cyberlegion thread repobuddy-checkpoint-spec, message 1798241404083-ae4d9c, 2026-12-25. Fixed after the last judge round, which did not pass, and not judged. F5: main, save.md step 1. Updated through the command: added sdd.from E125.
+
 ## R201
 
 Cyberlegion thread repobuddy-checkpoint-spec, message 1798240296323-26f5f1, 2026-12-25: N4: what main does.
+
+Cyberlegion thread repobuddy-checkpoint-spec, message 1798241404083-ae4d9c, 2026-12-25. Fixed after the last judge round, which did not pass, and not judged. F6. Updated through the command: text.
 
 ## R202
 
@@ -2951,5 +2969,37 @@ Induced 2026-12-24 from skill at 4383ce92: how the code is split.
 Induced 2026-12-24 from skill at 4383ce92: how the code is split.
 
 ## R204.1
+
+Induced 2026-12-24 from skill at 4383ce92: how the code is split.
+
+## R205
+
+Cyberlegion thread repobuddy-checkpoint-spec, message 1798241404083-ae4d9c, 2026-12-25. Fixed after the last judge round, which did not pass, and not judged. F1: main, commit.ts.
+
+## R206
+
+Cyberlegion thread repobuddy-checkpoint-spec, message 1798241404083-ae4d9c, 2026-12-25. Fixed after the last judge round, which did not pass, and not judged. F1: main, continued() in write.ts.
+
+## R207
+
+Cyberlegion thread repobuddy-checkpoint-spec, message 1798241404083-ae4d9c, 2026-12-25. Fixed after the last judge round, which did not pass, and not judged. F2: main, the mark-resumed command.
+
+## R208
+
+Cyberlegion thread repobuddy-checkpoint-spec, message 1798241404083-ae4d9c, 2026-12-25. Fixed after the last judge round, which did not pass, and not judged. F4: main, list.ts: the user chose it.
+
+## R205.1
+
+Induced 2026-12-24 from skill at 4383ce92: how the code is split.
+
+## R206.1
+
+Induced 2026-12-24 from skill at 4383ce92: how the code is split.
+
+## R207.1
+
+Induced 2026-12-24 from skill at 4383ce92: how the code is split.
+
+## R208.1
 
 Induced 2026-12-24 from skill at 4383ce92: how the code is split.

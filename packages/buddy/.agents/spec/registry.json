@@ -2874,15 +2874,6 @@
 						}
 					]
 				},
-				"R156.1": {
-					"references": [
-						{
-							"list": "sdd.from",
-							"item": "skill",
-							"resolved": []
-						}
-					]
-				},
 				"R158.1": {
 					"references": [
 						{
@@ -3163,6 +3154,42 @@
 					]
 				},
 				"R204.1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "skill",
+							"resolved": []
+						}
+					]
+				},
+				"R205.1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "skill",
+							"resolved": []
+						}
+					]
+				},
+				"R206.1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "skill",
+							"resolved": []
+						}
+					]
+				},
+				"R207.1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "skill",
+							"resolved": []
+						}
+					]
+				},
+				"R208.1": {
 					"references": [
 						{
 							"list": "sdd.from",
@@ -3539,7 +3566,14 @@
 				"R193.1",
 				"R195.1",
 				"R196.1",
-				"R197.1"
+				"R197.1",
+				"R198.1",
+				"R199.1",
+				"R200.1",
+				"R201.1",
+				"R202.1",
+				"R203.1",
+				"R204.1"
 			]
 		},
 		".agents/spec/checkpoint/spec.md": {
@@ -9151,6 +9185,20 @@
 							"resolved": [
 								".agents/spec/checkpoint/spec.md#E119"
 							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "E125",
+							"resolved": [
+								".agents/spec/checkpoint/spec.md#E125"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "E126",
+							"resolved": [
+								".agents/spec/checkpoint/spec.md#E126"
+							]
 						}
 					]
 				},
@@ -9180,6 +9228,13 @@
 							"item": "E120",
 							"resolved": [
 								".agents/spec/checkpoint/spec.md#E120"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "E125",
+							"resolved": [
+								".agents/spec/checkpoint/spec.md#E125"
 							]
 						}
 					]
@@ -9284,6 +9339,91 @@
 							"item": "E58",
 							"resolved": [
 								".agents/spec/checkpoint/spec.md#E58"
+							]
+						}
+					]
+				},
+				"R205": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "UC7",
+							"resolved": [
+								".agents/spec/checkpoint/spec.md#UC7"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "commit",
+							"resolved": []
+						},
+						{
+							"list": "sdd.from",
+							"item": "E123",
+							"resolved": [
+								".agents/spec/checkpoint/spec.md#E123"
+							]
+						}
+					]
+				},
+				"R206": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "UC1",
+							"resolved": [
+								".agents/spec/checkpoint/spec.md#UC1"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "write",
+							"resolved": []
+						},
+						{
+							"list": "sdd.from",
+							"item": "E124",
+							"resolved": [
+								".agents/spec/checkpoint/spec.md#E124"
+							]
+						}
+					]
+				},
+				"R207": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "UC2",
+							"resolved": [
+								".agents/spec/checkpoint/spec.md#UC2"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "cli",
+							"resolved": []
+						}
+					]
+				},
+				"R208": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "UC2",
+							"resolved": [
+								".agents/spec/checkpoint/spec.md#UC2"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "resume",
+							"resolved": []
+						},
+						{
+							"list": "sdd.from",
+							"item": "E25",
+							"resolved": [
+								".agents/spec/checkpoint/spec.md#E25"
 							]
 						}
 					]

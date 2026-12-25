@@ -1088,11 +1088,6 @@ which calls one module.
 - **R155.2** (induced) caller -> prune: [prune intent](../../../src/checkpoint/prune.spec.md#intent). Tests: checkpoint cases `prune-confirm`.
   <!-- ail sdd.from: prune -->
 
-## R156
-
-- **R156.1** (induced) caller -> skill: [skill intent](../../../skills/checkpoint/checkpoint.spec.md#intent).
-  <!-- ail sdd.from: skill -->
-
 ## R158
 
 - **R158.1** (induced) caller -> skill: [skill intent](../../../skills/checkpoint/checkpoint.spec.md#intent).
@@ -1229,6 +1224,26 @@ which calls one module.
 - **R204.1** (induced) caller -> skill: [skill intent](../../../skills/checkpoint/checkpoint.spec.md#intent).
   <!-- ail sdd.from: skill -->
 
+## R205
+
+- **R205.1** (induced) caller -> skill: [skill intent](../../../skills/checkpoint/checkpoint.spec.md#intent).
+  <!-- ail sdd.from: skill -->
+
+## R206
+
+- **R206.1** (induced) caller -> skill: [skill intent](../../../skills/checkpoint/checkpoint.spec.md#intent).
+  <!-- ail sdd.from: skill -->
+
+## R207
+
+- **R207.1** (induced) caller -> skill: [skill intent](../../../skills/checkpoint/checkpoint.spec.md#intent).
+  <!-- ail sdd.from: skill -->
+
+## R208
+
+- **R208.1** (induced) caller -> skill: [skill intent](../../../skills/checkpoint/checkpoint.spec.md#intent).
+  <!-- ail sdd.from: skill -->
+
 ## Untraced
 
 - R14
@@ -1267,3 +1282,4 @@ which calls one module.
 - R194
 - R42
 - R193
+- R156
