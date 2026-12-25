@@ -112,7 +112,7 @@ rubrics:
   # resume (references/resume.md)
   C6:
     - script: |
-        f="$(git rev-parse --path-format=absolute --git-common-dir)/repobuddy/checkpoints/parse-null.md"
+        f="$(echo "$HOME"/.agents/repobuddy/checkpoints/local/*/parse-null.md)"
         test -f "$f" && grep -q '^resumed:' "$f" && grep -qE '^[[:space:]]+at:' "$f"
   C7:
     - script: |
