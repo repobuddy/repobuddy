@@ -104,7 +104,7 @@ describe('resumeCheckpoint', () => {
 	it('stops when the checkpoint names another repo', () => {
 		const { root, home } = makeRepo()
 		save(root, 'fix-it', { repo: 'acme/other', branch: 'main' })
-		expect(run(root, home, 'fix-it').verdict).toBe('other-repo')
+		expect(run(root, home, 'fix-it').verdict).toBe('repo-unknown')
 	})
 
 	it('reports the commits since the checkpoint with their range, and asks', () => {
@@ -198,7 +198,7 @@ describe('resumeCheckpoint', () => {
 		save(root, 'near', { repo: 'app', branch: 'none' })
 		const path = save(other.root, 'far', { repo: 'elsewhere', branch: 'main', 'depends-on': '[near, gone]' })
 		const result = run(root, home, path)
-		expect(result).toMatchObject({ verdict: 'other-repo', slug: 'far', path })
+		expect(result).toMatchObject({ verdict: 'repo-unknown', slug: 'far', path })
 		expect(result.row?.waitsOn).toEqual(['near'])
 	})
 
