@@ -244,8 +244,8 @@ function otherRepo(row: CheckpointRow, list: CheckpointList, options: ResumeOpti
 	const at = { slug: row.slug, path: row.path, row }
 	if (root) {
 		return stopped(
-			{ kind: 'other-repo', message: `${elsewhereIs} That repository is at ${root}.`, repo: theirs, root },
-			{ ...at, steps: handoffLines(options.harness, root, row.slug) },
+			{ kind: 'other-repo', message: elsewhereIs, repo: theirs, root },
+			{ ...at, steps: [`That repository is at ${root}.`, ...handoffLines(options.harness, root, row.slug)] },
 		)
 	}
 	const wrong = options.repoAt === undefined ? '' : ` ${options.repoAt} is not a checkout of it.`
