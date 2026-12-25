@@ -39,3 +39,9 @@ Induced 2026-12-24 from list at 4383ce92. The code is the evidence.
 ## E9
 
 Induced 2026-12-24 from list at 4383ce92. The code is the evidence.
+
+Induced again 2026-12-25 from list at 3daa3447. The code is the evidence. Adds `--others` and the completed time. Updated by hand: text.
+
+## E10
+
+Induced 2026-12-25 from list at 3daa3447. The code is the evidence.
