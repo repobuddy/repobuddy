@@ -52,6 +52,8 @@ Induced 2026-12-24 from complete-ref at 4383ce92. Read out of what is on main; t
 
 Assumed in the backfill of 2026-12-24: nothing states it.
 
+Cyberlegion thread repobuddy-checkpoint-spec, message 1798184240931-c4082f, relaying the words typed in the session on 2026-12-24: "ok with q6 8 9". Its q6 asked: "approve the spec's purpose, goals, non-goals and user as written." Updated through the command: state assumed to approved; added sdd.decided-by Council 2026-12-24.
+
 ## A2
 
 Induced 2026-12-24 from save, commit at 4383ce92. Read out of what is on main; the Council has not stated or approved it.
@@ -64,13 +66,19 @@ Induced 2026-12-24 from extensions, readme at 4383ce92. Read out of what is on m
 
 Induced 2026-12-24 from skill, save, resume-ref at 4383ce92. Read out of what is on main; the Council has not stated or approved it.
 
+Cyberlegion thread repobuddy-checkpoint-spec, message 1798184240931-c4082f, relaying the words typed in the session on 2026-12-24: "ok with q6 8 9". Its q6 asked: "approve the spec's purpose, goals, non-goals and user as written." Updated through the command: state induced to approved; added sdd.decided-by Council 2026-12-24.
+
 ## G2
 
 Induced 2026-12-24 from store, repobuddy#1092 at 4383ce92. Read out of what is on main; the Council has not stated or approved it.
 
+Cyberlegion thread repobuddy-checkpoint-spec, message 1798184240931-c4082f, relaying the words typed in the session on 2026-12-24: "ok with q6 8 9". Its q6 asked: "approve the spec's purpose, goals, non-goals and user as written." Updated through the command: state induced to approved; added sdd.decided-by Council 2026-12-24.
+
 ## G3
 
 Induced 2026-12-24 from list-ref, list at 4383ce92. Read out of what is on main; the Council has not stated or approved it.
+
+Cyberlegion thread repobuddy-checkpoint-spec, message 1798184240931-c4082f, relaying the words typed in the session on 2026-12-24: "ok with q6 8 9". Its q6 asked: "approve the spec's purpose, goals, non-goals and user as written." Updated through the command: state induced to approved; added sdd.decided-by Council 2026-12-24.
 
 ## G4
 
@@ -78,35 +86,51 @@ Induced 2026-12-24 from complete-ref, prune-ref, repobuddy#1091 at 4383ce92. Rea
 
 Cold judge F7, 2026-12-24. Updated through the command: text.
 
+Cyberlegion thread repobuddy-checkpoint-spec, message 1798184240931-c4082f, relaying the words typed in the session on 2026-12-24: "ok with q6 8 9". Its q6 asked: "approve the spec's purpose, goals, non-goals and user as written." Cyberlegion thread repobuddy-checkpoint-spec, message 1798184240931-c4082f, relaying the words typed in the session on 2026-12-24: "ok with q6 8 9". Its q9 asked: "keep `delete` as a command for tools, and say so in goal G4." Updated through the command: state induced to approved; text; added sdd.decided-by Council 2026-12-24.
+
 ## G5
 
 Induced 2026-12-24 from save, resume-ref at 4383ce92. Read out of what is on main; the Council has not stated or approved it.
 
 Cold judge F9, 2026-12-24. Updated through the command: text.
 
+Cyberlegion thread repobuddy-checkpoint-spec, message 1798184240931-c4082f, relaying the words typed in the session on 2026-12-24: "ok with q6 8 9". Its q6 asked: "approve the spec's purpose, goals, non-goals and user as written." Updated through the command: state induced to approved; added sdd.decided-by Council 2026-12-24.
+
 ## G6
 
 Induced 2026-12-24 from save, commit at 4383ce92. Read out of what is on main; the Council has not stated or approved it.
+
+Cyberlegion thread repobuddy-checkpoint-spec, message 1798184240931-c4082f, relaying the words typed in the session on 2026-12-24: "ok with q6 8 9". Its q6 asked: "approve the spec's purpose, goals, non-goals and user as written." Updated through the command: state induced to approved; added sdd.decided-by Council 2026-12-24.
 
 ## G7
 
 Induced 2026-12-24 from extensions, readme at 4383ce92. Read out of what is on main; the Council has not stated or approved it.
 
+Cyberlegion thread repobuddy-checkpoint-spec, message 1798184240931-c4082f, relaying the words typed in the session on 2026-12-24: "ok with q6 8 9". Its q6 asked: "approve the spec's purpose, goals, non-goals and user as written." Updated through the command: state induced to approved; added sdd.decided-by Council 2026-12-24.
+
 ## N1
 
 Induced 2026-12-24 from readme at 4383ce92. Read out of what is on main; the Council has not stated or approved it.
+
+Cyberlegion thread repobuddy-checkpoint-spec, message 1798184240931-c4082f, relaying the words typed in the session on 2026-12-24: "ok with q6 8 9". Its q6 asked: "approve the spec's purpose, goals, non-goals and user as written." Updated through the command: state induced to approved; added sdd.decided-by Council 2026-12-24.
 
 ## N2
 
 Induced 2026-12-24 from resume-ref at 4383ce92. Read out of what is on main; the Council has not stated or approved it.
 
+Cyberlegion thread repobuddy-checkpoint-spec, message 1798184240931-c4082f, relaying the words typed in the session on 2026-12-24: "ok with q6 8 9". Its q6 asked: "approve the spec's purpose, goals, non-goals and user as written." Updated through the command: state induced to approved; added sdd.decided-by Council 2026-12-24.
+
 ## N3
 
 Induced 2026-12-24 from save at 4383ce92. Read out of what is on main; the Council has not stated or approved it.
 
+Cyberlegion thread repobuddy-checkpoint-spec, message 1798184240931-c4082f, relaying the words typed in the session on 2026-12-24: "ok with q6 8 9". Its q6 asked: "approve the spec's purpose, goals, non-goals and user as written." Updated through the command: state induced to approved; added sdd.decided-by Council 2026-12-24.
+
 ## N4
 
 Induced 2026-12-24 from prune, repobuddy#1091 at 4383ce92. Read out of what is on main; the Council has not stated or approved it.
+
+Cyberlegion thread repobuddy-checkpoint-spec, message 1798184240931-c4082f, relaying the words typed in the session on 2026-12-24: "ok with q6 8 9". Its q6 asked: "approve the spec's purpose, goals, non-goals and user as written." Updated through the command: state induced to approved; added sdd.decided-by Council 2026-12-24.
 
 ## N5
 
@@ -114,9 +138,13 @@ Induced 2026-12-24 from store, readme at 4383ce92. Read out of what is on main; 
 
 Cold judge F6, 2026-12-24. Updated through the command: text.
 
+Cyberlegion thread repobuddy-checkpoint-spec, message 1798184240931-c4082f, relaying the words typed in the session on 2026-12-24: "ok with q6 8 9". Its q6 asked: "approve the spec's purpose, goals, non-goals and user as written." Updated through the command: state induced to approved; added sdd.decided-by Council 2026-12-24.
+
 ## N6
 
 Induced 2026-12-24 from readme at 4383ce92. Read out of what is on main; the Council has not stated or approved it.
+
+Cyberlegion thread repobuddy-checkpoint-spec, message 1798184240931-c4082f, relaying the words typed in the session on 2026-12-24: "ok with q6 8 9". Its q6 asked: "approve the spec's purpose, goals, non-goals and user as written." Updated through the command: state induced to approved; added sdd.decided-by Council 2026-12-24.
 
 ## UC1
 
@@ -334,6 +362,8 @@ Cold judge N6, 2026-12-24. Updated through the command: text.
 
 Cyberlegion thread repobuddy-checkpoint-spec, message 1798183611711-604af3, relaying the words typed in the session on 2026-12-24: "q7: it save when there are work to save. It should update existing checkpoint if its the same topic." Replaces the induced routing rule, whose fresh-session and nothing-to-save cases are now their own criteria. main does not meet this: it saves only when the session stayed on one checkpoint's goal or no checkpoint is left unfinished, and otherwise shows help. Updated through the command: state induced to directed; text; added sdd.from E2; added sdd.from E4; added sdd.from E5; added sdd.decided-by Council 2026-12-24.
 
+Cyberlegion thread repobuddy-checkpoint-spec, message 1798183611711-604af3: "q7: it save when there are work to save. It should update existing checkpoint if its the same topic." Split from R14 on cold judge finding F25. Updated through the command: text.
+
 ## R15
 
 Induced 2026-12-24 from store at 4383ce92. Read out of what is on main; the Council has not stated or approved it.
@@ -429,6 +459,8 @@ Cites its decision graph edges, 2026-12-24. Updated through the command: added s
 Induced 2026-12-24 from resume-ref at 4383ce92. Read out of what is on main; the Council has not stated or approved it.
 
 Split 2026-12-24 so each criterion passes or fails on one rule. Updated through the command: text.
+
+Cold judge round three, 2026-12-24, checked against the skill text and code., the uncounted note. Updated through the command: text.
 
 ## R31
 
@@ -568,11 +600,15 @@ Cold judge F18, 2026-12-24. Updated through the command: text.
 
 Split 2026-12-24 so each criterion passes or fails on one rule. Updated through the command: text; added sdd.from E58.
 
+Cyberlegion thread repobuddy-checkpoint-spec, message 1798184240931-c4082f, relaying the words typed in the session on 2026-12-24: "ok with q6 8 9". Its q9 asked: "keep `delete` as a command for tools, and say so in goal G4." main meets this. Updated through the command: state induced to directed; added sdd.decided-by Council 2026-12-24.
+
 ## R53
 
 Induced 2026-12-24 from commit at 4383ce92. Read out of what is on main; the Council has not stated or approved it.
 
 Cites its decision graph edges, 2026-12-24. Updated through the command: added sdd.from E61; added sdd.from E63.
+
+Cold judge round three, 2026-12-24, checked against the skill text and code. P9. Updated through the command: text.
 
 ## R54
 
@@ -605,6 +641,8 @@ Split 2026-12-24 so each criterion passes or fails on one rule. Updated through 
 ## R59
 
 Induced 2026-12-24 from prune-ref at 4383ce92; added on cold judge F13.
+
+Follows the redrawn decision graph, cold judge round three, 2026-12-24. Updated through the command: added sdd.from E74; added sdd.from E57.
 
 ## R60
 
@@ -684,6 +722,8 @@ Induced 2026-12-24 from complete-ref at 4383ce92; added on cold judge F1.
 
 Split 2026-12-24 so each criterion passes or fails on one rule. Updated through the command: text; added sdd.from E46.
 
+Follows the redrawn decision graph, cold judge round three, 2026-12-24. Updated through the command: added sdd.from E71.
+
 ## R71
 
 Induced 2026-12-24 from complete, complete-ref at 4383ce92; added on cold judge F1.
@@ -704,6 +744,10 @@ Cold judge N4, 2026-12-24. Updated through the command: text.
 
 Split 2026-12-24 so each criterion passes or fails on one rule. Updated through the command: text; added sdd.from E56.
 
+Cold judge round three, 2026-12-24, checked against the skill text and code. P8. Updated through the command: text; added sdd.from E73.
+
+Follows the redrawn decision graph, cold judge round three, 2026-12-24. Updated through the command: removed sdd.from E56.
+
 ## R74
 
 Induced 2026-12-24 from commit at 4383ce92; added on cold judge F1.
@@ -721,6 +765,8 @@ Split 2026-12-24 so each criterion passes or fails on one rule. Updated through 
 Induced 2026-12-24 from commit at 4383ce92; added on cold judge F5.
 
 Split 2026-12-24 so each criterion passes or fails on one rule. Updated through the command: text; added sdd.from E64.
+
+Follows the redrawn decision graph, cold judge round three, 2026-12-24. Updated through the command: added sdd.from E78.
 
 ## R77
 
@@ -740,11 +786,15 @@ Induced 2026-12-24 from the skill README; added on cold judge F16.
 
 Cold judge N1, 2026-12-24. Updated through the command: text.
 
+Cyberlegion thread repobuddy-checkpoint-spec, message 1798184240931-c4082f, relaying the words typed in the session on 2026-12-24: "ok with q6 8 9". Its q6 asked: "approve the spec's purpose, goals, non-goals and user as written." Updated through the command: state induced to approved; added sdd.decided-by Council 2026-12-24.
+
 ## R79
 
 Induced 2026-12-24 from prune-ref at 4383ce92; added on cold judge F1.
 
 Split 2026-12-24 so each criterion passes or fails on one rule. Updated through the command: text; added sdd.from E52.
+
+Cold judge round three, 2026-12-24, checked against the skill text and code. P8. Updated through the command: text.
 
 ## UC7.3
 
@@ -1554,13 +1604,21 @@ Induced 2026-12-24 from prune at 4383ce92: how the code is split.
 
 Split 2026-12-24 so each criterion passes or fails on one rule. Taken from R14; this is what main does.
 
+Cold judge round three, 2026-12-24, checked against the skill text and code. P3. Updated through the command: text.
+
 ## R81
 
 Taken from R14, what main does; whether it stays is Q6.
 
+Follows the redrawn decision graph, cold judge round three, 2026-12-24. Updated through the command: added sdd.from E77; removed sdd.from E7.
+
 ## R82
 
 Taken from R14, what main does; whether it stays is Q6.
+
+Follows the redrawn decision graph, cold judge round three, 2026-12-24. Updated through the command: added sdd.from E77.
+
+Cold judge round three, 2026-12-24, checked against the skill text and code. P4, P1. Updated through the command: text.
 
 ## R83
 
@@ -1590,6 +1648,8 @@ Split 2026-12-24 so each criterion passes or fails on one rule. Taken from R3.
 
 Split 2026-12-24 so each criterion passes or fails on one rule. Taken from R4.
 
+Cold judge round three, 2026-12-24, checked against the skill text and code. P5. Updated through the command: text.
+
 ## R89
 
 Split 2026-12-24 so each criterion passes or fails on one rule. Taken from R5.
@@ -1601,6 +1661,8 @@ Split 2026-12-24 so each criterion passes or fails on one rule. Taken from R7.
 ## R91
 
 Split 2026-12-24 so each criterion passes or fails on one rule. Taken from R8.
+
+Follows the redrawn decision graph, cold judge round three, 2026-12-24.
 
 ## R92
 
@@ -1662,6 +1724,8 @@ Split 2026-12-24 so each criterion passes or fails on one rule. Taken from R60.
 
 Split 2026-12-24 so each criterion passes or fails on one rule. Taken from R61.
 
+Cold judge round three, 2026-12-24, checked against the skill text and code. P6. Updated through the command: text.
+
 ## R107
 
 Split 2026-12-24 so each criterion passes or fails on one rule. Taken from R61.
@@ -1670,9 +1734,15 @@ Split 2026-12-24 so each criterion passes or fails on one rule. Taken from R61.
 
 Split 2026-12-24 so each criterion passes or fails on one rule. Taken from R62.
 
+Cold judge round three, 2026-12-24, checked against the skill text and code. P2. Updated through the command: text; added sdd.from E66.
+
+Follows the redrawn decision graph, cold judge round three, 2026-12-24. Updated through the command: added sdd.from E67.
+
 ## R109
 
 Split 2026-12-24 so each criterion passes or fails on one rule. Taken from R62.
+
+Follows the redrawn decision graph, cold judge round three, 2026-12-24. Updated through the command: added sdd.from E68.
 
 ## R110
 
@@ -1798,9 +1868,13 @@ Split 2026-12-24 so each criterion passes or fails on one rule. Taken from R46.
 
 Split 2026-12-24 so each criterion passes or fails on one rule. Taken from R46.
 
+Cold judge round three, 2026-12-24, checked against the skill text and code. P10. Updated through the command: text.
+
 ## R141
 
 Split 2026-12-24 so each criterion passes or fails on one rule. Taken from R70.
+
+Follows the redrawn decision graph, cold judge round three, 2026-12-24. Updated through the command: added sdd.from E71.
 
 ## R142
 
@@ -1809,6 +1883,8 @@ Split 2026-12-24 so each criterion passes or fails on one rule. Taken from R47.
 ## R143
 
 Split 2026-12-24 so each criterion passes or fails on one rule. Taken from R47.
+
+Follows the redrawn decision graph, cold judge round three, 2026-12-24. Updated through the command: added sdd.from E75; removed sdd.from E56.
 
 ## R144
 
@@ -1826,6 +1902,8 @@ Split 2026-12-24 so each criterion passes or fails on one rule. Taken from R73.
 
 Split 2026-12-24 so each criterion passes or fails on one rule. Taken from R79.
 
+Cold judge round three, 2026-12-24, checked against the skill text and code. F25. Updated through the command: text.
+
 ## R148
 
 Split 2026-12-24 so each criterion passes or fails on one rule. Taken from R79.
@@ -1841,6 +1919,8 @@ Split 2026-12-24 so each criterion passes or fails on one rule. Taken from R75.
 ## R151
 
 Split 2026-12-24 so each criterion passes or fails on one rule. Taken from R76.
+
+Follows the redrawn decision graph, cold judge round three, 2026-12-24. Updated through the command: added sdd.from E78.
 
 ## R152
 
@@ -2385,3 +2465,79 @@ Induced 2026-12-24 from commit at 4383ce92: how the code is split.
 ## R152.1
 
 Induced 2026-12-24 from skill at 4383ce92: how the code is split.
+
+## R153
+
+Cyberlegion thread repobuddy-checkpoint-spec, message 1798183611711-604af3: "q7: it save when there are work to save. It should update existing checkpoint if its the same topic." Split from R14 on cold judge finding F25.
+
+## R154
+
+Cold judge round three, 2026-12-24, checked against the skill text and code. P6, split.
+
+## R155
+
+Split 2026-12-24 so each criterion passes or fails on one rule. Taken from R147.
+
+## R156
+
+Cold judge round three, 2026-12-24, checked against the skill text and code. P1.
+
+## R157
+
+Cold judge round three, 2026-12-24, checked against the skill text and code. P4.
+
+## R158
+
+Cold judge round three, 2026-12-24, checked against the skill text and code. P7.
+
+## R159
+
+Cold judge round three, 2026-12-24, checked against the skill text and code. P8.
+
+## R160
+
+Cold judge round three, 2026-12-24, checked against the skill text and code. P9.
+
+## R161
+
+Cyberlegion thread repobuddy-checkpoint-spec, message 1798184240931-c4082f, relaying the words typed in the session on 2026-12-24: "ok with q6 8 9". Its q8 asked: "have checkpoint handle SDD mission plans itself, and drop the hand-off to commands SDD 2 no longer has." Resuming a plan itself already holds (R34). main does not meet this: the save step hands an SDD mission to pause-mission when it is available.
+
+## R154.1
+
+Induced 2026-12-24 from skill at 4383ce92: how the code is split.
+
+## R155.1
+
+Induced 2026-12-24 from skill at 4383ce92: how the code is split.
+
+## R155.2
+
+Induced 2026-12-24 from prune at 4383ce92: how the code is split.
+
+## R156.1
+
+Induced 2026-12-24 from skill at 4383ce92: how the code is split.
+
+## R157.1
+
+Induced 2026-12-24 from skill at 4383ce92: how the code is split.
+
+## R158.1
+
+Induced 2026-12-24 from skill at 4383ce92: how the code is split.
+
+## R159.1
+
+Induced 2026-12-24 from skill at 4383ce92: how the code is split.
+
+## R159.2
+
+Induced 2026-12-24 from prune at 4383ce92: how the code is split.
+
+## R160.1
+
+Induced 2026-12-24 from commit at 4383ce92: how the code is split.
+
+## R160.2
+
+Induced 2026-12-24 from command at 4383ce92: how the code is split.
