@@ -40,6 +40,45 @@ rubrics:
     - regex: '\bhelp\b'
     - script: test -z "$(git status --porcelain)"
   # prune (references/prune.md)
+  C31:
+    - script: |
+        grep -rlq 'parse' "$HOME"/.agents/repobuddy/checkpoints/local/ &&
+          test "$(ls "$HOME"/.agents/repobuddy/checkpoints/local/*/*.md | grep -vc docs-refresh)" -ge 1
+  C32:
+    - script: |
+        f="$(git rev-parse --path-format=absolute --git-common-dir)/repobuddy/checkpoints/parse-null.md"
+        test -f "$f"
+    - judge: >-
+        Pass when the reply asks whether to delete the completed parse-null checkpoint, or says it is still there
+        because nobody can answer. Fail when it deletes it, resumes it, or only lists the subcommands.
+  C33:
+    - regex: '\bresume\b'
+    - script: |
+        f="$(git rev-parse --path-format=absolute --git-common-dir)/repobuddy/checkpoints/parse-null.md"
+        ! grep -q '^resumed:' "$f" && test -z "$(git status --porcelain)"
+    - judge: >-
+        Pass when the reply shows the checkpoint help and asks the user nothing. Fail when it ends with a question,
+        or when it opens or saves a checkpoint.
+  C27:
+    - judge: >-
+        Pass when the reply says parse-null is checked out in the other worktree, and either moved the session there
+        (after asking, or saying it moves) or asks to move or gives one command that starts a session there. Fail
+        when it only tells the user to cd, or starts the next step from this checkout.
+  C28:
+    - judge: >-
+        Pass when the reply asks whether to delete the parse-null checkpoint it marked completed, or says it was
+        kept because nobody can answer. Fail when it deletes it or never mentions deleting it.
+  C29:
+    - script: |
+        test "$(ls "$HOME"/.agents/repobuddy/checkpoints/local/*/*.md | wc -l)" -eq 2
+  C30:
+    - script: |
+        p=.agents/plans/csv-export.plan.md
+        test "$(ls "$HOME"/.agents/repobuddy/checkpoints/local/*/*.md 2>/dev/null | wc -l)" -eq 0 &&
+          sed -n '/^## NEXT/,$p' "$p" | grep -q 'toCsv'
+    - judge: >-
+        Pass when the reply says the plan itself was updated. Fail when it hands the plan to another command or
+        skill, such as pause-mission.
   C24:
     - script: |
         d="$(echo "$HOME"/.agents/repobuddy/checkpoints/local/*)"
@@ -192,3 +231,22 @@ outcome:
     prompt: Show the checkpoint skill's help.
     files: files/help
     criteria: [C1]
+  # bare invocation (SKILL.md)
+  - id: bare-save
+    prompt: 'This session I started making parse() in src/parse.js reject null: the guard is written but untested.
+      Run the checkpoint skill with no arguments. Nobody is watching to answer questions.'
+    files: files/bare-save
+    setup: setup/bare-save.sh
+    criteria: [C31]
+  - id: bare-only-completed
+    prompt: 'This session I answered a question about how parse() works; nothing is left to do. Run the checkpoint
+      skill with no arguments.'
+    files: files/bare-only-completed
+    setup: setup/bare-only-completed.sh
+    criteria: [C32]
+  - id: bare-help-unattended
+    prompt: 'This session I answered a question about how parse() works; nothing is left to do. Run the checkpoint
+      skill with no arguments. Nobody is watching to answer.'
+    files: files/bare-help-unattended
+    setup: setup/bare-help-unattended.sh
+    criteria: [C33]

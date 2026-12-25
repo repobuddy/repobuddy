@@ -89,6 +89,9 @@ move there.
 Before reporting done, check each of these against the result. Report any that fails.
 
 - **C1.** `help` listed `save`, `resume`, `list`, `prune` and `help`, and changed no file.
+- **C31.** A bare call in a session with work left saved it.
+- **C32.** A bare call with nothing left to save and only completed checkpoints asked whether to delete them.
+- **C33.** With no one to answer, the help of a bare call asked nothing.
 
 Each subcommand's own criteria are at the end of its file: [save](references/save.md#done-when),
 [resume](references/resume.md#done-when), [list](references/list.md#done-when),
