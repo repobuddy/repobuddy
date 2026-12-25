@@ -1829,6 +1829,539 @@
 		".agents/spec/workflows/README.md": {
 			"statements": {},
 			"retired": []
+		},
+		"skills/checkpoint/checkpoint.spec.md": {
+			"statements": {
+				"E1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "skill",
+							"resolved": []
+						}
+					]
+				},
+				"E2": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "save",
+							"resolved": []
+						}
+					]
+				},
+				"E3": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "save",
+							"resolved": []
+						}
+					]
+				},
+				"E4": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "resume-ref",
+							"resolved": []
+						}
+					]
+				},
+				"E5": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "complete-ref",
+							"resolved": []
+						}
+					]
+				},
+				"E6": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "list-ref",
+							"resolved": []
+						}
+					]
+				},
+				"E7": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "prune-ref",
+							"resolved": []
+						}
+					]
+				},
+				"E8": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "extensions",
+							"resolved": []
+						}
+					]
+				}
+			},
+			"retired": []
+		},
+		"src/checkpoint/commit.spec.md": {
+			"statements": {
+				"E1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "commit",
+							"resolved": []
+						}
+					]
+				},
+				"E2": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "commit",
+							"resolved": []
+						}
+					]
+				},
+				"E3": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "commit",
+							"resolved": []
+						}
+					]
+				}
+			},
+			"retired": []
+		},
+		"src/checkpoint/complete.spec.md": {
+			"statements": {
+				"E1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "complete",
+							"resolved": []
+						}
+					]
+				},
+				"E2": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "complete",
+							"resolved": []
+						}
+					]
+				}
+			},
+			"retired": []
+		},
+		"src/checkpoint/delete.spec.md": {
+			"statements": {
+				"E1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "delete",
+							"resolved": []
+						}
+					]
+				},
+				"E2": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "delete",
+							"resolved": []
+						}
+					]
+				}
+			},
+			"retired": []
+		},
+		"src/checkpoint/list.spec.md": {
+			"statements": {
+				"E1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "list",
+							"resolved": []
+						}
+					]
+				},
+				"E2": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "list",
+							"resolved": []
+						}
+					]
+				},
+				"E3": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "list",
+							"resolved": []
+						}
+					]
+				},
+				"E4": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "list",
+							"resolved": []
+						}
+					]
+				},
+				"E5": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "list",
+							"resolved": []
+						}
+					]
+				},
+				"E6": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "list",
+							"resolved": []
+						}
+					]
+				},
+				"E7": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "list",
+							"resolved": []
+						}
+					]
+				},
+				"E8": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "list",
+							"resolved": []
+						}
+					]
+				},
+				"E9": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "list",
+							"resolved": []
+						}
+					]
+				}
+			},
+			"retired": []
+		},
+		"src/checkpoint/prune.spec.md": {
+			"statements": {
+				"E1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "prune",
+							"resolved": []
+						}
+					]
+				},
+				"E2": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "prune",
+							"resolved": []
+						}
+					]
+				},
+				"E3": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "prune",
+							"resolved": []
+						}
+					]
+				},
+				"E4": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "prune",
+							"resolved": []
+						},
+						{
+							"list": "sdd.from",
+							"item": "merged",
+							"resolved": []
+						}
+					]
+				},
+				"E5": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "merged",
+							"resolved": []
+						}
+					]
+				},
+				"E6": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "prune",
+							"resolved": []
+						},
+						{
+							"list": "sdd.from",
+							"item": "merged",
+							"resolved": []
+						}
+					]
+				}
+			},
+			"retired": []
+		},
+		"src/checkpoint/resume.spec.md": {
+			"statements": {
+				"E1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "resume",
+							"resolved": []
+						}
+					]
+				},
+				"E2": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "resume",
+							"resolved": []
+						}
+					]
+				},
+				"E3": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "resume",
+							"resolved": []
+						}
+					]
+				},
+				"E4": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "resume",
+							"resolved": []
+						}
+					]
+				},
+				"E5": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "resume",
+							"resolved": []
+						}
+					]
+				}
+			},
+			"retired": []
+		},
+		"src/checkpoint/show.spec.md": {
+			"statements": {
+				"E1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "show",
+							"resolved": []
+						}
+					]
+				},
+				"E2": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "show",
+							"resolved": []
+						}
+					]
+				}
+			},
+			"retired": []
+		},
+		"src/checkpoint/store.spec.md": {
+			"statements": {
+				"E1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "store",
+							"resolved": []
+						}
+					]
+				},
+				"E2": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "store",
+							"resolved": []
+						}
+					]
+				},
+				"E3": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "store",
+							"resolved": []
+						}
+					]
+				},
+				"E4": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "store",
+							"resolved": []
+						}
+					]
+				}
+			},
+			"retired": []
+		},
+		"src/checkpoint/write.spec.md": {
+			"statements": {
+				"E1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "write",
+							"resolved": []
+						}
+					]
+				},
+				"E2": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "write",
+							"resolved": []
+						}
+					]
+				},
+				"E3": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "write",
+							"resolved": []
+						}
+					]
+				},
+				"E4": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "write",
+							"resolved": []
+						}
+					]
+				},
+				"E5": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "write",
+							"resolved": []
+						}
+					]
+				},
+				"E6": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "write",
+							"resolved": []
+						}
+					]
+				},
+				"E7": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "write",
+							"resolved": []
+						}
+					]
+				}
+			},
+			"retired": []
+		},
+		"src/skills/checkpoint.spec.md": {
+			"statements": {
+				"E1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "cli",
+							"resolved": []
+						}
+					]
+				},
+				"E2": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "cli",
+							"resolved": []
+						}
+					]
+				},
+				"E3": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "cli",
+							"resolved": []
+						}
+					]
+				},
+				"E4": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "cli",
+							"resolved": []
+						}
+					]
+				}
+			},
+			"retired": []
 		}
 	}
 }

@@ -1,0 +1,50 @@
+---
+metadata:
+  ail: "1.0"
+  ail.implements.checkpoint: ../../.agents/spec/checkpoint/spec.md
+  ail.imports.skill: ./SKILL.md
+  ail.imports.save: ./references/save.md
+  ail.imports.resume-ref: ./references/resume.md
+  ail.imports.list-ref: ./references/list.md
+  ail.imports.prune-ref: ./references/prune.md
+  ail.imports.complete-ref: ./references/complete.md
+  ail.imports.extensions: ./references/checkpoint.extensions.default.md
+---
+
+# checkpoint skill: what the agent does around the file work
+
+## Intent
+
+The instructions an agent follows: route a request to `save`, `resume`, `list`, `prune` or `help`, judge topics, leftovers and summaries, and leave the file work to the command.
+
+## Decision graph
+
+```mermaid
+flowchart TD
+  P([call])
+  P -->|E1: routing| o1[holds]
+  P -->|E2: save topics| o2[holds]
+  P -->|E3: save safety| o3[holds]
+  P -->|E4: resume| o4[holds]
+  P -->|E5: leftovers| o5[holds]
+  P -->|E6: list| o6[holds]
+  P -->|E7: prune| o7[holds]
+  P -->|E8: extensions| o8[holds]
+```
+
+- **E1** (induced) an explicit subcommand wins, `create` standing for `save`; then the request's intent; a bare invocation resumes in a session with no work, saves to the one checkpoint it resumed or wrote and stayed on, saves in a repository with nothing unfinished, and otherwise shows the help.
+  <!-- ail sdd.from: skill -->
+- **E2** (induced) `save` sorts every request into topics, matches each to a checkpoint by origin and then by goal, drops finished ones through the leftovers pass, saves a plan topic into its plan, and asks how to split several.
+  <!-- ail sdd.from: save -->
+- **E3** (induced) `save` redacts secrets and personal data, leaves uncommitted work alone, commits only with `--commit`, and reports each checkpoint with a resume line in the harness's form, with the move lines when the session was launched elsewhere.
+  <!-- ail sdd.from: save -->
+- **E4** (induced) `resume` picks the checkpoint, opens its reply with a summary of at most six lines, acts on the verdict, reloads the working method and settled decisions, runs the next action, and keeps the checkpoint current.
+  <!-- ail sdd.from: resume-ref -->
+- **E5** (induced) the leftovers pass runs once over a finished checkpoint and marks it completed only when it finds nothing; it deletes nothing.
+  <!-- ail sdd.from: complete-ref -->
+- **E6** (induced) `list` shows the command's rows and stops.
+  <!-- ail sdd.from: list-ref -->
+- **E7** (induced) `prune` lists first, runs the leftovers pass on each merged unmarked one, asks once naming every slug, and deletes only the slugs agreed to.
+  <!-- ail sdd.from: prune-ref -->
+- **E8** (induced) `save` and `resume` load `checkpoint.extensions` once, and run its `gather`, `sections`, `check`, `reload` and `offer` points only for a topic the extension owns.
+  <!-- ail sdd.from: extensions -->
