@@ -1,6 +1,7 @@
 ---
 tests:
   - list.spec.ts
+  - answer.spec.ts
 metadata:
   ail: "1.0"
   ail.implements.checkpoint: ../../.agents/spec/checkpoint/spec.md
@@ -27,6 +28,7 @@ flowchart TD
   P -->|E7: the resume mark| o7[holds]
   P -->|E8: a plan file| o8[holds]
   P -->|E9: outside a repository| o9[holds]
+  P -->|E10: others| o10[holds]
 ```
 
 - **E1** (induced) in a repository, or given a path in one, it reads the store folder of the key, the common git dir's `repobuddy/checkpoints/`, the checkout's `.agents/repobuddy/checkpoints/`, and the files in the store's root whose `repo:` names the repository (with a host, `<host>/<path>`, on that host only; bare, the origin `owner/name` on any host), the main checkout's folder name, or this checkout's folder name; outside one, only the root.
@@ -45,5 +47,7 @@ flowchart TD
   <!-- ail sdd.from: list -->
 - **E8** (induced) a `.plan.md` file of `.cursor/plans/` or `.agents/plans/` is a row of kind `plan` while a todo is neither `completed` nor `cancelled` and the plan's `status` does not end it, dated by the file's modification time.
   <!-- ail sdd.from: list -->
-- **E9** (induced) outside a repository without `--all`, it also reports the repositories up to 3 folders below the current one that have checkpoints in the store or their common git dir, skipping hidden folders and `node_modules`, once per common git dir, reading at most 5000 folders.
+- **E9** (induced) outside a repository without `--all` or `--others`, it also reports the repositories up to 3 folders below the current one that have checkpoints in the store or their common git dir, each checkpoint with when it was completed, skipping hidden folders and `node_modules`, once per common git dir, reading at most 5000 folders.
+  <!-- ail sdd.from: list -->
+- **E10** (induced) `--others` reads what `--all` reads and, in a repository, keeps only the checkpoints that are not its own, without plan files.
   <!-- ail sdd.from: list -->

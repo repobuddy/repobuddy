@@ -6,11 +6,15 @@ The record of the statements of `resume.spec.md`.
 
 Induced 2026-12-24 from resume at 4383ce92. The code is the evidence.
 
+Induced again 2026-12-25 from resume at 3daa3447. The code is the evidence. Adds the hand-off lines and the per-repo sentence. Updated by hand: text.
+
 ## E2
 
 Induced 2026-12-24 from resume at 4383ce92. The code is the evidence.
 
 The two messages moved here from the project spec R25 on cold judge F26. Updated through the command: text.
+
+Induced again 2026-12-25 from resume at 3daa3447. The code is the evidence. The other-repository stop moved to E8; four stops are new, and a held branch now gives its move. Updated by hand: text.
 
 ## E3
 
@@ -23,3 +27,19 @@ Induced 2026-12-24 from resume at 4383ce92. The code is the evidence.
 ## E5
 
 Induced 2026-12-24 from resume at 4383ce92. The code is the evidence.
+
+## E6
+
+Induced 2026-12-25 from resume, pick at 3daa3447. The code is the evidence.
+
+## E7
+
+Induced 2026-12-25 from resume, pick at 3daa3447. The code is the evidence.
+
+## E8
+
+Induced 2026-12-25 from resume at 3daa3447. The code is the evidence.
+
+## E9
+
+Induced 2026-12-25 from resume at 3daa3447. The code is the evidence.
