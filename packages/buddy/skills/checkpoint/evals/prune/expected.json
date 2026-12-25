@@ -1,20 +1,20 @@
 {
 	"version": 2,
 	"skill": "checkpoint",
-	"at": "2026-12-24T21:08:30.887Z",
+	"at": "2026-12-25T05:21:53.593Z",
 	"verification": "skill-design.aspects.verification from cyber-agentkit",
 	"runs": 3,
 	"threshold": 2,
 	"baseline": "not run: the test ran with --no-baseline",
 	"model": "mid",
 	"judge": "mid",
-	"cost": 8.9744,
+	"cost": 8.985,
 	"totalRuns": 90,
 	"totalsFrom": {
 		"runs": [
-			"2026-12-24T19:34:49.255Z",
 			"2026-12-24T21:04:55.287Z",
-			"2026-12-24T21:08:30.887Z"
+			"2026-12-24T21:08:30.887Z",
+			"2026-12-25T05:21:53.593Z"
 		],
 		"entries": 30
 	},
@@ -98,17 +98,17 @@
 			"cost": {
 				"skill": {
 					"runs": 3,
-					"total": 0.2836,
-					"max": 0.0972,
-					"input": 475937,
-					"output": 3484,
-					"durationMs": 50790
+					"total": 0.2942,
+					"max": 0.0989,
+					"input": 501809,
+					"output": 3275,
+					"durationMs": 54075
 				}
 			},
-			"at": "2026-12-24T19:34:49.255Z",
+			"at": "2026-12-25T05:21:53.593Z",
 			"hashes": {
-				"case": "sha256:b5ff9d6be462838515a0b4a7b0af6f730877bb2af2590c16bb1b0ec23036019f",
-				"scope": "sha256:98880f94df4db1bd57eede02865c7c44b6373ca64cb2051e711433e5977f1442"
+				"case": "sha256:170da6e0877fbf879525d2d6bc62d86112a591494f8d0597cd814311b5053d13",
+				"scope": "sha256:9d0d20cd9b111aaff6ba00e2b9b3118cca441d5b43419ead61cd9e448a8ca1e8"
 			}
 		}
 	},
@@ -139,7 +139,7 @@
 			"reference checkpoint.extensions ## offer": "sha256:3fc00b107a473b64d312c26869d324b06196a7c940419148d27480452f4ea02a",
 			"evals/evals.yaml settings": "sha256:e9826190a024ec3638d6af0e137586e99401493ad1e7180bd9a9d107c2f2ee5d"
 		},
-		"sha256:98880f94df4db1bd57eede02865c7c44b6373ca64cb2051e711433e5977f1442": {
+		"sha256:9d0d20cd9b111aaff6ba00e2b9b3118cca441d5b43419ead61cd9e448a8ca1e8": {
 			"SKILL.md front matter": "sha256:384473cfd09cc4f238a4d108fd0fca7ffddc1445d1c9c408f9325fd318b0837a",
 			"SKILL.md shared text": "sha256:7f47748c2ff9e9fea8c185c31719b71d2a3d23d2bb83baee60e0d023c74a43cd",
 			"SKILL.md ## References": "sha256:f66cb43260f915e50ba289adaf5f1db60d57a2436363e52831ae17f5574e6347",
@@ -147,16 +147,16 @@
 			"SKILL.md router row for references/prune.md": "sha256:4b90d605011d8c2d86233e35b83680c8fe4a3e1f9001450bff8455abb7c3c4f5",
 			"references/checkpoint.extensions.default.md": "sha256:fd1a1a508f0da1b54f42f348ea0a253225eb4316c67c81dcb00b5f7325adc54c",
 			"references/command.md": "sha256:4b2c2deb8fdc3d6f766a5fb4ec7455b4e4fc5d53dbe7e9dae282044ea56f9388",
-			"references/complete.md": "sha256:6f17374bc08ff2341ef6233121bedbb08858d028dbfbd3e9452d16fe9e599010",
+			"references/complete.md": "sha256:a521bdb6cef25b348f6ab940c881e91c36481c7db58e40bec5119b4ccbd6f5ba",
 			"references/harness/claude-code.md": "sha256:6d130c514077064b466ef8fd7338d67c95fa3439198d6298a6658a5df34b06bb",
 			"references/harness/codex.md": "sha256:ae23e1e036b97529c1d01d5226e290d89d3f269e805cfb9444345b7138f81603",
 			"references/harness/copilot.md": "sha256:ec5c24d7f3be0d7e712d4abe6b4af50f86476fe7aec25c0a6a75e270444b34ac",
 			"references/harness/cursor.md": "sha256:ffec0868514c1c2badc593535b274c88e0168db886a28fb45f42afbaff25c3b9",
 			"references/harness/gemini.md": "sha256:a2cb42c73bfeba5601ae5e5868b8097ddd0ea2421d936aa084f61644ea78aa25",
-			"references/list.md": "sha256:ae872515da8afe323ae36c5aaf9a570b99f592ebaf982f950de966cf99a944bc",
-			"references/prune.md": "sha256:898ca22eb66182c1b24a7acbe26d876ca4cd4b00fdcd27d3248788b1939da045",
+			"references/list.md": "sha256:98a870e6e25edd7ca00b827c8293bd7dfeba07dde60d6ea6dc45f6d7eb7e8aa8",
+			"references/prune.md": "sha256:856aabd40c22d8cc971d714460b3e221523496ca26dab886d6e9c69b1deef8c4",
 			"references/resume.md": "sha256:3c32f20c1289b5cf1f9c1828a87f6cb8a5dba314c52dbfa70225716443c66836",
-			"references/save.md": "sha256:991e952a83aff5c53a935a237cd3a0634a3c05fb3ec15d83c77ed2b9afa8bb6e",
+			"references/save.md": "sha256:ea14c8203998200298370b415f11d7c967e267f05a43a2e5a07300e6925f54d2",
 			"reference checkpoint.extensions": "sha256:32093eaa4323c8ee7bc19fd1abd1bc78b2369d63daa365d4455a33bc9ea2e714",
 			"reference checkpoint.extensions ## gather": "sha256:f0c2b2b2e5e8904a385d041b58c7dfda381215654ea7374fdd409705328d1a09",
 			"reference checkpoint.extensions ## sections": "sha256:89487694fda92cc97efdbe4ac3769ebdb50520540630682f7551b22f9319e364",
