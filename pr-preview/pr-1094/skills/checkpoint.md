@@ -114,6 +114,9 @@ A drifted session asks instead of updating, which stalls an unattended run.
   outside it, it says that a shell `cd` (such as `! cd` in Claude Code) does not move the session, and gives the lines
   again.
 
+`save`, `resume` and `prune` read a stored checkpoint with `checkpoint show`, not with the harness's file-read tool,
+which may not reach your home folder.
+
 ### Finished checkpoints and `prune`
 
 A checkpoint is finished when the goal's done criteria and every to-do are done. `save` and `resume` then
@@ -161,7 +164,7 @@ For an SDD mission topic it hands off to cyber-sdd's `pause-mission` and `resume
 
 ## Requirements
 
-`git`, and Node.js for every subcommand: they run `buddy checkpoint` (`list`, `resume`, `write`, `complete`, `prune`, `delete`, `commit`) through the skill's `scripts/repobuddy.mjs`,
+`git`, and Node.js for every subcommand: they run `buddy checkpoint` (`list`, `show`, `resume`, `write`, `complete`, `prune`, `delete`, `commit`) through the skill's `scripts/repobuddy.mjs`,
 which uses the installed `repobuddy` package, or `npx -y repobuddy@<version>` (network on first run) outside it. Moving a live session to another repo uses `/cd` in Claude Code (v2.1.246+) and
 Codex (0.150.0+); Copilot CLI has `/cd` without a documented instruction reload; Gemini CLI and Cursor need a fresh
 session started in the repo. Exact lines are in the skill's `references/harness/`.
