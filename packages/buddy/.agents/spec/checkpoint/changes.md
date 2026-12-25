@@ -192,6 +192,8 @@ Induced 2026-12-24 from resume-ref at 4383ce92. Read out of what is on main; the
 
 Induced 2026-12-24 from resume-ref, resume at 4383ce92. Read out of what is on main; the Council has not stated or approved it.
 
+Cyberlegion thread repobuddy-checkpoint-spec, message 1798236087564-eeceae, q22: a repository not on this machine is resumed where the session is. Updated through the command: state induced to directed; text; added sdd.decided-by Council 2026-12-25.
+
 ## UC2.4
 
 Induced 2026-12-24 from resume-ref, resume at 4383ce92. Read out of what is on main; the Council has not stated or approved it.
@@ -425,6 +427,8 @@ Induced 2026-12-24 from resume at 4383ce92. Read out of what is on main; the Cou
 Cites its decision graph edges, 2026-12-24. Updated through the command: added sdd.from E29.
 
 Cyberlegion thread repobuddy-checkpoint-spec, message 1798187207667-478900, relaying the words typed in the session on 2026-12-25: "yes all, fix findings and run one last round". Its q20 asked whether the three faults the judge reproduced should be fixed in the coming skill pull request, the spec stating correct behavior now and marking it not met. Its F18: outside a repository, resuming another repository's checkpoint by its path goes ahead instead of stopping. main does not meet this. Updated through the command: state induced to directed; text; added sdd.decided-by Council 2026-12-25.
+
+Cyberlegion thread repobuddy-checkpoint-spec, message 1798236087564-eeceae, relaying the words typed in the session on 2026-12-25: "q22, q28..q31: ok". Its q22 accepts: "Yes, right where you are, with a note saying which repository it belongs to." Asked: can a checkpoint whose repository is not on this machine be resumed? A repository that is not on this machine is the exception, in its own criteria. main still does not meet this from outside a repository. Updated through the command: text.
 
 ## R25
 
@@ -705,6 +709,8 @@ Induced 2026-12-24 from resume-ref at 4383ce92; added on cold judge F1.
 Cold judge N11, 2026-12-24. Updated through the command: text.
 
 Split 2026-12-24 so each criterion passes or fails on one rule. Updated through the command: text; added sdd.from E29.
+
+Cyberlegion thread repobuddy-checkpoint-spec, message 1798236087564-eeceae, relaying the words typed in the session on 2026-12-25: "q22, q28..q31: ok". Its q22 accepts: "Yes, right where you are, with a note saying which repository it belongs to." Asked: can a checkpoint whose repository is not on this machine be resumed? Updated through the command: state induced to directed; text; added sdd.decided-by Council 2026-12-25.
 
 ## R66
 
@@ -1592,6 +1598,8 @@ Cold judge findings of 2026-12-24, fixed 2026-12-25: F1: follows the redrawn gra
 
 Cyberlegion thread repobuddy-checkpoint-spec, message 1798234655729-9f41ea, relaying the words typed in the session on 2026-12-25: "q22 in what case this could happen? q23 and if no completed checkpoints to delete, ask if user want to see checkpoints outside the repo/folder. q24 yes. q25 ask and offer to consolidate. q26 o13". Its q23 asked whether the session's own checkpoint counts when already completed, on a bare call with nothing to save; recommended: no, outside a repository show help, inside one ask to delete if only completed are left. The answer adds to that. The relayer reads it as applying when there is also no completed checkpoint to delete. main does not meet this: it only reports there is nothing to save. Updated through the command: state induced to directed; text; added sdd.from E87; added sdd.from E88; added sdd.decided-by Council 2026-12-25.
 
+Cyberlegion thread repobuddy-checkpoint-spec, message 1798236087564-eeceae, relaying the words typed in the session on 2026-12-25: "q22, q28..q31: ok". Its q31 accepts: "Every other repository's checkpoints, plus those that belong to none. It's offered both inside and outside a repository, but not when nobody is there to answer." Outside a repository the help is shown and the offer comes with it, fitting q19 and q23. Updated through the command: text; added sdd.from E98.
+
 ## R83
 
 Cyberlegion thread repobuddy-checkpoint-spec, message 1798183611711-604af3, relaying the words typed in the session on 2026-12-24: "q10: if it found checkpoint is finished or no uncompleted, ask delete." It answered whether the README is wrong that resume asks to delete finished work, so it is placed on resume. main does not meet this: resume marks the work completed and keeps it, and never asks to delete.
@@ -2474,6 +2482,8 @@ Cyberlegion thread repobuddy-checkpoint-spec, message 1798187207667-478900, rela
 
 Cyberlegion thread repobuddy-checkpoint-spec, message 1798234655729-9f41ea, relaying the words typed in the session on 2026-12-25: "q22 in what case this could happen? q23 and if no completed checkpoints to delete, ask if user want to see checkpoints outside the repo/folder. q24 yes. q25 ask and offer to consolidate. q26 o13". Its q23 asked whether the session's own checkpoint counts when already completed, on a bare call with nothing to save; recommended: no, outside a repository show help, inside one ask to delete if only completed are left. The answer adds to that. Updated through the command: text.
 
+Cyberlegion thread repobuddy-checkpoint-spec, message 1798236087564-eeceae, relaying the words typed in the session on 2026-12-25: "q22, q28..q31: ok". Its q31 accepts: "Every other repository's checkpoints, plus those that belong to none. It's offered both inside and outside a repository, but not when nobody is there to answer." Outside a repository the help is shown and the offer comes with it, fitting q19 and q23. Updated through the command: added sdd.from E98; added sdd.from E99.
+
 ## R158
 
 Cold judge round three, 2026-12-24, checked against the skill text and code. P7.
@@ -2655,3 +2665,59 @@ Induced 2026-12-24 from show at 4383ce92: how the code is split.
 ## R42.2
 
 Induced 2026-12-24 from show at 4383ce92: how the code is split.
+
+## R176
+
+Cyberlegion thread repobuddy-checkpoint-spec, message 1798236087564-eeceae, relaying the words typed in the session on 2026-12-25: "q22, q28..q31: ok". Its q22 accepts: "Yes, right where you are, with a note saying which repository it belongs to." Asked: can a checkpoint whose repository is not on this machine be resumed? main does not meet this inside another repository, where it stops.
+
+## R177
+
+Cyberlegion thread repobuddy-checkpoint-spec, message 1798236087564-eeceae, relaying the words typed in the session on 2026-12-25: "q22, q28..q31: ok". Its q22 accepts: "Yes, right where you are, with a note saying which repository it belongs to." Asked: can a checkpoint whose repository is not on this machine be resumed? The note is new: main does not meet this.
+
+## R178
+
+Cyberlegion thread repobuddy-checkpoint-spec, message 1798236087564-eeceae, relaying the words typed in the session on 2026-12-25: "q22, q28..q31: ok". Its q28 accepts: "Both, each with its path." Asked: what should show print for a shared name? main does not meet this: it returns the checkpoint.
+
+## R179
+
+Cyberlegion thread repobuddy-checkpoint-spec, message 1798236087564-eeceae, relaying the words typed in the session on 2026-12-25: "q22, q28..q31: ok". Its q29 accepts: "Open neither, name both, and merge nothing." Asked: what resume does with a shared name and no one to ask. main does not meet this: it opens the more recently saved.
+
+## R180
+
+Cyberlegion thread repobuddy-checkpoint-spec, message 1798236087564-eeceae, relaying the words typed in the session on 2026-12-25: "q22, q28..q31: ok". Its q29 accepts: "Open neither, name both, and merge nothing." Asked: what resume does with a shared name and no one to ask. main meets this, since it never consolidates.
+
+## R181
+
+Cyberlegion thread repobuddy-checkpoint-spec, message 1798236087564-eeceae, relaying the words typed in the session on 2026-12-25: "q22, q28..q31: ok". Its q30 accepts: "The plan file, with the checkpoint's settled decisions and dead ends added, and the next step from whichever was saved later. The checkpoint is deleted only after you say yes." main does not meet this: it never consolidates.
+
+## R182
+
+Cyberlegion thread repobuddy-checkpoint-spec, message 1798236087564-eeceae, relaying the words typed in the session on 2026-12-25: "q22, q28..q31: ok". Its q30 accepts: "The plan file, with the checkpoint's settled decisions and dead ends added, and the next step from whichever was saved later. The checkpoint is deleted only after you say yes." main does not meet this.
+
+## R183
+
+Cyberlegion thread repobuddy-checkpoint-spec, message 1798236087564-eeceae, relaying the words typed in the session on 2026-12-25: "q22, q28..q31: ok". Its q30 accepts: "The plan file, with the checkpoint's settled decisions and dead ends added, and the next step from whichever was saved later. The checkpoint is deleted only after you say yes." main does not meet this.
+
+## R184
+
+Cyberlegion thread repobuddy-checkpoint-spec, message 1798236087564-eeceae, relaying the words typed in the session on 2026-12-25: "q22, q28..q31: ok". Its q30 accepts: "The plan file, with the checkpoint's settled decisions and dead ends added, and the next step from whichever was saved later. The checkpoint is deleted only after you say yes." main does not meet this: it has no consolidating.
+
+## R185
+
+Cyberlegion thread repobuddy-checkpoint-spec, message 1798236087564-eeceae, relaying the words typed in the session on 2026-12-25: "q22, q28..q31: ok". Its q31 accepts: "Every other repository's checkpoints, plus those that belong to none. It's offered both inside and outside a repository, but not when nobody is there to answer." Outside a repository the help is shown and the offer comes with it, fitting q19 and q23. main does not meet this.
+
+## R186
+
+Cyberlegion thread repobuddy-checkpoint-spec, message 1798236087564-eeceae, relaying the words typed in the session on 2026-12-25: "q22, q28..q31: ok". Its q31 accepts: "Every other repository's checkpoints, plus those that belong to none. It's offered both inside and outside a repository, but not when nobody is there to answer." Outside a repository the help is shown and the offer comes with it, fitting q19 and q23. main does not meet this.
+
+## R187
+
+Cyberlegion thread repobuddy-checkpoint-spec, message 1798236087564-eeceae, relaying the words typed in the session on 2026-12-25: "q22, q28..q31: ok". Its q31 accepts: "Every other repository's checkpoints, plus those that belong to none. It's offered both inside and outside a repository, but not when nobody is there to answer." Outside a repository the help is shown and the offer comes with it, fitting q19 and q23. main meets this, since it never offers them.
+
+## R180.1
+
+Induced 2026-12-24 from skill at 4383ce92: how the code is split.
+
+## R187.1
+
+Induced 2026-12-24 from skill at 4383ce92: how the code is split.
