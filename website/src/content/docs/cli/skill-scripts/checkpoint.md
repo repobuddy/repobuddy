@@ -85,13 +85,18 @@ buddy checkpoint commit [<slug>...] [--drop <slug>...] [--allow <word>...] [--me
 - Rows are sorted by `updated`, newest first.
 - Each row has the title, the slug, the `branch` and where it is checked out (`here`, another worktree's path, or
   `not checked out`), the `updated` date, and the first line under `## NEXT`.
-- `waits on <slug>` appears for each `depends-on` slug that still has a checkpoint.
+- `waits on <slug>` appears for each `depends-on` slug that still has an unfinished checkpoint. A completed one is
+  not waited on.
 - For a checkpoint with a `resumed:` block, it adds a liveness note:
-  - **alive**: the recorded `pid` runs the harness's process and started at the recorded `started` time. The note
-    says `open in session <session>`.
-  - **dead**: the process is gone, runs another program, or started at another time.
-  - **unknown**: the marker has no `pid` or `started`, the harness's process name is not known, `ps` fails, or the
-    committed copy of the file carries the marker. Unknown is never read as dead.
+  - **alive**: the recorded `pid` runs the harness's process, started at the recorded `started` time, and runs the
+    recorded session now. The note says `open in session <session>`.
+  - **dead**: the process is gone, runs another program, started at another time, or runs another session now.
+  - **unknown**: the marker has no `pid`, `started` or `session`, the harness's process name is not known, `ps` fails,
+    the harness cannot say which session the process runs, or the committed copy of the file carries the marker.
+    Unknown is never read as dead.
+
+  Only Claude Code can say which session a process runs, from `sessions/<pid>.json` in its config folder
+  (`CLAUDE_CONFIG_DIR`, else `~/.claude`).
 
   The marker only annotates a row. No checkpoint is hidden because of it.
 
