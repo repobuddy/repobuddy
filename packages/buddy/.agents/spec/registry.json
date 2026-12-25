@@ -1371,15 +1371,6 @@
 						}
 					]
 				},
-				"R65.1": {
-					"references": [
-						{
-							"list": "sdd.from",
-							"item": "skill",
-							"resolved": []
-						}
-					]
-				},
 				"R66.1": {
 					"references": [
 						{
@@ -1687,15 +1678,6 @@
 					]
 				},
 				"R80.1": {
-					"references": [
-						{
-							"list": "sdd.from",
-							"item": "skill",
-							"resolved": []
-						}
-					]
-				},
-				"R81.1": {
 					"references": [
 						{
 							"list": "sdd.from",
@@ -2919,15 +2901,6 @@
 						}
 					]
 				},
-				"R157.1": {
-					"references": [
-						{
-							"list": "sdd.from",
-							"item": "skill",
-							"resolved": []
-						}
-					]
-				},
 				"R158.1": {
 					"references": [
 						{
@@ -3100,6 +3073,15 @@
 					]
 				},
 				"R187.1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "skill",
+							"resolved": []
+						}
+					]
+				},
+				"R188.1": {
 					"references": [
 						{
 							"list": "sdd.from",
@@ -3468,7 +3450,9 @@
 				"R171.1",
 				"R172.1",
 				"R172.2",
-				"R173.1"
+				"R173.1",
+				"R180.1",
+				"R187.1"
 			]
 		},
 		".agents/spec/checkpoint/spec.md": {
@@ -5987,9 +5971,9 @@
 						},
 						{
 							"list": "sdd.from",
-							"item": "E98",
+							"item": "E100",
 							"resolved": [
-								".agents/spec/checkpoint/spec.md#E98"
+								".agents/spec/checkpoint/spec.md#E100"
 							]
 						},
 						{
@@ -7751,6 +7735,13 @@
 							]
 						},
 						{
+							"list": "sdd.from",
+							"item": "E102",
+							"resolved": [
+								".agents/spec/checkpoint/spec.md#E102"
+							]
+						},
+						{
 							"list": "sdd.decided-by",
 							"item": "Council 2026-12-24",
 							"resolved": []
@@ -8550,13 +8541,6 @@
 						},
 						{
 							"list": "sdd.from",
-							"item": "E69",
-							"resolved": [
-								".agents/spec/checkpoint/spec.md#E69"
-							]
-						},
-						{
-							"list": "sdd.from",
 							"item": "E98",
 							"resolved": [
 								".agents/spec/checkpoint/spec.md#E98"
@@ -8588,6 +8572,20 @@
 							"item": "E87",
 							"resolved": [
 								".agents/spec/checkpoint/spec.md#E87"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "UC1",
+							"resolved": [
+								".agents/spec/checkpoint/spec.md#UC1"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "E101",
+							"resolved": [
+								".agents/spec/checkpoint/spec.md#E101"
 							]
 						},
 						{
@@ -8626,9 +8624,39 @@
 							]
 						},
 						{
+							"list": "sdd.from",
+							"item": "UC1",
+							"resolved": [
+								".agents/spec/checkpoint/spec.md#UC1"
+							]
+						},
+						{
 							"list": "sdd.decided-by",
 							"item": "Council 2026-12-25",
 							"resolved": []
+						}
+					]
+				},
+				"R188": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "UC2",
+							"resolved": [
+								".agents/spec/checkpoint/spec.md#UC2"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "resume",
+							"resolved": []
+						},
+						{
+							"list": "sdd.from",
+							"item": "E103",
+							"resolved": [
+								".agents/spec/checkpoint/spec.md#E103"
+							]
 						}
 					]
 				},
@@ -9056,6 +9084,20 @@
 							"resolved": [
 								".agents/spec/checkpoint/spec.md#G1"
 							]
+						}
+					]
+				},
+				"UC8.1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "skill",
+							"resolved": []
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-25",
+							"resolved": []
 						}
 					]
 				}
