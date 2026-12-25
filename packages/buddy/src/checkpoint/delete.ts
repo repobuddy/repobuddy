@@ -27,10 +27,10 @@ export interface DeletedCopy {
 }
 
 /**
- * Deletes every copy of a checkpoint, as step 7 of the skill's references/resume.md describes: the
- * repo's folder in the home store, its common git dir, this checkout's `.agents/repobuddy/checkpoints/`,
- * and the copy in the store's root when its `repo:` names the repo (outside a repo, that one only). A committed copy is removed
- * with `git rm`, so its deletion is staged for the work's final commit.
+ * Deletes every copy of a checkpoint: the repo's folder in the home store, its common git dir, this
+ * checkout's `.agents/repobuddy/checkpoints/`, and the copy in the store's root when its `repo:` names the
+ * repo (outside a repo, that one only). A committed copy is removed with `git rm`, so its deletion is
+ * staged, unless `unstaged`.
  */
 export function deleteCheckpoint(options: DeleteOptions): DeletedCopy[] {
 	if (!SLUG.test(options.slug)) {

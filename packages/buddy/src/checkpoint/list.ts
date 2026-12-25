@@ -477,7 +477,7 @@ function completedAt(fields: Record<string, string>): string | undefined {
 	return fields['status'] === 'completed' ? fields['completed'] || 'unknown time' : undefined
 }
 
-/** One row from the copies of one slug: the newest copy (the common dir's on a tie), the rest as older copies. */
+/** One row from the copies of one slug: the newest copy (on a tie, the first in folder order), the rest as older copies. */
 function toRow(group: CheckpointCopy[], context: RowContext): CheckpointRow {
 	const { repo } = context
 	const sorted = [...group].sort(byNewest)

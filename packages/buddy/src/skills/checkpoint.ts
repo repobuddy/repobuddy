@@ -38,7 +38,7 @@
  * verdict: `continue`; a stop (`not-found`, `other-repo`, `checked-out-elsewhere` with the line
  * `Branch <branch> is checked out at <path>.`, `not-checked-out` with the line
  * `Branch <branch> is not checked out in any worktree of this repo.`); or a finding the user has to
- * agree to go past (`in-use`, `depends-on`, `commits-since` with its `git log` range,
+ * agree to go past (`in-use`, `completed`, `depends-on`, `commits-since` with its `git log` range,
  * `missing-not-in-git`), which `--confirmed` accepts. It writes the `resumed:` marker, as
  * `mark-resumed` does, only on `continue`.
  *
