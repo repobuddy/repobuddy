@@ -40,7 +40,7 @@ for a Skills CLI install in Copilot CLI and the Cursor editor:
 | Copilot CLI | ask in words (namespacing not documented) | `/checkpoint` |
 | Cursor | ask in words (namespacing not documented) | `/checkpoint` in the editor's Agent chat; ask in words in the `cursor-agent` CLI |
 | Gemini CLI | — | ask in words |
-| Grok Build | `/repobuddy:checkpoint` | `/checkpoint` |
+| Grok Build | `/repobuddy:checkpoint` (pnpm install: `pnpm-repobuddy-checkpoint`) | `/checkpoint` |
 
 The skill hands back lines in the same form. Sources are in [`references/command.md`](references/command.md).
 
@@ -264,7 +264,7 @@ permissions.
 | Copilot CLI | Partly: `/cd` changes directory, but no instruction reload is documented | `/cd <repo>`, check `/env`, then `/checkpoint resume <slug>` (Skills CLI install); `copilot -C <repo> -i` as fallback |
 | Gemini CLI | No (`/directory add` only adds a directory) | `cd <repo> && gemini -i "…"` |
 | Cursor | No | `cd <repo> && cursor-agent "Use the checkpoint skill to resume <slug>"`, or open the folder in the editor and type `/checkpoint resume <slug>` (Skills CLI install) |
-| Grok Build | No | `grok --cwd <repo> "/repobuddy:checkpoint resume <slug>"` |
+| Grok Build | No | `grok --cwd <repo> "<command> resume <slug>"` |
 
 The table shows the plugin form where it is known. Each row's command follows the table under
 [Usage](#usage). After an in-session move, the previous repo's conversation stays in context. Start a fresh session
