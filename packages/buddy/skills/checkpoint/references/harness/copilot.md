@@ -5,53 +5,23 @@ of `/cwd`). Only the user can type it: it is a slash command, and the agent cann
 don't say whether the move reloads the new repo's custom instructions and skills, so the user should
 check before resuming.
 
-## Hand-off
+## Another repo
 
-Give the user these lines to type in this session, then stop:
+`checkpoint handoff` prints `/cd <repo-root>`, `/env` to check what is loaded, the resume line, and the fresh
+session `copilot -C <repo-root> -i "<command> resume <slug>"`. `/cd` is a user command. Nothing documented says it
+re-reads AGENTS.md or skills; `/skills reload` reloads skills only. `/add-dir` is not a move.
 
-```
-/cd <repo-root>
-/env
-<command> resume <slug>
-```
+## Another worktree of this repo
 
-`<command>` is the skill's name as this harness invokes it, from [command.md](../command.md).
-
-`/env` lists the instructions and skills that are loaded. If they still come from the previous repo,
-`/skills reload` reloads the skills, but there is no documented reload for the instructions, so use the
-fallback.
-
-## Fallback
-
-Start a fresh session in the repo:
-
-```sh
-copilot -C <repo-root> -i "<command> resume <slug>"
-```
-
-`-C DIRECTORY` changes the working directory before doing anything else. `-i PROMPT` starts an interactive
-session and runs the prompt. To invoke a skill, the docs say to include its name, preceded by a forward
-slash, in the prompt.
-
-## Caveats
-
-- **The previous repo's conversation stays in context** after `/cd`. Suggest the fresh session when that
-  conversation is long or unrelated.
-- Documented `/cd` behavior: each session keeps its own working directory (1.0.11). The working
-  directory persists across a resume, and custom agents are discovered in the new directory (1.0.65).
-  Command approvals don't carry over to another repository, and hooks run in the new directory (1.0.72).
-  Declining folder trust keeps the session in the previous folder (1.0.81). Nothing documented says
-  AGENTS.md, `.github/copilot-instructions.md` or skills are re-read on `/cd`.
-- `/cd` was added in 0.0.384, as an alias for `/cwd`.
-- `/add-dir PATH` is not a move. It allows file access to the directory and loads its `.github/skills`
-  and `.github/agents`, but the session's working directory and instructions stay where they were.
+From 1.0.119 the agent can move its own session when the `sessionDirectoryTool` setting is on (off by default),
+without reloading project configuration, so it then reads the folder's AGENTS.md. Otherwise `resume` prints the
+fresh session. `/worktree` and `/move` make a new worktree, not an existing one.
 
 ## Resume marker
 
-For the `resumed:` block: `harness` is `copilot`. Copilot CLI sets no session-id or process-id variable in
-the shell: its documented environment variables are configuration only. The session id reaches hooks
-(`sessionId` in their input), not the agent's shell. Write `session` only when the id is known, and no
-`pid` or `started`: liveness reads as unknown.
+For the `resumed:` block: `harness` is `copilot`, and `session` is `$COPILOT_AGENT_SESSION_ID` (shell commands,
+1.0.29 or later), else `unknown`. There is no process-id variable, so write no `pid` or `started`: liveness reads
+as unknown.
 
 **Current-session lookup: none reliable.** One process can switch sessions: `/clear`, `/new` and `/reset`
 start a new conversation, and `/resume` switches to another session, while background sessions keep
@@ -66,9 +36,9 @@ format is undocumented.
   https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-command-reference
 - Invoking a skill by name in the prompt:
   https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-skills
-- Changelog, 0.0.384, 1.0.11, 1.0.65, 1.0.72, 1.0.81:
+- Changelog, 0.0.384, 1.0.11, 1.0.29, 1.0.65, 1.0.72, 1.0.81, 1.0.119:
   https://github.com/github/copilot-cli/blob/main/changelog.md
-- Environment variables (configuration only, such as `COPILOT_HOME`), `/clear`/`/new`/`/reset`, `/resume`: the
+- Environment variables such as `COPILOT_HOME`, `/clear`/`/new`/`/reset`, `/resume`: the
   command reference above.
 - Hook input carries `sessionId`: https://docs.github.com/en/copilot/reference/hooks-reference
 - Background sessions keep running while you switch:
