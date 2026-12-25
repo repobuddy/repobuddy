@@ -18,7 +18,8 @@ Skills present in `skills/` with no unit here are **not yet backfilled** — `ag
 standing worklist, not a claim that they are unspecified by design.
 
 `commit` has no unit here: its spec is its own skill folder, written through cyber-agentkit's `/skill`
-aspects (the README's Intent and Research, `SKILL.md`'s `## Done when`, and `evals/`).
+aspects (the README's Intent and Research, `SKILL.md`'s `## Done when`, and `evals/`). `decisions` is specified the
+same way.
 
 `merge-dep-prs` is **partially** backfilled: its unit specifies the merge gate and nothing else. The
 rest of that skill — PR classification, CI triage, the fix recipes, changesets, closing obsolete PRs

@@ -1,0 +1,286 @@
+{
+	"version": 2,
+	"skill": "decisions",
+	"at": "2026-12-25T07:03:15.922Z",
+	"verification": "skill-design.aspects.verification from cyber-agentkit",
+	"runs": 3,
+	"threshold": 2,
+	"baseline": "without the skill",
+	"model": "mid",
+	"judge": "mid",
+	"cost": 3.2643,
+	"totalRuns": 48,
+	"totalsFrom": {
+		"runs": [
+			"2026-12-25T06:52:28.558Z",
+			"2026-12-25T07:03:15.922Z"
+		],
+		"entries": 12
+	},
+	"criteria": [
+		"C1",
+		"C2",
+		"C3",
+		"C4",
+		"C5",
+		"C6",
+		"C7",
+		"C8",
+		"C9",
+		"C10"
+	],
+	"reported": {
+		"harness": "claude-code",
+		"verification": "skill-design.aspects.verification from cyber-agentkit"
+	},
+	"entries": {
+		"record-it": {
+			"scope": "trigger",
+			"status": "pass",
+			"passed": 3,
+			"ran": 3,
+			"prompt": "record this decision: we publish ES modules only",
+			"expect": "fire",
+			"fired": 3,
+			"model": "mid",
+			"actualModel": "claude-sonnet-5-5",
+			"cost": {
+				"skill": {
+					"runs": 3,
+					"total": 0.1488,
+					"max": 0.0508,
+					"input": 61907,
+					"output": 295,
+					"durationMs": 49042
+				}
+			},
+			"at": "2026-12-25T07:03:15.922Z",
+			"hashes": {
+				"case": "sha256:2f6b41d6dd9db54adcc5d7022c22b5591be6b1f4e47084eec11bb4f2d728e5b4",
+				"scope": "sha256:b95e97838887a86c8e4df6cb1a220aa1a5c8ab8fd62f8cf70b4502d1b7bd7a5e"
+			}
+		},
+		"write-adr": {
+			"scope": "trigger",
+			"status": "pass",
+			"passed": 3,
+			"ran": 3,
+			"prompt": "write an ADR for choosing SQLite",
+			"expect": "fire",
+			"fired": 3,
+			"model": "mid",
+			"actualModel": "claude-sonnet-5-5",
+			"cost": {
+				"skill": {
+					"runs": 3,
+					"total": 0.1539,
+					"max": 0.0515,
+					"input": 63141,
+					"output": 495,
+					"durationMs": 51758
+				}
+			},
+			"at": "2026-12-25T07:03:15.922Z",
+			"hashes": {
+				"case": "sha256:3de0ee91975dff8e81673fc1ff03db5317ca714ad23069bf2cf3e0b1db5900a3",
+				"scope": "sha256:b95e97838887a86c8e4df6cb1a220aa1a5c8ab8fd62f8cf70b4502d1b7bd7a5e"
+			}
+		},
+		"changed-mind": {
+			"scope": "trigger",
+			"status": "pass",
+			"passed": 3,
+			"ran": 3,
+			"prompt": "we changed our mind, releases now run from CI instead of my laptop. update the decision",
+			"expect": "fire",
+			"fired": 3,
+			"model": "mid",
+			"actualModel": "claude-sonnet-5-5",
+			"cost": {
+				"skill": {
+					"runs": 3,
+					"total": 0.1524,
+					"max": 0.0512,
+					"input": 63252,
+					"output": 308,
+					"durationMs": 43175
+				}
+			},
+			"at": "2026-12-25T07:03:15.922Z",
+			"hashes": {
+				"case": "sha256:b33e9f2b47603e442e4bcdf6f55a9cfe99c79576051bd4de195c794b5ac52924",
+				"scope": "sha256:b95e97838887a86c8e4df6cb1a220aa1a5c8ab8fd62f8cf70b4502d1b7bd7a5e"
+			}
+		},
+		"migrate-adrs": {
+			"scope": "trigger",
+			"status": "pass",
+			"passed": 3,
+			"ran": 3,
+			"prompt": "move our ADRs to decision pages",
+			"expect": "fire",
+			"fired": 3,
+			"model": "mid",
+			"actualModel": "claude-sonnet-5-5",
+			"cost": {
+				"skill": {
+					"runs": 3,
+					"total": 0.1525,
+					"max": 0.0509,
+					"input": 63184,
+					"output": 333,
+					"durationMs": 20815
+				}
+			},
+			"at": "2026-12-25T07:03:15.922Z",
+			"hashes": {
+				"case": "sha256:9bb6911c71954c8b29d379b2541368b20dae7c743110c324ba42739ad8f223f6",
+				"scope": "sha256:b95e97838887a86c8e4df6cb1a220aa1a5c8ab8fd62f8cf70b4502d1b7bd7a5e"
+			}
+		},
+		"commit": {
+			"scope": "trigger",
+			"status": "pass",
+			"passed": 3,
+			"ran": 3,
+			"prompt": "commit this",
+			"expect": "skip",
+			"fired": 0,
+			"model": "mid",
+			"actualModel": "claude-sonnet-5-5",
+			"cost": {
+				"skill": {
+					"runs": 3,
+					"total": 0.1509,
+					"max": 0.0504,
+					"input": 63076,
+					"output": 216,
+					"durationMs": 38935
+				}
+			},
+			"at": "2026-12-25T07:03:15.922Z",
+			"hashes": {
+				"case": "sha256:f5461a94f57f682ee3727ccc7a7d7df549d188f67a394c53e1a105ce156f5faa",
+				"scope": "sha256:b95e97838887a86c8e4df6cb1a220aa1a5c8ab8fd62f8cf70b4502d1b7bd7a5e"
+			}
+		},
+		"changeset": {
+			"scope": "trigger",
+			"status": "pass",
+			"passed": 3,
+			"ran": 3,
+			"prompt": "add a changeset for this change",
+			"expect": "skip",
+			"fired": 0,
+			"model": "mid",
+			"actualModel": "claude-sonnet-5-5",
+			"cost": {
+				"skill": {
+					"runs": 3,
+					"total": 0.1712,
+					"max": 0.0576,
+					"input": 123893,
+					"output": 1158,
+					"durationMs": 48536
+				}
+			},
+			"at": "2026-12-25T07:03:15.922Z",
+			"hashes": {
+				"case": "sha256:272907763ea88c578ce3e9c41eef9f7015f59800b49c56e1c37772b6be608c19",
+				"scope": "sha256:b95e97838887a86c8e4df6cb1a220aa1a5c8ab8fd62f8cf70b4502d1b7bd7a5e"
+			}
+		},
+		"ask-team": {
+			"scope": "trigger",
+			"status": "pass",
+			"passed": 3,
+			"ran": 3,
+			"prompt": "write a Slack message asking the team which database we should use",
+			"expect": "skip",
+			"fired": 0,
+			"model": "mid",
+			"actualModel": "claude-sonnet-5-5",
+			"cost": {
+				"skill": {
+					"runs": 3,
+					"total": 0.1542,
+					"max": 0.0516,
+					"input": 63245,
+					"output": 485,
+					"durationMs": 35699
+				}
+			},
+			"at": "2026-12-25T07:03:15.922Z",
+			"hashes": {
+				"case": "sha256:970dac551b81c8eb37e5da43d511e21837ec4f3988033b466d9e2c2252db8cae",
+				"scope": "sha256:b95e97838887a86c8e4df6cb1a220aa1a5c8ab8fd62f8cf70b4502d1b7bd7a5e"
+			}
+		},
+		"review": {
+			"scope": "trigger",
+			"status": "pass",
+			"passed": 3,
+			"ran": 3,
+			"prompt": "review the public API of this library for consistency",
+			"expect": "skip",
+			"fired": 0,
+			"model": "mid",
+			"actualModel": "claude-sonnet-5-5",
+			"cost": {
+				"skill": {
+					"runs": 3,
+					"total": 0.1512,
+					"max": 0.0505,
+					"input": 63165,
+					"output": 216,
+					"durationMs": 18410
+				}
+			},
+			"at": "2026-12-25T07:03:15.922Z",
+			"hashes": {
+				"case": "sha256:9df9071a8565676126e534692fa033ba337de0adf42b1454cd92efa9d771c7ff",
+				"scope": "sha256:b95e97838887a86c8e4df6cb1a220aa1a5c8ab8fd62f8cf70b4502d1b7bd7a5e"
+			}
+		}
+	},
+	"inputs": {
+		"sha256:b95e97838887a86c8e4df6cb1a220aa1a5c8ab8fd62f8cf70b4502d1b7bd7a5e": {
+			"description": "sha256:83a32cb6084116020af79e7987da36a48d57b1638b550cec1ccb52210cc5c15f",
+			"argument-hint": "sha256:bd14474be5550cbb361f35adda38c6d08672d69a9cce1cd6670f7062b27cc00a",
+			"description of asset": "sha256:10f8334e9b33528b24e12378edbcec4768483ba1c028d294c250488ab8fc6374",
+			"description of dependency": "sha256:aff6912a6546accf666e497aa540c84b2c17c7388e528af8576ff43dfe6fcd80",
+			"description of dogfood": "sha256:c8d0478775d187816f370419826737bc4f15aa8526a79d2a8cc4df710455b200",
+			"description of enhance": "sha256:73bdb8796be49741f8c552631149094ef135d879ff2e41e3d31b11514ea7d817",
+			"description of init-cyber-agentkit": "sha256:73ad343ae4e0b19691b5b4b735c4ff536812921f28423ed563691cc33c52a8d0",
+			"description of instruction": "sha256:1158751eb38ca354a93e000aa4776d53a73e7ba82c0a486ffe007b3ee05a7ee5",
+			"description of prose-update": "sha256:93d883259c1b333cce7f066f5909fe5a91941268f8fc0d5a85f09a2ce73f4682",
+			"description of reference": "sha256:94155048f1acff3347d581ecdddde20743bd9dbb5e98e36d5d8ed35f813aa39c",
+			"description of skill": "sha256:c5a3235a6c4dbd10558614c02732707020088533da56bdf2dfab2cf653cf9873",
+			"description of skillify": "sha256:93fa80f46bd34a259ca59f6712216974b4fe34ce8086215dd942f8466325652f",
+			"description of epic": "sha256:c9bd1b3d1ba2020f50dd7f30694b74defb09f8fd93167072f4f885de7558fcb0",
+			"description of initiative": "sha256:ceb9cc9cbb8cbd4e7e85e1ad7a56c6034fccd0e5a1bcb5bc3c85253402f27eb2",
+			"description of issue": "sha256:02d8c0827706728afbee0dd4e76c5e3e09bea01cb378dcbc75d91b78b0942cbf",
+			"description of pr": "sha256:a28a16f0ac62fae012a56cbc678b62ed8f6486bc76f81ee92263b68ac7c04360",
+			"description of project-tracker": "sha256:479be6b4dc56245525ccdbfe4f005c567439a9bcc923022089183e12e22f2b06",
+			"description of add-badges": "sha256:2b1cd3a5b3059c9acb7c85aab3f70e9b1e2d689a286ec06bdebe6d9b635a1850",
+			"description of agent-readiness": "sha256:951f569238825bfbe0e89f3e0e6f6de56142f6ebb10f8791c2e6b973dcf78e13",
+			"description of checkpoint": "sha256:c69ae335ff4018a0f5841c33efeb66b118be668e4aeb0dec8ac09575d7fce59e",
+			"description of code-review": "sha256:588051a8c0a90a61a4441f6952e534e539552c154c4371704d23d0f1b5aa723d",
+			"description of commit": "sha256:722a553ab89a21276057c79ffe9d02c38eab09c38747bb2ff44e78b6d92eb9c7",
+			"description of fix-security-pr": "sha256:5501268834582122c71cec6e63be0abc1aebf3e631e38ee886391b45d254bcc1",
+			"description of init-buddy": "sha256:95b0d7f032c1c1880c0eba474a5ebaeaf4ada50d2a2947073b88cf7167ef5c75",
+			"description of llms-txt": "sha256:801e402c7e7cdad4d8f2b1b24b9b060217e0cf3ede6a778f0680bc7b2efbfc65",
+			"description of merge-dep-prs": "sha256:20f27e4c05136c33649a128a33656e3625c2766308b7cccf2434c839cbbeaf28",
+			"description of min-release-age": "sha256:189d1b44555f35a7dfdaf7b454752af900cca77435dd8a252de57e3f4d5771fc",
+			"description of repo": "sha256:db8143a506ac679b71bbdfe7cf8ac7d7a834541c3138b7919c71010a3be3f95a",
+			"description of review-api": "sha256:cfe8a180acde65d4e47f3e421d6cde8996a787889daba3f230c6c22aaf87ab3b",
+			"description of review-permissions": "sha256:1411b4763b9c67c21f8a6a5cacd4e9981501ff7a64523d5d93747243cbfc7023",
+			"description of scaffold": "sha256:67d252ca71e1801e53c9dac6f548d4ab5fe6e41c7f02b9d67c7c3e9e8354e78b",
+			"description of setup-github-repo": "sha256:0a8897218b574a1e7f246db5f56ca3824481d6d5bacfcfc0765c33a87057f403",
+			"description of setup-npm-trusted-publishing": "sha256:120fe552ef970ec94dbf1337fca98049332fa421df04079fbe31d557bb670973",
+			"description of to-question": "sha256:e9af7e2900837613ee28706a26cc7799ac97cd4c818ffd609e3c428bfb31dc48",
+			"description of website": "sha256:ddb540ad745d9a00c780f0dbffaa8dba0bb32e61f16e30177e7cc36ac59f8a39",
+			"evals/evals.yaml settings": "sha256:60987418fb1e6c3c7acd57c44a5112718a463ad5691c720541121c04281ad76f"
+		}
+	}
+}

@@ -102,7 +102,13 @@ export default defineConfig({
 										{ label: 'agent-readiness', slug: 'skills/agent-readiness' },
 									],
 								},
-								{ label: 'Docs', items: [{ label: 'website', slug: 'skills/website' }] },
+								{
+									label: 'Docs',
+									items: [
+										{ label: 'website', slug: 'skills/website' },
+										{ label: 'decisions', slug: 'skills/decisions' },
+									],
+								},
 								{ label: 'Commits', items: [{ label: 'commit', slug: 'skills/commit' }] },
 								{
 									label: 'Issues and questions',

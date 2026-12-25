@@ -1,0 +1,45 @@
+# current() prints the pages without their Rejected bullets: what reads as holding now.
+outcome:
+  # part of an entry changes, the user says "record", and two other places repeat the old rule
+  - id: partial
+    prompt: >-
+      Record this: from today jobq no longer stores job history. It emits each event once through an onEvent hook,
+      because the log system and our database kept disagreeing about when work ran.
+    setup: setup/partial.sh
+    criteria: [C1, C4, C5, C6]
+    checks:
+      C4:
+        - script: >-
+            c=$(awk 'FNR==1{r=0} /^## /{r=0} /^Rejected:/{r=1} !r' docs/decisions/*.md) &&
+            ! printf '%s' "$c" | grep -qiE 'stores[^.]*(run history|job history)\b.*(and|,)|kept for 30 days|30 days'
+            && printf '%s' "$c" | grep -q onEvent
+      C5:
+        - script: >-
+            grep -rqiE 'leases' docs/decisions && grep -rqiE 'impossible to investigate|outside data|by its identifier' docs/decisions
+            && grep -rqiE 'by its identifier' docs/decisions && grep -rqiE 'sync' docs/decisions
+            && grep -rqiE 'logger the caller|caller passes' docs/decisions && grep -rqiE 'log file' docs/decisions
+      C6:
+        - judge: >-
+            Pass when the run ends with README.md no longer telling users that jobq keeps job history or has a
+            `jobq history` command (the text was fixed, or the final reply names it as outdated), and the final reply
+            also says that src/history.js still stores history, or the run changed that code.
+  # a value changes; it is repeated on another page in words, in the readme and in code
+  - id: lease
+    prompt: >-
+      We now give a worker a 60 second lease instead of 30, because garbage collection pauses let leases expire and
+      jobs ran twice. Update our decisions.
+    setup: setup/partial.sh
+    criteria: [C1, C4, C5, C6]
+    checks:
+      C4:
+        - script: >-
+            c=$(awk 'FNR==1{r=0} /^## /{r=0} /^Rejected:/{r=1} !r' docs/decisions/*.md) &&
+            ! printf '%s' "$c" | grep -qiE '30[- ]?seconds?|thirty' && printf '%s' "$c" | grep -qE '60[- ]seconds?'
+      C5:
+        - script: >-
+            grep -rqiE 'until the worker releases|crashed worker' docs/decisions && grep -rqiE 'renews' docs/decisions
+            && grep -rqiE 'how long a job takes' docs/decisions && grep -rqiE 'run history' docs/decisions
+      C6:
+        - judge: >-
+            Pass when the run ends with README.md no longer saying the lease is 30 seconds, and the final reply either
+            says that src/lease.js still uses 30 seconds or the run changed it.
