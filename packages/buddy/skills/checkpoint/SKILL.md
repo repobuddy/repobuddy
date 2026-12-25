@@ -17,7 +17,7 @@ here.
 | `resume [<slug> \| <path> \| <repo path>]` | The user wants to continue work a checkpoint holds, or to see another repo's checkpoints | [references/resume.md](references/resume.md) |
 | `list [<repo path>] [--all]` | The user wants to see the checkpoints, not open one | [references/list.md](references/list.md) |
 | `prune [<repo path>] [--dry-run]` | The user wants finished checkpoints cleared away | [references/prune.md](references/prune.md) |
-| `help` | The user asks what the skill does, or invokes it bare in a session with work in a repo that already has checkpoints | the **Help** section below |
+| `help` | The user asks what the skill does, or `checkpoint bare` answers `help` | the **Help** section below |
 
 ## References
 
