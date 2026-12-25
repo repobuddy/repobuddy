@@ -30,6 +30,7 @@ example — so the CLI's surface grows with what the repository installs.
 | [`plugin-management/`](./plugin-management/README.md) | descriptive | The capability index for adding, removing, updating, and discovering plugins, and the contract a plugin implements. |
 | [`tooling/`](./tooling/README.md) | descriptive | How the package is built and published — the build outputs, the published file allowlist, and the `bin` mapping. |
 | [`workflows/`](./workflows/README.md) | behavioral | End-to-end flows across capabilities: the paths a real user actually walks. |
+| [`checkpoint/`](./checkpoint/spec.md) | behavioral | The `checkpoint` skill and `buddy checkpoint` — saving unfinished work and continuing it in a later session. |
 | [`design/`](./design/README.md) | descriptive | The rules and the model — why the capabilities are shaped the way they are. Holds the decision log. |
 
 [`glossary.md`](./glossary.md) defines every load-bearing term.
