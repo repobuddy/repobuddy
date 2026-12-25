@@ -542,6 +542,8 @@ Cites its decision graph edges, 2026-12-24. Updated through the command: added s
 
 Cyberlegion thread repobuddy-checkpoint-spec, message 1798187207667-478900, relaying the words typed in the session on 2026-12-25: "yes all, fix findings and run one last round". Its q20 asked whether the three faults the judge reproduced should be fixed in the coming skill pull request, the spec stating correct behavior now and marking it not met. Its F17: with a plan and a checkpoint of one name, show prints one while resume opens the other. main does not meet this. Which of the two both should open is Q12. Updated through the command: state induced to directed; added sdd.decided-by Council 2026-12-25.
 
+Cyberlegion thread repobuddy-checkpoint-spec, message 1798234655729-9f41ea, relaying the words typed in the session on 2026-12-25: "q22 in what case this could happen? q23 and if no completed checkpoints to delete, ask if user want to see checkpoints outside the repo/folder. q24 yes. q25 ask and offer to consolidate. q26 o13". Its q25 asked which of a plan file and a checkpoint of one name show and resume should open. The answer differs from the recommendation: ask the developer which, and offer to consolidate the two. This criterion keeps the case with no shared name, which main meets; the shared name has its own criteria. Updated through the command: text.
+
 ## R43
 
 Induced 2026-12-24 from show at 4383ce92. Read out of what is on main; the Council has not stated or approved it.
@@ -567,6 +569,8 @@ Induced 2026-12-24 from resume-ref, list, write at 4383ce92. Read out of what is
 Split 2026-12-24 so each criterion passes or fails on one rule. Updated through the command: text.
 
 Cold judge findings of 2026-12-24, fixed 2026-12-25: F4: narrowed to the choice a resume in the repository offers, which main meets; what the nearby listing says is R39. Updated through the command: text.
+
+Cyberlegion thread repobuddy-checkpoint-spec, message 1798234655729-9f41ea, relaying the words typed in the session on 2026-12-25: "q22 in what case this could happen? q23 and if no completed checkpoints to delete, ask if user want to see checkpoints outside the repo/folder. q24 yes. q25 ask and offer to consolidate. q26 o13". Its q24 asked whether resume with no name should never offer a completed checkpoint's work to continue. main does not meet this outside a repository, where the nearby listing does not say which are completed. Updated through the command: state induced to directed; text; added sdd.from E26; added sdd.from E27; added sdd.from E28; added sdd.from E39; added sdd.decided-by Council 2026-12-25.
 
 ## R47
 
@@ -1222,34 +1226,6 @@ Induced 2026-12-24 from complete at 4383ce92: how the code is split.
 
 Induced 2026-12-24 from complete at 4383ce92: how the code is split.
 
-## R46.1
-
-Induced 2026-12-24 from complete at 4383ce92: how the code is split.
-
-## R46.2
-
-Induced 2026-12-24 from list at 4383ce92: how the code is split.
-
-## R46.3
-
-Induced 2026-12-24 from resume at 4383ce92: how the code is split.
-
-## R46.4
-
-Induced 2026-12-24 from write at 4383ce92: how the code is split.
-
-## R46.5
-
-Induced 2026-12-24 from complete at 4383ce92: how the code is split.
-
-## R46.6
-
-Induced 2026-12-24 from complete at 4383ce92: how the code is split.
-
-## R46.7
-
-Induced 2026-12-24 from complete at 4383ce92: how the code is split.
-
 ## R47.1
 
 Induced 2026-12-24 from skill at 4383ce92: how the code is split.
@@ -1600,6 +1576,8 @@ Traced the edited branches, 2026-12-24: the help leaf reached from E7 is this ru
 
 Cold judge findings of 2026-12-24, fixed 2026-12-25: F1: follows the redrawn graph. Updated through the command: added sdd.from E84.
 
+Cyberlegion thread repobuddy-checkpoint-spec, message 1798234655729-9f41ea, relaying the words typed in the session on 2026-12-25: "q22 in what case this could happen? q23 and if no completed checkpoints to delete, ask if user want to see checkpoints outside the repo/folder. q24 yes. q25 ask and offer to consolidate. q26 o13". Its q23 asked whether the session's own checkpoint counts when already completed, on a bare call with nothing to save; recommended: no, outside a repository show help, inside one ask to delete if only completed are left. The answer adds to that. Updated through the command: text; added sdd.decided-by Council 2026-12-25.
+
 ## R82
 
 Taken from R14, what main does; whether it stays is Q6.
@@ -1611,6 +1589,8 @@ Cold judge round three, 2026-12-24, checked against the skill text and code. P4,
 Cyberlegion thread repobuddy-checkpoint-spec, message 1798185149323-cc4264, relaying the words typed in the session on 2026-12-24: "q13 yes, and I assume you are referring to dirty session. q15 allow both. most likely user would like to delete all completed checkpoints. yse to others". Its q13 asked: "Keep today's help; if only completed checkpoints are left, ask to delete them." Narrowed: the only-completed case is its own directed criterion. Updated through the command: text.
 
 Cold judge findings of 2026-12-24, fixed 2026-12-25: F1: follows the redrawn graph. Updated through the command: added sdd.from E84.
+
+Cyberlegion thread repobuddy-checkpoint-spec, message 1798234655729-9f41ea, relaying the words typed in the session on 2026-12-25: "q22 in what case this could happen? q23 and if no completed checkpoints to delete, ask if user want to see checkpoints outside the repo/folder. q24 yes. q25 ask and offer to consolidate. q26 o13". Its q23 asked whether the session's own checkpoint counts when already completed, on a bare call with nothing to save; recommended: no, outside a repository show help, inside one ask to delete if only completed are left. The answer adds to that. The relayer reads it as applying when there is also no completed checkpoint to delete. main does not meet this: it only reports there is nothing to save. Updated through the command: state induced to directed; text; added sdd.from E87; added sdd.from E88; added sdd.decided-by Council 2026-12-25.
 
 ## R83
 
@@ -1780,13 +1760,19 @@ Cold judge findings of 2026-12-24, fixed 2026-12-25: F6: cites the branch the gr
 
 Split 2026-12-24 so each criterion passes or fails on one rule. Taken from R26.
 
+Cold judge finding N4, 2026-12-25: cites the branch a reopened checkpoint takes to the same question. Updated through the command: added sdd.from E86.
+
 ## R119
 
 Split 2026-12-24 so each criterion passes or fails on one rule. Taken from R26.
 
+Cold judge finding N4, 2026-12-25: cites the branch a reopened checkpoint takes to the same question. Updated through the command: added sdd.from E86.
+
 ## R120
 
 Split 2026-12-24 so each criterion passes or fails on one rule. Taken from R26.
+
+Cold judge finding N4, 2026-12-25: cites the branch a reopened checkpoint takes to the same question. Updated through the command: added sdd.from E86.
 
 ## R121
 
@@ -1931,10 +1917,6 @@ Split 2026-12-24 so each criterion passes or fails on one rule. Taken from R56.
 Induced 2026-12-24 from skill at 4383ce92: how the code is split.
 
 ## R81.1
-
-Induced 2026-12-24 from skill at 4383ce92: how the code is split.
-
-## R82.1
 
 Induced 2026-12-24 from skill at 4383ce92: how the code is split.
 
@@ -2480,6 +2462,8 @@ Cold judge round three, 2026-12-24, checked against the skill text and code. P1.
 
 Cold judge findings of 2026-12-24, fixed 2026-12-25: F1: the only-completed case in a repository is R162. Updated through the command: text; added sdd.from E84.
 
+Cyberlegion thread repobuddy-checkpoint-spec, message 1798234655729-9f41ea, relaying the words typed in the session on 2026-12-25: "q22 in what case this could happen? q23 and if no completed checkpoints to delete, ask if user want to see checkpoints outside the repo/folder. q24 yes. q25 ask and offer to consolidate. q26 o13". Its q23 asked whether the session's own checkpoint counts when already completed, on a bare call with nothing to save; recommended: no, outside a repository show help, inside one ask to delete if only completed are left. The answer adds to that. main meets this only for an unfinished one. Updated through the command: state induced to directed; text; removed sdd.from E84; added sdd.decided-by Council 2026-12-25.
+
 ## R157
 
 Cold judge round three, 2026-12-24, checked against the skill text and code. P4.
@@ -2487,6 +2471,8 @@ Cold judge round three, 2026-12-24, checked against the skill text and code. P4.
 Cyberlegion thread repobuddy-checkpoint-spec, message 1798185149323-cc4264, relaying the words typed in the session on 2026-12-24: "q13 yes, and I assume you are referring to dirty session. q15 allow both. most likely user would like to delete all completed checkpoints. yse to others". Its q13 asked: "Keep today's help; if only completed checkpoints are left, ask to delete them." Also cold judge round four, N2: adds the exception R81 has. main meets this. Updated through the command: state induced to directed; text; added sdd.from E77; added sdd.decided-by Council 2026-12-24.
 
 Cyberlegion thread repobuddy-checkpoint-spec, message 1798187207667-478900, relaying the words typed in the session on 2026-12-25: "yes all, fix findings and run one last round". Its q19 asked what a bare call does outside any repository when only completed checkpoints are left, and recommended showing help, deleting being done per repository. main meets this. Updated through the command: added sdd.from E84; added sdd.decided-by Council 2026-12-25.
+
+Cyberlegion thread repobuddy-checkpoint-spec, message 1798234655729-9f41ea, relaying the words typed in the session on 2026-12-25: "q22 in what case this could happen? q23 and if no completed checkpoints to delete, ask if user want to see checkpoints outside the repo/folder. q24 yes. q25 ask and offer to consolidate. q26 o13". Its q23 asked whether the session's own checkpoint counts when already completed, on a bare call with nothing to save; recommended: no, outside a repository show help, inside one ask to delete if only completed are left. The answer adds to that. Updated through the command: text.
 
 ## R158
 
@@ -2653,3 +2639,19 @@ Induced 2026-12-24 from skill at 4383ce92: how the code is split.
 ## N8
 
 Cyberlegion thread repobuddy-checkpoint-spec, message 1798185149323-cc4264: its q18 asked whether to split the spec and the answer, "yse to others", accepted "in a later pull request". Recorded as a departure naming the check, cold judge finding F7.
+
+## R174
+
+Cyberlegion thread repobuddy-checkpoint-spec, message 1798234655729-9f41ea, relaying the words typed in the session on 2026-12-25: "q22 in what case this could happen? q23 and if no completed checkpoints to delete, ask if user want to see checkpoints outside the repo/folder. q24 yes. q25 ask and offer to consolidate. q26 o13". Its q25 asked which of a plan file and a checkpoint of one name show and resume should open. The answer differs from the recommendation: ask the developer which, and offer to consolidate the two. main does not meet this: it takes the more recently saved.
+
+## R175
+
+Cyberlegion thread repobuddy-checkpoint-spec, message 1798234655729-9f41ea, relaying the words typed in the session on 2026-12-25: "q22 in what case this could happen? q23 and if no completed checkpoints to delete, ask if user want to see checkpoints outside the repo/folder. q24 yes. q25 ask and offer to consolidate. q26 o13". Its q25 asked which of a plan file and a checkpoint of one name show and resume should open. The answer differs from the recommendation: ask the developer which, and offer to consolidate the two. main does not meet this.
+
+## R42.1
+
+Induced 2026-12-24 from show at 4383ce92: how the code is split.
+
+## R42.2
+
+Induced 2026-12-24 from show at 4383ce92: how the code is split.

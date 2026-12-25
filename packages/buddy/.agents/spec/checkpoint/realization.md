@@ -329,6 +329,13 @@ which calls one module.
 - **R41.2** (induced) caller -> list: [list intent](../../../src/checkpoint/list.spec.md#intent).
   <!-- ail sdd.from: list -->
 
+## R42
+
+- **R42.1** (induced) caller -> show: [show intent](../../../src/checkpoint/show.spec.md#intent).
+  <!-- ail sdd.from: show -->
+- **R42.2** (induced) caller -> show: integration test `src/checkpoint/show.spec.ts` `prints a checkpoint in the home store by slug`.
+  <!-- ail sdd.from: show -->
+
 ## R43
 
 - **R43.1** (induced) caller -> show: [show intent](../../../src/checkpoint/show.spec.md#intent).
@@ -346,23 +353,6 @@ which calls one module.
 - **R45.1** (induced) caller -> complete: [complete intent](../../../src/checkpoint/complete.spec.md#intent).
   <!-- ail sdd.from: complete -->
 - **R45.2** (induced) caller -> complete: integration test `src/checkpoint/complete.spec.ts` `marks the checkpoint completed in its front matter and keeps the file`.
-  <!-- ail sdd.from: complete -->
-
-## R46
-
-- **R46.1** (induced) caller -> complete: [complete intent](../../../src/checkpoint/complete.spec.md#intent).
-  <!-- ail sdd.from: complete -->
-- **R46.2** (induced) caller -> list: [list intent](../../../src/checkpoint/list.spec.md#intent).
-  <!-- ail sdd.from: list -->
-- **R46.3** (induced) caller -> resume: [resume intent](../../../src/checkpoint/resume.spec.md#intent).
-  <!-- ail sdd.from: resume -->
-- **R46.4** (induced) caller -> write: [write intent](../../../src/checkpoint/write.spec.md#intent).
-  <!-- ail sdd.from: write -->
-- **R46.5** (induced) caller -> complete: integration test `src/checkpoint/complete.spec.ts` `is nothing to wait for`.
-  <!-- ail sdd.from: complete -->
-- **R46.6** (induced) caller -> complete: integration test `src/checkpoint/complete.spec.ts` `resumes only on a yes, which reopens it`.
-  <!-- ail sdd.from: complete -->
-- **R46.7** (induced) caller -> complete: integration test `src/checkpoint/complete.spec.ts` `is reopened by a rewrite`.
   <!-- ail sdd.from: complete -->
 
 ## R47
@@ -638,11 +628,6 @@ which calls one module.
 ## R81
 
 - **R81.1** (induced) caller -> skill: [skill intent](../../../skills/checkpoint/checkpoint.spec.md#intent).
-  <!-- ail sdd.from: skill -->
-
-## R82
-
-- **R82.1** (induced) caller -> skill: [skill intent](../../../skills/checkpoint/checkpoint.spec.md#intent).
   <!-- ail sdd.from: skill -->
 
 ## R85
@@ -1211,4 +1196,7 @@ which calls one module.
 - R106
 - R24
 - R39
-- R42
+- R82
+- R46
+- R174
+- R175
