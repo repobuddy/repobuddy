@@ -181,8 +181,7 @@ function pickUnfinished(list: CheckpointList): string | ResumeResult {
 	const nearby = nearbyLines(list)
 	const elsewhere = nearby.length > 0 ? ['Checkpoints of repositories under this folder:', ...nearby] : []
 	const perRepo = list.repo ? [] : ['Checkpoints live per repo, so a session outside one does not see them.']
-	const steps =
-		nearby.length > 0 ? ['for one of those: checkpoint handoff <slug> <repo root> --harness <name>'] : []
+	const steps = nearby.length > 0 ? ['for one of those: checkpoint handoff <slug> <repo root> --harness <name>'] : []
 	if (slugs.length > 1) {
 		return stopped(
 			{
