@@ -3081,15 +3081,6 @@
 						}
 					]
 				},
-				"R193.1": {
-					"references": [
-						{
-							"list": "sdd.from",
-							"item": "skill",
-							"resolved": []
-						}
-					]
-				},
 				"R195.1": {
 					"references": [
 						{
@@ -3109,6 +3100,69 @@
 					]
 				},
 				"R197.1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "skill",
+							"resolved": []
+						}
+					]
+				},
+				"R198.1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "skill",
+							"resolved": []
+						}
+					]
+				},
+				"R199.1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "skill",
+							"resolved": []
+						}
+					]
+				},
+				"R200.1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "skill",
+							"resolved": []
+						}
+					]
+				},
+				"R201.1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "skill",
+							"resolved": []
+						}
+					]
+				},
+				"R202.1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "skill",
+							"resolved": []
+						}
+					]
+				},
+				"R203.1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "skill",
+							"resolved": []
+						}
+					]
+				},
+				"R204.1": {
 					"references": [
 						{
 							"list": "sdd.from",
@@ -3482,7 +3536,10 @@
 				"R187.1",
 				"R188.1",
 				"R192.1",
-				"R193.1"
+				"R193.1",
+				"R195.1",
+				"R196.1",
+				"R197.1"
 			]
 		},
 		".agents/spec/checkpoint/spec.md": {
@@ -6199,7 +6256,7 @@
 						},
 						{
 							"list": "sdd.decided-by",
-							"item": "Council 2026-12-25",
+							"item": "Council 2026-12-24",
 							"resolved": []
 						}
 					]
@@ -8999,6 +9056,20 @@
 							"resolved": [
 								".agents/spec/checkpoint/spec.md#E7"
 							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "E114",
+							"resolved": [
+								".agents/spec/checkpoint/spec.md#E114"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "E115",
+							"resolved": [
+								".agents/spec/checkpoint/spec.md#E115"
+							]
 						}
 					]
 				},
@@ -9020,6 +9091,200 @@
 							"list": "sdd.from",
 							"item": "write",
 							"resolved": []
+						}
+					]
+				},
+				"R198": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "UC1",
+							"resolved": [
+								".agents/spec/checkpoint/spec.md#UC1"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "skill",
+							"resolved": []
+						},
+						{
+							"list": "sdd.from",
+							"item": "E114",
+							"resolved": [
+								".agents/spec/checkpoint/spec.md#E114"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "E116",
+							"resolved": [
+								".agents/spec/checkpoint/spec.md#E116"
+							]
+						}
+					]
+				},
+				"R199": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "UC1",
+							"resolved": [
+								".agents/spec/checkpoint/spec.md#UC1"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "save",
+							"resolved": []
+						},
+						{
+							"list": "sdd.from",
+							"item": "E118",
+							"resolved": [
+								".agents/spec/checkpoint/spec.md#E118"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "E119",
+							"resolved": [
+								".agents/spec/checkpoint/spec.md#E119"
+							]
+						}
+					]
+				},
+				"R200": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "UC1",
+							"resolved": [
+								".agents/spec/checkpoint/spec.md#UC1"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "save",
+							"resolved": []
+						},
+						{
+							"list": "sdd.from",
+							"item": "E118",
+							"resolved": [
+								".agents/spec/checkpoint/spec.md#E118"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "E120",
+							"resolved": [
+								".agents/spec/checkpoint/spec.md#E120"
+							]
+						}
+					]
+				},
+				"R201": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "UC3",
+							"resolved": [
+								".agents/spec/checkpoint/spec.md#UC3"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "list",
+							"resolved": []
+						}
+					]
+				},
+				"R202": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "UC5",
+							"resolved": [
+								".agents/spec/checkpoint/spec.md#UC5"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "complete",
+							"resolved": []
+						},
+						{
+							"list": "sdd.from",
+							"item": "E121",
+							"resolved": [
+								".agents/spec/checkpoint/spec.md#E121"
+							]
+						}
+					]
+				},
+				"R203": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "UC6",
+							"resolved": [
+								".agents/spec/checkpoint/spec.md#UC6"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "delete",
+							"resolved": []
+						},
+						{
+							"list": "sdd.from",
+							"item": "E122",
+							"resolved": [
+								".agents/spec/checkpoint/spec.md#E122"
+							]
+						}
+					]
+				},
+				"R204": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "UC5",
+							"resolved": [
+								".agents/spec/checkpoint/spec.md#UC5"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "UC6",
+							"resolved": [
+								".agents/spec/checkpoint/spec.md#UC6"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "complete",
+							"resolved": []
+						},
+						{
+							"list": "sdd.from",
+							"item": "delete",
+							"resolved": []
+						},
+						{
+							"list": "sdd.from",
+							"item": "E47",
+							"resolved": [
+								".agents/spec/checkpoint/spec.md#E47"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "E58",
+							"resolved": [
+								".agents/spec/checkpoint/spec.md#E58"
+							]
 						}
 					]
 				},

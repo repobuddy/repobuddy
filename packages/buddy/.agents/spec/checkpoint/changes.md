@@ -290,6 +290,8 @@ Split 2026-12-24 so each criterion passes or fails on one rule. Updated through 
 
 Checked against a table of situations, 2026-12-25: a topic whose only plan file is finished had no outcome; main writes it a checkpoint. Updated through the command: text.
 
+Cyberlegion thread repobuddy-checkpoint-spec, message 1798240296323-26f5f1, 2026-12-25: the sweep it asked for, run on main in a throwaway home: a declined overwrite or an unanswered unclear match leaves a topic elsewhere. Updated through the command: text.
+
 ## R3
 
 Induced 2026-12-24 from save, write at 4383ce92. Read out of what is on main; the Council has not stated or approved it.
@@ -526,6 +528,8 @@ Induced 2026-12-24 from list at 4383ce92. Read out of what is on main; the Counc
 
 Split 2026-12-24 so each criterion passes or fails on one rule. Updated through the command: text.
 
+Cyberlegion thread repobuddy-checkpoint-spec, message 1798240296323-26f5f1, 2026-12-25: N4: main gives a plan and a checkpoint of one name two rows. Updated through the command: text.
+
 ## R38
 
 Induced 2026-12-24 from list at 4383ce92. Read out of what is on main; the Council has not stated or approved it.
@@ -565,6 +569,8 @@ Cyberlegion thread repobuddy-checkpoint-spec, message 1798187207667-478900, rela
 Cyberlegion thread repobuddy-checkpoint-spec, message 1798234655729-9f41ea, relaying the words typed in the session on 2026-12-25: "q22 in what case this could happen? q23 and if no completed checkpoints to delete, ask if user want to see checkpoints outside the repo/folder. q24 yes. q25 ask and offer to consolidate. q26 o13". Its q25 asked which of a plan file and a checkpoint of one name show and resume should open. The answer differs from the recommendation: ask the developer which, and offer to consolidate the two. This criterion keeps the case with no shared name, which main meets; the shared name has its own criteria. Updated through the command: text.
 
 Cyberlegion thread repobuddy-checkpoint-spec, message 1798238471447-211f73, relaying the words typed in the session on 2026-12-25: "q39 applies to dirty/on-going session? new/newly-cleared session should trigger `resume`" and then "copilot updated. agree to the rest". Its q33 recommended: a finished plan does not count as sharing a name with a checkpoint. main meets this. Updated through the command: text.
+
+Cyberlegion thread repobuddy-checkpoint-spec, message 1798240296323-26f5f1, 2026-12-25: N1, from q40: a completed checkpoint of the name is left to the plan. Updated through the command: text.
 
 ## R43
 
@@ -1610,6 +1616,12 @@ Cyberlegion thread repobuddy-checkpoint-spec, message 1798236861350-0ada6e, 2026
 
 Cyberlegion thread repobuddy-checkpoint-spec, message 1798239295808-d614c4, 2026-12-25: W7. Updated through the command: text.
 
+Cyberlegion thread repobuddy-checkpoint-spec, message 1798240296323-26f5f1, 2026-12-25: W2: R157 covers outside. Updated through the command: text.
+
+Cyberlegion thread repobuddy-checkpoint-spec, message 1798240296323-26f5f1, 2026-12-25: W2. Updated through the command: text.
+
+Cyberlegion thread repobuddy-checkpoint-spec, message 1798240296323-26f5f1, 2026-12-25: N2: sessions that hold some are R156 and R196. Updated through the command: text.
+
 ## R82
 
 Taken from R14, what main does; whether it stays is Q6.
@@ -1631,6 +1643,8 @@ Cyberlegion thread repobuddy-checkpoint-spec, message 1798236861350-0ada6e, 2026
 Cyberlegion thread repobuddy-checkpoint-spec, message 1798238471447-211f73, relaying the words typed in the session on 2026-12-25: "q39 applies to dirty/on-going session? new/newly-cleared session should trigger `resume`" and then "copilot updated. agree to the rest". Its q36 recommended: the session's own unfinished checkpoint is saved first, even if it is filed elsewhere. Updated through the command: text.
 
 Cyberlegion thread repobuddy-checkpoint-spec, message 1798239295808-d614c4, 2026-12-25: W7. Updated through the command: text.
+
+Cyberlegion thread repobuddy-checkpoint-spec, message 1798240296323-26f5f1, 2026-12-25: N2: sessions that hold some are R156 and R196. Updated through the command: text.
 
 ## R83
 
@@ -1671,6 +1685,10 @@ Cold judge round three, 2026-12-24, checked against the skill text and code. P5.
 Split 2026-12-24 so each criterion passes or fails on one rule. Taken from R5.
 
 Cyberlegion thread repobuddy-checkpoint-spec, message 1798238471447-211f73, relaying the words typed in the session on 2026-12-25: "q39 applies to dirty/on-going session? new/newly-cleared session should trigger `resume`" and then "copilot updated. agree to the rest". Its q37 recommended: new work that continues a completed checkpoint starts a new one. main meets this. Updated through the command: state induced to directed; text; added sdd.decided-by Council 2026-12-25.
+
+Cyberlegion thread repobuddy-checkpoint-spec, message 1798240296323-26f5f1, 2026-12-25: N3, and W4: the source is q7. Updated through the command: text.
+
+Cyberlegion thread repobuddy-checkpoint-spec, message 1798240296323-26f5f1, 2026-12-25: W4: q7. Updated through the command: added sdd.decided-by Council 2026-12-24; removed sdd.decided-by Council 2026-12-25.
 
 ## R90
 
@@ -1864,6 +1882,8 @@ Split 2026-12-24 so each criterion passes or fails on one rule. Taken from R36.
 
 Split 2026-12-24 so each criterion passes or fails on one rule. Taken from R37.
 
+Cyberlegion thread repobuddy-checkpoint-spec, message 1798240296323-26f5f1, 2026-12-25: N4. Updated through the command: text.
+
 ## R131
 
 Split 2026-12-24 so each criterion passes or fails on one rule. Taken from R38.
@@ -1939,6 +1959,8 @@ Split 2026-12-24 so each criterion passes or fails on one rule. Taken from R73.
 Split 2026-12-24 so each criterion passes or fails on one rule. Taken from R79.
 
 Cold judge round three, 2026-12-24, checked against the skill text and code. F25. Updated through the command: text.
+
+Cyberlegion thread repobuddy-checkpoint-spec, message 1798240296323-26f5f1, 2026-12-25: W5. Updated through the command: text.
 
 ## R148
 
@@ -2528,6 +2550,8 @@ Cyberlegion thread repobuddy-checkpoint-spec, message 1798236087564-eeceae, rela
 
 Cyberlegion thread repobuddy-checkpoint-spec, message 1798236861350-0ada6e, 2026-12-25: W3: follows the redrawn graph. Updated through the command: added sdd.from E102.
 
+Cyberlegion thread repobuddy-checkpoint-spec, message 1798240296323-26f5f1, 2026-12-25: N2: sessions that hold some are R156 and R196. Updated through the command: text.
+
 ## R158
 
 Cold judge round three, 2026-12-24, checked against the skill text and code. P7.
@@ -2590,9 +2614,13 @@ Cyberlegion thread repobuddy-checkpoint-spec, message 1798238471447-211f73, rela
 
 Cyberlegion thread repobuddy-checkpoint-spec, message 1798239295808-d614c4, 2026-12-25: W7. Updated through the command: text.
 
+Cyberlegion thread repobuddy-checkpoint-spec, message 1798240296323-26f5f1, 2026-12-25: N2: sessions that hold some are R156 and R196. Updated through the command: text.
+
 ## R163
 
 Cyberlegion thread repobuddy-checkpoint-spec, message 1798185149323-cc4264, relaying the words typed in the session on 2026-12-24: "q13 yes, and I assume you are referring to dirty session. q15 allow both. most likely user would like to delete all completed checkpoints. yse to others". Its q14 asked: "Only when nothing is left over, after marking completed. For a completed one opened by name, offer to reopen it first." main does not meet this: it marks, and never asks.
+
+Cyberlegion thread repobuddy-checkpoint-spec, message 1798240296323-26f5f1, 2026-12-25: W5. Updated through the command: text.
 
 ## R164
 
@@ -2762,6 +2790,8 @@ Cyberlegion thread repobuddy-checkpoint-spec, message 1798236087564-eeceae, rela
 
 Cyberlegion thread repobuddy-checkpoint-spec, message 1798236861350-0ada6e, 2026-12-25: W3, and the situation table: R187 says no offer with no one to answer. Updated through the command: text; removed sdd.from E69.
 
+Cyberlegion thread repobuddy-checkpoint-spec, message 1798240296323-26f5f1, 2026-12-25: N2: sessions that hold some are R156 and R196. Updated through the command: text.
+
 ## R186
 
 Cyberlegion thread repobuddy-checkpoint-spec, message 1798236087564-eeceae, relaying the words typed in the session on 2026-12-25: "q22, q28..q31: ok". Its q31 accepts: "Every other repository's checkpoints, plus those that belong to none. It's offered both inside and outside a repository, but not when nobody is there to answer." Outside a repository the help is shown and the offer comes with it, fitting q19 and q23. main does not meet this.
@@ -2816,6 +2846,8 @@ Cyberlegion thread repobuddy-checkpoint-spec, message 1798238471447-211f73, rela
 
 Cyberlegion thread repobuddy-checkpoint-spec, message 1798239295808-d614c4, 2026-12-25: F2, the recommendation; q39 covers only the help. Updated through the command: text; added sdd.from E99.
 
+Cyberlegion thread repobuddy-checkpoint-spec, message 1798240296323-26f5f1, 2026-12-25: W1: q39 is for a session that has done work; main always asks. Updated through the command: text.
+
 ## UC2.6
 
 Cyberlegion thread repobuddy-checkpoint-spec, message 1798238471447-211f73, 2026-12-25. q32.
@@ -2826,11 +2858,9 @@ Cyberlegion thread repobuddy-checkpoint-spec, message 1798238471447-211f73, 2026
 
 Cyberlegion thread repobuddy-checkpoint-spec, message 1798239295808-d614c4, 2026-12-25: F2. Updated through the command: text.
 
+Cyberlegion thread repobuddy-checkpoint-spec, message 1798240296323-26f5f1, 2026-12-25: W1. Updated through the command: text.
+
 ## R192.1
-
-Induced 2026-12-24 from skill at 4383ce92: how the code is split.
-
-## R193.1
 
 Induced 2026-12-24 from skill at 4383ce92: how the code is split.
 
@@ -2842,9 +2872,13 @@ Cyberlegion thread repobuddy-checkpoint-spec, message 1798239327336-7889f0, 2026
 
 Cyberlegion thread repobuddy-checkpoint-spec, message 1798239295808-d614c4, 2026-12-25: F3: what main does, save.md step 2.
 
+Cyberlegion thread repobuddy-checkpoint-spec, message 1798240296323-26f5f1, 2026-12-25: W5. Updated through the command: text.
+
 ## R196
 
 Cyberlegion thread repobuddy-checkpoint-spec, message 1798239295808-d614c4, 2026-12-25: F4: what main does, routing rules 4 and 6. Not decided: the Council said, "q41: not sure. We can leave the current behavior as is and file an issue to track. Maybe we should switch over to resume." Tracked in https://github.com/repobuddy/repobuddy/issues/1099.
+
+Cyberlegion thread repobuddy-checkpoint-spec, message 1798240296323-26f5f1, 2026-12-25: N2, what main does, routing rule 6. Not decided. Tracked in https://github.com/repobuddy/repobuddy/issues/1099. Updated through the command: text; added sdd.from E114; added sdd.from E115.
 
 ## R197
 
@@ -2859,5 +2893,63 @@ Induced 2026-12-24 from skill at 4383ce92: how the code is split.
 Induced 2026-12-24 from skill at 4383ce92: how the code is split.
 
 ## R197.1
+
+Induced 2026-12-24 from skill at 4383ce92: how the code is split.
+
+## R198
+
+Cyberlegion thread repobuddy-checkpoint-spec, message 1798240296323-26f5f1, 2026-12-25: N2: what main does, routing rule 5; "such a session" is the one of R196. Not decided. Tracked in https://github.com/repobuddy/repobuddy/issues/1099.
+
+Cyberlegion thread repobuddy-checkpoint-spec, message 1798240296323-26f5f1, 2026-12-25: N2. Updated through the command: text.
+
+## R199
+
+Cyberlegion thread repobuddy-checkpoint-spec, message 1798240296323-26f5f1, 2026-12-25: N3: what main does, save.md step 1.
+
+## R200
+
+Cyberlegion thread repobuddy-checkpoint-spec, message 1798240296323-26f5f1, 2026-12-25: N3: what main does, save.md step 1.
+
+## R201
+
+Cyberlegion thread repobuddy-checkpoint-spec, message 1798240296323-26f5f1, 2026-12-25: N4: what main does.
+
+## R202
+
+Cyberlegion thread repobuddy-checkpoint-spec, message 1798240296323-26f5f1, 2026-12-25: the sweep it asked for, run on main in a throwaway home: complete refuses a plan name.
+
+## R203
+
+Cyberlegion thread repobuddy-checkpoint-spec, message 1798240296323-26f5f1, 2026-12-25: the sweep it asked for, run on main in a throwaway home: delete refuses a plan name.
+
+## R204
+
+Cyberlegion thread repobuddy-checkpoint-spec, message 1798240296323-26f5f1, 2026-12-25: the sweep it asked for, run on main in a throwaway home: both act on the checkpoint only.
+
+## R198.1
+
+Induced 2026-12-24 from skill at 4383ce92: how the code is split.
+
+## R199.1
+
+Induced 2026-12-24 from skill at 4383ce92: how the code is split.
+
+## R200.1
+
+Induced 2026-12-24 from skill at 4383ce92: how the code is split.
+
+## R201.1
+
+Induced 2026-12-24 from skill at 4383ce92: how the code is split.
+
+## R202.1
+
+Induced 2026-12-24 from skill at 4383ce92: how the code is split.
+
+## R203.1
+
+Induced 2026-12-24 from skill at 4383ce92: how the code is split.
+
+## R204.1
 
 Induced 2026-12-24 from skill at 4383ce92: how the code is split.
