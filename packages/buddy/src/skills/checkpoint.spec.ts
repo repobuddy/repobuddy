@@ -11,6 +11,9 @@ const showMock = jest.fn<(options: unknown) => { path: string; content: string }
 const completeMock = jest.fn<(options: unknown) => { path: string; at: string }>()
 const deleteMock = jest.fn<(options: unknown) => Array<{ path: string; how: string }>>()
 
+const bareMock = jest.fn<(options: unknown) => { do: string }>()
+const consolidateMock = jest.fn<(options: unknown) => Record<string, unknown>>()
+
 class NotARepoError extends Error {}
 class InvalidCheckpointError extends Error {}
 class RedactionError extends Error {}
@@ -18,6 +21,14 @@ class ResumedElsewhereError extends Error {}
 jest.unstable_mockModule('../checkpoint/resume.js', () => ({
 	resumeCheckpoint: resumeMock,
 	formatResume: (result: { verdict: string }) => `verdict: ${result.verdict}\n`,
+}))
+jest.unstable_mockModule('../checkpoint/bare.js', () => ({
+	bareAnswer: bareMock,
+	formatBare: (answer: { do: string }) => `do: ${answer.do}\n`,
+}))
+jest.unstable_mockModule('../checkpoint/consolidate.js', () => ({
+	consolidateCheckpoint: consolidateMock,
+	formatConsolidated: (slug: string) => `consolidated ${slug}\n`,
 }))
 jest.unstable_mockModule('../checkpoint/prune.js', () => ({
 	pruneCheckpoints: pruneMock,
@@ -358,4 +369,40 @@ test('show of an unknown checkpoint exits non-zero with the reason', async () =>
 test.each([[['show']], [['show', 'a', 'b', 'c']], [['show', '--x']]])('%j is bad usage', async (argv) => {
 	await expect(main(argv)).rejects.toThrow('exit:2')
 	expect(showMock).not.toHaveBeenCalled()
+})
+
+test('bare passes the judgments of the session and prints the answer', async () => {
+	bareMock.mockReturnValue({ do: 'save' })
+	await main(['bare', '--fresh', '--unsaved', '--strayed', '--mine', 'a', '--mine', 'b'])
+	expect(bareMock).toHaveBeenCalledWith({ fresh: true, unsaved: true, strayed: true, mine: ['a', 'b'] })
+	expect(stdout.join('')).toBe('do: save\n')
+})
+
+test('consolidate names the slug it consolidated', async () => {
+	consolidateMock.mockReturnValue({})
+	await main(['consolidate', 'a'])
+	expect(consolidateMock).toHaveBeenCalledWith({ slug: 'a' })
+	expect(stdout.join('')).toBe('consolidated a\n')
+})
+
+test('handoff prints the move lines of the harness', async () => {
+	await main(['handoff', 'a', '/r', '--harness', 'grok'])
+	expect(stdout.join('')).toBe("run: grok --cwd /r '<command> resume a'\n")
+})
+
+test('complete --ask-delete prints the question whether to delete', async () => {
+	completeMock.mockReturnValue({ path: '/p', at: 't' })
+	await main(['complete', 'a', '--ask-delete'])
+	expect(stdout.join('')).toContain('ask: Delete the completed checkpoint a?')
+})
+
+test.each([
+	[['bare', '--mine']],
+	[['bare', '--nope']],
+	[['consolidate']],
+	[['consolidate', 'a', 'b']],
+	[['handoff', 'a', '--harness', 'h']],
+	[['handoff', 'a', '/r', 'x', '--harness', 'h']],
+])('rejects %j with exit 2', async (argv) => {
+	await expect(main(argv)).rejects.toThrow('exit:2')
 })
