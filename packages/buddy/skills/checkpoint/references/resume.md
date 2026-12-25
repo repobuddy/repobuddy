@@ -47,10 +47,12 @@ Continue a checkpoint's work from its `## NEXT`, without going back over what it
    node <this-skill-dir>/scripts/repobuddy.mjs checkpoint show <path>
    ```
 
-   **Summary first.** Open the reply, before any check result, with at most six lines from the file:
+   **Summary first.** The reply's first line is the summary's first line: no sentence, check result, branch or
+   commit before it. Open the reply, before any check result, with at most six lines from the file:
    **The work** (title and `## Goal`), **Done** (`## Done so far`, without commits or PRs; from
    `## Touched` in an older file, or left out; never guessed), **Left** (`## Remaining steps` and
-   `## Remaining topics`), and **Next** (`## NEXT`, with any `## Open questions` item that blocks it).
+   `## Remaining topics`), and **Next** (`## NEXT`, with any `## Open questions` item that blocks it, asked in full on that line, not
+   only said to exist).
    Keep mechanics out of it (branch and rebase state, commit ids, the marker); after it, report only what
    the user must know or decide.
 
