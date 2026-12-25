@@ -1,0 +1,357 @@
+# Changes
+
+The record of the statements of `spec.md`.
+
+## Section: list: see and read the saved work
+
+Created through the command (derived), from e856b89a.
+
+## UC3
+
+Induced 2026-12-24 from list-ref, list at 4383ce92.
+
+## UC3.1
+
+Induced 2026-12-24 from list-ref at 4383ce92. Read out of what is on main; the Council has not stated or approved it. Replaced the line of UC3: "- Extensions (induced) none yet".
+
+## UC3.2
+
+Induced 2026-12-24 from list, cli at 4383ce92. Read out of what is on main; the Council has not stated or approved it.
+
+## UC3.3
+
+Induced 2026-12-24 from list at 4383ce92. Read out of what is on main; the Council has not stated or approved it.
+
+## UC4
+
+Induced 2026-12-24 from show, readme at 4383ce92.
+
+## UC4.1
+
+Induced 2026-12-24 from show at 4383ce92. Read out of what is on main; the Council has not stated or approved it. Replaced the line of UC4: "- Extensions (induced) none yet".
+
+Cold judge N10, 2026-12-24. Updated through the command: text.
+
+Cyberlegion thread repobuddy-checkpoint-spec, message 1798239295808-d614c4, 2026-12-25: F5. Updated through the command: text.
+
+Cyberlegion thread repobuddy-checkpoint-spec, message 1798241404083-ae4d9c, 2026-12-25. Fixed after the last judge round, which did not pass, and not judged. F7. Updated through the command: text.
+
+## R36
+
+Induced 2026-12-24 from list at 4383ce92. Read out of what is on main; the Council has not stated or approved it.
+
+Split 2026-12-24 so each criterion passes or fails on one rule. Updated through the command: text; added sdd.from E43.
+
+## R37
+
+Induced 2026-12-24 from list at 4383ce92. Read out of what is on main; the Council has not stated or approved it.
+
+Split 2026-12-24 so each criterion passes or fails on one rule. Updated through the command: text.
+
+Cyberlegion thread repobuddy-checkpoint-spec, message 1798240296323-26f5f1, 2026-12-25: N4: main gives a plan and a checkpoint of one name two rows. Updated through the command: text.
+
+## R38
+
+Induced 2026-12-24 from list at 4383ce92. Read out of what is on main; the Council has not stated or approved it.
+
+Split 2026-12-24 so each criterion passes or fails on one rule. Updated through the command: text; added sdd.from E43.
+
+## R39
+
+Induced 2026-12-24 from list at 4383ce92. Read out of what is on main; the Council has not stated or approved it.
+
+Cold judge F10, 2026-12-24. Updated through the command: text.
+
+Split 2026-12-24 so each criterion passes or fails on one rule. Updated through the command: text.
+
+Cyberlegion thread repobuddy-checkpoint-spec, message 1798187207667-478900, relaying the words typed in the session on 2026-12-25: "yes all, fix findings and run one last round". Its q20 asked whether the three faults the judge reproduced should be fixed in the coming skill pull request, the spec stating correct behavior now and marking it not met. Its F19: outside a repository, the nearby listing shows completed checkpoints without saying so. main does not meet this. Updated through the command: state induced to directed; text; added sdd.from E41; added sdd.decided-by Council 2026-12-25.
+
+## R40
+
+Induced 2026-12-24 from list at 4383ce92. Read out of what is on main; the Council has not stated or approved it.
+
+Split 2026-12-24 so each criterion passes or fails on one rule. Updated through the command: text.
+
+## R41
+
+Induced 2026-12-24 from list, list-ref at 4383ce92. Read out of what is on main; the Council has not stated or approved it.
+
+Split 2026-12-24 so each criterion passes or fails on one rule. Updated through the command: text.
+
+## R42
+
+Induced 2026-12-24 from show at 4383ce92. Read out of what is on main; the Council has not stated or approved it.
+
+Cites its decision graph edges, 2026-12-24. Updated through the command: added sdd.from E45.
+
+Cyberlegion thread repobuddy-checkpoint-spec, message 1798187207667-478900, relaying the words typed in the session on 2026-12-25: "yes all, fix findings and run one last round". Its q20 asked whether the three faults the judge reproduced should be fixed in the coming skill pull request, the spec stating correct behavior now and marking it not met. Its F17: with a plan and a checkpoint of one name, show prints one while resume opens the other. main does not meet this. Which of the two both should open is Q12. Updated through the command: state induced to directed; added sdd.decided-by Council 2026-12-25.
+
+Cyberlegion thread repobuddy-checkpoint-spec, message 1798234655729-9f41ea, relaying the words typed in the session on 2026-12-25: "q22 in what case this could happen? q23 and if no completed checkpoints to delete, ask if user want to see checkpoints outside the repo/folder. q24 yes. q25 ask and offer to consolidate. q26 o13". Its q25 asked which of a plan file and a checkpoint of one name show and resume should open. The answer differs from the recommendation: ask the developer which, and offer to consolidate the two. This criterion keeps the case with no shared name, which main meets; the shared name has its own criteria. Updated through the command: text.
+
+Cyberlegion thread repobuddy-checkpoint-spec, message 1798238471447-211f73, relaying the words typed in the session on 2026-12-25: "q39 applies to dirty/on-going session? new/newly-cleared session should trigger `resume`" and then "copilot updated. agree to the rest". Its q33 recommended: a finished plan does not count as sharing a name with a checkpoint. main meets this. Updated through the command: text.
+
+Cyberlegion thread repobuddy-checkpoint-spec, message 1798240296323-26f5f1, 2026-12-25: N1, from q40: a completed checkpoint of the name is left to the plan. Updated through the command: text.
+
+## R43
+
+Induced 2026-12-24 from show at 4383ce92. Read out of what is on main; the Council has not stated or approved it.
+
+## R66
+
+Induced 2026-12-24 from list-ref, list at 4383ce92; added on cold judge F1.
+
+Cites its decision graph edges, 2026-12-24. Updated through the command: added sdd.from E42.
+
+## R67
+
+Induced 2026-12-24 from list, cli at 4383ce92; added on cold judge F1.
+
+Cites its decision graph edges, 2026-12-24. Updated through the command: added sdd.from E40.
+
+## R68
+
+Induced 2026-12-24 from list at 4383ce92; added on cold judge F1.
+
+Cold judge N9, 2026-12-24. Updated through the command: text.
+
+Split 2026-12-24 so each criterion passes or fails on one rule. Updated through the command: text; added sdd.from E41.
+
+Cyberlegion thread repobuddy-checkpoint-spec, message 1798236861350-0ada6e, 2026-12-25: N1: a checkpoint saved for an absent repository is listed too, as main does. Updated through the command: text.
+
+## R69
+
+Induced 2026-12-24 from show at 4383ce92; added on cold judge F1.
+
+Cold judge N10, 2026-12-24. Updated through the command: text.
+
+Cites its decision graph edges, 2026-12-24. Updated through the command: added sdd.from E44.
+
+Cyberlegion thread repobuddy-checkpoint-spec, message 1798239295808-d614c4, 2026-12-25: F5: main refuses a finished plan by name. Updated through the command: text.
+
+## R36.1
+
+Induced 2026-12-24 from list at 4383ce92: how the code is split.
+
+## R36.2
+
+Induced 2026-12-24 from skill at 4383ce92: how the code is split.
+
+## R36.3
+
+Induced 2026-12-24 from list at 4383ce92: how the code is split.
+
+## R36.4
+
+Induced 2026-12-24 from list at 4383ce92: how the code is split.
+
+## R37.1
+
+Induced 2026-12-24 from list at 4383ce92: how the code is split.
+
+## R37.2
+
+Induced 2026-12-24 from list at 4383ce92: how the code is split.
+
+## R38.1
+
+Induced 2026-12-24 from list at 4383ce92: how the code is split.
+
+## R38.2
+
+Induced 2026-12-24 from list at 4383ce92: how the code is split.
+
+## R38.3
+
+Induced 2026-12-24 from list at 4383ce92: how the code is split.
+
+## R40.1
+
+Induced 2026-12-24 from list at 4383ce92: how the code is split.
+
+## R40.2
+
+Induced 2026-12-24 from store at 4383ce92: how the code is split.
+
+## R41.1
+
+Induced 2026-12-24 from skill at 4383ce92: how the code is split.
+
+## R41.2
+
+Induced 2026-12-24 from list at 4383ce92: how the code is split.
+
+## R43.1
+
+Induced 2026-12-24 from show at 4383ce92: how the code is split.
+
+## R43.2
+
+Induced 2026-12-24 from show at 4383ce92: how the code is split.
+
+## R66.1
+
+Induced 2026-12-24 from list at 4383ce92: how the code is split.
+
+## R66.2
+
+Induced 2026-12-24 from skill at 4383ce92: how the code is split.
+
+## R66.3
+
+Induced 2026-12-24 from list at 4383ce92: how the code is split.
+
+## R67.1
+
+Induced 2026-12-24 from list at 4383ce92: how the code is split.
+
+## R67.2
+
+Induced 2026-12-24 from command at 4383ce92: how the code is split.
+
+## R67.3
+
+Induced 2026-12-24 from list at 4383ce92: how the code is split.
+
+## R67.4
+
+Induced 2026-12-24 from command at 4383ce92: how the code is split.
+
+## R68.1
+
+Induced 2026-12-24 from list at 4383ce92: how the code is split.
+
+## R68.2
+
+Induced 2026-12-24 from list at 4383ce92: how the code is split.
+
+## R68.3
+
+Induced 2026-12-24 from list at 4383ce92: how the code is split.
+
+## R69.1
+
+Induced 2026-12-24 from show at 4383ce92: how the code is split.
+
+## R69.2
+
+Induced 2026-12-24 from command at 4383ce92: how the code is split.
+
+## R69.3
+
+Induced 2026-12-24 from show at 4383ce92: how the code is split.
+
+## R69.4
+
+Induced 2026-12-24 from command at 4383ce92: how the code is split.
+
+## R129
+
+Split 2026-12-24 so each criterion passes or fails on one rule. Taken from R36.
+
+## R130
+
+Split 2026-12-24 so each criterion passes or fails on one rule. Taken from R37.
+
+Cyberlegion thread repobuddy-checkpoint-spec, message 1798240296323-26f5f1, 2026-12-25: N4. Updated through the command: text.
+
+## R131
+
+Split 2026-12-24 so each criterion passes or fails on one rule. Taken from R38.
+
+## R132
+
+Split 2026-12-24 so each criterion passes or fails on one rule. Taken from R38.
+
+## R133
+
+Split 2026-12-24 so each criterion passes or fails on one rule. Taken from R39.
+
+## R134
+
+Split 2026-12-24 so each criterion passes or fails on one rule. Taken from R39.
+
+## R135
+
+Split 2026-12-24 so each criterion passes or fails on one rule. Taken from R40.
+
+## R136
+
+Split 2026-12-24 so each criterion passes or fails on one rule. Taken from R68.
+
+## R129.1
+
+Induced 2026-12-24 from list at 4383ce92: how the code is split.
+
+## R129.2
+
+Induced 2026-12-24 from skill at 4383ce92: how the code is split.
+
+## R129.3
+
+Induced 2026-12-24 from list at 4383ce92: how the code is split.
+
+## R130.1
+
+Induced 2026-12-24 from list at 4383ce92: how the code is split.
+
+## R131.1
+
+Induced 2026-12-24 from list at 4383ce92: how the code is split.
+
+## R132.1
+
+Induced 2026-12-24 from list at 4383ce92: how the code is split.
+
+## R133.1
+
+Induced 2026-12-24 from list at 4383ce92: how the code is split.
+
+## R133.2
+
+Induced 2026-12-24 from list at 4383ce92: how the code is split.
+
+## R134.1
+
+Induced 2026-12-24 from list at 4383ce92: how the code is split.
+
+## R134.2
+
+Induced 2026-12-24 from list at 4383ce92: how the code is split.
+
+## R134.3
+
+Induced 2026-12-24 from list at 4383ce92: how the code is split.
+
+## R134.4
+
+Induced 2026-12-24 from list at 4383ce92: how the code is split.
+
+## R135.1
+
+Induced 2026-12-24 from list at 4383ce92: how the code is split.
+
+## R136.1
+
+Induced 2026-12-24 from list at 4383ce92: how the code is split.
+
+## R136.2
+
+Induced 2026-12-24 from list at 4383ce92: how the code is split.
+
+## R178
+
+Cyberlegion thread repobuddy-checkpoint-spec, message 1798236087564-eeceae, relaying the words typed in the session on 2026-12-25: "q22, q28..q31: ok". Its q28 accepts: "Both, each with its path." Asked: what should show print for a shared name? main does not meet this: it returns the checkpoint.
+
+Cyberlegion thread repobuddy-checkpoint-spec, message 1798238471447-211f73, relaying the words typed in the session on 2026-12-25: "q39 applies to dirty/on-going session? new/newly-cleared session should trigger `resume`" and then "copilot updated. agree to the rest". Its q33 recommended: a finished plan does not count as sharing a name with a checkpoint. Updated through the command: text.
+
+Cyberlegion thread repobuddy-checkpoint-spec, message 1798239327336-7889f0, 2026-12-25: q40, the Council's words "q40 ok", to "No: a completed checkpoint doesn't count, just like a finished plan, so the plan opens." Updated through the command: text.
+
+## R201
+
+Cyberlegion thread repobuddy-checkpoint-spec, message 1798240296323-26f5f1, 2026-12-25: N4: what main does.
+
+Cyberlegion thread repobuddy-checkpoint-spec, message 1798241404083-ae4d9c, 2026-12-25. Fixed after the last judge round, which did not pass, and not judged. F6. Updated through the command: text.
+
+## R201.1
+
+Induced 2026-12-24 from skill at 4383ce92: how the code is split.
