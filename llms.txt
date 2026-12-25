@@ -38,12 +38,13 @@ The `buddy` commands, their options, and guides for using them.
 
 One page per public skill of the repobuddy agent plugin, and how to install it.
 
-- [Agent skills](https://repobuddy.github.io/repobuddy/skills.md): The 18 repobuddy skills for coding agents, grouped by what you want done, with a page for each.
+- [Agent skills](https://repobuddy.github.io/repobuddy/skills.md): The 19 repobuddy skills for coding agents, grouped by what you want done, with a page for each.
 - [add-badges](https://repobuddy.github.io/repobuddy/skills/add-badges.md): Adds, fixes, or audits readme badges — npm, CI, docs, coverage, license. It builds the badge row from facts detected in the repository.
 - [agent-readiness](https://repobuddy.github.io/repobuddy/skills/agent-readiness.md): Scores or improves how ready a repo or package is for coding agents, or benchmarks agent cost. It fixes the findings one area at a time.
 - [checkpoint](https://repobuddy.github.io/repobuddy/skills/checkpoint.md): Saves a session's work into topic checkpoints, resumes one, or lists them, in this repo or another. Each topic resumes in a fresh session.
 - [code-review](https://repobuddy.github.io/repobuddy/skills/code-review.md): Reviews code through the Linus, Uncle Bob, and Fowler lenses — reports split verdicts. Each lens reviews the same change set, and the report shows where they disagree.
 - [commit](https://repobuddy.github.io/repobuddy/skills/commit.md): Commits uncommitted changes, splits them into new commits, or writes a message for staged work. It commits one finished unit of work at a time, with no interactive git, by the repository's message rules.
+- [decisions](https://repobuddy.github.io/repobuddy/skills/decisions.md): Keeps project decisions on living pages that hold only what is true now. It records a decision, changes or withdraws one in place, and migrates numbered ADRs.
 - [fix-security-pr](https://repobuddy.github.io/repobuddy/skills/fix-security-pr.md): Fixes a PR that fails an audit, CVE, Dependabot, or Snyk check so CI passes.
 - [init-buddy](https://repobuddy.github.io/repobuddy/skills/init-buddy.md): Installs or logs in a git host CLI (gh, glab), or seeds the agent's allow, deny, or auto-mode rules. It gets a machine ready for the repo's git host.
 - [Install the skills](https://repobuddy.github.io/repobuddy/skills/install.md): Install, update, and uninstall the repobuddy agent skills from a plugin marketplace for Claude Code, Codex, Copilot CLI, or Cursor, or with the Skills CLI.

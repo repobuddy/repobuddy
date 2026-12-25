@@ -1,6 +1,6 @@
 # Agent skills
 
-> The 18 repobuddy skills for coding agents, grouped by what you want done, with a page for each.
+> The 19 repobuddy skills for coding agents, grouped by what you want done, with a page for each.
 
 The [`repobuddy` package](https://repobuddy.github.io/repobuddy/repobuddy/) is an agent plugin as well as a CLI. The plugin ships agent skills:
 instruction packs that a coding agent loads when a request matches. Each skill covers one repository chore, such as
@@ -42,6 +42,7 @@ Skills that need a deterministic step run a command through a forwarding script.
 | Skill | Use it to |
 | --- | --- |
 | [`website`](https://repobuddy.github.io/repobuddy/skills/website/) | Add an Astro docs site to a monorepo (`init`) or publish a static site from CI (`deploy`) |
+| [`decisions`](https://repobuddy.github.io/repobuddy/skills/decisions/) | Keep decisions on living pages that hold only what is current, and migrate numbered ADRs |
 
 ## Commits
 
