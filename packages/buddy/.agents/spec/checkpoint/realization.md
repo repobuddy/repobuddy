@@ -329,13 +329,6 @@ which calls one module.
 - **R41.2** (induced) caller -> list: [list intent](../../../src/checkpoint/list.spec.md#intent).
   <!-- ail sdd.from: list -->
 
-## R42
-
-- **R42.1** (induced) caller -> show: [show intent](../../../src/checkpoint/show.spec.md#intent).
-  <!-- ail sdd.from: show -->
-- **R42.2** (induced) caller -> show: integration test `src/checkpoint/show.spec.ts` `prints a checkpoint in the home store by slug`.
-  <!-- ail sdd.from: show -->
-
 ## R43
 
 - **R43.1** (induced) caller -> show: [show intent](../../../src/checkpoint/show.spec.md#intent).
@@ -1191,6 +1184,21 @@ which calls one module.
 - **R193.1** (induced) caller -> skill: [skill intent](../../../skills/checkpoint/checkpoint.spec.md#intent).
   <!-- ail sdd.from: skill -->
 
+## R195
+
+- **R195.1** (induced) caller -> skill: [skill intent](../../../skills/checkpoint/checkpoint.spec.md#intent).
+  <!-- ail sdd.from: skill -->
+
+## R196
+
+- **R196.1** (induced) caller -> skill: [skill intent](../../../skills/checkpoint/checkpoint.spec.md#intent).
+  <!-- ail sdd.from: skill -->
+
+## R197
+
+- **R197.1** (induced) caller -> skill: [skill intent](../../../skills/checkpoint/checkpoint.spec.md#intent).
+  <!-- ail sdd.from: skill -->
+
 ## Untraced
 
 - R14
@@ -1226,3 +1234,5 @@ which calls one module.
 - R189
 - R190
 - R191
+- R194
+- R42
