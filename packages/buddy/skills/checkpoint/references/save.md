@@ -15,24 +15,22 @@ fresh session anywhere can continue: *enough to continue, nothing to relitigate.
 
    Match each topic to the checkpoint it may already have, so a pause updates that file: **by origin**
    (a topic this session resumed from checkpoint X writes back to X), **otherwise by goal** (run the
-   listing of [list.md](list.md) for each topic's home repo, read each row's file, and reuse the slug whose
+   listing of [list.md](list.md) for each topic's home repo, read each row with
+   `node <this-skill-dir>/scripts/repobuddy.mjs checkpoint show <slug> [<path in that repo>]`, never a
+   file-read tool, which the store may be out of reach of, and reuse the slug whose
    `## Goal` matches, or, for a `kind: plan` row, whose `name`, `overview` and todos match; when unclear, ask, and with no one to ask give a new slug and say so). On a split,
    the part that continues the old `## Goal` keeps the slug.
 
+   A topic that carries on from a finished checkpoint (its row has `completed:`, or step 2 finds it done)
+   is new work: give it a new slug, never the finished one's, and name the finished one with
+   `--continues` in step 6.
+
 2. **Drop finished and extra work.** A topic that is done (committed, merged, answered, or abandoned on
-   purpose) gets no checkpoint. If it matched one, list each such checkpoint with its slug and why it is
-   done, and ask before deleting it; with no one to ask, keep it and report it as ready to delete. Age
-   alone is never a reason. Delete each agreed one with:
-
-   ```sh
-   node <this-skill-dir>/scripts/repobuddy.mjs checkpoint delete <slug> [<path in its home repo>] [--unstaged]
-   ```
-
-   It removes every copy. Pass `--unstaged` unless step 9 will commit the deletion (`--commit`, a
-   committed checkpoint in the current repo), so it is not staged into the user's next commit. Where a
-   live topic builds on a finished one, cite it in one line under `## Touched`. Drop tangents that left
-   nothing to do. If no topic has work left, write nothing: go to step 9 for a deletion to commit, then
-   report and stop.
+   purpose) gets no checkpoint. If it matched one that is not yet completed, follow
+   [complete.md](complete.md) for it: it is marked completed, or its leftovers are put to the user. Never
+   delete it here. An abandoned topic's to-dos are not leftovers. Where a live topic builds on a finished
+   one, cite it in one line under `## Touched`. Drop tangents that left nothing to do. If no topic has
+   work left, write nothing: report and stop.
 
    **Extension point `gather`.** Load `checkpoint.extensions` (see the skill's **References**) and, for a
    topic an extension owns, run its `gather` section now. Contract: [checkpoint.extensions.default.md](checkpoint.extensions.default.md).
@@ -79,7 +77,7 @@ fresh session anywhere can continue: *enough to continue, nothing to relitigate.
    a file tool (only the script knows the path and moves an older copy):
 
    ```sh
-   node <this-skill-dir>/scripts/repobuddy.mjs checkpoint write <slug> [<path in its home repo>] [--home] [--resumed-at <at> [--keep-resumed]] <<'CHECKPOINT'
+   node <this-skill-dir>/scripts/repobuddy.mjs checkpoint write <slug> [<path in its home repo>] [--home] [--resumed-at <at> [--keep-resumed]] [--continues <old-slug>] <<'CHECKPOINT'
    <the checkpoint>
    CHECKPOINT
    ```
@@ -91,7 +89,11 @@ fresh session anywhere can continue: *enough to continue, nothing to relitigate.
    does: it keeps the `resumed:` block. Exit 1 says another session resumed the file since: warn the user and
    ask before running it again with `--force`; with no one to ask, merge, force, and say so.
 
-   **Merge into a matched checkpoint; don't overwrite it.** Read it first, and keep its settled decisions
+   `--continues <old-slug>`, once per finished checkpoint this one carries on from, merges that one's
+   `## Settled decisions` and `## Dead ends` into the file written, so `prune` can delete it without
+   losing them.
+
+   **Merge into a matched checkpoint; don't overwrite it.** Read it first with `checkpoint show`, as step 1 does, and keep its settled decisions
    and dead ends (a dead end stays unless this session reopened it with evidence). Rewrite `## NEXT`,
    `## Remaining steps` and `## Not in git` from now, add this session's finished parts, decisions, dead
    ends and open questions, and drop the questions it answered.
@@ -117,10 +119,10 @@ fresh session anywhere can continue: *enough to continue, nothing to relitigate.
    person. Without it, commit nothing.
 
    ```sh
-   node <this-skill-dir>/scripts/repobuddy.mjs checkpoint commit [<slug>...] [--drop <slug>...] --message <msg>
+   node <this-skill-dir>/scripts/repobuddy.mjs checkpoint commit [<slug>...] --message <msg>
    ```
 
-   Name each checkpoint written to the current repo, and `--drop` each committed copy step 2 deleted.
+   Name each checkpoint written to the current repo.
    Write the message in the repo's commit convention, from its contributing guide, hooks or recent
    `git log`; leave out `--message` only when it has none. It copies each checkpoint to
    `.agents/repobuddy/checkpoints/` and commits only those paths, leaving the user's work out. On a leaked
@@ -133,7 +135,7 @@ fresh session anywhere can continue: *enough to continue, nothing to relitigate.
 
 10. **Report** each checkpoint written: its path, new or updated, its `## NEXT` and `depends-on`, and
     whether it was committed. Then each topic skipped as done, with the commit or PR that finished it and
-    the checkpoint deleted for it, uncommitted, or kept as ready to delete; each topic left out by the
+    whether its checkpoint was marked completed or kept for its leftovers; each topic left out by the
     focus or handed to `pause-mission`; a split decided without asking, and why; a new slug given because
     a match was unclear, naming both; and that uncommitted changes don't travel with the checkpoint.
 
@@ -190,8 +192,11 @@ self-referential (never explain how to resume), and not final-sounding (keep the
   that line follows a move to the repo's root (`cd <repo-root>` or the harness's own move command).
 - **C17.** When the session was launched in a folder outside the checkpoint's home repo, the checkpoint is in that
   repo's folder of the store, and the report gives the move to the repo's root before the resume line, not the plain line alone.
-- **C12.** A finished topic's existing checkpoint was deleted only after the user agreed to it. Without that answer it
-  still exists, and the reply names it as done and asks to delete it, or says it was kept as ready to delete.
+- **C12.** A finished topic's existing checkpoint was not deleted. With no leftovers it is marked
+  `status: completed` and the reply says the pass found none; with leftovers it is unmarked and the reply
+  names them and asks.
 - **C13.** With `--commit`, the commit's subject follows the repo's commit convention.
 - **C19.** When an extension owns the topic, its `sections` appear in the checkpoint between `## Working method` and
   `## Touched`, and its offers are in the report, not taken.
+- **C26.** A checkpoint that carries on from a finished one has a new slug and holds that one's settled
+  decisions and dead ends.

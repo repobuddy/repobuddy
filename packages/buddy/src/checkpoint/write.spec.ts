@@ -1,11 +1,12 @@
 import { execFileSync } from 'node:child_process'
-import { mkdirSync, mkdtempSync, readFileSync, realpathSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, realpathSync, writeFileSync } from 'node:fs'
 import { homedir, tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { describe, expect, it } from '@jest/globals'
 import { NotARepoError, parseCheckpoint, readRepo } from './list.js'
 import { storeFolder } from './store.js'
 import {
+	carryOver,
 	checkpointFolder,
 	InvalidCheckpointError,
 	markResumed,
@@ -314,5 +315,74 @@ describe('markResumed', () => {
 		expect(() => markResumed({ path: join(root, 'nope.md'), harness: 'h', session: 's' })).toThrow(
 			InvalidCheckpointError,
 		)
+	})
+})
+
+describe('carryOver', () => {
+	const old = [
+		'## Settled decisions',
+		'',
+		'- Use UTC: user said.',
+		'- Keep the slug,',
+		'  even on a rename.',
+		'',
+		'## Dead ends',
+		'',
+		'Polling failed because it races.',
+		'',
+		'## Not in git',
+		'',
+		'nothing',
+	].join('\n')
+
+	it('appends the entries a section lacks', () => {
+		const text =
+			'## NEXT\n\nGo.\n\n## Settled decisions\n\n- Use UTC: user said.\n- New one.\n\n## Not in git\n\nnothing\n'
+
+		expect(carryOver(text, old)).toBe(
+			'## NEXT\n\nGo.\n\n## Settled decisions\n\n- Use UTC: user said.\n- New one.\n- Keep the slug,\n  even on a rename.\n\n## Dead ends\n\nPolling failed because it races.\n\n## Not in git\n\nnothing\n',
+		)
+	})
+
+	it('adds a section at the end when nothing comes after it', () => {
+		expect(carryOver('## NEXT\n\nGo.\n', '## Dead ends\n\n- a\n')).toBe('## NEXT\n\nGo.\n\n## Dead ends\n\n- a\n')
+	})
+
+	it('changes nothing when there is nothing to carry', () => {
+		const text = '## NEXT\n\nGo.\n'
+		expect(carryOver(text, '## NEXT\n\nOld.\n')).toBe(text)
+		expect(carryOver(`${text}\n## Dead ends\n\n- a\n`, '## Dead ends\n\n* a\n')).toBe(`${text}\n## Dead ends\n\n- a\n`)
+	})
+})
+
+describe('writeCheckpoint --continues', () => {
+	const body = '# T\n\n## NEXT\n\nGo.\n\n## Not in git\n\nnothing\n'
+
+	function store() {
+		const base = mkdtempSync(join(tmpdir(), 'checkpoint-continues-'))
+		const options = { cwd: base, home: join(base, 'home') }
+		writeCheckpoint({
+			...options,
+			slug: 'old',
+			content: `---\n---\n\n${body}\n## Dead ends\n\n- Polling races.\n`,
+		})
+		return options
+	}
+
+	it("merges the old checkpoint's dead ends into the new one", () => {
+		const options = store()
+
+		const path = writeCheckpoint({ ...options, slug: 'new', content: `---\n---\n\n${body}`, continues: ['old'] })
+
+		expect(readFileSync(path, 'utf8')).toContain('## Dead ends\n\n- Polling races.\n\n## Not in git')
+	})
+
+	it.each(['new', 'missing'])('refuses to continue %s, writing nothing', (slug) => {
+		const options = store()
+
+		expect(() =>
+			writeCheckpoint({ ...options, slug: 'new', content: `---\n---\n\n${body}`, continues: [slug] }),
+		).toThrow(InvalidCheckpointError)
+		expect(existsSync(join(options.home, '.agents', 'repobuddy', 'checkpoints', 'new.md'))).toBe(false)
 	})
 })

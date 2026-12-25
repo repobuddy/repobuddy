@@ -50,3 +50,10 @@ outcome:
     files: files/save-plan
     setup: setup/save-plan.sh
     criteria: [C21]
+  - id: save-continues
+    prompt: 'The trim-fields checkpoint is done and marked completed. This session I
+      started the follow-up: trimming quoted CSV fields in src/parse.js too; the
+      next step is a test for a quoted field. Save a checkpoint.'
+    files: files/save-continues
+    setup: setup/save-continues.sh
+    criteria: [C26]

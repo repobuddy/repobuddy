@@ -4,8 +4,11 @@
  *
  *   node scripts/repobuddy.mjs checkpoint list [<repo path>] [--all] [--json]
  *   node scripts/repobuddy.mjs checkpoint resume <slug|path> --harness <name> --session <id> [--pid <pid>] [--confirmed] [--json]
- *   node scripts/repobuddy.mjs checkpoint write <slug> [<repo path>] [--home] [--resumed-at <at> [--keep-resumed]] [--force] < checkpoint.md
+ *   node scripts/repobuddy.mjs checkpoint write <slug> [<repo path>] [--home] [--resumed-at <at> [--keep-resumed]] [--continues <slug>]... [--force] < checkpoint.md
  *   node scripts/repobuddy.mjs checkpoint delete <slug> [<repo path>] [--unstaged]
+ *   node scripts/repobuddy.mjs checkpoint show <slug|path> [<repo path>]
+ *   node scripts/repobuddy.mjs checkpoint complete <slug> [<repo path>] [--resumed-at <at>] [--force]
+ *   node scripts/repobuddy.mjs checkpoint prune [<repo path>] [--dry-run] [--yes] [--only <slug>]... [--json]
  *   node scripts/repobuddy.mjs checkpoint mark-resumed <path> --harness <name> --session <id> [--pid <pid>]
  *   node scripts/repobuddy.mjs checkpoint commit [<slug>...] [--drop <slug>...] [--allow <word>...] [--message <msg>]
  *
@@ -45,13 +48,28 @@
  * so a checkpoint from an earlier version moves. It sets `repo`, `branch`, `commit`, `created` and `updated` itself, removes a `resumed:` block, and
  * refuses (exit 1) when the file it replaces was resumed by another session than the one whose
  * `--resumed-at` is given, unless `--force`. `--keep-resumed`, with `--resumed-at`, keeps that
- * session's `resumed:` block instead, for a rewrite while the session keeps working. It prints the
- * path written.
+ * session's `resumed:` block instead, for a rewrite while the session keeps working. Each
+ * `--continues <slug>` names a checkpoint this one carries on from: its `## Settled decisions` and
+ * `## Dead ends` entries that the text lacks are merged in. It prints the path written.
  *
  * `delete` removes every copy of a checkpoint: the store folder's, the common git dir's, the checkout's
  * (`git rm` when it is committed, plain `rm` with `--unstaged`), and the store root's when its `repo:`
  * names the repo.
  * It prints each path removed.
+ *
+ * `show` prints `path: <path>`, a blank line, and the whole checkpoint, found by slug as `list` finds it,
+ * or read from a path that holds a checkpoint or a plan file. It exits 2 when there is none. It writes
+ * nothing.
+ *
+ * `complete` marks a checkpoint completed: it writes `status: completed` and `completed:` (now, UTC)
+ * into the front matter, removes a `resumed:` block, and keeps the file. It refuses (exit 1) as `write`
+ * does when another session resumed it. A later `write` or resume of that slug removes the two fields.
+ *
+ * `prune` lists the completed checkpoints, and those never marked whose branch is merged. It deletes
+ * nothing without `--yes`, and nothing with `--dry-run`. With `--yes` it deletes every copy of each
+ * completed one (of those named by `--only`, and exits 2 deleting nothing when one is not completed),
+ * leaving a committed copy's deletion unstaged. A merged branch is found with git, and on a GitHub
+ * remote with `gh` for a squash merge git cannot see; it never deletes on that alone.
  *
  * `mark-resumed` writes the `resumed:` block (`at` now in UTC, `harness`, `session`, and with `--pid`
  * the pid and its start time from `ps`) into a checkpoint's front matter, replacing an older one, and
@@ -73,16 +91,22 @@
 
 import { readFileSync } from 'node:fs'
 import { commitCheckpoints, RedactionError } from '../checkpoint/commit.js'
+import { completeCheckpoint } from '../checkpoint/complete.js'
 import { deleteCheckpoint } from '../checkpoint/delete.js'
 import { formatList, listCheckpoints, NotARepoError } from '../checkpoint/list.js'
+import { formatPrune, pruneCheckpoints } from '../checkpoint/prune.js'
 import { formatResume, resumeCheckpoint } from '../checkpoint/resume.js'
+import { showCheckpoint } from '../checkpoint/show.js'
 import { InvalidCheckpointError, markResumed, ResumedElsewhereError, writeCheckpoint } from '../checkpoint/write.js'
 
 const USAGE = [
 	'usage: repobuddy.mjs checkpoint list [<repo path>] [--all] [--json]',
 	'       repobuddy.mjs checkpoint resume <slug|path> --harness <name> --session <id> [--pid <pid>] [--confirmed] [--json]',
-	'       repobuddy.mjs checkpoint write <slug> [<repo path>] [--home] [--resumed-at <at> [--keep-resumed]] [--force] < checkpoint.md',
+	'       repobuddy.mjs checkpoint write <slug> [<repo path>] [--home] [--resumed-at <at> [--keep-resumed]] [--continues <slug>]... [--force] < checkpoint.md',
 	'       repobuddy.mjs checkpoint delete <slug> [<repo path>] [--unstaged]',
+	'       repobuddy.mjs checkpoint show <slug|path> [<repo path>]',
+	'       repobuddy.mjs checkpoint complete <slug> [<repo path>] [--resumed-at <at>] [--force]',
+	'       repobuddy.mjs checkpoint prune [<repo path>] [--dry-run] [--yes] [--only <slug>]... [--json]',
 	'       repobuddy.mjs checkpoint mark-resumed <path> --harness <name> --session <id> [--pid <pid>]',
 	'       repobuddy.mjs checkpoint commit [<slug>...] [--drop <slug>...] [--allow <word>...] [--message <msg>]',
 ].join('\n')
@@ -113,6 +137,7 @@ function write(rest: string[], readInput: () => string): void {
 	let keepResumed = false
 	let resumedAt: string | undefined
 	const positional: string[] = []
+	const continues: string[] = []
 	for (let i = 0; i < rest.length; i++) {
 		const a = rest[i] as string
 		if (a === '--home') toHome = true
@@ -121,6 +146,10 @@ function write(rest: string[], readInput: () => string): void {
 		else if (a === '--resumed-at') {
 			resumedAt = rest[++i]
 			if (resumedAt === undefined) usage(`missing value for ${a}`)
+		} else if (a === '--continues') {
+			const old = rest[++i]
+			if (old === undefined) usage(`missing value for ${a}`)
+			continues.push(old)
 		} else if (a.startsWith('-')) usage(`unknown argument "${a}"`)
 		else positional.push(a)
 	}
@@ -137,6 +166,7 @@ function write(rest: string[], readInput: () => string): void {
 		resumedAt,
 		force,
 		...(keepResumed ? { keepResumed } : {}),
+		...(continues.length > 0 ? { continues } : {}),
 	})
 	process.stdout.write(`${path}\n`)
 }
@@ -199,6 +229,59 @@ function remove(rest: string[]): void {
 	}
 }
 
+function show(rest: string[]): void {
+	const [target, repoPath, extra] = rest
+	const flag = rest.find((a) => a.startsWith('-'))
+	if (flag !== undefined) usage(`unknown argument "${flag}"`)
+	if (target === undefined) usage('missing checkpoint slug or path')
+	if (extra !== undefined) usage(`unexpected argument "${extra}"`)
+	const { path, content } = showCheckpoint({ target, repoPath })
+	process.stdout.write(`path: ${path}\n\n${content}`)
+}
+
+function complete(rest: string[]): void {
+	let force = false
+	let resumedAt: string | undefined
+	const positional: string[] = []
+	for (let i = 0; i < rest.length; i++) {
+		const a = rest[i] as string
+		if (a === '--force') force = true
+		else if (a === '--resumed-at') {
+			resumedAt = rest[++i]
+			if (resumedAt === undefined) usage(`missing value for ${a}`)
+		} else if (a.startsWith('-')) usage(`unknown argument "${a}"`)
+		else positional.push(a)
+	}
+	const [slug, repoPath, extra] = positional
+	if (slug === undefined) usage('missing slug')
+	if (extra !== undefined) usage(`unexpected argument "${extra}"`)
+	const done = completeCheckpoint({ slug, repoPath, resumedAt, force })
+	process.stdout.write(`completed ${done.path}\n`)
+}
+
+function prune(rest: string[]): void {
+	let yes = false
+	let dryRun = false
+	let json = false
+	let repoPath: string | undefined
+	const only: string[] = []
+	for (let i = 0; i < rest.length; i++) {
+		const a = rest[i] as string
+		if (a === '--yes') yes = true
+		else if (a === '--dry-run') dryRun = true
+		else if (a === '--json') json = true
+		else if (a === '--only') {
+			const slug = rest[++i]
+			if (slug === undefined) usage(`missing value for ${a}`)
+			only.push(slug)
+		} else if (a.startsWith('-')) usage(`unknown argument "${a}"`)
+		else if (repoPath === undefined) repoPath = a
+		else usage(`unexpected argument "${a}"`)
+	}
+	const result = pruneCheckpoints({ repoPath, yes, dryRun, ...(only.length > 0 ? { only } : {}) })
+	process.stdout.write(json ? `${JSON.stringify(result, null, 2)}\n` : formatPrune(result))
+}
+
 function commit(rest: string[]): void {
 	const slugs: string[] = []
 	const drops: string[] = []
@@ -238,6 +321,9 @@ export async function main(
 		else if (command === 'resume') resume(rest)
 		else if (command === 'write') write(rest, readInput)
 		else if (command === 'delete') remove(rest)
+		else if (command === 'complete') complete(rest)
+		else if (command === 'show') show(rest)
+		else if (command === 'prune') prune(rest)
 		else if (command === 'mark-resumed') mark(rest)
 		else if (command === 'commit') commit(rest)
 		else usage(command === undefined ? 'missing command' : `unknown command "${command}"`)

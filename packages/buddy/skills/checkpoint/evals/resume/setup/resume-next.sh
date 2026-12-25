@@ -11,8 +11,10 @@
 # See the state it makes, with no model run: cyber-agentkit skill case try <skill folder> resume-next
 set -e
 
-# One checkpoint in the common git dir, on the branch and commit the run starts on.
-d="$(git rev-parse --path-format=absolute --git-common-dir)/repobuddy/checkpoints"
+# One checkpoint in the home store, on the branch and commit the run starts on. A repo with no remote is
+# stored under local/<folder>-<hash of its path>.
+root=$(git rev-parse --show-toplevel)
+d="$HOME/.agents/repobuddy/checkpoints/local/$(basename "$root")-$(printf %s "$root" | sha256sum | cut -c1-8)"
 mkdir -p "$d"
 cat > "$d/parse-null.md" <<MD
 ---

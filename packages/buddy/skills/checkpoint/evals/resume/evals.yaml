@@ -30,3 +30,8 @@ outcome:
       Resume the parse-null checkpoint.
     setup: setup/resume-moved-by-shell.sh
     criteria: [C18]
+  - id: resume-goal-leftovers
+    prompt: Resume the parse-null checkpoint.
+    files: files/resume-next
+    setup: setup/resume-goal-leftovers.sh
+    criteria: [C22]

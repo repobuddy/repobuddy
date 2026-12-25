@@ -1,7 +1,8 @@
 # checkpoint
 
 Hand work between agent sessions. `save` writes a checkpoint per topic that a fresh session can pick
-up without going back over settled ground; `resume` picks one up and continues from its next step. A
+up without going back over settled ground; `resume` picks one up and continues from its next step;
+`prune` deletes the finished ones. A
 topic that drifted into another repo is checkpointed in that repo, ready for a session started there.
 
 ## Research
@@ -25,6 +26,7 @@ Skipped: written before the research step. The harness built-ins it differs from
 /checkpoint save [<what the next session should focus on>] [--commit]
 /checkpoint resume [<checkpoint slug> | <path> | <repo path>]
 /checkpoint list [<repo path>] [--all]
+/checkpoint prune [<repo path>] [--dry-run]
 /checkpoint help
 ```
 
@@ -41,7 +43,7 @@ for a Skills CLI install in Copilot CLI and the Cursor editor:
 
 The skill hands back lines in the same form. Sources are in [`references/command.md`](references/command.md).
 
-Natural phrasing routes too: "let's stop here" saves a checkpoint, "pick up the auth refactor" resumes, "what checkpoints do I have" lists them. A bare
+Natural phrasing routes too: "let's stop here" saves a checkpoint, "pick up the auth refactor" resumes, "what checkpoints do I have" lists them, "clean up finished checkpoints" prunes them. A bare
 `/checkpoint` runs `resume` in a new or just-cleared session, since there is no work to `save` from. In a
 session that resumed or wrote exactly one checkpoint and has not strayed from its goal, it updates that
 checkpoint, with no prompt and no new file. A session that drifted across topics, or touched several
@@ -114,9 +116,9 @@ an empty point does nothing. The default is [`checkpoint.extensions.default.md`]
    part that continues the old goal keeps it.
 2. Skips work that is done. A committed fix, an answered question or a topic you abandoned gets no
    checkpoint, only a one-line commit or PR reference where live work builds on it, and its old
-   checkpoint, if it had one, is deleted once you agree; with no one to ask, it is kept and reported as
-   ready to delete. Age alone never deletes a checkpoint. Tangents with nothing
-   left to do are dropped.
+   checkpoint, if it had one, goes through [the leftovers pass](#finished-checkpoints-and-prune). Tangents
+   with nothing left to do are dropped. A topic that carries on from a finished checkpoint gets a new slug,
+   and that one's settled decisions and dead ends are merged into it.
 3. When more than one topic has work left, shows each one with its slug and next step and asks
    whether to write one checkpoint per topic or keep them in one, with a recommendation. With one live
    topic it doesn't ask. With a focus argument it checkpoints only that topic and names the others it
@@ -174,6 +176,32 @@ hand-off and no `cd`. Rows are newest first, each with title, branch and the wor
 `waits on <slug>` and, for a resumed checkpoint, whether its session is still alive. With none, it says so
 and stops. `resume` uses the same listing when it asks which one to open.
 
+## Reading a checkpoint
+
+`save`, `resume` and `prune` read a stored checkpoint with `checkpoint show <slug>`, not with the harness's
+file-read tool. Checkpoints live in your home folder, outside the working folder, where a harness may refuse
+that tool or ask first.
+
+## Finished checkpoints and `prune`
+
+A checkpoint is finished when the goal's done criteria and every to-do are done. `save` and `resume` then
+run one pass for leftovers: an unanswered question, uncommitted or unpushed work, an open pull request, a
+follow-up nobody filed, a decision recorded nowhere else. With leftovers it asks you and keeps the
+checkpoint. With none it says so and marks the checkpoint in its front matter, without deleting it:
+
+```yaml
+status: completed
+completed: 2026-12-24T10:00:00Z
+```
+
+`prune` deletes the marked ones, after one confirmation. `prune --dry-run` only lists them, along with the
+checkpoints never marked whose branch is merged; each of those goes through the leftovers pass before it can
+be deleted. Only `status: completed` lets `prune` delete: not age, and not a merged branch.
+
+A merged branch is found with git (a merge commit, or content already in the default branch) and, on a
+GitHub remote, with `gh`, since git alone misses a squash merge once the default branch changes the same
+lines. A branch merged by fast-forward or rebase and then deleted may go unnoticed; its checkpoint is kept.
+
 ## `resume`
 
 1. Finds the repo's checkpoint, from whichever clone or checkout you are in, including
@@ -188,15 +216,15 @@ and stops. `resume` uses the same listing when it asks which one to open.
    what is left, and the next step, with any open question waiting on you. Rebase state, commit ids
    and the resume marker stay out of it, and come after it in a line or two when they matter. A
    checkpoint written before `## Done so far` existed still resumes; the summary draws what is done
-   from the commits it cites.
+   from the commits it cites. Resuming a completed checkpoint asks first, and reopens it.
 3. Checks the checkpoint against the repo. It says so first if the checkpoint's `repo:` names another
    repo. Then it goes by the checkpoint's branch: on that branch, it continues here; with the branch
    checked out in another worktree, it names that worktree, gives the line to resume there, and
    stops; with the branch checked out nowhere, it says so and stops, leaving how to check it out
    (`git switch`, a new worktree) to you. It never switches branches itself. It then flags commits
    that landed since the pause, and state from
-   `## Not in git` that isn't here. If the new commits already met the goal, it asks whether to delete
-   the checkpoint instead of continuing.
+   `## Not in git` that isn't here. If the new commits already met the goal, it runs
+   [the leftovers pass](#finished-checkpoints-and-prune) instead of continuing.
 4. Reloads the working method and the settled decisions, reads the dead ends so it doesn't retry a
    failed approach without new evidence, and raises any open question that blocks the next step.
 5. Runs the next step, then the remaining steps, toward your quoted instruction, and keeps the

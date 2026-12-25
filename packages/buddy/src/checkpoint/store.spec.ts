@@ -211,7 +211,11 @@ describe('the home store', () => {
 		const { base, home, root } = setup()
 		sh(root, 'switch', '-q', '-c', 'feat')
 		writeCheckpoint({ slug: 'fix-it', content: text('Fix'), cwd: root, home })
-		const second = makeRepo(base, 'second', 'git@github.com:acme/app.git')
+		// A real clone, so it holds the commit the checkpoint records. Two repos made apart share it only
+		// when both are made within one second.
+		const second = join(base, 'second')
+		sh(base, 'clone', '-q', '--branch', 'main', root, second)
+		sh(second, 'remote', 'set-url', 'origin', 'git@github.com:acme/app.git')
 		const result = resume(second, home, 'fix-it')
 		expect(result.verdict).toBe('not-checked-out')
 		expect(result.findings[0]?.message).toBe('Branch feat is not checked out in any worktree of this repo.')

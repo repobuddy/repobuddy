@@ -6,6 +6,9 @@ const writeMock = jest.fn<(options: unknown) => string>()
 const markMock = jest.fn<(options: unknown) => { path: string; at: string }>()
 const commitMock = jest.fn<(options: unknown) => { commit: string; message: string; paths: string[] }>()
 const resumeMock = jest.fn<(options: unknown) => Record<string, unknown>>()
+const pruneMock = jest.fn<(options: unknown) => Record<string, unknown>>()
+const showMock = jest.fn<(options: unknown) => { path: string; content: string }>()
+const completeMock = jest.fn<(options: unknown) => { path: string; at: string }>()
 const deleteMock = jest.fn<(options: unknown) => Array<{ path: string; how: string }>>()
 
 class NotARepoError extends Error {}
@@ -16,6 +19,12 @@ jest.unstable_mockModule('../checkpoint/resume.js', () => ({
 	resumeCheckpoint: resumeMock,
 	formatResume: (result: { verdict: string }) => `verdict: ${result.verdict}\n`,
 }))
+jest.unstable_mockModule('../checkpoint/prune.js', () => ({
+	pruneCheckpoints: pruneMock,
+	formatPrune: () => 'pruned\n',
+}))
+jest.unstable_mockModule('../checkpoint/show.js', () => ({ showCheckpoint: showMock }))
+jest.unstable_mockModule('../checkpoint/complete.js', () => ({ completeCheckpoint: completeMock }))
 jest.unstable_mockModule('../checkpoint/delete.js', () => ({ deleteCheckpoint: deleteMock }))
 jest.unstable_mockModule('../checkpoint/list.js', () => ({
 	listCheckpoints: listMock,
@@ -45,6 +54,9 @@ beforeEach(() => {
 	commitMock.mockReset()
 	resumeMock.mockReset()
 	deleteMock.mockReset()
+	completeMock.mockReset()
+	showMock.mockReset()
+	pruneMock.mockReset()
 	stdout = []
 	stderr = []
 	jest.spyOn(process.stdout, 'write').mockImplementation((chunk: unknown) => {
@@ -268,4 +280,79 @@ test('delete passes the slug, repo path and --unstaged, and prints each copy rem
 	expect(stdout.join('')).toBe(
 		'removed /r/.git/repobuddy/checkpoints/a.md\ngit rm /r/.agents/repobuddy/checkpoints/a.md\n',
 	)
+})
+
+test('complete marks the checkpoint and prints its path', async () => {
+	completeMock.mockReturnValue({ path: '/r/topic.md', at: '2026-12-24T10:00:00Z' })
+
+	await main(['complete', 'topic', '/r', '--resumed-at', 't1', '--force'])
+
+	expect(completeMock).toHaveBeenCalledWith({ slug: 'topic', repoPath: '/r', resumedAt: 't1', force: true })
+	expect(stdout.join('')).toBe('completed /r/topic.md\n')
+})
+
+test.each([[['complete']], [['complete', 'a', 'b', 'c']], [['complete', 'a', '--resumed-at']], [['complete', '--x']]])(
+	'%j is bad usage',
+	async (argv) => {
+		await expect(main(argv)).rejects.toThrow('exit:2')
+		expect(completeMock).not.toHaveBeenCalled()
+	},
+)
+
+test('write takes a --continues for each checkpoint carried on', async () => {
+	writeMock.mockReturnValue('/r/new.md')
+
+	await main(['write', 'new', '--continues', 'a', '--continues', 'b'], () => 'text')
+
+	expect(writeMock).toHaveBeenCalledWith(expect.objectContaining({ continues: ['a', 'b'] }))
+})
+
+test('write --continues needs a slug', async () => {
+	await expect(main(['write', 'new', '--continues'], () => 'text')).rejects.toThrow('exit:2')
+})
+
+test('prune passes its flags through and prints the result', async () => {
+	pruneMock.mockReturnValue({ completed: [] })
+
+	await main(['prune', '/r', '--dry-run', '--yes', '--only', 'a', '--only', 'b'])
+
+	expect(pruneMock).toHaveBeenCalledWith({ repoPath: '/r', yes: true, dryRun: true, only: ['a', 'b'] })
+	expect(stdout.join('')).toBe('pruned\n')
+})
+
+test('prune deletes nothing unless asked, and prints JSON with --json', async () => {
+	pruneMock.mockReturnValue({ completed: [] })
+
+	await main(['prune', '--json'])
+
+	expect(pruneMock).toHaveBeenCalledWith({ repoPath: undefined, yes: false, dryRun: false })
+	expect(JSON.parse(stdout.join(''))).toEqual({ completed: [] })
+})
+
+test.each([[['prune', 'a', 'b']], [['prune', '--only']], [['prune', '--force']]])('%j is bad usage', async (argv) => {
+	await expect(main(argv)).rejects.toThrow('exit:2')
+	expect(pruneMock).not.toHaveBeenCalled()
+})
+
+test('show prints the path and the whole checkpoint', async () => {
+	showMock.mockReturnValue({ path: '/r/topic.md', content: '# Topic\n' })
+
+	await main(['show', 'topic', '/r'])
+
+	expect(showMock).toHaveBeenCalledWith({ target: 'topic', repoPath: '/r' })
+	expect(stdout.join('')).toBe('path: /r/topic.md\n\n# Topic\n')
+})
+
+test('show of an unknown checkpoint exits non-zero with the reason', async () => {
+	showMock.mockImplementation(() => {
+		throw new InvalidCheckpointError('no checkpoint none')
+	})
+
+	await expect(main(['show', 'none'])).rejects.toThrow('exit:2')
+	expect(stderr.join('')).toContain('no checkpoint none')
+})
+
+test.each([[['show']], [['show', 'a', 'b', 'c']], [['show', '--x']]])('%j is bad usage', async (argv) => {
+	await expect(main(argv)).rejects.toThrow('exit:2')
+	expect(showMock).not.toHaveBeenCalled()
 })
