@@ -116,7 +116,7 @@ function findRow(list: CheckpointList, target: string, options: ListOptions): Ch
 }
 
 function repoLabel(repo: RepoInfo): string {
-	return repo.origin ?? repo.mainName
+	return repo.remote ?? repo.origin ?? repo.mainName
 }
 
 /**

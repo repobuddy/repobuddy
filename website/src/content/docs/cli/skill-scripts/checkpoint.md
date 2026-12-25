@@ -65,7 +65,9 @@ buddy checkpoint commit [<slug>...] [--drop <slug>...] [--allow <word>...] [--me
   - `<common git dir>/repobuddy/checkpoints/`, where earlier versions wrote;
   - `.agents/repobuddy/checkpoints/` in the checkout. Rows from it say `in this checkout`;
   - `~/.agents/repobuddy/checkpoints/` itself, keeping only checkpoints whose `repo:` names the repository: its
-    `origin` `owner/name`, the folder name of its main checkout, or the folder name of the checkout.
+    `origin` `<host>/<path>` or `owner/name`, the folder name of its main checkout, or the folder name of the checkout.
+    A `repo:` with a host, such as `github.com/acme/app`, matches no other host, nor an SSH alias of that host.
+    One with no host matches that name on any host, until the next `write` adds the host.
 - Inside a repository it also lists the checkout's unfinished plan files: `.cursor/plans/<slug>.plan.md` (Cursor's
   plan mode) and `.agents/plans/<slug>.plan.md` (SDD missions). A plan is unfinished while a todo in its front matter
   is neither `completed` nor `cancelled`, and its `status` is not one that ends it, such as `landed`. Its row says
@@ -85,13 +87,18 @@ buddy checkpoint commit [<slug>...] [--drop <slug>...] [--allow <word>...] [--me
 - Rows are sorted by `updated`, newest first.
 - Each row has the title, the slug, the `branch` and where it is checked out (`here`, another worktree's path, or
   `not checked out`), the `updated` date, and the first line under `## NEXT`.
-- `waits on <slug>` appears for each `depends-on` slug that still has a checkpoint.
+- `waits on <slug>` appears for each `depends-on` slug that still has an unfinished checkpoint. A completed one is
+  not waited on.
 - For a checkpoint with a `resumed:` block, it adds a liveness note:
-  - **alive**: the recorded `pid` runs the harness's process and started at the recorded `started` time. The note
-    says `open in session <session>`.
-  - **dead**: the process is gone, runs another program, or started at another time.
-  - **unknown**: the marker has no `pid` or `started`, the harness's process name is not known, `ps` fails, or the
-    committed copy of the file carries the marker. Unknown is never read as dead.
+  - **alive**: the recorded `pid` runs the harness's process, started at the recorded `started` time, and runs the
+    recorded session now. The note says `open in session <session>`.
+  - **dead**: the process is gone, runs another program, started at another time, or runs another session now.
+  - **unknown**: the marker has no `pid`, `started` or `session`, the harness's process name is not known, `ps` fails,
+    the harness cannot say which session the process runs, or the committed copy of the file carries the marker.
+    Unknown is never read as dead.
+
+  Only Claude Code can say which session a process runs, from `sessions/<pid>.json` in its config folder
+  (`CLAUDE_CONFIG_DIR`, else `~/.claude`).
 
   The marker only annotates a row. No checkpoint is hidden because of it.
 
@@ -158,8 +165,8 @@ creating the folder, and prints the path it wrote. An existing file of that slug
 git dir, or one directly in the store whose `repo:` names the repository, is replaced too and removed, so a
 checkpoint an earlier version wrote moves.
 
-It sets the front matter fields it can derive, replacing what the text gives: `repo` (the `origin` `owner/name`, or
-the main checkout's folder name), `branch` and `commit` from the repository's checkout, `updated` now, and `created`
+It sets the front matter fields it can derive, replacing what the text gives: `repo` (the `origin` `<host>/<path>`, lowercase;
+for a local-path or `file:` `origin`, its `owner/name`; with no `origin`, the main checkout's folder name), `branch` and `commit` from the repository's checkout, `updated` now, and `created`
 from the file it replaces, else the text, else now. It removes a `resumed:` block, unless `--keep-resumed`, and `status` and `completed`, since a rewrite reopens the
 checkpoint. With no repository it keeps the
 text's `repo`, `branch` and `commit`, with `none` for a missing branch or commit.

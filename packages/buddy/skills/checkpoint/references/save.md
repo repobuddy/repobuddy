@@ -64,7 +64,7 @@ fresh session anywhere can continue: *enough to continue, nothing to relitigate.
    that changes files in one other repo belongs there; one spanning two is split, or goes where `## NEXT`
    acts. For another repo on disk, find its path from the files the session touched there or a path the
    user named. For one not on disk, ask where it is; with no one to ask, or with no repo at all, write to
-   the home folder (`--home`), with `repo:` set to its `owner/name` if it has one, and say so. `<slug>` is a short kebab-case topic name
+   the home folder (`--home`), with `repo:` set to `<host>/<owner>/<name>` in lowercase when the user's words or a URL give the host, else its `owner/name` if it has one, and say so. `<slug>` is a short kebab-case topic name
    (`flaky-login-test`), not a timestamp; a matched topic keeps its slug.
 
    A checkpoint lives in the home store, `~/.agents/repobuddy/checkpoints/<repo key>/`, which every clone
