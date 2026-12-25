@@ -22,7 +22,7 @@ these. If you can't tell where the skill's files are, use the fallback.
 | Cursor editor | the fallback | `/checkpoint` |
 | Cursor CLI | the fallback | the fallback |
 | Gemini CLI | not a plugin harness | the fallback |
-| Grok Build | `/repobuddy:checkpoint` | `/checkpoint` |
+| Grok Build | `/repobuddy:checkpoint` (pnpm install: `pnpm-repobuddy-checkpoint`) | `/checkpoint` |
 | Any other | the fallback | the fallback |
 
 **Fallback.** Where the form is unknown, give plain text that names the skill instead of a command:
