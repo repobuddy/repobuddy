@@ -142,7 +142,9 @@ while <code dir="auto">origin</code> still has the old URL. Once the URL changes
 <li><code dir="auto">&lt;common git dir&gt;/repobuddy/checkpoints/</code>, where earlier versions wrote;</li>
 <li><code dir="auto">.agents/repobuddy/checkpoints/</code> in the checkout. Rows from it say <code dir="auto">in this checkout</code>;</li>
 <li><code dir="auto">~/.agents/repobuddy/checkpoints/</code> itself, keeping only checkpoints whose <code dir="auto">repo:</code> names the repository: its
-<code dir="auto">origin</code> <code dir="auto">owner/name</code>, the folder name of its main checkout, or the folder name of the checkout.</li>
+<code dir="auto">origin</code> <code dir="auto">&lt;host&gt;/&lt;path&gt;</code> or <code dir="auto">owner/name</code>, the folder name of its main checkout, or the folder name of the checkout.
+A <code dir="auto">repo:</code> with a host, such as <code dir="auto">github.com/acme/app</code>, matches no other host, nor an SSH alias of that host.
+One with no host matches that name on any host, until the next <code dir="auto">write</code> adds the host.</li>
 </ul>
 </li>
 <li>
@@ -315,8 +317,8 @@ is not a status line, such as a running process, is printed as <code dir="auto">
 creating the folder, and prints the path it wrote. An existing file of that slug is replaced. A copy in the common
 git dir, or one directly in the store whose <code dir="auto">repo:</code> names the repository, is replaced too and removed, so a
 checkpoint an earlier version wrote moves.</p>
-<p>It sets the front matter fields it can derive, replacing what the text gives: <code dir="auto">repo</code> (the <code dir="auto">origin</code> <code dir="auto">owner/name</code>, or
-the main checkout’s folder name), <code dir="auto">branch</code> and <code dir="auto">commit</code> from the repository’s checkout, <code dir="auto">updated</code> now, and <code dir="auto">created</code>
+<p>It sets the front matter fields it can derive, replacing what the text gives: <code dir="auto">repo</code> (the <code dir="auto">origin</code> <code dir="auto">&lt;host&gt;/&lt;path&gt;</code>, lowercase;
+for a local-path or <code dir="auto">file:</code> <code dir="auto">origin</code>, its <code dir="auto">owner/name</code>; with no <code dir="auto">origin</code>, the main checkout’s folder name), <code dir="auto">branch</code> and <code dir="auto">commit</code> from the repository’s checkout, <code dir="auto">updated</code> now, and <code dir="auto">created</code>
 from the file it replaces, else the text, else now. It removes a <code dir="auto">resumed:</code> block, unless <code dir="auto">--keep-resumed</code>, and <code dir="auto">status</code> and <code dir="auto">completed</code>, since a rewrite reopens the
 checkpoint. With no repository it keeps the
 text’s <code dir="auto">repo</code>, <code dir="auto">branch</code> and <code dir="auto">commit</code>, with <code dir="auto">none</code> for a missing branch or commit.</p>
