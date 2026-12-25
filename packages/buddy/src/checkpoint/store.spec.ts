@@ -126,7 +126,7 @@ describe('the home store', () => {
 		const path = writeCheckpoint({ slug: 'fix-it', content: text('Fix'), cwd: root, home })
 		expect(path).toBe(join(home, '.agents', 'repobuddy', 'checkpoints', 'github.com', 'acme', 'app', 'fix-it.md'))
 		expect(parseCheckpoint(readFileSync(path, 'utf8')).fields).toMatchObject({
-			repo: 'acme/app',
+			repo: 'github.com/acme/app',
 			branch: 'main',
 			commit: sh(root, 'rev-parse', '--short', 'HEAD'),
 		})

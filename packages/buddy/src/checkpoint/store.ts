@@ -29,7 +29,7 @@ function folderName(name: string): string {
  * `<host>/<path>` of a remote URL on a server, lowercase, without the user, password, port or `.git`;
  * undefined for a local path or `file:` URL.
  */
-function remoteKey(url: string): string | undefined {
+export function remoteKey(url: string): string | undefined {
 	const text = url.trim()
 	let host: string
 	let path: string

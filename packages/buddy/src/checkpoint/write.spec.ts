@@ -149,7 +149,7 @@ describe('writeCheckpoint', () => {
 		const parsed = parseCheckpoint(readFileSync(path, 'utf8'))
 		expect(parsed.fields).toEqual({
 			focus: 'it',
-			repo: 'acme/app',
+			repo: 'github.com/acme/app',
 			branch: 'side',
 			commit: sh(linked, 'rev-parse', '--short', 'HEAD'),
 			created: '2026-11-20T00:00:00Z',

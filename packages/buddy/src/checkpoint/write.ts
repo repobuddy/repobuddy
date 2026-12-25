@@ -95,7 +95,7 @@ function gitOut(root: string, args: string[]): string {
 
 /**
  * Sets the front matter fields the CLI can derive, replacing what the text gives: from the home repo's
- * checkout, `repo` (its origin `owner/name`, or its main checkout's folder name), `branch` and `commit`;
+ * checkout, `repo` (`<host>/<path>` of an origin on a server, else its `owner/name`, else its main checkout's folder name), `branch` and `commit`;
  * `updated` now, and `created` from the earlier file, else the text, else now. It removes a `resumed:`
  * block, since a paused file is not resumed, `status` and `completed`, since a rewrite reopens it, and puts back `keep` instead: the earlier file's block. Without a repo, it keeps the text's `repo`, `branch` and
  * `commit`, and sets `branch` and `commit` to `none` when the text has none.
@@ -113,7 +113,7 @@ function stampCheckpoint(
 	const stamp = now.toISOString().replace(/\.\d{3}Z$/, 'Z')
 	const derived: Record<string, string> = repo
 		? {
-				repo: repo.origin ?? repo.mainName,
+				repo: repo.remote ?? repo.origin ?? repo.mainName,
 				branch: gitOut(repo.root, ['branch', '--show-current']) || 'none',
 				commit: gitOut(repo.root, ['rev-parse', '--short', 'HEAD']) || 'none',
 			}

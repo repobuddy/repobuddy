@@ -2,7 +2,7 @@ import { spawnSync } from 'node:child_process'
 import { type Dirent, existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
 import { homedir } from 'node:os'
 import { basename, dirname, join, relative, resolve } from 'node:path'
-import { checkoutFolder, commonFolder, repoKey, storeFolder, storeKeys, storeRoot } from './store.js'
+import { checkoutFolder, commonFolder, remoteKey, repoKey, storeFolder, storeKeys, storeRoot } from './store.js'
 
 /** Where a checkpoint copy was found. The order is the tie-break order for a slug in two folders.
  *  `store` is a repo's folder in the home store, `home` the store's root (no repo key), `common` the
@@ -46,7 +46,7 @@ export interface CheckpointRow {
 	/** The repository key of the store folder that holds the copy; absent for a copy elsewhere. */
 	key?: string | undefined
 	repo?: string | undefined
-	/** Whether the checkpoint is the listed repo's: by its store folder, else by `repo` (its origin, main checkout folder, or this checkout's folder). Absent when it has neither, or outside a repo. */
+	/** Whether the checkpoint is the listed repo's: by its store folder, else by `repo` (its origin with or without the host, main checkout folder, or this checkout's folder). Absent when it has neither, or outside a repo. */
 	namesThisRepo?: boolean | undefined
 	branch?: string | undefined
 	/** `here`, the path of the worktree that has `branch` checked out, or `null` when none does. Absent for branch `none` or outside a repo. */
@@ -75,6 +75,8 @@ export interface RepoInfo {
 	commonDir: string
 	/** `owner/name` from the origin remote. */
 	origin?: string | undefined
+	/** `<host>/<path>` of an origin on a server: what `repo:` records. */
+	remote?: string | undefined
 	/** The folder name of the main checkout. */
 	mainName: string
 	/** The folder of the home store this repo's checkpoints are in, as `repoKey` works it out. */
@@ -175,6 +177,7 @@ export function readRepo(dir: string): RepoInfo | null {
 		root: resolve(root),
 		commonDir: resolve(commonDir),
 		origin,
+		remote: url ? remoteKey(url) : undefined,
 		mainName: basename(main),
 		key: repoKey(url, main),
 	}
@@ -403,8 +406,13 @@ function committedWithMarker(root: string, path: string): boolean {
 	return r.status === 0 && /^resumed:/m.test(r.stdout)
 }
 
+/**
+ * Whether a `repo:` value names the repo. One with a host, `<host>/<path>`, matches only that host. A bare
+ * `owner/name`, as earlier versions wrote, records none, so it matches that name on any host.
+ */
 export function namesRepo(value: string | undefined, repo: RepoInfo): boolean {
 	if (!value) return false
+	if (value.toLowerCase() === repo.remote) return true
 	return value === repo.origin || value === repo.mainName || value === basename(repo.root)
 }
 
