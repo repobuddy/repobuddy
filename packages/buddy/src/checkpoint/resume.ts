@@ -181,6 +181,8 @@ function pickUnfinished(list: CheckpointList): string | ResumeResult {
 	const nearby = nearbyLines(list)
 	const elsewhere = nearby.length > 0 ? ['Checkpoints of repositories under this folder:', ...nearby] : []
 	const perRepo = list.repo ? [] : ['Checkpoints live per repo, so a session outside one does not see them.']
+	const steps =
+		nearby.length > 0 ? ['for one of those: checkpoint handoff <slug> <repo root> --harness <name>'] : []
 	if (slugs.length > 1) {
 		return stopped(
 			{
@@ -188,7 +190,7 @@ function pickUnfinished(list: CheckpointList): string | ResumeResult {
 				message: ['Several checkpoints are unfinished:', ...open.map(summary), ...elsewhere].join('\n'),
 				slugs,
 			},
-			{ ask: 'Which one?', otherwise: 'open none, and list them all.' },
+			{ ask: 'Which one?', otherwise: 'open none, and list them all.', steps },
 		)
 	}
 	const done = list.checkpoints.map((r) => r.slug)
@@ -199,11 +201,8 @@ function pickUnfinished(list: CheckpointList): string | ResumeResult {
 		)
 	}
 	const where = list.repo ? `this repo (${list.repo.root})` : 'the home folder'
-	return stopped({
-		kind: 'not-found',
-		message: [`No checkpoint to resume in ${where}.`, ...perRepo, ...elsewhere].join('\n'),
-		nearby: [],
-	})
+	const message = [`No checkpoint to resume in ${where}.`, ...perRepo, ...elsewhere].join('\n')
+	return stopped({ kind: 'not-found', message, nearby: [] }, { steps })
 }
 
 /** The checkout of the checkpoint's repository under the current folder or beside this repository. */
