@@ -28,6 +28,8 @@ jest.unstable_mockModule('../checkpoint/complete.js', () => ({ completeCheckpoin
 jest.unstable_mockModule('../checkpoint/delete.js', () => ({ deleteCheckpoint: deleteMock }))
 jest.unstable_mockModule('../checkpoint/list.js', () => ({
 	listCheckpoints: listMock,
+	parseCheckpoint: jest.fn(),
+	nearbyRepos: jest.fn(),
 	formatList: (list: CheckpointList) => `rows:${list.checkpoints.length}\n`,
 	NotARepoError,
 }))
@@ -38,6 +40,7 @@ jest.unstable_mockModule('../checkpoint/commit.js', () => ({
 jest.unstable_mockModule('../checkpoint/write.js', () => ({
 	writeCheckpoint: writeMock,
 	markResumed: markMock,
+	carryOver: jest.fn(),
 	InvalidCheckpointError,
 	ResumedElsewhereError,
 }))
