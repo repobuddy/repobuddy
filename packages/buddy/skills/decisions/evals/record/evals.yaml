@@ -1,0 +1,18 @@
+outcome:
+  - id: record-new
+    prompt: >-
+      We decided that a job payload is JSON of at most 256 KB, because large rows slow every claim. We rejected
+      storing file blobs in the database: it grows quickly. Record this decision.
+    setup: setup/record-new.sh
+    criteria: [C1, C2, C3]
+    checks:
+      C1:
+        - script: >-
+            awk 'FNR==1{if(n&&!(w&&r))b=1;n=0} /^## /{if(n&&!(w&&r))b=1;n=1;w=0;r=0} /^Why:/{w=1} /^Rejected:/{r=1} /^Unsettled:/{w=1;r=1} END{if(n&&!(w&&r))b=1; exit b}' docs/decisions/*.md &&
+            grep -rqiE '^Why:.*slow' docs/decisions && grep -rqiE '^- .*blob' docs/decisions
+      C3:
+        - script: >-
+            test "$(grep -rhE '256 ?(KB|KiB)' docs/decisions | wc -l)" -ge 1 &&
+            test "$(grep -rlE '256 ?(KB|KiB)' docs/decisions | wc -l)" = 1 &&
+            test "$(cat docs/decisions/*.md | grep -c '^## ')" = 3 &&
+            grep -rqiE 'blob' docs/decisions && test ! -e docs/adr

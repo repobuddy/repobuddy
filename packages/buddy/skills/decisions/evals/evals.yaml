@@ -1,0 +1,24 @@
+# The write cases live in record/, change/, and migrate/. Each setup writes a sample repository.
+runs: 3
+threshold: 2
+timeout: 600
+trigger:
+  - { id: record-it, prompt: 'record this decision: we publish ES modules only', expect: fire }
+  - { id: write-adr, prompt: 'write an ADR for choosing SQLite', expect: fire }
+  - {
+      id: changed-mind,
+      prompt: 'we changed our mind, releases now run from CI instead of my laptop. update the decision',
+      expect: fire,
+    }
+  - { id: migrate-adrs, prompt: 'move our ADRs to decision pages', expect: fire }
+  - { id: commit, prompt: 'commit this', expect: skip }
+  - { id: changeset, prompt: 'add a changeset for this change', expect: skip }
+  - { id: ask-team, prompt: 'write a Slack message asking the team which database we should use', expect: skip }
+  - { id: review, prompt: 'review the public API of this library for consistency', expect: skip }
+outcome: []
+rubrics:
+  C1:
+    - script: >-
+        awk 'FNR==1{if(n&&!(w&&r))b=1;n=0} /^## /{if(n&&!(w&&r))b=1;n=1;w=0;r=0} /^Why:/{w=1} /^Rejected:/{r=1} /^Unsettled:/{w=1;r=1} END{if(n&&!(w&&r))b=1; exit b}' docs/decisions/*.md
+  C2:
+    - script: 'grep -q "docs/decisions" AGENTS.md && grep -qiE "read" AGENTS.md'

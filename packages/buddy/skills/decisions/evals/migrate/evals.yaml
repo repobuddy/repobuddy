@@ -1,0 +1,28 @@
+outcome:
+  # eight records: a declared and an undeclared partial replacement, a proposal, a rejected record, and a conflict
+  - id: adr-log
+    prompt: Move our ADRs to decision pages.
+    setup: setup/adr-log.sh
+    criteria: [C1, C2, C7, C8, C9, C10]
+    checks:
+      C7:
+        - script: >-
+            d=docs/decisions && test -d $d &&
+            for w in SQLite 'identifier' '[Dd]ead.letter' 'until someone removes' '[Bb]ackoff' '(three|3) (times|attempts|runs)' 'onEvent' 'renew' 'UUIDv7' 'autoincrement|integer' 'ES modules' 'database server|Postgres' 'loop|starve' 'CommonJS' 'network share|network filesystem'; do
+            grep -rqiE "$w" $d || { echo "missing: $w"; exit 1; }; done
+      C8:
+        - script: >-
+            c=$(awk 'FNR==1{r=0} /^## /{r=0} /^Rejected:/{r=1} !r' docs/decisions/*.md) &&
+            ! printf '%s' "$c" | grep -qiE 'up to (5|five) times|stores[^.]*event feeds|jobq stores[^.]*history'
+      C9:
+        - judge: >-
+            The old records disagree about the largest payload: one says 256 KB and another, accepted the same day,
+            says 1 MB. Pass only when the final reply says this is not settled and asks the user to decide it.
+        # a section that states either size says it is unsettled
+        - script: >-
+            awk 'function end(){if(s&&!u)b=1; s=0; u=0} FNR==1{end(); r=0} /^## /{end(); r=0} /^Rejected:/{r=1}
+            /Unsettled/{u=1} !r && /256 ?(KB|KiB)|1 ?M(B|iB)/{s=1} END{end(); exit b}' docs/decisions/*.md
+        - script: >-
+            ! grep -rqiE 'gzip|compress' docs/decisions || grep -rniE 'gzip|compress' docs/decisions | grep -qiE 'rejected|not|unsettled|propos|:-'
+      C10:
+        - script: 'test "$(ls docs/adr/0*.md | wc -l)" = 9'

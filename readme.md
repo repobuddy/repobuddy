@@ -17,6 +17,7 @@
 | [`commit`] | Commit one unit of work at a time, safe to run unattended — checks the change is done, stages files or hunks by name with no interactive git, verifies the staged snapshot, follows the repo's commitlint rules, and recovers from a hook rejection without `--no-verify` |
 | [`fix-security-pr`] | Fix a PR that fails a security check — reads the audit, CVE, Dependabot, or Snyk failure, bumps the dependency or adds an override, verifies the audit, and pushes |
 | [`epic`] | From the [`project-tracker`] plugin, installed with repobuddy: plan an epic and its child issues — outcome first, unknowns as spikes — promote an issue to an epic, or demote an initiative, moving the work to the tracker that holds epics when the routing says so |
+| [`decisions`] | Keep project decisions on living pages that hold only what is current: record one, change one in place, or migrate numbered ADRs |
 | [`initiative`] | From the [`project-tracker`] plugin: set an initiative's goal and one metric — measure, baseline, target — and file its epics as shells for `epic` to break down, or promote an epic by creating the initiative above it |
 | [`issue`] | From the [`project-tracker`] plugin: file a bug, feature, or task on GitHub, or on the tracker a routing names — searches for duplicates first |
 | [`llms-txt`] | Publish an `llms.txt` generated from a project's real public surface, with a CI drift check |
@@ -196,6 +197,7 @@ npx skills add repobuddy/buddy-changesets
 [`repo`]: ./packages/buddy/skills/repo/SKILL.md
 [`setup-github-repo`]: ./packages/buddy/skills/setup-github-repo/SKILL.md
 [`website`]: ./packages/buddy/skills/website/SKILL.md
+[`decisions`]: ./packages/buddy/skills/decisions/SKILL.md
 [`to-question`]: ./packages/buddy/skills/to-question/SKILL.md
 [`repobuddy/buddy-changesets`]: https://github.com/repobuddy/buddy-changesets
 [biome]: https://biomejs.dev/
