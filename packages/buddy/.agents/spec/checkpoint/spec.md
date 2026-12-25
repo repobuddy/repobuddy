@@ -36,7 +36,7 @@ A developer stops with work unfinished: the session ends, its context fills, or 
 
 This capability writes each unfinished topic down as a checkpoint kept in the developer's home folder, and lets a later session, in any harness, clone or worktree, find it, check it against the repository, and go on from the next action. It also finishes and clears away checkpoints whose work is done. It is delivered as the `checkpoint` skill and the `buddy checkpoint` command.
 
-The criteria describe what `main` does, except R14, R153, R162, R83, R84, R163, R165, R166, R167, R106 and R161, which the Council decided on 2026-12-24 and `main` does not meet yet.
+The criteria describe what `main` does, except R14, R153, R162, R83, R84, R163, R165, R166, R167, R106, R161, R24, R39 and R42, which the Council decided on 2026-12-24 and 2026-12-25 and `main` does not meet yet.
 
 ## Key terms
 
@@ -94,6 +94,8 @@ The criteria describe what `main` does, except R14, R153, R162, R83, R84, R163, 
   <!-- ail sdd.from: readme; sdd.decided-by: Council 2026-12-24 -->
 - **N7** (approved) Finding every merged branch: one merged by fast-forward, or by rebase and then deleted, may go unnoticed, and its checkpoint is kept.
   <!-- ail sdd.from: readme; sdd.decided-by: Council 2026-12-24 -->
+- **N8** (directed) Splitting this spec by capability now: its size is a departure from C9, accepted until a later pull request splits it.
+  <!-- ail sdd.from: UC1; sdd.decided-by: Council 2026-12-24 -->
 
 ## Actors
 
@@ -289,12 +291,13 @@ flowchart TD
   worked -->|E3: none| toResume[resume]
   worked -->|E4: some| tosave{Work to save?}
   tosave -->|E5: yes| toSave[saved, the same topic's checkpoint updated]
-  tosave -->|E6: no| own{Stayed on the goal of its one checkpoint?}
+  tosave -->|E6: no| onlyDone{In a repository with only completed checkpoints and no unfinished plan file?}
+  onlyDone -->|E80: yes| bareDelete[developer asked which to delete]
+  onlyDone -->|E84: no| own{Stayed on the goal of its one checkpoint?}
   own -->|E76: yes| toFinish[that checkpoint saved, and finished when nothing is left]
   own -->|E77: no| left{Any checkpoint or plan file left unfinished?}
   left -->|E7: some| toHelp[help shown]
   left -->|E8: none at all| toEmptySave[a save that finds nothing to save]
-  left -->|E80: only completed ones| bareDelete[developer asked which to delete]
   left -->|E69: not in a repository| toHelp
 ```
 
@@ -343,7 +346,9 @@ flowchart TD
   warned -->|E72: commits already met the goal| done
   warned -->|E34: something else| agrees{Developer agrees?}
   warned -->|E70: it is completed and was opened by name| reopen{Developer reopens it?}
-  reopen -->|E82: yes| done
+  reopen -->|E82: yes| others{Anything else that needs agreement?}
+  others -->|E85: no| done
+  others -->|E86: yes| agrees
   reopen -->|E83: no| askDelete
   agrees -->|E35: no| notResumed[not marked resumed]
   agrees -->|E36: yes| done
@@ -474,9 +479,9 @@ flowchart TD
 - **R80** (induced) With the skill named and nothing else asked, a session with no earlier request and no tool use resumes.
   <!-- ail sdd.from: UC1, skill, E3 -->
 - **R81** (directed) With the skill named and nothing else asked, a session with no work left to save and no checkpoint of its own to update shows the help while some checkpoint or plan file is unfinished.
-  <!-- ail sdd.from: UC1, skill, E6, E77, E7; sdd.decided-by: Council 2026-12-24 -->
+  <!-- ail sdd.from: UC1, skill, E6, E77, E7, E84; sdd.decided-by: Council 2026-12-24 -->
 - **R82** (induced) With the skill named and nothing else asked, a session in a repository that has done work, with no work left to save, none of its own checkpoint to finish and no checkpoint or plan file at all, is told there is nothing to save.
-  <!-- ail sdd.from: UC1, skill, save, E6, E8, E77 -->
+  <!-- ail sdd.from: UC1, skill, save, E6, E8, E77, E84 -->
 - **R85** (induced) A save writes no new checkpoint for a finished topic.
   <!-- ail sdd.from: UC1, save, E9 -->
 - **R86** (induced) A written checkpoint states what is not in git.
@@ -535,19 +540,19 @@ flowchart TD
   <!-- ail sdd.from: UC1, E5; sdd.decided-by: Council 2026-12-24 -->
 - **R154** (induced) With no one to ask which grouping, topics that form one chain are kept in one checkpoint.
   <!-- ail sdd.from: UC1, save, E13 -->
-- **R156** (induced) With the skill named and nothing else asked, a session with no work left to save that stayed on the goal of the one checkpoint it resumed or wrote saves that checkpoint, which finishes it when nothing is left.
-  <!-- ail sdd.from: UC1, skill, E76 -->
+- **R156** (induced) With the skill named and nothing else asked, a session with no work left to save that stayed on the goal of the one checkpoint it resumed or wrote saves that checkpoint, which finishes it when nothing is left, except in a repository where only completed checkpoints and no unfinished plan file are left.
+  <!-- ail sdd.from: UC1, skill, E76, E84 -->
 - **R157** (directed) With the skill named and nothing else asked, a session outside every repository that has done work, with no work to save and no checkpoint of its own to update, is shown the help.
-  <!-- ail sdd.from: UC1, skill, E69, E77; sdd.decided-by: Council 2026-12-24 -->
+  <!-- ail sdd.from: UC1, skill, E69, E77, E84; sdd.decided-by: Council 2026-12-24, Council 2026-12-25 -->
 - **R161** (directed) An SDD mission's plan is saved by checkpoint itself and handed to no other command.
   <!-- ail sdd.from: UC1, E16; sdd.decided-by: Council 2026-12-24 -->
-- **R162** (directed) With the skill named and nothing else asked, a session that has done work, with no work left to save and only completed checkpoints left, asks the developer whether to delete them.
-  <!-- ail sdd.from: UC1, skill, E80; sdd.decided-by: Council 2026-12-24 -->
+- **R162** (directed) With the skill named and nothing else asked, a session in a repository that has done work, with no work left to save and only completed checkpoints and no unfinished plan file left, asks the developer whether to delete them.
+  <!-- ail sdd.from: UC1, skill, E80; sdd.decided-by: Council 2026-12-24, Council 2026-12-25 -->
 - **R169** (induced) A saved checkpoint of a repository whose origin is on a server records the repository by the origin's host and path.
   <!-- ail sdd.from: UC1, write -->
-- **R170** (induced) A checkpoint that records its repository with a host is matched only to a repository on that host.
+- **R170** (induced) Outside a repository's folder of the store, a checkpoint that records its repository with a host is matched only to a repository on that host.
   <!-- ail sdd.from: UC1, list -->
-- **R171** (induced) A checkpoint that records only owner and name is matched to a repository of that name on any host.
+- **R171** (induced) Outside a repository's folder of the store, a checkpoint that records only owner and name is matched to a repository of that name on any host.
   <!-- ail sdd.from: UC1, list -->
 - **R172** (induced) Saving a checkpoint that records only owner and name adds the host of the repository it is saved in.
   <!-- ail sdd.from: UC1, write -->
@@ -562,18 +567,18 @@ flowchart TD
   <!-- ail sdd.from: UC2, resume-ref, E24 -->
 - **R23** (induced) Outside a repository, a name held by a repository below the current folder is reported with that repository.
   <!-- ail sdd.from: UC2, resume, resume-ref -->
-- **R24** (induced) A checkpoint of another repository is not resumed here.
-  <!-- ail sdd.from: UC2, resume, E29 -->
+- **R24** (directed) A checkpoint of another repository is not resumed here, by a session outside every repository included.
+  <!-- ail sdd.from: UC2, resume, E29; sdd.decided-by: Council 2026-12-25 -->
 - **R25** (induced) When the checkpoint's branch is checked out in another worktree, or in no checkout, the resume stops and names the branch, and the path that has it when one does.
   <!-- ail sdd.from: UC2, resume, readme, E31 -->
 - **R26** (induced) A checkpoint whose resumed mark may belong to a live session is not marked resumed until the developer agrees.
-  <!-- ail sdd.from: UC2, resume, E34, E35, E36 -->
+  <!-- ail sdd.from: UC2, resume, E34, E35, E36, E86 -->
 - **R27** (induced) A recorded item the capability cannot check, such as a running process, is named for the session to check.
   <!-- ail sdd.from: UC2, resume -->
 - **R28** (induced) A resumed mark is read as ended only when the capability can tell that its session is gone.
   <!-- ail sdd.from: UC2, list -->
 - **R29** (induced) A resume that goes on marks the checkpoint with the session, the harness and the time.
-  <!-- ail sdd.from: UC2, resume, write, E33, E36, E38 -->
+  <!-- ail sdd.from: UC2, resume, write, E33, E36, E38, E85 -->
 - **R30** (induced) A resume that opens a checkpoint replies first with a summary of at most six lines.
   <!-- ail sdd.from: UC2, resume-ref -->
 - **R31** (induced) A resumed session takes the recorded next action.
@@ -609,7 +614,7 @@ flowchart TD
 - **R116** (induced) A stop on a branch cannot be overridden.
   <!-- ail sdd.from: UC2, resume, readme, E31 -->
 - **R117** (induced) A completed checkpoint is not marked resumed until the developer agrees.
-  <!-- ail sdd.from: UC2, resume, E34, E35 -->
+  <!-- ail sdd.from: UC2, resume, E70, E82, E83 -->
 - **R118** (induced) A checkpoint that depends on an unfinished one is not marked resumed until the developer agrees.
   <!-- ail sdd.from: UC2, resume, E34, E35 -->
 - **R119** (induced) A checkpoint whose branch has new or rewritten history is not marked resumed until the developer agrees.
@@ -655,8 +660,8 @@ flowchart TD
   <!-- ail sdd.from: UC3, list -->
 - **R38** (induced) Each checkpoint is listed with its name, title and next action.
   <!-- ail sdd.from: UC3, list, E43 -->
-- **R39** (induced) A listed checkpoint says when it is completed.
-  <!-- ail sdd.from: UC3, list -->
+- **R39** (directed) A listed checkpoint says when it is completed, in the listing of nearby repositories too.
+  <!-- ail sdd.from: UC3, list, E41; sdd.decided-by: Council 2026-12-25 -->
 - **R40** (induced) With every repository asked for, each other repository's checkpoints in the store are shown.
   <!-- ail sdd.from: UC3, list -->
 - **R41** (induced) Listing changes no file.
@@ -686,8 +691,8 @@ flowchart TD
 
 ### UC4
 
-- **R42** (induced) A checkpoint read by name is the copy a resume of that name would open.
-  <!-- ail sdd.from: UC4, show, E45 -->
+- **R42** (directed) A checkpoint read by name is the copy a resume of that name would open.
+  <!-- ail sdd.from: UC4, show, E45; sdd.decided-by: Council 2026-12-25 -->
 - **R43** (induced) Reading a file by path returns it only when it is a checkpoint or a plan file.
   <!-- ail sdd.from: UC4, show -->
 - **R69** (induced) Reading a name that no checkpoint or plan file has is refused.
@@ -699,7 +704,7 @@ flowchart TD
   <!-- ail sdd.from: UC5, complete-ref, E47, E48 -->
 - **R45** (induced) Marking a checkpoint completed keeps its content.
   <!-- ail sdd.from: UC5, complete, E48 -->
-- **R46** (induced) A completed checkpoint is not offered as work to resume.
+- **R46** (induced) A resume in a completed checkpoint's repository does not offer it as work to resume.
   <!-- ail sdd.from: UC5, resume-ref, list, write -->
 - **R70** (induced) When anything is left over, the developer is told what and asked what to do.
   <!-- ail sdd.from: UC5, complete-ref, E46, E71 -->
@@ -791,11 +796,9 @@ flowchart TD
 
 ## Open questions
 
-None yet.
+- Q12: When an unfinished plan file and a checkpoint share a name, which one should reading it and resuming it both open (R42)? Today reading prefers the checkpoint and resuming takes the more recently saved. Recommended: the more recently saved for both, so resume keeps what it does.
 
 ## References
-
-Size: splitting this spec by capability is left to a later pull request, as the Council chose on 2026-12-24 (cyberlegion thread repobuddy-checkpoint-spec, message 1798185149323-cc4264, its q18).
 
 Research: skipped, this spec starts an existing feature from its code and changes neither what it is nor who it is for.
 

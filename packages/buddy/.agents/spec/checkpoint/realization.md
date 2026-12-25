@@ -189,13 +189,6 @@ which calls one module.
 - **R23.3** (induced) caller -> resume: integration test `src/checkpoint/resume.spec.ts` `is not found, and names the repo under the current folder that holds it`.
   <!-- ail sdd.from: resume -->
 
-## R24
-
-- **R24.1** (induced) caller -> resume: [resume intent](../../../src/checkpoint/resume.spec.md#intent).
-  <!-- ail sdd.from: resume -->
-- **R24.2** (induced) caller -> resume: integration test `src/checkpoint/resume.spec.ts` `stops when the checkpoint names another repo`.
-  <!-- ail sdd.from: resume -->
-
 ## R25
 
 - **R25.1** (induced) caller -> skill: [skill intent](../../../skills/checkpoint/checkpoint.spec.md#intent). Tests: checkpoint cases `resume-other-worktree`.
@@ -322,17 +315,6 @@ which calls one module.
 - **R38.3** (induced) caller -> list: integration test `src/checkpoint/list.spec.ts` `names the worktree that holds the branch, and none when no checkout does`.
   <!-- ail sdd.from: list -->
 
-## R39
-
-- **R39.1** (induced) caller -> list: [list intent](../../../src/checkpoint/list.spec.md#intent).
-  <!-- ail sdd.from: list -->
-- **R39.2** (induced) caller -> list: integration test `src/checkpoint/list.spec.ts` `marks waits on only for a depends-on that still has a checkpoint`.
-  <!-- ail sdd.from: list -->
-- **R39.3** (induced) caller -> complete: integration test `src/checkpoint/complete.spec.ts` `is nothing to wait for`.
-  <!-- ail sdd.from: complete -->
-- **R39.4** (induced) caller -> list: integration test `src/checkpoint/list.spec.ts` `is alive while the process runs the recorded session`.
-  <!-- ail sdd.from: list -->
-
 ## R40
 
 - **R40.1** (induced) caller -> list: [list intent](../../../src/checkpoint/list.spec.md#intent).
@@ -346,13 +328,6 @@ which calls one module.
   <!-- ail sdd.from: skill -->
 - **R41.2** (induced) caller -> list: [list intent](../../../src/checkpoint/list.spec.md#intent).
   <!-- ail sdd.from: list -->
-
-## R42
-
-- **R42.1** (induced) caller -> show: [show intent](../../../src/checkpoint/show.spec.md#intent).
-  <!-- ail sdd.from: show -->
-- **R42.2** (induced) caller -> show: integration test `src/checkpoint/show.spec.ts` `prints a checkpoint in the home store by slug`.
-  <!-- ail sdd.from: show -->
 
 ## R43
 
@@ -1234,3 +1209,6 @@ which calls one module.
 - R166
 - R167
 - R106
+- R24
+- R39
+- R42
