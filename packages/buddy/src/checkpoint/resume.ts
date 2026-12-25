@@ -1,15 +1,21 @@
 import { spawnSync } from 'node:child_process'
 import { existsSync, readFileSync } from 'node:fs'
-import { resolve } from 'node:path'
+import { homedir } from 'node:os'
+import { dirname, resolve } from 'node:path'
+import { handoffLines, worktreeMove } from './handoff.js'
 import {
 	type CheckpointList,
 	type CheckpointRow,
 	type ListOptions,
 	listCheckpoints,
+	namesRepo,
+	nearbyRepos,
 	parseCheckpoint,
 	type RepoInfo,
+	readRepo,
 	rowForFile,
 } from './list.js'
+import { deleteQuestion, namedRow } from './pick.js'
 import { markResumed } from './write.js'
 
 /**
@@ -18,7 +24,11 @@ import { markResumed } from './write.js'
  */
 type Finding =
 	| { kind: 'not-found'; message: string; nearby: Array<{ root: string; path: string }> }
-	| { kind: 'other-repo'; message: string; repo: string }
+	| { kind: 'pick'; message: string; slugs: string[] }
+	| { kind: 'shared-name'; message: string; paths: string[] }
+	| { kind: 'only-completed'; message: string; slugs: string[] }
+	| { kind: 'other-repo'; message: string; repo: string; root?: string | undefined }
+	| { kind: 'repo-unknown'; message: string; repo: string }
 	| { kind: 'checked-out-elsewhere'; message: string; branch: string; checkout: string }
 	| { kind: 'not-checked-out'; message: string; branch: string }
 	| { kind: 'in-use'; message: string; state: 'alive' | 'unknown'; session?: string | undefined }
@@ -29,7 +39,16 @@ type Finding =
 
 type Verdict = Finding['kind'] | 'continue'
 
-const STOPS: ReadonlyArray<Verdict> = ['not-found', 'other-repo', 'checked-out-elsewhere', 'not-checked-out']
+const STOPS: ReadonlyArray<Verdict> = [
+	'not-found',
+	'pick',
+	'shared-name',
+	'only-completed',
+	'other-repo',
+	'repo-unknown',
+	'checked-out-elsewhere',
+	'not-checked-out',
+]
 
 export interface ResumeResult {
 	/** `continue`, or the kind of the first finding. */
@@ -42,6 +61,14 @@ export interface ResumeResult {
 	title?: string | undefined
 	branch?: string | undefined
 	findings: Finding[]
+	/** What to say besides the findings, such as the repository a checkpoint resumed here belongs to. */
+	notes: string[]
+	/** The lines to hand back or to carry out, such as a move. */
+	steps: string[]
+	/** The question to put to the developer. */
+	ask?: string | undefined
+	/** What to do when nobody can answer `ask`. */
+	otherwise?: string | undefined
 	/** `## Not in git` items the command cannot check, such as a running process; the agent checks them. */
 	unchecked: string[]
 	/** The `resumed.at` written; present only when the verdict is `continue`. */
@@ -51,8 +78,10 @@ export interface ResumeResult {
 }
 
 export interface ResumeOptions extends ListOptions {
-	/** A checkpoint slug, or the path of a checkpoint file. */
-	target: string
+	/** A checkpoint slug, or the path of a checkpoint or plan file. Without it, the only unfinished one. */
+	target?: string | undefined
+	/** Where the developer says the checkpoint's repository is: a path, or `none` when not on this machine. */
+	repoAt?: string | undefined
 	harness: string
 	session: string
 	pid?: number | undefined
@@ -107,8 +136,7 @@ function changedPaths(root: string): Set<string> {
 	return paths
 }
 
-function findRow(list: CheckpointList, target: string, options: ListOptions): CheckpointRow | undefined {
-	if (!isPath(target)) return list.checkpoints.find((r) => r.slug === target)
+function rowAt(list: CheckpointList, target: string, options: ListOptions): CheckpointRow | undefined {
 	const full = resolve(options.cwd ?? process.cwd(), target)
 	const row = list.checkpoints.find((r) => r.path === full || r.olderCopies.some((o) => o.path === full))
 	if (row) return row.path === full ? row : rowForFile(full, list, options)
@@ -119,19 +147,203 @@ function repoLabel(repo: RepoInfo): string {
 	return repo.remote ?? repo.origin ?? repo.mainName
 }
 
+/** A result that stops before any check: nothing to open, or the developer has to say what to open. */
+function stopped(
+	finding: Finding,
+	more: Partial<Pick<ResumeResult, 'ask' | 'otherwise' | 'steps' | 'slug' | 'path' | 'row'>> = {},
+): ResumeResult {
+	return {
+		verdict: finding.kind,
+		stop: true,
+		slug: '',
+		findings: [finding],
+		notes: [],
+		steps: [],
+		unchecked: [],
+		...more,
+	}
+}
+
+const summary = (r: { slug: string; title: string; next?: string | undefined; path: string }) =>
+	`  ${r.slug}: ${r.title}${r.next ? `; next: ${r.next}` : ''} (${r.path})`
+
+const nearbyLines = (list: CheckpointList) =>
+	(list.nearby?.repos ?? []).flatMap((repo) => [
+		repo.root,
+		...repo.checkpoints.filter((c) => !c.completed).map(summary),
+	])
+
+/** Resume given nothing: the only unfinished checkpoint or plan file, or why there is none to open. */
+function pickUnfinished(list: CheckpointList): string | ResumeResult {
+	const open = list.checkpoints.filter((r) => r.completed === undefined)
+	const slugs = [...new Set(open.map((r) => r.slug))]
+	if (slugs.length === 1) return slugs[0] as string
+	const nearby = nearbyLines(list)
+	const elsewhere = nearby.length > 0 ? ['Checkpoints of repositories under this folder:', ...nearby] : []
+	const perRepo = list.repo ? [] : ['Checkpoints live per repo, so a session outside one does not see them.']
+	if (slugs.length > 1) {
+		return stopped(
+			{
+				kind: 'pick',
+				message: ['Several checkpoints are unfinished:', ...open.map(summary), ...elsewhere].join('\n'),
+				slugs,
+			},
+			{ ask: 'Which one?', otherwise: 'open none, and list them all.' },
+		)
+	}
+	const done = list.checkpoints.map((r) => r.slug)
+	if (done.length > 0) {
+		return stopped(
+			{ kind: 'only-completed', message: `Only completed checkpoints are left: ${done.join(', ')}.`, slugs: done },
+			deleteQuestion(done),
+		)
+	}
+	const where = list.repo ? `this repo (${list.repo.root})` : 'the home folder'
+	return stopped({
+		kind: 'not-found',
+		message: [`No checkpoint to resume in ${where}.`, ...perRepo, ...elsewhere].join('\n'),
+		nearby: [],
+	})
+}
+
+/** The checkout of the checkpoint's repository under the current folder or beside this repository. */
+function findCheckout(row: CheckpointRow, list: CheckpointList, options: ResumeOptions): string | undefined {
+	const cwd = resolve(options.cwd ?? process.cwd())
+	const dirs = [cwd, ...(list.repo ? [dirname(list.repo.root)] : [])]
+	for (const dir of dirs) {
+		for (const found of nearbyRepos(dir, options.home ?? homedir(), options.scanDepth ?? 3, true)) {
+			const repo = readRepo(found.root)
+			if (repo && holds(repo, row)) return found.root
+		}
+	}
+	return undefined
+}
+
+/** Whether a checkpoint is `repo`'s: by the store folder that holds it, else by what `repo:` records. */
+function holds(repo: RepoInfo, row: CheckpointRow): boolean {
+	return row.key === undefined ? namesRepo(row.repo, repo) : row.key === repo.key
+}
+
 /**
- * Runs the checks of the checkpoint skill's references/resume.md on one checkpoint and returns one
- * verdict. Writes the `resumed:` marker only when the verdict is `continue`.
+ * Where the work of a checkpoint of another repository goes on: there, when that repository is on this machine;
+ * here, when it is not; and the developer says which when neither can be told.
+ */
+function otherRepo(row: CheckpointRow, list: CheckpointList, options: ResumeOptions): ResumeResult | string {
+	const theirs = row.key ?? (row.repo as string)
+	// Two hosts can hold the same `owner/name`, so then only the store keys tell them apart.
+	const whose =
+		row.key === undefined
+			? `Checkpoint ${row.slug} is for repo ${row.repo}`
+			: `Checkpoint ${row.slug} is for repo ${row.key}`
+	const not = list.repo ? `, not ${row.key === undefined ? repoLabel(list.repo) : list.repo.key}` : ''
+	const elsewhereIs = `${whose}${not}.`
+	if (options.repoAt === 'none') return `${whose}, which is not on this machine.`
+	let root: string | undefined
+	if (options.repoAt !== undefined) {
+		const given = readRepo(resolve(options.cwd ?? process.cwd(), options.repoAt))
+		if (given && holds(given, row)) root = given.root
+	} else root = findCheckout(row, list, options)
+	const at = { slug: row.slug, path: row.path, row }
+	if (root) {
+		return stopped(
+			{ kind: 'other-repo', message: elsewhereIs, repo: theirs, root },
+			{ ...at, steps: handoffLines(options.harness, root, row.slug) },
+		)
+	}
+	const wrong = options.repoAt === undefined ? '' : ` ${options.repoAt} is not a checkout of it.`
+	return stopped(
+		{ kind: 'repo-unknown', message: `${elsewhereIs}${wrong}`, repo: theirs },
+		{
+			...at,
+			ask: `Where is ${theirs} on this machine? Give its path, or say it is not here.`,
+			otherwise: 'run again with --repo-at none, and say which repository it belongs to.',
+			steps: ['run again with --repo-at <path>, or --repo-at none when it is not on this machine'],
+		},
+	)
+}
+
+/** What the developer is asked for a finding they can go past. */
+function question(finding: Finding, slug: string): { ask: string; steps?: string[] } {
+	switch (finding.kind) {
+		case 'in-use':
+			return { ask: 'It may be open in another session. Open it anyway?' }
+		case 'completed':
+			return {
+				ask: 'Reopen it?',
+				steps: [
+					`if not: ask "Delete the completed checkpoint ${slug}?"; on yes: checkpoint prune --yes --only ${slug}; with no one to ask, delete nothing`,
+				],
+			}
+		case 'depends-on':
+			return { ask: `Resume ${finding.waitsOn.join(', ')} first, or go on with ${slug}?` }
+		case 'commits-since':
+			return {
+				ask: 'Go on?',
+				steps: [
+					'read that git log range first, and say whether it did ## NEXT or changed a settled decision; if it met the goal, finish the checkpoint instead of doing ## NEXT',
+				],
+			}
+		default:
+			return { ask: 'Go on without what is missing?', steps: ['name each missing item'] }
+	}
+}
+
+/**
+ * Picks the checkpoint the skill's `resume` means, checks it against the repository, and returns one verdict
+ * with what to ask. Writes the `resumed:` marker only when the verdict is `continue`.
  */
 export function resumeCheckpoint(options: ResumeOptions): ResumeResult {
 	const list = listCheckpoints(options)
-	const slug = isPath(options.target)
-		? options.target.replace(/^.*[\\/]/, '').replace(/(\.plan)?\.md$/, '')
-		: options.target
-	const row = findRow(list, options.target, options)
+	let target = options.target
+	if (target === undefined) {
+		const picked = pickUnfinished(list)
+		if (typeof picked !== 'string') return picked
+		target = picked
+	}
+	const slug = isPath(target) ? target.replace(/^.*[\\/]/, '').replace(/(\.plan)?\.md$/, '') : target
+	const byName = (rows: CheckpointRow[]) => rows.filter((r) => r.slug === slug)
+	let rows = byName(list.checkpoints)
+	// A name this folder lacks may be another repository's, which the developer may mean.
+	// Only store folders: a file outside one stays matched by what its `repo:` records, host included.
+	if (!isPath(target) && rows.length === 0) {
+		rows = byName(listCheckpoints({ ...options, all: true }).checkpoints).filter((r) => r.key !== undefined)
+	}
+	const several = rows.length > 1 && rows.every((r) => r.kind === undefined && r.namesThisRepo === false)
+	const named = isPath(target) ? { row: rowAt(list, target, options) } : namedRow(rows)
 	const findings: Finding[] = []
 	const unchecked: string[] = []
+	const notes: string[] = []
 
+	if (named.shared) {
+		const { plan, checkpoint } = named.shared
+		return stopped(
+			{
+				kind: 'shared-name',
+				message: [`A plan file and a checkpoint are both named ${slug}:`, summary(plan), summary(checkpoint)].join(
+					'\n',
+				),
+				paths: [plan.path, checkpoint.path],
+			},
+			{
+				slug,
+				ask: 'Open the plan, the checkpoint, or consolidate the two into the plan?',
+				otherwise: 'open neither, consolidate nothing, and name both.',
+				steps: ['to open one: checkpoint resume <its path>', `to consolidate: checkpoint consolidate ${slug}`],
+			},
+		)
+	}
+	if (!isPath(target) && several) {
+		return stopped(
+			{
+				kind: 'pick',
+				message: [`Several repositories have a checkpoint ${slug}:`, ...rows.map(summary)].join('\n'),
+				slugs: [slug],
+			},
+			{ slug, ask: 'Which one?', otherwise: 'open none, and list them.', steps: ['checkpoint resume <its path>'] },
+		)
+	}
+
+	const row = named.row
 	if (!row) {
 		const nearby = (list.nearby?.repos ?? []).flatMap((r) =>
 			r.checkpoints.filter((c) => c.slug === slug).map((c) => ({ root: r.root, path: c.path })),
@@ -140,29 +352,34 @@ export function resumeCheckpoint(options: ResumeOptions): ResumeResult {
 		const message =
 			nearby.length > 0
 				? `No checkpoint ${slug} in ${where}; it is in the repo at ${nearby.map((n) => n.root).join(', ')}.`
-				: `No checkpoint ${slug} in ${where}.`
-		findings.push({ kind: 'not-found', message, nearby })
-		return { verdict: 'not-found', stop: true, slug, findings, unchecked }
+				: `No checkpoint ${slug} in ${where}.${list.repo ? '' : ' Checkpoints live per repo, so a session outside one does not see them.'}`
+		const steps = nearby.flatMap((n) => handoffLines(options.harness, n.root, slug))
+		return stopped({ kind: 'not-found', message, nearby }, { slug, steps })
 	}
 
 	const repo = list.repo
-	if (row.namesThisRepo === false && repo) {
-		findings.push({
-			kind: 'other-repo',
-			// Two hosts can hold the same `owner/name`, so then only the store keys tell them apart.
-			message:
-				row.key === undefined
-					? `Checkpoint ${row.slug} is for repo ${row.repo}, not ${repoLabel(repo)}.`
-					: `Checkpoint ${row.slug} is for repo ${row.key}, not ${repo.key}.`,
-			repo: row.key ?? (row.repo as string),
-		})
-	} else if (row.branch && row.checkedOut !== undefined && row.checkedOut !== 'here') {
+	const elsewhere =
+		row.namesThisRepo === false || (!repo && row.kind === undefined && (row.key ?? row.repo) !== undefined)
+	// A repository that is not on this machine has no branch or commit here to check against.
+	let here = true
+	if (elsewhere) {
+		const answer = otherRepo(row, list, options)
+		if (typeof answer !== 'string') return answer
+		notes.push(answer)
+		here = false
+	}
+
+	const steps: string[] = []
+	let ask: string | undefined
+	let otherwise: string | undefined
+	if (here && row.branch && row.checkedOut !== undefined && row.checkedOut !== 'here') {
 		if (row.checkedOut === null) {
 			findings.push({
 				kind: 'not-checked-out',
 				message: `Branch ${row.branch} is not checked out in any worktree of this repo.`,
 				branch: row.branch,
 			})
+			steps.push('the branch must be checked out first; how is up to the developer')
 		} else {
 			findings.push({
 				kind: 'checked-out-elsewhere',
@@ -170,6 +387,11 @@ export function resumeCheckpoint(options: ResumeOptions): ResumeResult {
 				branch: row.branch,
 				checkout: row.checkedOut,
 			})
+			const mainRoot = dirname((repo as RepoInfo).commonDir)
+			const move = worktreeMove(options.harness, row.checkedOut, mainRoot, row.slug)
+			ask = move.ask
+			if (ask) otherwise = 'do not move: hand back the line that starts a session there.'
+			steps.push(...move.lines)
 		}
 	}
 
@@ -201,7 +423,7 @@ export function resumeCheckpoint(options: ResumeOptions): ResumeResult {
 				waitsOn: row.waitsOn,
 			})
 		}
-		const root = repo ? git(options.cwd ?? process.cwd(), ['rev-parse', '--show-toplevel']) : null
+		const root = repo && here ? git(options.cwd ?? process.cwd(), ['rev-parse', '--show-toplevel']) : null
 		const text = readFileSync(row.path, 'utf8')
 		const commit = parseCheckpoint(text).fields['commit']
 		if (root && commit && commit !== 'none') {
@@ -248,6 +470,12 @@ export function resumeCheckpoint(options: ResumeOptions): ResumeResult {
 	const first = findings[0]
 	const stop = first !== undefined && STOPS.includes(first.kind)
 	const verdict: Verdict = first === undefined || (!stop && options.confirmed) ? 'continue' : first.kind
+	if (!stop && verdict !== 'continue') {
+		const asked = findings.map((f) => question(f, (row as CheckpointRow).slug))
+		ask = asked.map((q) => q.ask).join(' ')
+		otherwise = 'open nothing, and report what is above.'
+		steps.push(...asked.flatMap((q) => q.steps ?? []))
+	}
 	const result: ResumeResult = {
 		verdict,
 		stop,
@@ -256,6 +484,10 @@ export function resumeCheckpoint(options: ResumeOptions): ResumeResult {
 		title: row.title,
 		branch: row.branch,
 		findings,
+		notes,
+		steps,
+		ask,
+		otherwise,
 		unchecked,
 		row,
 	}
@@ -276,6 +508,9 @@ export function resumeCheckpoint(options: ResumeOptions): ResumeResult {
 export function formatResume(result: ResumeResult): string {
 	const out = [`verdict: ${result.verdict}`]
 	for (const f of result.findings) out.push(f.message)
+	out.push(...result.notes, ...result.steps)
+	if (result.ask) out.push(`ask: ${result.ask}`)
+	if (result.otherwise) out.push(`no one to ask: ${result.otherwise}`)
 	if (result.path) out.push(`path: ${result.path}`)
 	for (const item of result.unchecked) out.push(`check by hand (## Not in git): ${item}`)
 	if (result.resumedAt) out.push(`resumed at: ${result.resumedAt}`)

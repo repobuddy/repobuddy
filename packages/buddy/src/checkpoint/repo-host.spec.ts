@@ -46,7 +46,7 @@ describe('a checkpoint that records its host', () => {
 		expect(slugs(gitlab, home)).toEqual([])
 		expect(() => showCheckpoint({ cwd: gitlab, home, target: 'task' })).toThrow('no checkpoint task')
 		expect(resumeCheckpoint({ cwd: gitlab, home, target: 'task', ...session }).verdict).toBe('not-found')
-		expect(resumeCheckpoint({ cwd: gitlab, home, target: file, ...session }).verdict).toBe('other-repo')
+		expect(resumeCheckpoint({ cwd: gitlab, home, target: file, ...session }).verdict).toBe('repo-unknown')
 		writeCheckpoint({ cwd: gitlab, home, slug: 'task', content: text('x') })
 		expect(readFileSync(file, 'utf8')).toBe(saved)
 		deleteCheckpoint({ cwd: gitlab, home, slug: 'task' })
