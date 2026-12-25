@@ -187,6 +187,7 @@ describe('a checkpoint of another repository', () => {
 		const path = put(store(home, lib), 'far', body({ repo: lib }))
 		const result = run(root, home, { target: 'far', confirmed: true })
 		expect(result).toMatchObject({ verdict: 'other-repo', stop: true })
+		expect(formatResume(result)).toContain(`That repository is at ${join(base, 'repos', 'lib')}.`)
 		expect(result.steps).toContain(`type here: /cd ${join(base, 'repos', 'lib')}`)
 		expect(readFileSync(path, 'utf8')).not.toContain('resumed:')
 	})

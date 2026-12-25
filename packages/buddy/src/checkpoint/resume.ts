@@ -244,7 +244,7 @@ function otherRepo(row: CheckpointRow, list: CheckpointList, options: ResumeOpti
 	const at = { slug: row.slug, path: row.path, row }
 	if (root) {
 		return stopped(
-			{ kind: 'other-repo', message: elsewhereIs, repo: theirs, root },
+			{ kind: 'other-repo', message: `${elsewhereIs} That repository is at ${root}.`, repo: theirs, root },
 			{ ...at, steps: handoffLines(options.harness, root, row.slug) },
 		)
 	}
