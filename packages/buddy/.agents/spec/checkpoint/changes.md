@@ -188,6 +188,8 @@ Induced 2026-12-24 from resume-ref at 4383ce92. Read out of what is on main; the
 
 Induced 2026-12-24 from resume-ref at 4383ce92. Read out of what is on main; the Council has not stated or approved it.
 
+Cyberlegion thread repobuddy-checkpoint-spec, message 1798238471447-211f73, 2026-12-25. q38. Updated through the command: state induced to directed; text; added sdd.decided-by Council 2026-12-25.
+
 ## UC2.3
 
 Induced 2026-12-24 from resume-ref, resume at 4383ce92. Read out of what is on main; the Council has not stated or approved it.
@@ -308,9 +310,13 @@ Induced 2026-12-24 from save at 4383ce92. Read out of what is on main; the Counc
 
 Split 2026-12-24 so each criterion passes or fails on one rule. Updated through the command: text.
 
+Cyberlegion thread repobuddy-checkpoint-spec, message 1798238471447-211f73, relaying the words typed in the session on 2026-12-25: "q39 applies to dirty/on-going session? new/newly-cleared session should trigger `resume`" and then "copilot updated. agree to the rest". Its q37 recommended: new work that continues a completed checkpoint starts a new one. main meets this. Updated through the command: state induced to directed; text; added sdd.decided-by Council 2026-12-25.
+
 ## R6
 
 Induced 2026-12-24 from save, write at 4383ce92. Read out of what is on main; the Council has not stated or approved it.
+
+Cyberlegion thread repobuddy-checkpoint-spec, message 1798238471447-211f73, relaying the words typed in the session on 2026-12-25: "q39 applies to dirty/on-going session? new/newly-cleared session should trigger `resume`" and then "copilot updated. agree to the rest". Its q37 recommended: new work that continues a completed checkpoint starts a new one. main meets this. Updated through the command: state induced to directed; added sdd.decided-by Council 2026-12-25.
 
 ## R7
 
@@ -551,6 +557,8 @@ Cites its decision graph edges, 2026-12-24. Updated through the command: added s
 Cyberlegion thread repobuddy-checkpoint-spec, message 1798187207667-478900, relaying the words typed in the session on 2026-12-25: "yes all, fix findings and run one last round". Its q20 asked whether the three faults the judge reproduced should be fixed in the coming skill pull request, the spec stating correct behavior now and marking it not met. Its F17: with a plan and a checkpoint of one name, show prints one while resume opens the other. main does not meet this. Which of the two both should open is Q12. Updated through the command: state induced to directed; added sdd.decided-by Council 2026-12-25.
 
 Cyberlegion thread repobuddy-checkpoint-spec, message 1798234655729-9f41ea, relaying the words typed in the session on 2026-12-25: "q22 in what case this could happen? q23 and if no completed checkpoints to delete, ask if user want to see checkpoints outside the repo/folder. q24 yes. q25 ask and offer to consolidate. q26 o13". Its q25 asked which of a plan file and a checkpoint of one name show and resume should open. The answer differs from the recommendation: ask the developer which, and offer to consolidate the two. This criterion keeps the case with no shared name, which main meets; the shared name has its own criteria. Updated through the command: text.
+
+Cyberlegion thread repobuddy-checkpoint-spec, message 1798238471447-211f73, relaying the words typed in the session on 2026-12-25: "q39 applies to dirty/on-going session? new/newly-cleared session should trigger `resume`" and then "copilot updated. agree to the rest". Its q33 recommended: a finished plan does not count as sharing a name with a checkpoint. main meets this. Updated through the command: text.
 
 ## R43
 
@@ -803,6 +811,8 @@ Follows the redrawn decision graph, cold judge round three, 2026-12-24. Updated 
 Induced 2026-12-24 from skill at 4383ce92; added on cold judge F1.
 
 Cites its decision graph edges, 2026-12-24. Updated through the command: added sdd.from E1.
+
+Cyberlegion thread repobuddy-checkpoint-spec, message 1798238471447-211f73, relaying the words typed in the session on 2026-12-25: "q39 applies to dirty/on-going session? new/newly-cleared session should trigger `resume`" and then "copilot updated. agree to the rest". Its q39 recommended: after the help with nobody to answer: show it and ask nothing. Only for a session that has done work. Updated through the command: state induced to directed; text; added sdd.from E111; added sdd.decided-by Council 2026-12-25.
 
 ## R78
 
@@ -1572,6 +1582,8 @@ Split 2026-12-24 so each criterion passes or fails on one rule. Taken from R14; 
 
 Cold judge round three, 2026-12-24, checked against the skill text and code. P3. Updated through the command: text.
 
+Cyberlegion thread repobuddy-checkpoint-spec, message 1798238471447-211f73, relaying the words typed in the session on 2026-12-25: "q39 applies to dirty/on-going session? new/newly-cleared session should trigger `resume`" and then "copilot updated. agree to the rest". The words on a new or cleared session decide this. main meets this. Updated through the command: state induced to directed; text; added sdd.decided-by Council 2026-12-25.
+
 ## R81
 
 Taken from R14, what main does; whether it stays is Q6.
@@ -1605,6 +1617,8 @@ Cyberlegion thread repobuddy-checkpoint-spec, message 1798234655729-9f41ea, rela
 Cyberlegion thread repobuddy-checkpoint-spec, message 1798236087564-eeceae, relaying the words typed in the session on 2026-12-25: "q22, q28..q31: ok". Its q31 accepts: "Every other repository's checkpoints, plus those that belong to none. It's offered both inside and outside a repository, but not when nobody is there to answer." Outside a repository the help is shown and the offer comes with it, fitting q19 and q23. Updated through the command: text; added sdd.from E98.
 
 Cyberlegion thread repobuddy-checkpoint-spec, message 1798236861350-0ada6e, 2026-12-25: P1: follows from the answers to q13 and q23, the relayer's reading and not the Council's words: finished plan files leave nothing to do. Updated through the command: text; added sdd.from E100; removed sdd.from E98.
+
+Cyberlegion thread repobuddy-checkpoint-spec, message 1798238471447-211f73, relaying the words typed in the session on 2026-12-25: "q39 applies to dirty/on-going session? new/newly-cleared session should trigger `resume`" and then "copilot updated. agree to the rest". Its q36 recommended: the session's own unfinished checkpoint is saved first, even if it is filed elsewhere. Updated through the command: text.
 
 ## R83
 
@@ -1644,6 +1658,8 @@ Cold judge round three, 2026-12-24, checked against the skill text and code. P5.
 
 Split 2026-12-24 so each criterion passes or fails on one rule. Taken from R5.
 
+Cyberlegion thread repobuddy-checkpoint-spec, message 1798238471447-211f73, relaying the words typed in the session on 2026-12-25: "q39 applies to dirty/on-going session? new/newly-cleared session should trigger `resume`" and then "copilot updated. agree to the rest". Its q37 recommended: new work that continues a completed checkpoint starts a new one. main meets this. Updated through the command: state induced to directed; text; added sdd.decided-by Council 2026-12-25.
+
 ## R90
 
 Split 2026-12-24 so each criterion passes or fails on one rule. Taken from R7.
@@ -1661,6 +1677,8 @@ Split 2026-12-24 so each criterion passes or fails on one rule. Taken from R10.
 ## R93
 
 Split 2026-12-24 so each criterion passes or fails on one rule. Taken from R10.
+
+Cyberlegion thread repobuddy-checkpoint-spec, message 1798238471447-211f73, relaying the words typed in the session on 2026-12-25: "q39 applies to dirty/on-going session? new/newly-cleared session should trigger `resume`" and then "copilot updated. agree to the rest". Its q37 recommended: new work that continues a completed checkpoint starts a new one. Worded as the write, so it does not read against the new checkpoint of R6. Updated through the command: text.
 
 ## R94
 
@@ -1755,6 +1773,8 @@ Split 2026-12-24 so each criterion passes or fails on one rule. Taken from R21.
 ## R113
 
 Split 2026-12-24 so each criterion passes or fails on one rule. Taken from R21.
+
+Cyberlegion thread repobuddy-checkpoint-spec, message 1798238471447-211f73, relaying the words typed in the session on 2026-12-25: "q39 applies to dirty/on-going session? new/newly-cleared session should trigger `resume`" and then "copilot updated. agree to the rest". Its q38 recommended: resume with no name, several unfinished checkpoints and nobody to ask: open none and list them. Updated through the command: state induced to directed; text; added sdd.decided-by Council 2026-12-25.
 
 ## R114
 
@@ -2462,6 +2482,8 @@ Induced 2026-12-24 from skill at 4383ce92: how the code is split.
 
 Cyberlegion thread repobuddy-checkpoint-spec, message 1798183611711-604af3: "q7: it save when there are work to save. It should update existing checkpoint if its the same topic." Split from R14 on cold judge finding F25.
 
+Cyberlegion thread repobuddy-checkpoint-spec, message 1798238471447-211f73, relaying the words typed in the session on 2026-12-25: "q39 applies to dirty/on-going session? new/newly-cleared session should trigger `resume`" and then "copilot updated. agree to the rest". Its q37 recommended: new work that continues a completed checkpoint starts a new one. Updated through the command: text; added sdd.decided-by Council 2026-12-25.
+
 ## R154
 
 Cold judge round three, 2026-12-24, checked against the skill text and code. P6, split.
@@ -2477,6 +2499,8 @@ Cold judge round three, 2026-12-24, checked against the skill text and code. P1.
 Cold judge findings of 2026-12-24, fixed 2026-12-25: F1: the only-completed case in a repository is R162. Updated through the command: text; added sdd.from E84.
 
 Cyberlegion thread repobuddy-checkpoint-spec, message 1798234655729-9f41ea, relaying the words typed in the session on 2026-12-25: "q22 in what case this could happen? q23 and if no completed checkpoints to delete, ask if user want to see checkpoints outside the repo/folder. q24 yes. q25 ask and offer to consolidate. q26 o13". Its q23 asked whether the session's own checkpoint counts when already completed, on a bare call with nothing to save; recommended: no, outside a repository show help, inside one ask to delete if only completed are left. The answer adds to that. main meets this only for an unfinished one. Updated through the command: state induced to directed; text; removed sdd.from E84; added sdd.decided-by Council 2026-12-25.
+
+Cyberlegion thread repobuddy-checkpoint-spec, message 1798238471447-211f73, relaying the words typed in the session on 2026-12-25: "q39 applies to dirty/on-going session? new/newly-cleared session should trigger `resume`" and then "copilot updated. agree to the rest". Its q36 recommended: the session's own unfinished checkpoint is saved first, even if it is filed elsewhere. main meets this. Updated through the command: text.
 
 ## R157
 
@@ -2549,6 +2573,8 @@ Induced 2026-12-24 from command at 4383ce92: how the code is split.
 Cyberlegion thread repobuddy-checkpoint-spec, message 1798185149323-cc4264, relaying the words typed in the session on 2026-12-24: "q13 yes, and I assume you are referring to dirty session. q15 allow both. most likely user would like to delete all completed checkpoints. yse to others". Its q13 asked: "Keep today's help; if only completed checkpoints are left, ask to delete them." main does not meet this: it runs a save that finds nothing.
 
 Cyberlegion thread repobuddy-checkpoint-spec, message 1798187207667-478900, relaying the words typed in the session on 2026-12-25: "yes all, fix findings and run one last round". Its q19 asked what a bare call does outside any repository when only completed checkpoints are left, and recommended showing help, deleting being done per repository. Limited to a repository, which also settles the overlap with R157. main does not meet this. Updated through the command: text; added sdd.decided-by Council 2026-12-25.
+
+Cyberlegion thread repobuddy-checkpoint-spec, message 1798238471447-211f73, relaying the words typed in the session on 2026-12-25: "q39 applies to dirty/on-going session? new/newly-cleared session should trigger `resume`" and then "copilot updated. agree to the rest". Its q36 recommended: the session's own unfinished checkpoint is saved first, even if it is filed elsewhere. Updated through the command: text; added sdd.from E77.
 
 ## R163
 
@@ -2658,9 +2684,13 @@ Cyberlegion thread repobuddy-checkpoint-spec, message 1798185149323-cc4264: its 
 
 Cyberlegion thread repobuddy-checkpoint-spec, message 1798234655729-9f41ea, relaying the words typed in the session on 2026-12-25: "q22 in what case this could happen? q23 and if no completed checkpoints to delete, ask if user want to see checkpoints outside the repo/folder. q24 yes. q25 ask and offer to consolidate. q26 o13". Its q25 asked which of a plan file and a checkpoint of one name show and resume should open. The answer differs from the recommendation: ask the developer which, and offer to consolidate the two. main does not meet this: it takes the more recently saved.
 
+Cyberlegion thread repobuddy-checkpoint-spec, message 1798238471447-211f73, relaying the words typed in the session on 2026-12-25: "q39 applies to dirty/on-going session? new/newly-cleared session should trigger `resume`" and then "copilot updated. agree to the rest". Its q33 recommended: a finished plan does not count as sharing a name with a checkpoint. Updated through the command: text.
+
 ## R175
 
 Cyberlegion thread repobuddy-checkpoint-spec, message 1798234655729-9f41ea, relaying the words typed in the session on 2026-12-25: "q22 in what case this could happen? q23 and if no completed checkpoints to delete, ask if user want to see checkpoints outside the repo/folder. q24 yes. q25 ask and offer to consolidate. q26 o13". Its q25 asked which of a plan file and a checkpoint of one name show and resume should open. The answer differs from the recommendation: ask the developer which, and offer to consolidate the two. main does not meet this.
+
+Cyberlegion thread repobuddy-checkpoint-spec, message 1798238471447-211f73, relaying the words typed in the session on 2026-12-25: "q39 applies to dirty/on-going session? new/newly-cleared session should trigger `resume`" and then "copilot updated. agree to the rest". Its q33 recommended: a finished plan does not count as sharing a name with a checkpoint. Updated through the command: text.
 
 ## R42.1
 
@@ -2682,9 +2712,13 @@ Cyberlegion thread repobuddy-checkpoint-spec, message 1798236087564-eeceae, rela
 
 Cyberlegion thread repobuddy-checkpoint-spec, message 1798236087564-eeceae, relaying the words typed in the session on 2026-12-25: "q22, q28..q31: ok". Its q28 accepts: "Both, each with its path." Asked: what should show print for a shared name? main does not meet this: it returns the checkpoint.
 
+Cyberlegion thread repobuddy-checkpoint-spec, message 1798238471447-211f73, relaying the words typed in the session on 2026-12-25: "q39 applies to dirty/on-going session? new/newly-cleared session should trigger `resume`" and then "copilot updated. agree to the rest". Its q33 recommended: a finished plan does not count as sharing a name with a checkpoint. Updated through the command: text.
+
 ## R179
 
 Cyberlegion thread repobuddy-checkpoint-spec, message 1798236087564-eeceae, relaying the words typed in the session on 2026-12-25: "q22, q28..q31: ok". Its q29 accepts: "Open neither, name both, and merge nothing." Asked: what resume does with a shared name and no one to ask. main does not meet this: it opens the more recently saved.
+
+Cyberlegion thread repobuddy-checkpoint-spec, message 1798238471447-211f73, relaying the words typed in the session on 2026-12-25: "q39 applies to dirty/on-going session? new/newly-cleared session should trigger `resume`" and then "copilot updated. agree to the rest". Its q33 recommended: a finished plan does not count as sharing a name with a checkpoint. Updated through the command: text.
 
 ## R180
 
@@ -2741,5 +2775,41 @@ Cyberlegion thread repobuddy-checkpoint-spec, message 1798236861350-0ada6e, 2026
 Cyberlegion thread repobuddy-checkpoint-spec, message 1798236861350-0ada6e, 2026-12-25: N1: what main does.
 
 ## R188.1
+
+Induced 2026-12-24 from skill at 4383ce92: how the code is split.
+
+## R189
+
+Cyberlegion thread repobuddy-checkpoint-spec, message 1798238471447-211f73, relaying the words typed in the session on 2026-12-25: "q39 applies to dirty/on-going session? new/newly-cleared session should trigger `resume`" and then "copilot updated. agree to the rest". Its q32 recommended: cannot tell whether the repository is on this machine: ask where it is; with nobody to answer, resume right there with the note. main does not meet this.
+
+## R190
+
+Cyberlegion thread repobuddy-checkpoint-spec, message 1798238471447-211f73, relaying the words typed in the session on 2026-12-25: "q39 applies to dirty/on-going session? new/newly-cleared session should trigger `resume`" and then "copilot updated. agree to the rest". Its q32 recommended: cannot tell whether the repository is on this machine: ask where it is; with nobody to answer, resume right there with the note. main does not meet this.
+
+## R191
+
+Cyberlegion thread repobuddy-checkpoint-spec, message 1798238471447-211f73, relaying the words typed in the session on 2026-12-25: "q39 applies to dirty/on-going session? new/newly-cleared session should trigger `resume`" and then "copilot updated. agree to the rest". Its q34 recommended: after merging a plan and a checkpoint, resume carries on. main does not meet this: it never consolidates.
+
+## R192
+
+Cyberlegion thread repobuddy-checkpoint-spec, message 1798238471447-211f73, relaying the words typed in the session on 2026-12-25: "q39 applies to dirty/on-going session? new/newly-cleared session should trigger `resume`" and then "copilot updated. agree to the rest". Its q38 recommended: resume with no name, several unfinished checkpoints and nobody to ask: open none and list them. Read as met on main: asking which shows the list and opens nothing.
+
+## R193
+
+Cyberlegion thread repobuddy-checkpoint-spec, message 1798238471447-211f73, relaying the words typed in the session on 2026-12-25: "q39 applies to dirty/on-going session? new/newly-cleared session should trigger `resume`" and then "copilot updated. agree to the rest". Its q39 recommended: after the help with nobody to answer: show it and ask nothing. Only for a session that has done work. Read as met on main.
+
+## UC2.6
+
+Cyberlegion thread repobuddy-checkpoint-spec, message 1798238471447-211f73, 2026-12-25. q32.
+
+## UC8.2
+
+Cyberlegion thread repobuddy-checkpoint-spec, message 1798238471447-211f73, 2026-12-25. q39.
+
+## R192.1
+
+Induced 2026-12-24 from skill at 4383ce92: how the code is split.
+
+## R193.1
 
 Induced 2026-12-24 from skill at 4383ce92: how the code is split.

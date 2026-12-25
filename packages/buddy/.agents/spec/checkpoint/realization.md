@@ -1181,6 +1181,16 @@ which calls one module.
 - **R188.1** (induced) caller -> skill: [skill intent](../../../skills/checkpoint/checkpoint.spec.md#intent).
   <!-- ail sdd.from: skill -->
 
+## R192
+
+- **R192.1** (induced) caller -> skill: [skill intent](../../../skills/checkpoint/checkpoint.spec.md#intent).
+  <!-- ail sdd.from: skill -->
+
+## R193
+
+- **R193.1** (induced) caller -> skill: [skill intent](../../../skills/checkpoint/checkpoint.spec.md#intent).
+  <!-- ail sdd.from: skill -->
+
 ## Untraced
 
 - R14
@@ -1213,3 +1223,6 @@ which calls one module.
 - R65
 - R81
 - R157
+- R189
+- R190
+- R191
