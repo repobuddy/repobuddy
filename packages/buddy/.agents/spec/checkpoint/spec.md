@@ -90,8 +90,6 @@ The criteria describe what `main` does, except R14, R153, R162, R83, R84, R163, 
   <!-- ail sdd.from: readme; sdd.decided-by: Council 2026-12-24 -->
 - **N7** (approved) Finding every merged branch: one merged by fast-forward, or by rebase and then deleted, may go unnoticed, and its checkpoint is kept.
   <!-- ail sdd.from: readme; sdd.decided-by: Council 2026-12-24 -->
-- **N8** (decided) Splitting this spec by capability now: its size is a departure from C9, accepted until a later pull request splits it.
-  <!-- ail sdd.from: save-spec#UC1; sdd.decided-by: Council 2026-12-24 -->
 
 ## Actors
 

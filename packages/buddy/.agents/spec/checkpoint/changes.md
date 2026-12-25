@@ -430,10 +430,6 @@ Induced 2026-12-24 from list at 4383ce92: how the code is split.
 
 Induced 2026-12-24 from list at 4383ce92: how the code is split.
 
-## N8
-
-Cyberlegion thread repobuddy-checkpoint-spec, message 1798185149323-cc4264: its q18 asked whether to split the spec and the answer, "yse to others", accepted "in a later pull request". Recorded as a departure naming the check, cold judge finding F7.
-
 ## R185
 
 Cyberlegion thread repobuddy-checkpoint-spec, message 1798236087564-eeceae, relaying the words typed in the session on 2026-12-25: "q22, q28..q31: ok". Its q31 accepts: "Every other repository's checkpoints, plus those that belong to none. It's offered both inside and outside a repository, but not when nobody is there to answer." Outside a repository the help is shown and the offer comes with it, fitting q19 and q23. main does not meet this.

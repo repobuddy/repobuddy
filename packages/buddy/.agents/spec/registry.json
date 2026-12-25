@@ -9022,22 +9022,6 @@
 						}
 					]
 				},
-				"N8": {
-					"references": [
-						{
-							"list": "sdd.from",
-							"item": "save-spec#UC1",
-							"resolved": [
-								".agents/spec/checkpoint/save/spec.md#UC1"
-							]
-						},
-						{
-							"list": "sdd.decided-by",
-							"item": "Council 2026-12-24",
-							"resolved": []
-						}
-					]
-				},
 				"R14": {
 					"references": [
 						{
@@ -9893,6 +9877,7 @@
 				}
 			},
 			"retired": [
+				"N8",
 				"R1",
 				"R2",
 				"R3",
