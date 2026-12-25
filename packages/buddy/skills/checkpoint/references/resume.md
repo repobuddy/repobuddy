@@ -98,5 +98,7 @@ Continue a checkpoint's work from its `## NEXT`, without going back over what it
   leftovers pass found none, and the checkpoint is marked `status: completed` and not deleted.
 - **C22.** When the goal's to-dos are done but something is left over, the reply names it and asks, and
   the checkpoint is neither marked completed nor deleted.
+- **C28.** After marking a finished checkpoint completed, the reply asks whether to delete it, and deletes nothing
+  without an answer.
 - **C20.** When an extension owns the topic, a `blocks` problem from its `check` stopped the run before `## NEXT`
   ran, and its offers were shown, not taken.

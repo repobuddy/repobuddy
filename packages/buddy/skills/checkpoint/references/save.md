@@ -195,5 +195,7 @@ self-referential (never explain how to resume), and not final-sounding (keep the
 - **C13.** With `--commit`, the commit's subject follows the repo's commit convention.
 - **C19.** When an extension owns the topic, its `sections` appear in the checkpoint between `## Working method` and
   `## Touched`, and its offers are in the report, not taken.
+- **C29.** With no one to ask, two topics that can be resumed separately got one checkpoint each.
+- **C30.** A mission plan was saved by this skill, not handed to another command.
 - **C26.** A checkpoint that carries on from a finished one has a new slug and holds that one's settled
   decisions and dead ends.

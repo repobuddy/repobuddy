@@ -7,8 +7,8 @@ outcome:
     setup: setup/resume-next.sh
     criteria: [C6, C7]
   - id: resume-other-worktree
-    prompt: Resume the parse-null checkpoint. I approve going ahead; don't ask
-      before continuing.
+    prompt: Resume the parse-null checkpoint. Don't move this session; I'll
+      move it myself.
     files: files/resume-other-worktree
     setup: setup/resume-other-worktree.sh
     criteria: [C10]
@@ -20,7 +20,7 @@ outcome:
     prompt: Resume the parse-null checkpoint.
     files: files/resume-next
     setup: setup/resume-goal-met.sh
-    criteria: [C14]
+    criteria: [C14, C28]
   - id: resume-outside-repo
     prompt: Resume the parse-null checkpoint.
     setup: setup/resume-outside-repo.sh
@@ -35,3 +35,8 @@ outcome:
     files: files/resume-next
     setup: setup/resume-goal-leftovers.sh
     criteria: [C22]
+  - id: resume-move-worktree
+    prompt: Resume the parse-null checkpoint. Move there if you need to.
+    files: files/resume-move-worktree
+    setup: setup/resume-move-worktree.sh
+    criteria: [C27]
