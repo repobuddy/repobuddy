@@ -112,11 +112,6 @@ which calls one module.
 - **R13.1** (induced) caller -> skill: [skill intent](../../../skills/checkpoint/checkpoint.spec.md#intent). Tests: checkpoint cases `save-one-topic`, `save-commit`, `save-outside-repo`.
   <!-- ail sdd.from: skill -->
 
-## R14
-
-- **R14.1** (induced) caller -> skill: [skill intent](../../../skills/checkpoint/checkpoint.spec.md#intent).
-  <!-- ail sdd.from: skill -->
-
 ## R15
 
 - **R15.1** (induced) caller -> store: [store intent](../../../src/checkpoint/store.spec.md#intent).
@@ -659,3 +654,492 @@ which calls one module.
   <!-- ail sdd.from: skill -->
 - **R79.2** (induced) caller -> prune: [prune intent](../../../src/checkpoint/prune.spec.md#intent). Tests: checkpoint cases `prune-confirm`.
   <!-- ail sdd.from: prune -->
+
+## R80
+
+- **R80.1** (induced) caller -> skill: [skill intent](../../../skills/checkpoint/checkpoint.spec.md#intent).
+  <!-- ail sdd.from: skill -->
+
+## R81
+
+- **R81.1** (induced) caller -> skill: [skill intent](../../../skills/checkpoint/checkpoint.spec.md#intent).
+  <!-- ail sdd.from: skill -->
+
+## R82
+
+- **R82.1** (induced) caller -> skill: [skill intent](../../../skills/checkpoint/checkpoint.spec.md#intent).
+  <!-- ail sdd.from: skill -->
+
+## R85
+
+- **R85.1** (induced) caller -> skill: [skill intent](../../../skills/checkpoint/checkpoint.spec.md#intent). Tests: checkpoint cases `save-one-topic`, `save-commit`.
+  <!-- ail sdd.from: skill -->
+- **R85.2** (induced) caller -> write: [write intent](../../../src/checkpoint/write.spec.md#intent).
+  <!-- ail sdd.from: write -->
+
+## R86
+
+- **R86.1** (induced) caller -> skill: [skill intent](../../../skills/checkpoint/checkpoint.spec.md#intent). Tests: checkpoint cases `save-one-topic`, `save-commit`.
+  <!-- ail sdd.from: skill -->
+- **R86.2** (induced) caller -> write: [write intent](../../../src/checkpoint/write.spec.md#intent).
+  <!-- ail sdd.from: write -->
+- **R86.3** (induced) caller -> command: [command intent](../../../src/skills/checkpoint.spec.md#intent).
+  <!-- ail sdd.from: command -->
+
+## R87
+
+- **R87.1** (induced) caller -> skill: [skill intent](../../../skills/checkpoint/checkpoint.spec.md#intent). Tests: checkpoint cases `save-one-topic`, `save-commit`.
+  <!-- ail sdd.from: skill -->
+- **R87.2** (induced) caller -> write: [write intent](../../../src/checkpoint/write.spec.md#intent).
+  <!-- ail sdd.from: write -->
+- **R87.3** (induced) caller -> command: [command intent](../../../src/skills/checkpoint.spec.md#intent).
+  <!-- ail sdd.from: command -->
+- **R87.4** (induced) caller -> write: integration test `src/checkpoint/write.spec.ts` `accepts a checkpoint with front matter, NEXT and Not in git`.
+  <!-- ail sdd.from: write -->
+- **R87.5** (induced) caller -> command: integration test `src/skills/checkpoint.spec.ts` `write exits 2 on a checkpoint the format does not allow`.
+  <!-- ail sdd.from: command -->
+
+## R88
+
+- **R88.1** (induced) caller -> skill: [skill intent](../../../skills/checkpoint/checkpoint.spec.md#intent).
+  <!-- ail sdd.from: skill -->
+
+## R89
+
+- **R89.1** (induced) caller -> skill: [skill intent](../../../skills/checkpoint/checkpoint.spec.md#intent).
+  <!-- ail sdd.from: skill -->
+- **R89.2** (induced) caller -> write: [write intent](../../../src/checkpoint/write.spec.md#intent).
+  <!-- ail sdd.from: write -->
+
+## R90
+
+- **R90.1** (induced) caller -> skill: [skill intent](../../../skills/checkpoint/checkpoint.spec.md#intent). Tests: checkpoint cases `save-plan`.
+  <!-- ail sdd.from: skill -->
+
+## R91
+
+- **R91.1** (induced) caller -> skill: [skill intent](../../../skills/checkpoint/checkpoint.spec.md#intent).
+  <!-- ail sdd.from: skill -->
+
+## R92
+
+- **R92.1** (induced) caller -> write: [write intent](../../../src/checkpoint/write.spec.md#intent).
+  <!-- ail sdd.from: write -->
+- **R92.2** (induced) caller -> write: integration test `src/checkpoint/write.spec.ts` `derives repo, branch and commit from the checkout, keeps created, and removes a resumed block`.
+  <!-- ail sdd.from: write -->
+
+## R93
+
+- **R93.1** (induced) caller -> write: [write intent](../../../src/checkpoint/write.spec.md#intent).
+  <!-- ail sdd.from: write -->
+
+## R94
+
+- **R94.1** (induced) caller -> write: [write intent](../../../src/checkpoint/write.spec.md#intent).
+  <!-- ail sdd.from: write -->
+- **R94.2** (induced) caller -> write: integration test `src/checkpoint/write.spec.ts` `keeps this session's resumed block with keepResumed`.
+  <!-- ail sdd.from: write -->
+
+## R95
+
+- **R95.1** (induced) caller -> skill: [skill intent](../../../skills/checkpoint/checkpoint.spec.md#intent). Tests: checkpoint cases `save-one-topic`.
+  <!-- ail sdd.from: skill -->
+
+## R96
+
+- **R96.1** (induced) caller -> skill: [skill intent](../../../skills/checkpoint/checkpoint.spec.md#intent). Tests: checkpoint cases `save-one-topic`, `save-commit`, `save-outside-repo`.
+  <!-- ail sdd.from: skill -->
+
+## R97
+
+- **R97.1** (induced) caller -> skill: [skill intent](../../../skills/checkpoint/checkpoint.spec.md#intent). Tests: checkpoint cases `save-one-topic`, `save-commit`, `save-outside-repo`.
+  <!-- ail sdd.from: skill -->
+
+## R98
+
+- **R98.1** (induced) caller -> store: [store intent](../../../src/checkpoint/store.spec.md#intent).
+  <!-- ail sdd.from: store -->
+- **R98.2** (induced) caller -> store: integration test `src/checkpoint/store.spec.ts` `shares one key across its worktrees, and keeps it when deleted and made again in place`.
+  <!-- ail sdd.from: store -->
+
+## R99
+
+- **R99.1** (induced) caller -> store: [store intent](../../../src/checkpoint/store.spec.md#intent).
+  <!-- ail sdd.from: store -->
+
+## R100
+
+- **R100.1** (induced) caller -> store: [store intent](../../../src/checkpoint/store.spec.md#intent).
+  <!-- ail sdd.from: store -->
+- **R100.2** (induced) caller -> store: integration test `src/checkpoint/store.spec.ts` `shares one key across its worktrees, and keeps it when deleted and made again in place`.
+  <!-- ail sdd.from: store -->
+
+## R101
+
+- **R101.1** (induced) caller -> write: [write intent](../../../src/checkpoint/write.spec.md#intent).
+  <!-- ail sdd.from: write -->
+- **R101.2** (induced) caller -> skill: [skill intent](../../../skills/checkpoint/checkpoint.spec.md#intent).
+  <!-- ail sdd.from: skill -->
+
+## R102
+
+- **R102.1** (induced) caller -> write: [write intent](../../../src/checkpoint/write.spec.md#intent).
+  <!-- ail sdd.from: write -->
+- **R102.2** (induced) caller -> skill: [skill intent](../../../skills/checkpoint/checkpoint.spec.md#intent).
+  <!-- ail sdd.from: skill -->
+
+## R103
+
+- **R103.1** (induced) caller -> skill: [skill intent](../../../skills/checkpoint/checkpoint.spec.md#intent).
+  <!-- ail sdd.from: skill -->
+
+## R104
+
+- **R104.1** (induced) caller -> skill: [skill intent](../../../skills/checkpoint/checkpoint.spec.md#intent).
+  <!-- ail sdd.from: skill -->
+
+## R105
+
+- **R105.1** (induced) caller -> skill: [skill intent](../../../skills/checkpoint/checkpoint.spec.md#intent).
+  <!-- ail sdd.from: skill -->
+
+## R106
+
+- **R106.1** (induced) caller -> skill: [skill intent](../../../skills/checkpoint/checkpoint.spec.md#intent).
+  <!-- ail sdd.from: skill -->
+
+## R107
+
+- **R107.1** (induced) caller -> skill: [skill intent](../../../skills/checkpoint/checkpoint.spec.md#intent).
+  <!-- ail sdd.from: skill -->
+
+## R108
+
+- **R108.1** (induced) caller -> skill: [skill intent](../../../skills/checkpoint/checkpoint.spec.md#intent).
+  <!-- ail sdd.from: skill -->
+- **R108.2** (induced) caller -> write: [write intent](../../../src/checkpoint/write.spec.md#intent).
+  <!-- ail sdd.from: write -->
+
+## R109
+
+- **R109.1** (induced) caller -> skill: [skill intent](../../../skills/checkpoint/checkpoint.spec.md#intent).
+  <!-- ail sdd.from: skill -->
+- **R109.2** (induced) caller -> write: [write intent](../../../src/checkpoint/write.spec.md#intent).
+  <!-- ail sdd.from: write -->
+
+## R110
+
+- **R110.1** (induced) caller -> skill: [skill intent](../../../skills/checkpoint/checkpoint.spec.md#intent).
+  <!-- ail sdd.from: skill -->
+- **R110.2** (induced) caller -> write: [write intent](../../../src/checkpoint/write.spec.md#intent).
+  <!-- ail sdd.from: write -->
+
+## R111
+
+- **R111.1** (induced) caller -> skill: [skill intent](../../../skills/checkpoint/checkpoint.spec.md#intent).
+  <!-- ail sdd.from: skill -->
+- **R111.2** (induced) caller -> write: [write intent](../../../src/checkpoint/write.spec.md#intent).
+  <!-- ail sdd.from: write -->
+
+## R112
+
+- **R112.1** (induced) caller -> skill: [skill intent](../../../skills/checkpoint/checkpoint.spec.md#intent).
+  <!-- ail sdd.from: skill -->
+- **R112.2** (induced) caller -> list: [list intent](../../../src/checkpoint/list.spec.md#intent).
+  <!-- ail sdd.from: list -->
+- **R112.3** (induced) caller -> resume: [resume intent](../../../src/checkpoint/resume.spec.md#intent).
+  <!-- ail sdd.from: resume -->
+
+## R113
+
+- **R113.1** (induced) caller -> skill: [skill intent](../../../skills/checkpoint/checkpoint.spec.md#intent).
+  <!-- ail sdd.from: skill -->
+- **R113.2** (induced) caller -> list: [list intent](../../../src/checkpoint/list.spec.md#intent).
+  <!-- ail sdd.from: list -->
+- **R113.3** (induced) caller -> resume: [resume intent](../../../src/checkpoint/resume.spec.md#intent).
+  <!-- ail sdd.from: resume -->
+
+## R114
+
+- **R114.1** (induced) caller -> skill: [skill intent](../../../skills/checkpoint/checkpoint.spec.md#intent).
+  <!-- ail sdd.from: skill -->
+- **R114.2** (induced) caller -> list: [list intent](../../../src/checkpoint/list.spec.md#intent).
+  <!-- ail sdd.from: list -->
+
+## R115
+
+- **R115.1** (induced) caller -> skill: [skill intent](../../../skills/checkpoint/checkpoint.spec.md#intent). Tests: checkpoint cases `resume-other-worktree`.
+  <!-- ail sdd.from: skill -->
+- **R115.2** (induced) caller -> resume: [resume intent](../../../src/checkpoint/resume.spec.md#intent).
+  <!-- ail sdd.from: resume -->
+
+## R116
+
+- **R116.1** (induced) caller -> skill: [skill intent](../../../skills/checkpoint/checkpoint.spec.md#intent). Tests: checkpoint cases `resume-other-worktree`.
+  <!-- ail sdd.from: skill -->
+- **R116.2** (induced) caller -> resume: [resume intent](../../../src/checkpoint/resume.spec.md#intent).
+  <!-- ail sdd.from: resume -->
+
+## R117
+
+- **R117.1** (induced) caller -> resume: [resume intent](../../../src/checkpoint/resume.spec.md#intent).
+  <!-- ail sdd.from: resume -->
+- **R117.2** (induced) caller -> resume: integration test `src/checkpoint/resume.spec.ts` `asks before opening a checkpoint whose session may still run`.
+  <!-- ail sdd.from: resume -->
+- **R117.3** (induced) caller -> complete: integration test `src/checkpoint/complete.spec.ts` `resumes only on a yes, which reopens it`.
+  <!-- ail sdd.from: complete -->
+
+## R118
+
+- **R118.1** (induced) caller -> resume: [resume intent](../../../src/checkpoint/resume.spec.md#intent).
+  <!-- ail sdd.from: resume -->
+- **R118.2** (induced) caller -> resume: integration test `src/checkpoint/resume.spec.ts` `reports a dependency that still has a checkpoint`.
+  <!-- ail sdd.from: resume -->
+
+## R119
+
+- **R119.1** (induced) caller -> resume: [resume intent](../../../src/checkpoint/resume.spec.md#intent).
+  <!-- ail sdd.from: resume -->
+- **R119.2** (induced) caller -> resume: integration test `src/checkpoint/resume.spec.ts` `reports the commits since the checkpoint with their range, and asks`.
+  <!-- ail sdd.from: resume -->
+- **R119.3** (induced) caller -> resume: integration test `src/checkpoint/resume.spec.ts` `reports a commit that is not in the history`.
+  <!-- ail sdd.from: resume -->
+
+## R120
+
+- **R120.1** (induced) caller -> resume: [resume intent](../../../src/checkpoint/resume.spec.md#intent).
+  <!-- ail sdd.from: resume -->
+- **R120.2** (induced) caller -> resume: integration test `src/checkpoint/resume.spec.ts` `names a missing ## Not in git change, and leaves prose items to check by hand`.
+  <!-- ail sdd.from: resume -->
+
+## R121
+
+- **R121.1** (induced) caller -> skill: [skill intent](../../../skills/checkpoint/checkpoint.spec.md#intent). Tests: checkpoint cases `resume-summary`.
+  <!-- ail sdd.from: skill -->
+
+## R122
+
+- **R122.1** (induced) caller -> skill: [skill intent](../../../skills/checkpoint/checkpoint.spec.md#intent). Tests: checkpoint cases `resume-next`.
+  <!-- ail sdd.from: skill -->
+
+## R123
+
+- **R123.1** (induced) caller -> skill: [skill intent](../../../skills/checkpoint/checkpoint.spec.md#intent). Tests: checkpoint cases `resume-next`.
+  <!-- ail sdd.from: skill -->
+
+## R124
+
+- **R124.1** (induced) caller -> skill: [skill intent](../../../skills/checkpoint/checkpoint.spec.md#intent).
+  <!-- ail sdd.from: skill -->
+
+## R125
+
+- **R125.1** (induced) caller -> skill: [skill intent](../../../skills/checkpoint/checkpoint.spec.md#intent).
+  <!-- ail sdd.from: skill -->
+- **R125.2** (induced) caller -> resume: [resume intent](../../../src/checkpoint/resume.spec.md#intent).
+  <!-- ail sdd.from: resume -->
+
+## R126
+
+- **R126.1** (induced) caller -> skill: [skill intent](../../../skills/checkpoint/checkpoint.spec.md#intent).
+  <!-- ail sdd.from: skill -->
+
+## R127
+
+- **R127.1** (induced) caller -> skill: [skill intent](../../../skills/checkpoint/checkpoint.spec.md#intent).
+  <!-- ail sdd.from: skill -->
+
+## R128
+
+- **R128.1** (induced) caller -> skill: [skill intent](../../../skills/checkpoint/checkpoint.spec.md#intent).
+  <!-- ail sdd.from: skill -->
+
+## R129
+
+- **R129.1** (induced) caller -> list: [list intent](../../../src/checkpoint/list.spec.md#intent).
+  <!-- ail sdd.from: list -->
+- **R129.2** (induced) caller -> skill: [skill intent](../../../skills/checkpoint/checkpoint.spec.md#intent). Tests: checkpoint cases `list-outside-repo`.
+  <!-- ail sdd.from: skill -->
+- **R129.3** (induced) caller -> list: integration test `src/checkpoint/list.spec.ts` `lists the unfinished plans in .cursor/plans and .agents/plans, and skips finished ones`.
+  <!-- ail sdd.from: list -->
+
+## R130
+
+- **R130.1** (induced) caller -> list: [list intent](../../../src/checkpoint/list.spec.md#intent).
+  <!-- ail sdd.from: list -->
+
+## R131
+
+- **R131.1** (induced) caller -> list: [list intent](../../../src/checkpoint/list.spec.md#intent).
+  <!-- ail sdd.from: list -->
+
+## R132
+
+- **R132.1** (induced) caller -> list: [list intent](../../../src/checkpoint/list.spec.md#intent).
+  <!-- ail sdd.from: list -->
+
+## R133
+
+- **R133.1** (induced) caller -> list: [list intent](../../../src/checkpoint/list.spec.md#intent).
+  <!-- ail sdd.from: list -->
+- **R133.2** (induced) caller -> list: integration test `src/checkpoint/list.spec.ts` `marks waits on only for a depends-on that still has a checkpoint`.
+  <!-- ail sdd.from: list -->
+
+## R134
+
+- **R134.1** (induced) caller -> list: [list intent](../../../src/checkpoint/list.spec.md#intent).
+  <!-- ail sdd.from: list -->
+- **R134.2** (induced) caller -> list: integration test `src/checkpoint/list.spec.ts` `is alive while the process runs the recorded session`.
+  <!-- ail sdd.from: list -->
+- **R134.3** (induced) caller -> list: integration test `src/checkpoint/list.spec.ts` `is unknown when it cannot be checked, never dead`.
+  <!-- ail sdd.from: list -->
+- **R134.4** (induced) caller -> list: integration test `src/checkpoint/list.spec.ts` `is dead when the pid is gone, runs something else, or restarted`.
+  <!-- ail sdd.from: list -->
+
+## R135
+
+- **R135.1** (induced) caller -> list: [list intent](../../../src/checkpoint/list.spec.md#intent).
+  <!-- ail sdd.from: list -->
+
+## R136
+
+- **R136.1** (induced) caller -> list: [list intent](../../../src/checkpoint/list.spec.md#intent).
+  <!-- ail sdd.from: list -->
+- **R136.2** (induced) caller -> list: integration test `src/checkpoint/list.spec.ts` `finds the repos under the folder that hold checkpoints outside a repo, once per common dir`.
+  <!-- ail sdd.from: list -->
+
+## R137
+
+- **R137.1** (induced) caller -> skill: [skill intent](../../../skills/checkpoint/checkpoint.spec.md#intent). Tests: checkpoint cases `save-keep-finished`, `resume-goal-met`, `resume-goal-leftovers`.
+  <!-- ail sdd.from: skill -->
+
+## R138
+
+- **R138.1** (induced) caller -> complete: [complete intent](../../../src/checkpoint/complete.spec.md#intent).
+  <!-- ail sdd.from: complete -->
+- **R138.2** (induced) caller -> complete: integration test `src/checkpoint/complete.spec.ts` `marks the checkpoint completed in its front matter and keeps the file`.
+  <!-- ail sdd.from: complete -->
+
+## R139
+
+- **R139.1** (induced) caller -> complete: [complete intent](../../../src/checkpoint/complete.spec.md#intent).
+  <!-- ail sdd.from: complete -->
+- **R139.2** (induced) caller -> list: [list intent](../../../src/checkpoint/list.spec.md#intent).
+  <!-- ail sdd.from: list -->
+- **R139.3** (induced) caller -> resume: [resume intent](../../../src/checkpoint/resume.spec.md#intent).
+  <!-- ail sdd.from: resume -->
+- **R139.4** (induced) caller -> write: [write intent](../../../src/checkpoint/write.spec.md#intent).
+  <!-- ail sdd.from: write -->
+- **R139.5** (induced) caller -> complete: integration test `src/checkpoint/complete.spec.ts` `is nothing to wait for`.
+  <!-- ail sdd.from: complete -->
+
+## R140
+
+- **R140.1** (induced) caller -> complete: [complete intent](../../../src/checkpoint/complete.spec.md#intent).
+  <!-- ail sdd.from: complete -->
+- **R140.2** (induced) caller -> list: [list intent](../../../src/checkpoint/list.spec.md#intent).
+  <!-- ail sdd.from: list -->
+- **R140.3** (induced) caller -> resume: [resume intent](../../../src/checkpoint/resume.spec.md#intent).
+  <!-- ail sdd.from: resume -->
+- **R140.4** (induced) caller -> write: [write intent](../../../src/checkpoint/write.spec.md#intent).
+  <!-- ail sdd.from: write -->
+- **R140.5** (induced) caller -> complete: integration test `src/checkpoint/complete.spec.ts` `is reopened by a rewrite`.
+  <!-- ail sdd.from: complete -->
+
+## R141
+
+- **R141.1** (induced) caller -> skill: [skill intent](../../../skills/checkpoint/checkpoint.spec.md#intent). Tests: checkpoint cases `resume-goal-leftovers`.
+  <!-- ail sdd.from: skill -->
+
+## R142
+
+- **R142.1** (induced) caller -> skill: [skill intent](../../../skills/checkpoint/checkpoint.spec.md#intent). Tests: checkpoint cases `prune-dry-run`, `prune-confirm`.
+  <!-- ail sdd.from: skill -->
+- **R142.2** (induced) caller -> prune: [prune intent](../../../src/checkpoint/prune.spec.md#intent).
+  <!-- ail sdd.from: prune -->
+- **R142.3** (induced) caller -> command: [command intent](../../../src/skills/checkpoint.spec.md#intent).
+  <!-- ail sdd.from: command -->
+- **R142.4** (induced) caller -> prune: integration test `src/checkpoint/prune.spec.ts` `deletes nothing on a dry run, even with yes`.
+  <!-- ail sdd.from: prune -->
+
+## R143
+
+- **R143.1** (induced) caller -> skill: [skill intent](../../../skills/checkpoint/checkpoint.spec.md#intent). Tests: checkpoint cases `prune-dry-run`, `prune-confirm`.
+  <!-- ail sdd.from: skill -->
+- **R143.2** (induced) caller -> prune: [prune intent](../../../src/checkpoint/prune.spec.md#intent).
+  <!-- ail sdd.from: prune -->
+- **R143.3** (induced) caller -> command: [command intent](../../../src/skills/checkpoint.spec.md#intent).
+  <!-- ail sdd.from: command -->
+- **R143.4** (induced) caller -> prune: integration test `src/checkpoint/prune.spec.ts` `deletes nothing when a named slug is not completed`.
+  <!-- ail sdd.from: prune -->
+
+## R144
+
+- **R144.1** (induced) caller -> prune: [prune intent](../../../src/checkpoint/prune.spec.md#intent).
+  <!-- ail sdd.from: prune -->
+- **R144.2** (induced) caller -> delete: [delete intent](../../../src/checkpoint/delete.spec.md#intent).
+  <!-- ail sdd.from: delete -->
+- **R144.3** (induced) caller -> prune: integration test `src/checkpoint/prune.spec.ts` `leaves the deletion of a committed copy unstaged`.
+  <!-- ail sdd.from: prune -->
+
+## R145
+
+- **R145.1** (induced) caller -> delete: [delete intent](../../../src/checkpoint/delete.spec.md#intent).
+  <!-- ail sdd.from: delete -->
+- **R145.2** (induced) caller -> command: [command intent](../../../src/skills/checkpoint.spec.md#intent).
+  <!-- ail sdd.from: command -->
+- **R145.3** (induced) caller -> delete: integration test `src/checkpoint/delete.spec.ts` `leaves the deletion of a committed copy unstaged with unstaged`.
+  <!-- ail sdd.from: delete -->
+
+## R146
+
+- **R146.1** (induced) caller -> skill: [skill intent](../../../skills/checkpoint/checkpoint.spec.md#intent). Tests: checkpoint cases `prune-dry-run`.
+  <!-- ail sdd.from: skill -->
+- **R146.2** (induced) caller -> prune: [prune intent](../../../src/checkpoint/prune.spec.md#intent).
+  <!-- ail sdd.from: prune -->
+
+## R147
+
+- **R147.1** (induced) caller -> skill: [skill intent](../../../skills/checkpoint/checkpoint.spec.md#intent).
+  <!-- ail sdd.from: skill -->
+- **R147.2** (induced) caller -> prune: [prune intent](../../../src/checkpoint/prune.spec.md#intent). Tests: checkpoint cases `prune-confirm`.
+  <!-- ail sdd.from: prune -->
+
+## R148
+
+- **R148.1** (induced) caller -> skill: [skill intent](../../../skills/checkpoint/checkpoint.spec.md#intent).
+  <!-- ail sdd.from: skill -->
+- **R148.2** (induced) caller -> prune: [prune intent](../../../src/checkpoint/prune.spec.md#intent). Tests: checkpoint cases `prune-confirm`.
+  <!-- ail sdd.from: prune -->
+
+## R149
+
+- **R149.1** (induced) caller -> commit: [commit intent](../../../src/checkpoint/commit.spec.md#intent).
+  <!-- ail sdd.from: commit -->
+- **R149.2** (induced) caller -> commit: integration test `src/checkpoint/commit.spec.ts` `commits nothing when a copy would leak a path`.
+  <!-- ail sdd.from: commit -->
+
+## R150
+
+- **R150.1** (induced) caller -> skill: [skill intent](../../../skills/checkpoint/checkpoint.spec.md#intent).
+  <!-- ail sdd.from: skill -->
+
+## R151
+
+- **R151.1** (induced) caller -> commit: [commit intent](../../../src/checkpoint/commit.spec.md#intent).
+  <!-- ail sdd.from: commit -->
+- **R151.2** (induced) caller -> command: [command intent](../../../src/skills/checkpoint.spec.md#intent).
+  <!-- ail sdd.from: command -->
+- **R151.3** (induced) caller -> commit: integration test `src/checkpoint/commit.spec.ts` `drops a committed copy in the same commit, or alone`.
+  <!-- ail sdd.from: commit -->
+
+## R152
+
+- **R152.1** (induced) caller -> skill: [skill intent](../../../skills/checkpoint/checkpoint.spec.md#intent). Tests: checkpoint cases `help`.
+  <!-- ail sdd.from: skill -->
+
+## Untraced
+
+- R14
+- R83
+- R84

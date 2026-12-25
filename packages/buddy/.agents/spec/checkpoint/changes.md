@@ -252,6 +252,8 @@ Cold judge F8, 2026-12-24. Updated through the command: text.
 
 Cold judge N5, 2026-12-24. Updated through the command: text.
 
+Split 2026-12-24 so each criterion passes or fails on one rule. Updated through the command: text; added sdd.from E12; added sdd.from E13; added sdd.from E23.
+
 ## R3
 
 Induced 2026-12-24 from save, write at 4383ce92. Read out of what is on main; the Council has not stated or approved it.
@@ -260,13 +262,19 @@ Cold judge F22, 2026-12-24. Updated through the command: text.
 
 Cold judge N7, 2026-12-24. Updated through the command: text.
 
+Split 2026-12-24 so each criterion passes or fails on one rule. Updated through the command: text; added sdd.from E23.
+
 ## R4
 
 Induced 2026-12-24 from save at 4383ce92. Read out of what is on main; the Council has not stated or approved it.
 
+Split 2026-12-24 so each criterion passes or fails on one rule. Updated through the command: text.
+
 ## R5
 
 Induced 2026-12-24 from save at 4383ce92. Read out of what is on main; the Council has not stated or approved it.
+
+Split 2026-12-24 so each criterion passes or fails on one rule. Updated through the command: text.
 
 ## R6
 
@@ -278,17 +286,25 @@ Induced 2026-12-24 from save at 4383ce92. Read out of what is on main; the Counc
 
 Cold judge F21, 2026-12-24. Updated through the command: text.
 
+Split 2026-12-24 so each criterion passes or fails on one rule. Updated through the command: text; added sdd.from E16.
+
 ## R8
 
 Induced 2026-12-24 from save at 4383ce92. Read out of what is on main; the Council has not stated or approved it.
+
+Split 2026-12-24 so each criterion passes or fails on one rule. Updated through the command: text; added sdd.from E10.
 
 ## R9
 
 Induced 2026-12-24 from save, write at 4383ce92. Read out of what is on main; the Council has not stated or approved it.
 
+Split 2026-12-24 so each criterion passes or fails on one rule. Updated through the command: text; added sdd.from E15.
+
 ## R10
 
 Induced 2026-12-24 from write at 4383ce92. Read out of what is on main; the Council has not stated or approved it.
+
+Split 2026-12-24 so each criterion passes or fails on one rule. Updated through the command: text.
 
 ## R11
 
@@ -300,9 +316,13 @@ Induced 2026-12-24 from save at 4383ce92. Read out of what is on main; the Counc
 
 Cold judge F9, 2026-12-24. Updated through the command: text.
 
+Split 2026-12-24 so each criterion passes or fails on one rule. Updated through the command: text.
+
 ## R13
 
 Induced 2026-12-24 from save at 4383ce92. Read out of what is on main; the Council has not stated or approved it.
+
+Split 2026-12-24 so each criterion passes or fails on one rule. Updated through the command: text.
 
 ## R14
 
@@ -312,11 +332,15 @@ Cold judge F19, 2026-12-24. Updated through the command: text.
 
 Cold judge N6, 2026-12-24. Updated through the command: text.
 
+Cyberlegion thread repobuddy-checkpoint-spec, message 1798183611711-604af3, relaying the words typed in the session on 2026-12-24: "q7: it save when there are work to save. It should update existing checkpoint if its the same topic." Replaces the induced routing rule, whose fresh-session and nothing-to-save cases are now their own criteria. main does not meet this: it saves only when the session stayed on one checkpoint's goal or no checkpoint is left unfinished, and otherwise shows help. Updated through the command: state induced to directed; text; added sdd.from E2; added sdd.from E4; added sdd.from E5; added sdd.decided-by Council 2026-12-24.
+
 ## R15
 
 Induced 2026-12-24 from store at 4383ce92. Read out of what is on main; the Council has not stated or approved it.
 
 Cold judge F17, 2026-12-24. Updated through the command: text.
+
+Split 2026-12-24 so each criterion passes or fails on one rule. Updated through the command: text.
 
 ## R16
 
@@ -326,6 +350,8 @@ Induced 2026-12-24 from store at 4383ce92. Read out of what is on main; the Coun
 
 Induced 2026-12-24 from store at 4383ce92. Read out of what is on main; the Council has not stated or approved it.
 
+Split 2026-12-24 so each criterion passes or fails on one rule. Updated through the command: text.
+
 ## R18
 
 Induced 2026-12-24 from store at 4383ce92. Read out of what is on main; the Council has not stated or approved it.
@@ -334,27 +360,39 @@ Induced 2026-12-24 from store at 4383ce92. Read out of what is on main; the Coun
 
 Induced 2026-12-24 from write, store at 4383ce92. Read out of what is on main; the Council has not stated or approved it.
 
+Cites its decision graph edges, 2026-12-24. Updated through the command: added sdd.from E14.
+
 ## R20
 
 Induced 2026-12-24 from write, save at 4383ce92. Read out of what is on main; the Council has not stated or approved it.
 
 Cold judge F23, 2026-12-24. Updated through the command: text.
 
+Split 2026-12-24 so each criterion passes or fails on one rule. Updated through the command: text.
+
 ## R21
 
 Induced 2026-12-24 from resume-ref at 4383ce92. Read out of what is on main; the Council has not stated or approved it.
+
+Split 2026-12-24 so each criterion passes or fails on one rule. Updated through the command: text; added sdd.from E25; added sdd.from E28.
 
 ## R22
 
 Induced 2026-12-24 from resume-ref at 4383ce92. Read out of what is on main; the Council has not stated or approved it.
 
+Split 2026-12-24 so each criterion passes or fails on one rule. Updated through the command: text; added sdd.from E24.
+
 ## R23
 
 Induced 2026-12-24 from resume, resume-ref at 4383ce92. Read out of what is on main; the Council has not stated or approved it.
 
+Split 2026-12-24 so each criterion passes or fails on one rule. Updated through the command: text.
+
 ## R24
 
 Induced 2026-12-24 from resume at 4383ce92. Read out of what is on main; the Council has not stated or approved it.
+
+Cites its decision graph edges, 2026-12-24. Updated through the command: added sdd.from E29.
 
 ## R25
 
@@ -362,9 +400,13 @@ Induced 2026-12-24 from resume, readme at 4383ce92. Read out of what is on main;
 
 Cold judge F26, 2026-12-24. Updated through the command: text.
 
+Split 2026-12-24 so each criterion passes or fails on one rule. Updated through the command: text; added sdd.from E31.
+
 ## R26
 
 Induced 2026-12-24 from resume at 4383ce92. Read out of what is on main; the Council has not stated or approved it.
+
+Split 2026-12-24 so each criterion passes or fails on one rule. Updated through the command: text; added sdd.from E34; added sdd.from E35; added sdd.from E36.
 
 ## R27
 
@@ -374,21 +416,31 @@ Induced 2026-12-24 from resume at 4383ce92. Read out of what is on main; the Cou
 
 Induced 2026-12-24 from list at 4383ce92. Read out of what is on main; the Council has not stated or approved it.
 
+Split 2026-12-24 so each criterion passes or fails on one rule. Updated through the command: text.
+
 ## R29
 
 Induced 2026-12-24 from resume, write at 4383ce92. Read out of what is on main; the Council has not stated or approved it.
+
+Cites its decision graph edges, 2026-12-24. Updated through the command: added sdd.from E33; added sdd.from E36; added sdd.from E38.
 
 ## R30
 
 Induced 2026-12-24 from resume-ref at 4383ce92. Read out of what is on main; the Council has not stated or approved it.
 
+Split 2026-12-24 so each criterion passes or fails on one rule. Updated through the command: text.
+
 ## R31
 
 Induced 2026-12-24 from resume-ref at 4383ce92. Read out of what is on main; the Council has not stated or approved it.
 
+Split 2026-12-24 so each criterion passes or fails on one rule. Updated through the command: text; added sdd.from E38.
+
 ## R32
 
 Induced 2026-12-24 from resume-ref at 4383ce92. Read out of what is on main; the Council has not stated or approved it.
+
+Split 2026-12-24 so each criterion passes or fails on one rule. Updated through the command: text.
 
 ## R33
 
@@ -398,6 +450,8 @@ Induced 2026-12-24 from resume-ref at 4383ce92. Read out of what is on main; the
 
 Induced 2026-12-24 from resume-ref, resume at 4383ce92. Read out of what is on main; the Council has not stated or approved it.
 
+Split 2026-12-24 so each criterion passes or fails on one rule. Updated through the command: text.
+
 ## R35
 
 Induced 2026-12-24 from list, resume at 4383ce92. Read out of what is on main; the Council has not stated or approved it.
@@ -406,13 +460,19 @@ Induced 2026-12-24 from list, resume at 4383ce92. Read out of what is on main; t
 
 Induced 2026-12-24 from list at 4383ce92. Read out of what is on main; the Council has not stated or approved it.
 
+Split 2026-12-24 so each criterion passes or fails on one rule. Updated through the command: text; added sdd.from E43.
+
 ## R37
 
 Induced 2026-12-24 from list at 4383ce92. Read out of what is on main; the Council has not stated or approved it.
 
+Split 2026-12-24 so each criterion passes or fails on one rule. Updated through the command: text.
+
 ## R38
 
 Induced 2026-12-24 from list at 4383ce92. Read out of what is on main; the Council has not stated or approved it.
+
+Split 2026-12-24 so each criterion passes or fails on one rule. Updated through the command: text; added sdd.from E43.
 
 ## R39
 
@@ -420,17 +480,25 @@ Induced 2026-12-24 from list at 4383ce92. Read out of what is on main; the Counc
 
 Cold judge F10, 2026-12-24. Updated through the command: text.
 
+Split 2026-12-24 so each criterion passes or fails on one rule. Updated through the command: text.
+
 ## R40
 
 Induced 2026-12-24 from list at 4383ce92. Read out of what is on main; the Council has not stated or approved it.
+
+Split 2026-12-24 so each criterion passes or fails on one rule. Updated through the command: text.
 
 ## R41
 
 Induced 2026-12-24 from list, list-ref at 4383ce92. Read out of what is on main; the Council has not stated or approved it.
 
+Split 2026-12-24 so each criterion passes or fails on one rule. Updated through the command: text.
+
 ## R42
 
 Induced 2026-12-24 from show at 4383ce92. Read out of what is on main; the Council has not stated or approved it.
+
+Cites its decision graph edges, 2026-12-24. Updated through the command: added sdd.from E45.
 
 ## R43
 
@@ -440,15 +508,21 @@ Induced 2026-12-24 from show at 4383ce92. Read out of what is on main; the Counc
 
 Induced 2026-12-24 from complete-ref at 4383ce92. Read out of what is on main; the Council has not stated or approved it.
 
+Split 2026-12-24 so each criterion passes or fails on one rule. Updated through the command: text; added sdd.from E47; added sdd.from E48.
+
 ## R45
 
 Induced 2026-12-24 from complete at 4383ce92. Read out of what is on main; the Council has not stated or approved it.
 
 Cold judge F24, 2026-12-24. Updated through the command: text.
 
+Split 2026-12-24 so each criterion passes or fails on one rule. Updated through the command: text; added sdd.from E48.
+
 ## R46
 
 Induced 2026-12-24 from resume-ref, list, write at 4383ce92. Read out of what is on main; the Council has not stated or approved it.
+
+Split 2026-12-24 so each criterion passes or fails on one rule. Updated through the command: text.
 
 ## R47
 
@@ -456,11 +530,15 @@ Induced 2026-12-24 from prune, prune-ref at 4383ce92. Read out of what is on mai
 
 Cold judge F13, 2026-12-24. Updated through the command: text.
 
+Split 2026-12-24 so each criterion passes or fails on one rule. Updated through the command: text; added sdd.from E55; added sdd.from E57.
+
 ## R48
 
 Induced 2026-12-24 from prune, delete at 4383ce92. Read out of what is on main; the Council has not stated or approved it.
 
 Cold judge F18, 2026-12-24. Updated through the command: text.
+
+Split 2026-12-24 so each criterion passes or fails on one rule. Updated through the command: text; added sdd.from E57.
 
 ## R49
 
@@ -469,6 +547,8 @@ Induced 2026-12-24 from prune, merged at 4383ce92. Read out of what is on main; 
 Cold judge F16, 2026-12-24. Updated through the command: text.
 
 Cold judge F1, 2026-12-24. Updated through the command: text.
+
+Split 2026-12-24 so each criterion passes or fails on one rule. Updated through the command: text; added sdd.from E52.
 
 ## R50
 
@@ -486,9 +566,13 @@ Induced 2026-12-24 from delete, cli at 4383ce92. Read out of what is on main; th
 
 Cold judge F18, 2026-12-24. Updated through the command: text.
 
+Split 2026-12-24 so each criterion passes or fails on one rule. Updated through the command: text; added sdd.from E58.
+
 ## R53
 
 Induced 2026-12-24 from commit at 4383ce92. Read out of what is on main; the Council has not stated or approved it.
+
+Cites its decision graph edges, 2026-12-24. Updated through the command: added sdd.from E61; added sdd.from E63.
 
 ## R54
 
@@ -504,13 +588,19 @@ Induced 2026-12-24 from save, commit at 4383ce92. Read out of what is on main; t
 
 Induced 2026-12-24 from skill at 4383ce92. Read out of what is on main; the Council has not stated or approved it.
 
+Split 2026-12-24 so each criterion passes or fails on one rule. Updated through the command: text; added sdd.from E1.
+
 ## R57
 
 Induced 2026-12-24 from extensions, save at 4383ce92. Read out of what is on main; the Council has not stated or approved it.
 
+Split 2026-12-24 so each criterion passes or fails on one rule. Updated through the command: text.
+
 ## R58
 
 Induced 2026-12-24 from extensions, resume-ref at 4383ce92. Read out of what is on main; the Council has not stated or approved it.
+
+Split 2026-12-24 so each criterion passes or fails on one rule. Updated through the command: text.
 
 ## R59
 
@@ -522,11 +612,15 @@ Induced 2026-12-24 from save at 4383ce92; added on cold judge F3.
 
 Cold judge N2, 2026-12-24. Updated through the command: text.
 
+Split 2026-12-24 so each criterion passes or fails on one rule. Updated through the command: text.
+
 ## R61
 
 Induced 2026-12-24 from save at 4383ce92; added on cold judge F1.
 
 Cold judge N5, 2026-12-24. Updated through the command: text.
+
+Split 2026-12-24 so each criterion passes or fails on one rule. Updated through the command: text; added sdd.from E11; added sdd.from E13.
 
 ## R62
 
@@ -534,13 +628,19 @@ Induced 2026-12-24 from save at 4383ce92; added on cold judge F1.
 
 Cold judge N8, 2026-12-24. Updated through the command: text.
 
+Split 2026-12-24 so each criterion passes or fails on one rule. Updated through the command: text; added sdd.from E14.
+
 ## R63
 
 Induced 2026-12-24 from save, write at 4383ce92; added on cold judge F1.
 
+Split 2026-12-24 so each criterion passes or fails on one rule. Updated through the command: text; added sdd.from E18; added sdd.from E19; added sdd.from E20.
+
 ## R64
 
 Induced 2026-12-24 from resume-ref at 4383ce92; added on cold judge F1.
+
+Cites its decision graph edges, 2026-12-24. Updated through the command: added sdd.from E26.
 
 ## R65
 
@@ -548,13 +648,19 @@ Induced 2026-12-24 from resume-ref at 4383ce92; added on cold judge F1.
 
 Cold judge N11, 2026-12-24. Updated through the command: text.
 
+Split 2026-12-24 so each criterion passes or fails on one rule. Updated through the command: text; added sdd.from E29.
+
 ## R66
 
 Induced 2026-12-24 from list-ref, list at 4383ce92; added on cold judge F1.
 
+Cites its decision graph edges, 2026-12-24. Updated through the command: added sdd.from E42.
+
 ## R67
 
 Induced 2026-12-24 from list, cli at 4383ce92; added on cold judge F1.
+
+Cites its decision graph edges, 2026-12-24. Updated through the command: added sdd.from E40.
 
 ## R68
 
@@ -562,23 +668,33 @@ Induced 2026-12-24 from list at 4383ce92; added on cold judge F1.
 
 Cold judge N9, 2026-12-24. Updated through the command: text.
 
+Split 2026-12-24 so each criterion passes or fails on one rule. Updated through the command: text; added sdd.from E41.
+
 ## R69
 
 Induced 2026-12-24 from show at 4383ce92; added on cold judge F1.
 
 Cold judge N10, 2026-12-24. Updated through the command: text.
 
+Cites its decision graph edges, 2026-12-24. Updated through the command: added sdd.from E44.
+
 ## R70
 
 Induced 2026-12-24 from complete-ref at 4383ce92; added on cold judge F1.
+
+Split 2026-12-24 so each criterion passes or fails on one rule. Updated through the command: text; added sdd.from E46.
 
 ## R71
 
 Induced 2026-12-24 from complete, complete-ref at 4383ce92; added on cold judge F1.
 
+Cites its decision graph edges, 2026-12-24. Updated through the command: added sdd.from E49; added sdd.from E50.
+
 ## R72
 
 Induced 2026-12-24 from prune, prune-ref at 4383ce92; added on cold judge F1.
+
+Split 2026-12-24 so each criterion passes or fails on one rule. Updated through the command: text; added sdd.from E51.
 
 ## R73
 
@@ -586,25 +702,37 @@ Induced 2026-12-24 from prune-ref at 4383ce92; added on cold judge F1.
 
 Cold judge N4, 2026-12-24. Updated through the command: text.
 
+Split 2026-12-24 so each criterion passes or fails on one rule. Updated through the command: text; added sdd.from E56.
+
 ## R74
 
 Induced 2026-12-24 from commit at 4383ce92; added on cold judge F1.
+
+Split 2026-12-24 so each criterion passes or fails on one rule. Updated through the command: text; added sdd.from E62.
 
 ## R75
 
 Induced 2026-12-24 from save at 4383ce92; added on cold judge F1.
 
+Split 2026-12-24 so each criterion passes or fails on one rule. Updated through the command: text; added sdd.from E60.
+
 ## R76
 
 Induced 2026-12-24 from commit at 4383ce92; added on cold judge F5.
+
+Split 2026-12-24 so each criterion passes or fails on one rule. Updated through the command: text; added sdd.from E64.
 
 ## R77
 
 Induced 2026-12-24 from skill at 4383ce92; added on cold judge F1.
 
+Cites its decision graph edges, 2026-12-24. Updated through the command: added sdd.from E1.
+
 ## R78
 
 Induced 2026-12-24 from extensions at 4383ce92; added on cold judge F4.
+
+Split 2026-12-24 so each criterion passes or fails on one rule. Updated through the command: text.
 
 ## N7
 
@@ -615,6 +743,8 @@ Cold judge N1, 2026-12-24. Updated through the command: text.
 ## R79
 
 Induced 2026-12-24 from prune-ref at 4383ce92; added on cold judge F1.
+
+Split 2026-12-24 so each criterion passes or fails on one rule. Updated through the command: text; added sdd.from E52.
 
 ## UC7.3
 
@@ -721,10 +851,6 @@ Induced 2026-12-24 from skill at 4383ce92: how the code is split.
 Induced 2026-12-24 from skill at 4383ce92: how the code is split.
 
 ## R13.1
-
-Induced 2026-12-24 from skill at 4383ce92: how the code is split.
-
-## R14.1
 
 Induced 2026-12-24 from skill at 4383ce92: how the code is split.
 
@@ -1423,3 +1549,839 @@ Induced 2026-12-24 from skill at 4383ce92: how the code is split.
 ## R79.2
 
 Induced 2026-12-24 from prune at 4383ce92: how the code is split.
+
+## R80
+
+Split 2026-12-24 so each criterion passes or fails on one rule. Taken from R14; this is what main does.
+
+## R81
+
+Taken from R14, what main does; whether it stays is Q6.
+
+## R82
+
+Taken from R14, what main does; whether it stays is Q6.
+
+## R83
+
+Cyberlegion thread repobuddy-checkpoint-spec, message 1798183611711-604af3, relaying the words typed in the session on 2026-12-24: "q10: if it found checkpoint is finished or no uncompleted, ask delete." It answered whether the README is wrong that resume asks to delete finished work, so it is placed on resume. main does not meet this: resume marks the work completed and keeps it, and never asks to delete.
+
+## R84
+
+Cyberlegion thread repobuddy-checkpoint-spec, message 1798183611711-604af3, relaying the words typed in the session on 2026-12-24: "q10: if it found checkpoint is finished or no uncompleted, ask delete." It answered whether the README is wrong that resume asks to delete finished work, so it is placed on resume. main does not meet this: resume marks the work completed and keeps it, and never asks to delete.
+
+## UC2.5
+
+Cyberlegion thread repobuddy-checkpoint-spec, message 1798183611711-604af3, relaying the words typed in the session on 2026-12-24: "q10: if it found checkpoint is finished or no uncompleted, ask delete." It answered whether the README is wrong that resume asks to delete finished work, so it is placed on resume. main does not meet this: resume marks the work completed and keeps it, and never asks to delete.
+
+## R85
+
+Split 2026-12-24 so each criterion passes or fails on one rule. Taken from R2.
+
+## R86
+
+Split 2026-12-24 so each criterion passes or fails on one rule. Taken from R3.
+
+## R87
+
+Split 2026-12-24 so each criterion passes or fails on one rule. Taken from R3.
+
+## R88
+
+Split 2026-12-24 so each criterion passes or fails on one rule. Taken from R4.
+
+## R89
+
+Split 2026-12-24 so each criterion passes or fails on one rule. Taken from R5.
+
+## R90
+
+Split 2026-12-24 so each criterion passes or fails on one rule. Taken from R7.
+
+## R91
+
+Split 2026-12-24 so each criterion passes or fails on one rule. Taken from R8.
+
+## R92
+
+Split 2026-12-24 so each criterion passes or fails on one rule. Taken from R10.
+
+## R93
+
+Split 2026-12-24 so each criterion passes or fails on one rule. Taken from R10.
+
+## R94
+
+Split 2026-12-24 so each criterion passes or fails on one rule. Taken from R10.
+
+## R95
+
+Split 2026-12-24 so each criterion passes or fails on one rule. Taken from R12.
+
+## R96
+
+Split 2026-12-24 so each criterion passes or fails on one rule. Taken from R13.
+
+## R97
+
+Split 2026-12-24 so each criterion passes or fails on one rule. Taken from R13.
+
+## R98
+
+Split 2026-12-24 so each criterion passes or fails on one rule. Taken from R15.
+
+## R99
+
+Split 2026-12-24 so each criterion passes or fails on one rule. Taken from R15.
+
+## R100
+
+Split 2026-12-24 so each criterion passes or fails on one rule. Taken from R17.
+
+## R101
+
+Split 2026-12-24 so each criterion passes or fails on one rule. Taken from R20.
+
+## R102
+
+Split 2026-12-24 so each criterion passes or fails on one rule. Taken from R20.
+
+## R103
+
+Split 2026-12-24 so each criterion passes or fails on one rule. Taken from R57.
+
+## R104
+
+Split 2026-12-24 so each criterion passes or fails on one rule. Taken from R57.
+
+## R105
+
+Split 2026-12-24 so each criterion passes or fails on one rule. Taken from R60.
+
+## R106
+
+Split 2026-12-24 so each criterion passes or fails on one rule. Taken from R61.
+
+## R107
+
+Split 2026-12-24 so each criterion passes or fails on one rule. Taken from R61.
+
+## R108
+
+Split 2026-12-24 so each criterion passes or fails on one rule. Taken from R62.
+
+## R109
+
+Split 2026-12-24 so each criterion passes or fails on one rule. Taken from R62.
+
+## R110
+
+Split 2026-12-24 so each criterion passes or fails on one rule. Taken from R63.
+
+## R111
+
+Split 2026-12-24 so each criterion passes or fails on one rule. Taken from R63.
+
+## R112
+
+Split 2026-12-24 so each criterion passes or fails on one rule. Taken from R21.
+
+## R113
+
+Split 2026-12-24 so each criterion passes or fails on one rule. Taken from R21.
+
+## R114
+
+Split 2026-12-24 so each criterion passes or fails on one rule. Taken from R22.
+
+## R115
+
+Split 2026-12-24 so each criterion passes or fails on one rule. Taken from R25.
+
+## R116
+
+Split 2026-12-24 so each criterion passes or fails on one rule. Taken from R25.
+
+## R117
+
+Split 2026-12-24 so each criterion passes or fails on one rule. Taken from R26.
+
+## R118
+
+Split 2026-12-24 so each criterion passes or fails on one rule. Taken from R26.
+
+## R119
+
+Split 2026-12-24 so each criterion passes or fails on one rule. Taken from R26.
+
+## R120
+
+Split 2026-12-24 so each criterion passes or fails on one rule. Taken from R26.
+
+## R121
+
+Split 2026-12-24 so each criterion passes or fails on one rule. Taken from R30.
+
+## R122
+
+Split 2026-12-24 so each criterion passes or fails on one rule. Taken from R31.
+
+## R123
+
+Split 2026-12-24 so each criterion passes or fails on one rule. Taken from R31.
+
+## R124
+
+Split 2026-12-24 so each criterion passes or fails on one rule. Taken from R32.
+
+## R125
+
+Split 2026-12-24 so each criterion passes or fails on one rule. Taken from R34.
+
+## R126
+
+Split 2026-12-24 so each criterion passes or fails on one rule. Taken from R58.
+
+## R127
+
+Split 2026-12-24 so each criterion passes or fails on one rule. Taken from R58.
+
+## R128
+
+Split 2026-12-24 so each criterion passes or fails on one rule. Taken from R78.
+
+## R129
+
+Split 2026-12-24 so each criterion passes or fails on one rule. Taken from R36.
+
+## R130
+
+Split 2026-12-24 so each criterion passes or fails on one rule. Taken from R37.
+
+## R131
+
+Split 2026-12-24 so each criterion passes or fails on one rule. Taken from R38.
+
+## R132
+
+Split 2026-12-24 so each criterion passes or fails on one rule. Taken from R38.
+
+## R133
+
+Split 2026-12-24 so each criterion passes or fails on one rule. Taken from R39.
+
+## R134
+
+Split 2026-12-24 so each criterion passes or fails on one rule. Taken from R39.
+
+## R135
+
+Split 2026-12-24 so each criterion passes or fails on one rule. Taken from R40.
+
+## R136
+
+Split 2026-12-24 so each criterion passes or fails on one rule. Taken from R68.
+
+## R137
+
+Split 2026-12-24 so each criterion passes or fails on one rule. Taken from R44.
+
+## R138
+
+Split 2026-12-24 so each criterion passes or fails on one rule. Taken from R45.
+
+## R139
+
+Split 2026-12-24 so each criterion passes or fails on one rule. Taken from R46.
+
+## R140
+
+Split 2026-12-24 so each criterion passes or fails on one rule. Taken from R46.
+
+## R141
+
+Split 2026-12-24 so each criterion passes or fails on one rule. Taken from R70.
+
+## R142
+
+Split 2026-12-24 so each criterion passes or fails on one rule. Taken from R47.
+
+## R143
+
+Split 2026-12-24 so each criterion passes or fails on one rule. Taken from R47.
+
+## R144
+
+Split 2026-12-24 so each criterion passes or fails on one rule. Taken from R48.
+
+## R145
+
+Split 2026-12-24 so each criterion passes or fails on one rule. Taken from R52.
+
+## R146
+
+Split 2026-12-24 so each criterion passes or fails on one rule. Taken from R73.
+
+## R147
+
+Split 2026-12-24 so each criterion passes or fails on one rule. Taken from R79.
+
+## R148
+
+Split 2026-12-24 so each criterion passes or fails on one rule. Taken from R79.
+
+## R149
+
+Split 2026-12-24 so each criterion passes or fails on one rule. Taken from R74.
+
+## R150
+
+Split 2026-12-24 so each criterion passes or fails on one rule. Taken from R75.
+
+## R151
+
+Split 2026-12-24 so each criterion passes or fails on one rule. Taken from R76.
+
+## R152
+
+Split 2026-12-24 so each criterion passes or fails on one rule. Taken from R56.
+
+## R80.1
+
+Induced 2026-12-24 from skill at 4383ce92: how the code is split.
+
+## R81.1
+
+Induced 2026-12-24 from skill at 4383ce92: how the code is split.
+
+## R82.1
+
+Induced 2026-12-24 from skill at 4383ce92: how the code is split.
+
+## R85.1
+
+Induced 2026-12-24 from skill at 4383ce92: how the code is split.
+
+## R85.2
+
+Induced 2026-12-24 from write at 4383ce92: how the code is split.
+
+## R86.1
+
+Induced 2026-12-24 from skill at 4383ce92: how the code is split.
+
+## R86.2
+
+Induced 2026-12-24 from write at 4383ce92: how the code is split.
+
+## R86.3
+
+Induced 2026-12-24 from command at 4383ce92: how the code is split.
+
+## R87.1
+
+Induced 2026-12-24 from skill at 4383ce92: how the code is split.
+
+## R87.2
+
+Induced 2026-12-24 from write at 4383ce92: how the code is split.
+
+## R87.3
+
+Induced 2026-12-24 from command at 4383ce92: how the code is split.
+
+## R87.4
+
+Induced 2026-12-24 from write at 4383ce92: how the code is split.
+
+## R87.5
+
+Induced 2026-12-24 from command at 4383ce92: how the code is split.
+
+## R88.1
+
+Induced 2026-12-24 from skill at 4383ce92: how the code is split.
+
+## R89.1
+
+Induced 2026-12-24 from skill at 4383ce92: how the code is split.
+
+## R89.2
+
+Induced 2026-12-24 from write at 4383ce92: how the code is split.
+
+## R90.1
+
+Induced 2026-12-24 from skill at 4383ce92: how the code is split.
+
+## R91.1
+
+Induced 2026-12-24 from skill at 4383ce92: how the code is split.
+
+## R92.1
+
+Induced 2026-12-24 from write at 4383ce92: how the code is split.
+
+## R92.2
+
+Induced 2026-12-24 from write at 4383ce92: how the code is split.
+
+## R93.1
+
+Induced 2026-12-24 from write at 4383ce92: how the code is split.
+
+## R94.1
+
+Induced 2026-12-24 from write at 4383ce92: how the code is split.
+
+## R94.2
+
+Induced 2026-12-24 from write at 4383ce92: how the code is split.
+
+## R95.1
+
+Induced 2026-12-24 from skill at 4383ce92: how the code is split.
+
+## R96.1
+
+Induced 2026-12-24 from skill at 4383ce92: how the code is split.
+
+## R97.1
+
+Induced 2026-12-24 from skill at 4383ce92: how the code is split.
+
+## R98.1
+
+Induced 2026-12-24 from store at 4383ce92: how the code is split.
+
+## R98.2
+
+Induced 2026-12-24 from store at 4383ce92: how the code is split.
+
+## R99.1
+
+Induced 2026-12-24 from store at 4383ce92: how the code is split.
+
+## R100.1
+
+Induced 2026-12-24 from store at 4383ce92: how the code is split.
+
+## R100.2
+
+Induced 2026-12-24 from store at 4383ce92: how the code is split.
+
+## R101.1
+
+Induced 2026-12-24 from write at 4383ce92: how the code is split.
+
+## R101.2
+
+Induced 2026-12-24 from skill at 4383ce92: how the code is split.
+
+## R102.1
+
+Induced 2026-12-24 from write at 4383ce92: how the code is split.
+
+## R102.2
+
+Induced 2026-12-24 from skill at 4383ce92: how the code is split.
+
+## R103.1
+
+Induced 2026-12-24 from skill at 4383ce92: how the code is split.
+
+## R104.1
+
+Induced 2026-12-24 from skill at 4383ce92: how the code is split.
+
+## R105.1
+
+Induced 2026-12-24 from skill at 4383ce92: how the code is split.
+
+## R106.1
+
+Induced 2026-12-24 from skill at 4383ce92: how the code is split.
+
+## R107.1
+
+Induced 2026-12-24 from skill at 4383ce92: how the code is split.
+
+## R108.1
+
+Induced 2026-12-24 from skill at 4383ce92: how the code is split.
+
+## R108.2
+
+Induced 2026-12-24 from write at 4383ce92: how the code is split.
+
+## R109.1
+
+Induced 2026-12-24 from skill at 4383ce92: how the code is split.
+
+## R109.2
+
+Induced 2026-12-24 from write at 4383ce92: how the code is split.
+
+## R110.1
+
+Induced 2026-12-24 from skill at 4383ce92: how the code is split.
+
+## R110.2
+
+Induced 2026-12-24 from write at 4383ce92: how the code is split.
+
+## R111.1
+
+Induced 2026-12-24 from skill at 4383ce92: how the code is split.
+
+## R111.2
+
+Induced 2026-12-24 from write at 4383ce92: how the code is split.
+
+## R112.1
+
+Induced 2026-12-24 from skill at 4383ce92: how the code is split.
+
+## R112.2
+
+Induced 2026-12-24 from list at 4383ce92: how the code is split.
+
+## R112.3
+
+Induced 2026-12-24 from resume at 4383ce92: how the code is split.
+
+## R113.1
+
+Induced 2026-12-24 from skill at 4383ce92: how the code is split.
+
+## R113.2
+
+Induced 2026-12-24 from list at 4383ce92: how the code is split.
+
+## R113.3
+
+Induced 2026-12-24 from resume at 4383ce92: how the code is split.
+
+## R114.1
+
+Induced 2026-12-24 from skill at 4383ce92: how the code is split.
+
+## R114.2
+
+Induced 2026-12-24 from list at 4383ce92: how the code is split.
+
+## R115.1
+
+Induced 2026-12-24 from skill at 4383ce92: how the code is split.
+
+## R115.2
+
+Induced 2026-12-24 from resume at 4383ce92: how the code is split.
+
+## R116.1
+
+Induced 2026-12-24 from skill at 4383ce92: how the code is split.
+
+## R116.2
+
+Induced 2026-12-24 from resume at 4383ce92: how the code is split.
+
+## R117.1
+
+Induced 2026-12-24 from resume at 4383ce92: how the code is split.
+
+## R117.2
+
+Induced 2026-12-24 from resume at 4383ce92: how the code is split.
+
+## R117.3
+
+Induced 2026-12-24 from complete at 4383ce92: how the code is split.
+
+## R118.1
+
+Induced 2026-12-24 from resume at 4383ce92: how the code is split.
+
+## R118.2
+
+Induced 2026-12-24 from resume at 4383ce92: how the code is split.
+
+## R119.1
+
+Induced 2026-12-24 from resume at 4383ce92: how the code is split.
+
+## R119.2
+
+Induced 2026-12-24 from resume at 4383ce92: how the code is split.
+
+## R119.3
+
+Induced 2026-12-24 from resume at 4383ce92: how the code is split.
+
+## R120.1
+
+Induced 2026-12-24 from resume at 4383ce92: how the code is split.
+
+## R120.2
+
+Induced 2026-12-24 from resume at 4383ce92: how the code is split.
+
+## R121.1
+
+Induced 2026-12-24 from skill at 4383ce92: how the code is split.
+
+## R122.1
+
+Induced 2026-12-24 from skill at 4383ce92: how the code is split.
+
+## R123.1
+
+Induced 2026-12-24 from skill at 4383ce92: how the code is split.
+
+## R124.1
+
+Induced 2026-12-24 from skill at 4383ce92: how the code is split.
+
+## R125.1
+
+Induced 2026-12-24 from skill at 4383ce92: how the code is split.
+
+## R125.2
+
+Induced 2026-12-24 from resume at 4383ce92: how the code is split.
+
+## R126.1
+
+Induced 2026-12-24 from skill at 4383ce92: how the code is split.
+
+## R127.1
+
+Induced 2026-12-24 from skill at 4383ce92: how the code is split.
+
+## R128.1
+
+Induced 2026-12-24 from skill at 4383ce92: how the code is split.
+
+## R129.1
+
+Induced 2026-12-24 from list at 4383ce92: how the code is split.
+
+## R129.2
+
+Induced 2026-12-24 from skill at 4383ce92: how the code is split.
+
+## R129.3
+
+Induced 2026-12-24 from list at 4383ce92: how the code is split.
+
+## R130.1
+
+Induced 2026-12-24 from list at 4383ce92: how the code is split.
+
+## R131.1
+
+Induced 2026-12-24 from list at 4383ce92: how the code is split.
+
+## R132.1
+
+Induced 2026-12-24 from list at 4383ce92: how the code is split.
+
+## R133.1
+
+Induced 2026-12-24 from list at 4383ce92: how the code is split.
+
+## R133.2
+
+Induced 2026-12-24 from list at 4383ce92: how the code is split.
+
+## R134.1
+
+Induced 2026-12-24 from list at 4383ce92: how the code is split.
+
+## R134.2
+
+Induced 2026-12-24 from list at 4383ce92: how the code is split.
+
+## R134.3
+
+Induced 2026-12-24 from list at 4383ce92: how the code is split.
+
+## R134.4
+
+Induced 2026-12-24 from list at 4383ce92: how the code is split.
+
+## R135.1
+
+Induced 2026-12-24 from list at 4383ce92: how the code is split.
+
+## R136.1
+
+Induced 2026-12-24 from list at 4383ce92: how the code is split.
+
+## R136.2
+
+Induced 2026-12-24 from list at 4383ce92: how the code is split.
+
+## R137.1
+
+Induced 2026-12-24 from skill at 4383ce92: how the code is split.
+
+## R138.1
+
+Induced 2026-12-24 from complete at 4383ce92: how the code is split.
+
+## R138.2
+
+Induced 2026-12-24 from complete at 4383ce92: how the code is split.
+
+## R139.1
+
+Induced 2026-12-24 from complete at 4383ce92: how the code is split.
+
+## R139.2
+
+Induced 2026-12-24 from list at 4383ce92: how the code is split.
+
+## R139.3
+
+Induced 2026-12-24 from resume at 4383ce92: how the code is split.
+
+## R139.4
+
+Induced 2026-12-24 from write at 4383ce92: how the code is split.
+
+## R139.5
+
+Induced 2026-12-24 from complete at 4383ce92: how the code is split.
+
+## R140.1
+
+Induced 2026-12-24 from complete at 4383ce92: how the code is split.
+
+## R140.2
+
+Induced 2026-12-24 from list at 4383ce92: how the code is split.
+
+## R140.3
+
+Induced 2026-12-24 from resume at 4383ce92: how the code is split.
+
+## R140.4
+
+Induced 2026-12-24 from write at 4383ce92: how the code is split.
+
+## R140.5
+
+Induced 2026-12-24 from complete at 4383ce92: how the code is split.
+
+## R141.1
+
+Induced 2026-12-24 from skill at 4383ce92: how the code is split.
+
+## R142.1
+
+Induced 2026-12-24 from skill at 4383ce92: how the code is split.
+
+## R142.2
+
+Induced 2026-12-24 from prune at 4383ce92: how the code is split.
+
+## R142.3
+
+Induced 2026-12-24 from command at 4383ce92: how the code is split.
+
+## R142.4
+
+Induced 2026-12-24 from prune at 4383ce92: how the code is split.
+
+## R143.1
+
+Induced 2026-12-24 from skill at 4383ce92: how the code is split.
+
+## R143.2
+
+Induced 2026-12-24 from prune at 4383ce92: how the code is split.
+
+## R143.3
+
+Induced 2026-12-24 from command at 4383ce92: how the code is split.
+
+## R143.4
+
+Induced 2026-12-24 from prune at 4383ce92: how the code is split.
+
+## R144.1
+
+Induced 2026-12-24 from prune at 4383ce92: how the code is split.
+
+## R144.2
+
+Induced 2026-12-24 from delete at 4383ce92: how the code is split.
+
+## R144.3
+
+Induced 2026-12-24 from prune at 4383ce92: how the code is split.
+
+## R145.1
+
+Induced 2026-12-24 from delete at 4383ce92: how the code is split.
+
+## R145.2
+
+Induced 2026-12-24 from command at 4383ce92: how the code is split.
+
+## R145.3
+
+Induced 2026-12-24 from delete at 4383ce92: how the code is split.
+
+## R146.1
+
+Induced 2026-12-24 from skill at 4383ce92: how the code is split.
+
+## R146.2
+
+Induced 2026-12-24 from prune at 4383ce92: how the code is split.
+
+## R147.1
+
+Induced 2026-12-24 from skill at 4383ce92: how the code is split.
+
+## R147.2
+
+Induced 2026-12-24 from prune at 4383ce92: how the code is split.
+
+## R148.1
+
+Induced 2026-12-24 from skill at 4383ce92: how the code is split.
+
+## R148.2
+
+Induced 2026-12-24 from prune at 4383ce92: how the code is split.
+
+## R149.1
+
+Induced 2026-12-24 from commit at 4383ce92: how the code is split.
+
+## R149.2
+
+Induced 2026-12-24 from commit at 4383ce92: how the code is split.
+
+## R150.1
+
+Induced 2026-12-24 from skill at 4383ce92: how the code is split.
+
+## R151.1
+
+Induced 2026-12-24 from commit at 4383ce92: how the code is split.
+
+## R151.2
+
+Induced 2026-12-24 from command at 4383ce92: how the code is split.
+
+## R151.3
+
+Induced 2026-12-24 from commit at 4383ce92: how the code is split.
+
+## R152.1
+
+Induced 2026-12-24 from skill at 4383ce92: how the code is split.
