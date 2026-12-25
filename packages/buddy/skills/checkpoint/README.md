@@ -38,18 +38,25 @@ for a Skills CLI install in Copilot CLI and the Cursor editor:
 | Claude Code | `/repobuddy:checkpoint` (pnpm install: `pnpm-repobuddy-checkpoint`) | ask in words ("use the checkpoint skill to resume …"): `/checkpoint` is an alias of the built-in `/rewind` |
 | Codex CLI | `$repobuddy:checkpoint` | `$checkpoint` |
 | Copilot CLI | ask in words (namespacing not documented) | `/checkpoint` |
-| Cursor | ask in words (namespacing not documented) | `/checkpoint` in the editor's Agent chat; ask in words in the `agent` CLI |
+| Cursor | ask in words (namespacing not documented) | `/checkpoint` in the editor's Agent chat; ask in words in the `cursor-agent` CLI |
 | Gemini CLI | — | ask in words |
+| Grok Build | `/repobuddy:checkpoint` | `/checkpoint` |
 
 The skill hands back lines in the same form. Sources are in [`references/command.md`](references/command.md).
 
-Natural phrasing routes too: "let's stop here" saves a checkpoint, "pick up the auth refactor" resumes, "what checkpoints do I have" lists them, "clean up finished checkpoints" prunes them. A bare
-`/checkpoint` runs `resume` in a new or just-cleared session, since there is no work to `save` from. In a
-session that resumed or wrote exactly one checkpoint and has not strayed from its goal, it updates that
-checkpoint, with no prompt and no new file. A session that drifted across topics, or touched several
-checkpoints, runs `save` when the repo has no checkpoint yet and shows the help when it has some.
-The name differs from the `/resume` built into Claude Code, Codex, Copilot
-CLI and Gemini CLI. In Claude Code the bare `/checkpoint` is still taken by `/rewind`, hence the table.
+Natural phrasing routes too: "let's stop here" saves a checkpoint, "pick up the auth refactor" resumes, "what checkpoints do I have" lists them, "clean up finished checkpoints" prunes them.
+
+A bare `/checkpoint` runs `resume` in a new or just-cleared session. Otherwise it runs `save` when the session has
+work left. A session that resumed or wrote exactly one unfinished checkpoint and stayed on its goal updates or
+finishes that one, with no prompt and no new file. With nothing to save:
+
+- it shows the help when the repo has unfinished checkpoints, and outside a repo, where it also offers to list the
+  checkpoints elsewhere;
+- with only completed checkpoints, it asks whether to delete them, all or some;
+- with none, it offers to list the checkpoints outside the repo.
+
+With no one to ask, it deletes and lists nothing. The name differs from the `/resume` built into Claude Code, Codex,
+Copilot CLI and Gemini CLI. In Claude Code the bare `/checkpoint` is still taken by `/rewind`, hence the table.
 
 ## Keep a checkpoint current automatically
 
@@ -85,8 +92,8 @@ one-checkpoint session needs no answer, so it runs unattended.
   A `PreCompact` hook the same way saves state just before auto-compact.
 - Other harnesses: use their own scheduler or hook to submit the same bare prompt, where they have one.
 
-Both only work in a session that matches the update rule; in a drifted session the bare call asks
-instead, which stalls an unattended run.
+Both suit a session on one topic. With several live topics, `save` asks whether to split them, which can stall an
+unattended run.
 
 ## Extend save and resume
 
@@ -104,6 +111,7 @@ an empty point does nothing. The default is [`checkpoint.extensions.default.md`]
 | `sections` | `save`, while writing | what `gather` returned | extra `##` sections, between `## Working method` and `## Touched` |
 | `check` | `resume`, after the repo checks | the opened checkpoint | problems, each `blocks` or `note` |
 | `reload` | `resume`, with the working method | the opened checkpoint | files, skills and state to load besides the working method |
+| `elsewhere` | `resume`, when another worktree has the branch | slug, branch, that worktree's path | offers listed beside the move, never taken |
 | `offer` | end of `save` and `resume` | the command and the slugs | one-line offers, shown and never taken |
 
 ## `save`
@@ -122,7 +130,10 @@ an empty point does nothing. The default is [`checkpoint.extensions.default.md`]
 3. When more than one topic has work left, shows each one with its slug and next step and asks
    whether to write one checkpoint per topic or keep them in one, with a recommendation. With one live
    topic it doesn't ask. With a focus argument it checkpoints only that topic and names the others it
-   left out. In a run with no one to ask, it takes the recommendation and says why.
+   left out. In a run with no one to ask, it splits the topics that can be resumed separately, keeps a chain
+   as one, and says why.
+   A topic that matches an unfinished plan file (`.cursor/plans/`, or an SDD mission's `.agents/plans/`) is
+   saved into that plan, not a checkpoint: it updates the todos' status and `## NEXT`.
 4. Writes each checkpoint to `~/.agents/repobuddy/checkpoints/<repo key>/<slug>.md` in your home folder,
    under the key of the topic's **home repo**, the repo its work changes (see
    [Where checkpoints live](#where-checkpoints-live)). Every clone and worktree of the repo sees it, and
@@ -140,8 +151,8 @@ an empty point does nothing. The default is [`checkpoint.extensions.default.md`]
    the next session should use. A section with nothing to say is left out. Split checkpoints each
    stand alone: shared context is copied into each, and a topic that has to wait for another names it
    in `depends-on`, which `resume` shows as `waits on <slug>`.
-5. Never touches your working tree or `.gitignore`: the checkpoints sit outside the repo, so they
-   never show up in `git status`. A checkpoint an earlier version wrote to the common git dir, or to
+5. Leaves your working tree, except a plan file it saves into, and `.gitignore` alone: the checkpoints sit
+   outside the repo, so they never show up in `git status`. A checkpoint an earlier version wrote to the common git dir, or to
    `.agents/repobuddy/checkpoints/` in the checkout, is moved to the store the next time its topic is
    checkpointed.
 6. Redacts secrets and personal data. With `--commit`, it also drops absolute paths, usernames and
@@ -156,9 +167,6 @@ an empty point does nothing. The default is [`checkpoint.extensions.default.md`]
    checkpoint written to another repo, or to a repo the session was not launched in (a session
    started in a folder above several repos, say), it gives the line to type to start a session there.
 
-If a topic is an SDD mission, it hands that topic off to cyber-sdd's `pause-mission` (when installed),
-which checkpoints into the mission's plan brief instead.
-
 ## No `update`
 
 `save` is the update; a bare invocation in a one-checkpoint session runs it for you. A topic that matches an existing checkpoint is merged into it, and `resume` keeps
@@ -170,11 +178,12 @@ Shows the checkpoints and stops. It never opens or continues one. It runs `buddy
 skill's `scripts/repobuddy.mjs`, so the folders, order and liveness check are the same on every run. It covers this
 repo's checkpoints: those in the home store, any an earlier version left in the common git dir or directly in
 `~/.agents/repobuddy/checkpoints/`, and a committed copy in this checkout's `.agents/repobuddy/checkpoints/`.
-`--all` adds every other repo's checkpoints in the store. Outside a repo it shows those of no repo, followed by
+`--all` adds every other repo's checkpoints in the store. In a repo it also shows the checkout's unfinished plan
+files. Outside a repo it shows those of no repo, followed by
 the repos up to three folders below that have checkpoints; given a repo path, that repo's checkpoints, with no
 hand-off and no `cd`. Rows are newest first, each with title, branch and the worktree it is checked out in, `updated` date, next step,
 `waits on <slug>` and, for a resumed checkpoint, whether its session is still alive. With none, it says so
-and stops. `resume` uses the same listing when it asks which one to open.
+and stops. `resume` reads the same folders.
 
 ## Reading a checkpoint
 
@@ -194,6 +203,8 @@ status: completed
 completed: 2026-12-24T10:00:00Z
 ```
 
+When `resume` finishes one, it then asks whether to delete it; with no one to ask, it keeps it.
+
 `prune` deletes the marked ones, after one confirmation. `prune --dry-run` only lists them, along with the
 checkpoints never marked whose branch is merged; each of those goes through the leftovers pass before it can
 be deleted. Only `status: completed` lets `prune` delete: not age, and not a merged branch.
@@ -205,25 +216,30 @@ lines. A branch merged by fast-forward or rebase and then deleted may go unnotic
 ## `resume`
 
 1. Finds the repo's checkpoint, from whichever clone or checkout you are in, including
-   one a session in another repo paused here. It uses the one you named, or the only one there. When there are several, it lists
-   them newest first, with title, branch and next step, and asks, even if one matches your current
-   branch. A checkpoint that waits on another topic is marked `waits on <slug>`. Run outside a repo,
-   it finds the checkpoint in a repo below the current folder and hands back the lines to resume it
-   there, or says that checkpoints live per repo. When you say you moved there, it checks with
-   `git rev-parse --show-toplevel`, and if the session is still outside the repo it says that a shell
-   `cd` (such as `! cd` in Claude Code) does not move the session, and gives the lines again.
+   one a session in another repo paused here. It opens the one you named, or with no name the only
+   unfinished one. With several unfinished, it lists them with their next steps and asks; with no one to
+   ask, it opens none. A completed one is never opened unasked: with only completed ones left, it asks
+   whether to delete them, all or some.
+   - When a plan file and a checkpoint share the name, it asks which to open, or whether to consolidate
+     them: the plan takes the checkpoint's settled decisions and dead ends, and its `## NEXT` when saved
+     later, and it asks whether to delete the checkpoint.
+   - A checkpoint of another repo found under the current folder or beside this repo gets the lines that
+     move there. When it isn't found, it asks where that repo is, or whether it isn't on this machine, in
+     which case it resumes here. When you say you moved there, it checks with
+     `git rev-parse --show-toplevel`, and if the session is still outside the repo it says that a shell
+     `cd` (such as `! cd` in Claude Code) does not move the session, and gives the lines again.
 2. Opens with a short summary of the work before any action: what it is and its goal, what is done,
    what is left, and the next step, with any open question waiting on you. Rebase state, commit ids
    and the resume marker stay out of it, and come after it in a line or two when they matter. A
    checkpoint written before `## Done so far` existed still resumes; the summary draws what is done
-   from the commits it cites. Resuming a completed checkpoint asks first, and reopens it.
-3. Checks the checkpoint against the repo. It says so first if the checkpoint's `repo:` names another
-   repo. Then it goes by the checkpoint's branch: on that branch, it continues here; with the branch
-   checked out in another worktree, it names that worktree, gives the line to resume there, and
-   stops; with the branch checked out nowhere, it says so and stops, leaving how to check it out
-   (`git switch`, a new worktree) to you. It never switches branches itself. It then flags commits
-   that landed since the pause, and state from
-   `## Not in git` that isn't here. If the new commits already met the goal, it runs
+   from the commits it cites. Resuming a completed checkpoint asks first, and reopens it; decline, and it asks
+   whether to delete it.
+3. Checks the checkpoint against the repo. It goes by the checkpoint's branch: on that branch, it
+   continues here; with the branch checked out in another worktree, it
+   [moves there](#worktrees-and-other-tooling) or gives the command that starts a session there; with the
+   branch checked out nowhere, it says so and stops, leaving how to check it out (`git switch`, a new
+   worktree) to you. It never switches branches itself. It then flags commits that landed since the pause,
+   and state from `## Not in git` that isn't here. If the new commits already met the goal, it runs
    [the leftovers pass](#finished-checkpoints-and-prune) instead of continuing.
 4. Reloads the working method and the settled decisions, reads the dead ends so it doesn't retry a
    failed approach without new evidence, and raises any open question that blocks the next step.
@@ -233,8 +249,8 @@ lines. A branch merged by fast-forward or rebase and then deleted may go unnotic
    The list warns about a marked checkpoint, checking whether its process still runs that session, and asks
    before opening one that is alive or can't be checked. The marker never hides a checkpoint. `save`
    removes it on the next pause, and warns first if another session resumed the file in the meantime.
-7. Asks to delete the checkpoint once the work is done, not when it resumes, so if the resumed
-   session dies before pausing again, the state is still there. With no one to ask, it keeps it.
+7. Once the work is done, not when it resumes, runs the leftovers pass, marks the checkpoint completed and
+   asks whether to delete it. If the resumed session dies before pausing again, the state is still there.
 
 Give it another repo's path instead (`/checkpoint resume ../other-repo`) and it lists that repo's
 checkpoints, lets you pick, and hands back what to type to resume there. It never runs `cd` itself,
@@ -247,15 +263,13 @@ permissions.
 | Codex CLI | Yes: `/cd` (0.150.0+) | `/cd <repo>` then `$repobuddy:checkpoint resume <slug>`; `codex -C <repo>` as fallback |
 | Copilot CLI | Partly: `/cd` changes directory, but no instruction reload is documented | `/cd <repo>`, check `/env`, then `/checkpoint resume <slug>` (Skills CLI install); `copilot -C <repo> -i` as fallback |
 | Gemini CLI | No (`/directory add` only adds a directory) | `cd <repo> && gemini -i "…"` |
-| Cursor | No | `cd <repo> && agent "Use the checkpoint skill to resume <slug>"`, or open the folder in the editor and type `/checkpoint resume <slug>` (Skills CLI install) |
+| Cursor | No | `cd <repo> && cursor-agent "Use the checkpoint skill to resume <slug>"`, or open the folder in the editor and type `/checkpoint resume <slug>` (Skills CLI install) |
+| Grok Build | No | `grok --cwd <repo> "/repobuddy:checkpoint resume <slug>"` |
 
 The table shows the plugin form where it is known. Each row's command follows the table under
 [Usage](#usage). After an in-session move, the previous repo's conversation stays in context. Start a fresh session
 instead if that conversation is long or unrelated. Each harness's exact lines, caveats and sources are
 in [`references/harness/`](references/harness/).
-
-With no checkpoint but an in-progress SDD mission plan, it hands off to cyber-sdd's `resume-mission`
-(when installed).
 
 ## Where checkpoints live
 
@@ -284,11 +298,20 @@ Checkpoints work the same in a plain clone, the main checkout and a linked workt
 assumes none of them. Two clones of a repo share its checkpoints; a branch checked out only in the other
 clone reads as not checked out here. A checkpoint belongs to the repo, and its branch says where to continue.
 
-The skill reports where the branch is and doesn't go there. When the branch is checked out somewhere
-else, `resume` stops with `Branch <branch> is checked out at <path>.`; when no worktree has it, it
-stops with `Branch <branch> is not checked out in any worktree of this repo.`. A tool that manages
-sessions or worktrees can act on those lines from its own side, for example to move to the pane
-working in `<path>` or to create the worktree. The skill depends on no such tool.
+When the branch is checked out in another worktree of the same repo, `resume` prints
+`Branch <branch> is checked out at <path>.` and gets you there:
+
+| Harness | What happens |
+| --- | --- |
+| Claude Code | moves with `EnterWorktree`. For a worktree outside `.claude/worktrees/`, Claude Code's own prompt is the approval; inside it, the skill asks first |
+| Copilot CLI | asks, then moves, when the `sessionDirectoryTool` setting is on |
+| Others | one command to paste that starts a session there (Cursor: or open the folder) |
+
+Claude Code and Copilot CLI fall back to the pasted command without their tool, and with no one to answer a
+question the session does not move. When no worktree has the branch, `resume` stops with
+`Branch <branch> is not checked out in any worktree of this repo.`. A tool that manages sessions or worktrees
+can act on those lines from its own side, and add offers through the `elsewhere` extension point. The skill
+depends on no such tool.
 
 ## Why not `/resume` or `/handoff`?
 
