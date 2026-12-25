@@ -1,6 +1,6 @@
 ---
 title: buddy checkpoint
-description: List, resume, write, complete, prune, delete, mark resumed, and commit the checkpoints of the checkpoint skill.
+description: List, show, resume, write, complete, prune, delete, mark resumed, and commit the checkpoints of the checkpoint skill.
 ---
 
 `buddy checkpoint` does the file work of the [`checkpoint` skill](/repobuddy/skills/checkpoint/):
@@ -10,6 +10,7 @@ description: List, resume, write, complete, prune, delete, mark resumed, and com
 - `resume` checks a checkpoint against the repository, prints one verdict, and marks it resumed when the verdict is
   `continue`. The skill's `resume` runs it.
 - `write` writes a checkpoint, filling in the front matter fields it can derive. The skill's `save` runs it.
+- `show` prints a whole checkpoint. The skill reads checkpoints with it.
 - `complete` marks a checkpoint completed and keeps the file. The skill runs it when a finished one has no leftovers.
 - `prune` deletes completed checkpoints. The skill's `prune` runs it.
 - `delete` removes every copy of a checkpoint, completed or not.
@@ -39,6 +40,7 @@ while `origin` still has the old URL. Once the URL changes, the commands use the
 buddy checkpoint list [<repo path>] [--all] [--json]
 buddy checkpoint resume <slug|path> --harness <name> --session <id> [--pid <pid>] [--confirmed] [--json]
 buddy checkpoint write <slug> [<repo path>] [--home] [--resumed-at <at> [--keep-resumed]] [--continues <slug>]... [--force] < checkpoint.md
+buddy checkpoint show <slug|path> [<repo path>]
 buddy checkpoint complete <slug> [<repo path>] [--resumed-at <at>] [--force]
 buddy checkpoint prune [<repo path>] [--dry-run] [--yes] [--only <slug>]... [--json]
 buddy checkpoint delete <slug> [<repo path>] [--unstaged]
@@ -178,6 +180,18 @@ it writes nothing and exits `1`, unless `--force`.
 It writes nothing and exits `2` when the slug is not kebab-case, or the text has no `---` front matter, no
 `## NEXT` section, or no `## Not in git` section.
 
+## `show`
+
+It prints `path: <path>`, a blank line, and the whole checkpoint. It writes nothing. The skill reads checkpoints with it,
+since the store is in your home folder, where a harness's file-read tool may not reach.
+
+| Argument | Type | Default | Effect |
+| --- | --- | --- | --- |
+| `<slug\|path>` | slug or path | required | A slug is looked up as `list` does, taking the copy `resume` would open. A path must hold a checkpoint or a plan file. |
+| `<repo path>` | path | the current directory | A path in the repository to look the slug up in. |
+
+It exits `2` when there is no such checkpoint, or the file at the path is not one.
+
 ## `complete`
 
 It writes `status: completed` and `completed:` (now, UTC) into the front matter of the copy `resume` would open,
@@ -281,7 +295,7 @@ It exits `2` when no slug or drop is named, a named checkpoint is missing, or no
 | --- | --- |
 | `0` | The listing, a `resume` verdict (any verdict), the path written or removed, or the `at` was printed. An empty listing is a success. |
 | `1` | The repo path is not in a git repository, a checkpoint `commit` would leak a path or name, or `write` would overwrite another session's resume. |
-| `2` | A missing or unknown subcommand, a missing or unknown argument, a checkpoint the format does not allow, no copy to `delete`, no checkpoint to `complete` or continue, or a `--only` slug that is not completed. |
+| `2` | A missing or unknown subcommand, a missing or unknown argument, a checkpoint the format does not allow, no copy to `delete`, no checkpoint to `show`, `complete` or continue, or a `--only` slug that is not completed. |
 
 ## Related
 

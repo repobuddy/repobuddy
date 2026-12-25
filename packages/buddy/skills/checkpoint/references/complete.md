@@ -10,7 +10,13 @@ later.
 
 ## The leftovers pass
 
-Read the whole checkpoint and run this once. A leftover is any of:
+Read the whole checkpoint with the script, never a file-read tool: it may lie outside the working folder.
+
+```sh
+node <this-skill-dir>/scripts/repobuddy.mjs checkpoint show <slug> [<path in its home repo>]
+```
+
+Run this once. A leftover is any of:
 
 - a criterion or to-do that the repo does not show done;
 - an `## Open questions` item with no answer;

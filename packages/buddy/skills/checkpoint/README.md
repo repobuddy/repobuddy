@@ -176,6 +176,12 @@ hand-off and no `cd`. Rows are newest first, each with title, branch and the wor
 `waits on <slug>` and, for a resumed checkpoint, whether its session is still alive. With none, it says so
 and stops. `resume` uses the same listing when it asks which one to open.
 
+## Reading a checkpoint
+
+`save`, `resume` and `prune` read a stored checkpoint with `checkpoint show <slug>`, not with the harness's
+file-read tool. Checkpoints live in your home folder, outside the working folder, where a harness may refuse
+that tool or ask first.
+
 ## Finished checkpoints and `prune`
 
 A checkpoint is finished when the goal's done criteria and every to-do are done. `save` and `resume` then

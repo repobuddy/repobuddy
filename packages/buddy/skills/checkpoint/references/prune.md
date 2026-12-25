@@ -19,7 +19,7 @@ Delete the checkpoints marked completed, after one yes. Never `cd`.
 2. **With `--dry-run` from the user, stop here.** Change nothing: mark nothing and delete nothing.
 
 3. **Run the leftovers pass of [complete.md](complete.md) on each merged, unmarked one,** one at a time,
-   before asking or deleting. Read the checkpoint file to run it. An approval to delete, even one given
+   before asking or deleting. Read the checkpoint with that file's `checkpoint show` to run it. An approval to delete, even one given
    with the request, covers completed checkpoints only and never skips this pass. One with no leftovers is
    marked and joins the completed ones; one with leftovers stays, and the report names each leftover. A
    merged branch is never a reason to delete by itself.

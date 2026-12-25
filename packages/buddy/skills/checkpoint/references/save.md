@@ -15,7 +15,9 @@ fresh session anywhere can continue: *enough to continue, nothing to relitigate.
 
    Match each topic to the checkpoint it may already have, so a pause updates that file: **by origin**
    (a topic this session resumed from checkpoint X writes back to X), **otherwise by goal** (run the
-   listing of [list.md](list.md) for each topic's home repo, read each row's file, and reuse the slug whose
+   listing of [list.md](list.md) for each topic's home repo, read each row with
+   `node <this-skill-dir>/scripts/repobuddy.mjs checkpoint show <slug> [<path in that repo>]`, never a
+   file-read tool, which the store may be out of reach of, and reuse the slug whose
    `## Goal` matches, or, for a `kind: plan` row, whose `name`, `overview` and todos match; when unclear, ask, and with no one to ask give a new slug and say so). On a split,
    the part that continues the old `## Goal` keeps the slug.
 
@@ -91,7 +93,7 @@ fresh session anywhere can continue: *enough to continue, nothing to relitigate.
    `## Settled decisions` and `## Dead ends` into the file written, so `prune` can delete it without
    losing them.
 
-   **Merge into a matched checkpoint; don't overwrite it.** Read it first, and keep its settled decisions
+   **Merge into a matched checkpoint; don't overwrite it.** Read it first with `checkpoint show`, as step 1 does, and keep its settled decisions
    and dead ends (a dead end stays unless this session reopened it with evidence). Rewrite `## NEXT`,
    `## Remaining steps` and `## Not in git` from now, add this session's finished parts, decisions, dead
    ends and open questions, and drop the questions it answered.

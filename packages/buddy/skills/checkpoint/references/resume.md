@@ -40,7 +40,12 @@ Continue a checkpoint's work from its `## NEXT`, without going back over what it
    `--session` and `--pid` come from the harness reference; leave out `--pid` where it has none. It
    prints `verdict: <kind>`, a line per finding, `path:`, and `check by hand` for each `## Not in git`
    item it cannot check. Only on `continue` does it write the `resumed:` marker and print `resumed at:`;
-   remember that `at` for `save`. Read the file at `path:` in full.
+   remember that `at` for `save`. Then read the whole checkpoint with the script, never a file-read
+   tool: it may lie outside the working folder.
+
+   ```sh
+   node <this-skill-dir>/scripts/repobuddy.mjs checkpoint show <path>
+   ```
 
    **Summary first.** Open the reply, before any check result, with at most six lines from the file:
    **The work** (title and `## Goal`), **Done** (`## Done so far`, without commits or PRs; from
