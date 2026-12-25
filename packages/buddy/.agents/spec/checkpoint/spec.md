@@ -90,7 +90,7 @@ This capability writes each unfinished topic down as a checkpoint kept in the de
   <!-- ail sdd.from: store, readme -->
 - **N6** (induced) Saving without being asked: the capability does not wake itself. Running it on a schedule is the harness's.
   <!-- ail sdd.from: readme -->
-- **N7** (induced) Finding every merged branch: one merged by fast-forward or rebase and then deleted may go unnoticed, and its checkpoint is kept.
+- **N7** (induced) Finding every merged branch: one merged by fast-forward, or by rebase and then deleted, may go unnoticed, and its checkpoint is kept.
   <!-- ail sdd.from: readme -->
 
 ## Actors
@@ -121,7 +121,7 @@ This capability writes each unfinished topic down as a checkpoint kept in the de
     <!-- ail sdd.from: save -->
   - **UC1.2** (induced) Several topics have work left: the developer chooses one checkpoint each or one for all, and with no one to ask the recommendation is taken and reported.
     <!-- ail sdd.from: save -->
-  - **UC1.3** (induced) The home repo of a topic is not on disk, or there is none: the checkpoint is written outside any repository's folder, and the developer is told.
+  - **UC1.3** (induced) The home repo of a topic is not on disk and no one can say where, or there is none: the checkpoint is written outside any repository's folder, and the developer is told.
     <!-- ail sdd.from: save -->
   - **UC1.4** (induced) Another session resumed the checkpoint since: it is not overwritten until the developer agrees, and with no one to ask the two are merged and the developer is told.
     <!-- ail sdd.from: write, save -->
@@ -181,7 +181,7 @@ This capability writes each unfinished topic down as a checkpoint kept in the de
 - Success (induced) the whole text is returned with where it was read from, and nothing changes.
   <!-- ail sdd.from: show, readme -->
 - Extensions:
-  - **UC4.1** (induced) No checkpoint has the name, or the file is not a checkpoint or a plan file: it is refused.
+  - **UC4.1** (induced) No checkpoint or plan file has the name, or the file is neither: it is refused.
     <!-- ail sdd.from: show -->
 
 ### **UC5** (induced) — Finish saved work (A1)
@@ -222,7 +222,7 @@ This capability writes each unfinished topic down as a checkpoint kept in the de
   - **UC6.3** (induced) A branch is merged but its checkpoint is not marked: the checkpoint is finished first, and kept when something is left over.
     <!-- ail sdd.from: prune-ref -->
 
-### **UC7** (induced) — Carry a checkpoint with the branch (A2, A1)
+### **UC7** (induced) — Carry a checkpoint with the branch (A2, A1, A3)
 
 <!-- ail sdd.from: save, commit; sdd.serves: G6 -->
 
@@ -239,6 +239,8 @@ This capability writes each unfinished topic down as a checkpoint kept in the de
     <!-- ail sdd.from: commit -->
   - **UC7.2** (induced) A checkpoint was written to another repository or outside any: it stays uncommitted, and the developer is told.
     <!-- ail sdd.from: save -->
+  - **UC7.3** (induced) A tool removes committed copies: they are removed by a commit of their own, or with the copies being added.
+    <!-- ail sdd.from: commit -->
 
 ### **UC8** (induced) — Ask what checkpoint does (A1)
 
@@ -255,15 +257,48 @@ This capability writes each unfinished topic down as a checkpoint kept in the de
 - Extensions (induced) none, help only lists the actions and asks.
   <!-- ail sdd.from: skill -->
 
+## Decision graph
+
+The skill named with nothing else asked, first row that holds (R14):
+
+| Work done in this session | Stayed on one checkpoint's goal | Checkpoint or plan file left unfinished | Done |
+| --- | --- | --- | --- |
+| no | any | any | resume |
+| yes | yes | any | update that checkpoint |
+| yes | no | no | save |
+| yes | no | yes | show the help and ask |
+
+Saving one topic:
+
+| Work left | In an unfinished plan file | Resumed by another session since | Developer | Done |
+| --- | --- | --- | --- | --- |
+| no | any | any | any | named as finished, no new checkpoint |
+| yes | yes | any | any | saved into the plan |
+| yes | no | no | any | one checkpoint written |
+| yes | no | yes | agrees | overwritten |
+| yes | no | yes | declines | not overwritten |
+| yes | no | yes | no one to ask | the two merged, written, and said so |
+
+Resuming, first row that holds:
+
+| Checkpoint to open | Names | Its branch | Warning (in use, completed, waiting, behind commits, not in git missing) | Developer | Done |
+| --- | --- | --- | --- | --- | --- |
+| none | any | any | any | any | said so, nothing reconstructed |
+| found | another repository | any | any | any | lines to continue there |
+| found | this repository | elsewhere or nowhere | any | any | stopped, the branch named |
+| found | this repository | here | some | does not agree | not resumed |
+| found | this repository | here | some | agrees | marked resumed and continued |
+| found | this repository | here | none | any | marked resumed and continued |
+
 ## Criteria
 
 ### UC1
 
 - **R1** (induced) Every request the developer made in the session, one not yet started included, belongs to a topic that the reply to a save names as saved, skipped as finished, or left out.
   <!-- ail sdd.from: UC1, save -->
-- **R2** (induced) After a save, each unfinished topic of this repo that is being saved and has no plan file is held in exactly one checkpoint in the store, alone or with the other topics the developer chose to keep together, and a finished topic gets no new one.
+- **R2** (induced) After a save, each unfinished topic of this repo that is being saved and has no plan file is held in exactly one checkpoint in the store, alone or with the topics kept together with it, and a finished topic gets no new one.
   <!-- ail sdd.from: UC1, save -->
-- **R3** (induced) A checkpoint states a concrete next action and what is not in git; a text that lacks either, or the front matter block at its top, is refused and nothing is written.
+- **R3** (induced) A checkpoint states a concrete next action and what is not in git; a text without the block of facts the capability reads, or without a place for either of those two, is refused and nothing is written.
   <!-- ail sdd.from: UC1, save, write -->
 - **R4** (induced) A checkpoint holds, for a reader who never saw the session, the goal and the developer's latest instruction for the topic in their own words, what is done, what is left, what was settled, approaches that failed, and open questions, leaving out what has no content.
   <!-- ail sdd.from: UC1, save -->
@@ -285,7 +320,7 @@ This capability writes each unfinished topic down as a checkpoint kept in the de
   <!-- ail sdd.from: UC1, save -->
 - **R13** (induced) The developer is told each checkpoint written and its next action, each topic skipped or left out, and a line to resume each one that works from where the next session starts, naming the move when that is outside the home repo.
   <!-- ail sdd.from: UC1, save -->
-- **R14** (induced) With the skill named and nothing else asked, the first of these that holds is done: resume when the session has done no work yet; update the one checkpoint it resumed or wrote when it has stayed on that goal; save when in a repository with no checkpoint left unfinished; otherwise show the help.
+- **R14** (induced) With the skill named and nothing else asked, the first of these that holds is done: resume when the session has done no work yet; update the one checkpoint it resumed or wrote when it has stayed on that goal; save when in a repository with no checkpoint or plan file left unfinished; otherwise show the help.
   <!-- ail sdd.from: UC1, skill -->
 - **R15** (induced) Every clone and worktree of a repository whose origin is on a server reads and writes the same folder of the store, whether the origin is given as a URL or as user@host:path; an SSH host alias is taken as written.
   <!-- ail sdd.from: UC1, store -->
@@ -301,11 +336,11 @@ This capability writes each unfinished topic down as a checkpoint kept in the de
   <!-- ail sdd.from: UC1, write, save -->
 - **R57** (induced) A step another plugin adds to saving runs only for a topic it owns; what it adds to the checkpoint is written, and what it offers is shown and never taken.
   <!-- ail sdd.from: UC1, extensions, save -->
-- **R60** (induced) A topic that waits on another is saved as its own checkpoint, which records the one it waits on.
+- **R60** (induced) A topic that waits on another stays its own topic; when saved separately, its checkpoint records the one it waits on.
   <!-- ail sdd.from: UC1, save -->
-- **R61** (induced) When several topics have work left and no focus is given, the developer chooses between one checkpoint each and one for all; with no one to ask, the recommendation is taken and reported.
+- **R61** (induced) When several topics have work left and no focus is given, the developer chooses between one checkpoint each and one for all; with no one to ask, topics that can be resumed separately get one each and a single chain of short steps gets one, and the choice and its reason are reported.
   <!-- ail sdd.from: UC1, save -->
-- **R62** (induced) When the repository of a topic is not on disk, or the topic has none, its checkpoint is written outside every repository's folder and the developer is told.
+- **R62** (induced) When the repository of a topic is not on disk, the developer is asked where it is; with no one to ask, or when the topic has none, its checkpoint is written outside every repository's folder and the developer is told.
   <!-- ail sdd.from: UC1, save -->
 - **R63** (induced) A save does not overwrite a checkpoint another session resumed until the developer agrees; with no one to ask, it merges the two, overwrites, and says so.
   <!-- ail sdd.from: UC1, save, write -->
@@ -320,7 +355,7 @@ This capability writes each unfinished topic down as a checkpoint kept in the de
   <!-- ail sdd.from: UC2, resume, resume-ref -->
 - **R24** (induced) A checkpoint of another repository is not resumed here.
   <!-- ail sdd.from: UC2, resume -->
-- **R25** (induced) When the checkpoint's branch is checked out in another worktree, the reply says `Branch <branch> is checked out at <path>.`; when no checkout has it, `Branch <branch> is not checked out in any worktree of this repo.`; neither can be overridden.
+- **R25** (induced) When the checkpoint's branch is checked out in another worktree, or in no checkout, the reply names the branch, and the path that has it when one does, in wording that is distinct for each case and stable for a tool to read; neither can be overridden.
   <!-- ail sdd.from: UC2, resume, readme -->
 - **R26** (induced) A checkpoint whose resumed mark may belong to a live session, one marked completed, one that depends on an unfinished one, one whose branch has new or rewritten history, or one missing a recorded uncommitted change is not marked resumed until the developer agrees.
   <!-- ail sdd.from: UC2, resume -->
@@ -346,7 +381,7 @@ This capability writes each unfinished topic down as a checkpoint kept in the de
   <!-- ail sdd.from: UC2, extensions, resume-ref -->
 - **R64** (induced) With no checkpoint to open, the developer is told so and no work is reconstructed.
   <!-- ail sdd.from: UC2, resume-ref -->
-- **R65** (induced) For work of another repository, the reply gives the lines to continue it there.
+- **R65** (induced) For a checkpoint that names another repository, the reply gives the lines to continue it there.
   <!-- ail sdd.from: UC2, resume-ref -->
 - **R78** (induced) A resume loads what an extension for the topic returns as context, and reports a problem it marks as a note without stopping.
   <!-- ail sdd.from: UC2, extensions -->
@@ -369,7 +404,7 @@ This capability writes each unfinished topic down as a checkpoint kept in the de
   <!-- ail sdd.from: UC3, list-ref, list -->
 - **R67** (induced) Listing a path that is in no repository is refused.
   <!-- ail sdd.from: UC3, list, cli -->
-- **R68** (induced) Outside every repository, the checkpoints that belong to none are listed, with the repositories below the current folder that have checkpoints.
+- **R68** (induced) Outside every repository, the checkpoints that belong to none are listed, with the repositories a bounded depth below the current folder that have checkpoints, unless every repository is asked for.
   <!-- ail sdd.from: UC3, list -->
 
 ### UC4
@@ -378,7 +413,7 @@ This capability writes each unfinished topic down as a checkpoint kept in the de
   <!-- ail sdd.from: UC4, show -->
 - **R43** (induced) Reading a file by path returns it only when it is a checkpoint or a plan file.
   <!-- ail sdd.from: UC4, show -->
-- **R69** (induced) Reading a name no checkpoint has is refused.
+- **R69** (induced) Reading a name that no checkpoint or plan file has is refused.
   <!-- ail sdd.from: UC4, show -->
 
 ### UC5
@@ -400,7 +435,7 @@ This capability writes each unfinished topic down as a checkpoint kept in the de
   <!-- ail sdd.from: UC6, prune, prune-ref -->
 - **R48** (induced) Pruning deletes a checkpoint's copies in the store, the older places and this checkout, and leaves the removal of a committed copy unstaged.
   <!-- ail sdd.from: UC6, prune, delete -->
-- **R49** (induced) A checkpoint never marked whose branch is found merged, by a merge, by its content, or by a merged pull request, is reported and not deleted.
+- **R49** (induced) A checkpoint never marked whose branch is found merged, by a merge, by its content, or by a merged pull request, is reported and is not deleted while unmarked.
   <!-- ail sdd.from: UC6, prune, merged -->
 - **R50** (induced) When GitHub cannot be asked about pull requests, the developer is told that a merged branch may be missing.
   <!-- ail sdd.from: UC6, prune, merged -->
@@ -412,7 +447,9 @@ This capability writes each unfinished topic down as a checkpoint kept in the de
   <!-- ail sdd.from: UC6, prune-ref -->
 - **R72** (induced) With nothing completed, the developer is told and nothing is deleted.
   <!-- ail sdd.from: UC6, prune, prune-ref -->
-- **R73** (induced) When the developer asks only to look, or there is no one to ask, nothing is deleted.
+- **R73** (induced) When the developer asks only to look, or there is no one to ask, the skill deletes nothing.
+  <!-- ail sdd.from: UC6, prune-ref -->
+- **R79** (induced) During a prune, a merged checkpoint not yet marked is checked for leftovers first: with none it is marked and may be deleted, otherwise it is kept.
   <!-- ail sdd.from: UC6, prune-ref -->
 
 ### UC7

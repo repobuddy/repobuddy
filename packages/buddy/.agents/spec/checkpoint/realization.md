@@ -652,3 +652,10 @@ which calls one module.
 
 - **R78.1** (induced) caller -> skill: [skill intent](../../../skills/checkpoint/checkpoint.spec.md#intent).
   <!-- ail sdd.from: skill -->
+
+## R79
+
+- **R79.1** (induced) caller -> skill: [skill intent](../../../skills/checkpoint/checkpoint.spec.md#intent).
+  <!-- ail sdd.from: skill -->
+- **R79.2** (induced) caller -> prune: [prune intent](../../../src/checkpoint/prune.spec.md#intent). Tests: checkpoint cases `prune-confirm`.
+  <!-- ail sdd.from: prune -->

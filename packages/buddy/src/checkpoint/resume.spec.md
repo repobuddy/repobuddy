@@ -27,7 +27,7 @@ flowchart TD
 
 - **E1** (induced) a slug or path with no checkpoint answers `not-found`, naming the repositories below the current folder that hold it.
   <!-- ail sdd.from: resume -->
-- **E2** (induced) another repository's checkpoint answers `other-repo`; a branch held by another worktree `checked-out-elsewhere`; a branch no worktree holds `not-checked-out`; these stops, with `not-found`, cannot be confirmed past.
+- **E2** (induced) another repository's checkpoint answers `other-repo`; a branch held by another worktree `checked-out-elsewhere`, with the line `Branch <branch> is checked out at <path>.`; a branch no worktree holds `not-checked-out`, with `Branch <branch> is not checked out in any worktree of this repo.`; these stops, with `not-found`, cannot be confirmed past.
   <!-- ail sdd.from: resume -->
 - **E3** (induced) after no stop it collects `in-use`, `completed`, `depends-on`, `commits-since`, with the range `<commit>..HEAD` or a history rewritten, and `missing-not-in-git`, in that order.
   <!-- ail sdd.from: resume -->
