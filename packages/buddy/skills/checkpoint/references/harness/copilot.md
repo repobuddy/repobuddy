@@ -7,8 +7,8 @@ check before resuming.
 
 ## Another repo
 
-`checkpoint handoff` prints `/cd <repo-root>`, `/env` to check what is loaded, the resume line, and the fresh
-session `copilot -C <repo-root> -i "<command> resume <slug>"`. `/cd` is a user command. Nothing documented says it
+`checkpoint handoff` prints the fresh session `copilot -C <repo-root> -i "<command> resume <slug>"` first, then
+`/cd <repo-root>`, `/env` to check what is loaded, and the resume line. `/cd` is a user command. Nothing documented says it
 re-reads AGENTS.md or skills; `/skills reload` reloads skills only. `/add-dir` is not a move.
 
 ## Another worktree of this repo

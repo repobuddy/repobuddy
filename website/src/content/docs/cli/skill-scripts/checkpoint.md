@@ -222,8 +222,8 @@ It exits `2` when there is no unfinished pair of that name.
 ## `handoff`
 
 It prints the lines that resume `<slug>` from `<repo root>`, another repository, for the harness named by `--harness`
-(required): a `/cd` and the resume line for `claude-code`, `codex` and `copilot`, plus a fresh-session command; a
-fresh-session command for the others, and for `cursor` also the folder to open in the editor. The agent fills in
+(required): a fresh-session command first, then for `claude-code`, `codex` and `copilot` a `/cd` and the resume line
+that keep the conversation; for `cursor` also the folder to open in the editor. The agent fills in
 `<command>`. It moves nothing and writes nothing.
 
 ## `write`

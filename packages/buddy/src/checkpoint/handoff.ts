@@ -26,26 +26,25 @@ export function freshSession(harness: string, root: string, slug: string): strin
 	return `cd ${word(root)}, then start the harness with the prompt ${plain}`
 }
 
-/** The lines for work in another repository. No session is moved for the developer here. */
+/**
+ * The lines for work in another repository: the one command for a fresh session first, then the in-session move
+ * where the harness has one. No session is moved for the developer here.
+ */
 export function handoffLines(harness: string, root: string, slug: string): string[] {
-	const fresh = `or in a fresh session: ${freshSession(harness, root, slug)}`
-	const stays = 'The conversation of the previous repo stays in context after the in-session move.'
+	const fresh = `run: ${freshSession(harness, root, slug)}`
 	const move = (extra: string[] = []) => [
+		fresh,
+		'or, to keep this conversation, which stays in context after the move:',
 		`type here: /cd ${root}`,
 		...extra,
 		`then type: <command> resume ${slug}`,
-		stays,
-		fresh,
 	]
 	if (harness === 'claude-code' || harness === 'codex') return move()
 	if (harness === 'copilot')
-		return move(['then type: /env (if it still lists the previous repo, use the fresh session)'])
+		return move(['then type: /env (if it still lists the previous repo, use the command above)'])
 	if (harness === 'cursor')
-		return [
-			`run: ${freshSession(harness, root, slug)}`,
-			`or in the editor: open ${root} as a folder and type <command> resume ${slug} in its Agent chat`,
-		]
-	return [`run: ${freshSession(harness, root, slug)}`]
+		return [fresh, `or in the editor: open ${root} as a folder and type <command> resume ${slug} in its Agent chat`]
+	return [fresh]
 }
 
 /** What a resume does about a branch checked out in another worktree of the same repository. */

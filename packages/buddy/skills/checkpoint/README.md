@@ -259,16 +259,16 @@ permissions.
 
 | Harness | Moves the live session? | Hand-off |
 | --- | --- | --- |
-| Claude Code | Yes: `/cd` (v2.1.246+) | `/cd <repo>` then `/repobuddy:checkpoint resume <slug>`; fresh `claude` session as fallback |
-| Codex CLI | Yes: `/cd` (0.150.0+) | `/cd <repo>` then `$repobuddy:checkpoint resume <slug>`; `codex -C <repo>` as fallback |
-| Copilot CLI | Partly: `/cd` changes directory, but no instruction reload is documented | `/cd <repo>`, check `/env`, then `/checkpoint resume <slug>` (Skills CLI install); `copilot -C <repo> -i` as fallback |
+| Claude Code | Yes: `/cd` (v2.1.246+) | `cd <repo> && claude "/repobuddy:checkpoint resume <slug>"`, or `/cd <repo>` then the resume line |
+| Codex CLI | Yes: `/cd` (0.150.0+) | `codex -C <repo> '$repobuddy:checkpoint resume <slug>'`, or `/cd <repo>` then the resume line |
+| Copilot CLI | Partly: `/cd` changes directory, but no instruction reload is documented | `copilot -C <repo> -i "/checkpoint resume <slug>"` (Skills CLI install), or `/cd <repo>`, check `/env`, then the resume line |
 | Gemini CLI | No (`/directory add` only adds a directory) | `cd <repo> && gemini -i "…"` |
 | Cursor | No | `cd <repo> && cursor-agent "Use the checkpoint skill to resume <slug>"`, or open the folder in the editor and type `/checkpoint resume <slug>` (Skills CLI install) |
 | Grok Build | No | `grok --cwd <repo> "<command> resume <slug>"` |
 
 The table shows the plugin form where it is known. Each row's command follows the table under
-[Usage](#usage). After an in-session move, the previous repo's conversation stays in context. Start a fresh session
-instead if that conversation is long or unrelated. Each harness's exact lines, caveats and sources are
+[Usage](#usage). The command for a fresh session comes first. An in-session move keeps the previous repo's
+conversation in context, which sometimes helps. Each harness's exact lines, caveats and sources are
 in [`references/harness/`](references/harness/).
 
 ## Where checkpoints live

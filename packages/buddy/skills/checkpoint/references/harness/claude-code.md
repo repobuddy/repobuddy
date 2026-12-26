@@ -5,8 +5,9 @@ user can run it: it is a built-in command, and the agent cannot call it.
 
 ## Another repo
 
-`checkpoint handoff` prints the lines: `/cd <repo-root>`, then the resume line, or a fresh session with
-`cd <repo-root> && claude "<command> resume <slug>"`.
+`checkpoint handoff` prints the lines: first a fresh session with
+`cd <repo-root> && claude "<command> resume <slug>"`, then, to keep this conversation, `/cd <repo-root>` and the
+resume line.
 
 - `/cd` (v2.1.246 or later) keeps the conversation and applies the new directory's `CLAUDE.md`, settings, hooks,
   `.mcp.json` servers, skills, subagents and plugins. The first use of a directory asks for trust; declined, the
