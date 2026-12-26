@@ -1,5 +1,21 @@
 # repobuddy
 
+## 6.3.0
+
+### Minor Changes
+
+- 4383ce9: The checkpoint script has a `complete` command that marks a checkpoint `status: completed` and keeps the file. `list` shows the mark, `resume` asks before reopening a completed checkpoint, and a completed one no longer blocks its dependents.
+- 4383ce9: `checkpoint write --continues <slug>` merges the named checkpoint's settled decisions and dead ends into the one being written.
+- a0bbfdb: `checkpoint` now keeps every checkpoint in your home folder, under `~/.agents/repobuddy/checkpoints/<repo key>/`, so it survives deleting or re-cloning the repository. The key is the `origin` remote's host and path, or `local/<folder>-<hash>` without one. `checkpoint list --all` lists every repository's checkpoints. Checkpoints in `<common git dir>/repobuddy/checkpoints/` are still read, and `save` moves them.
+- 4383ce9: The checkpoint skill marks a finished checkpoint completed instead of asking to delete it: it first looks once for leftovers, and keeps the checkpoint unmarked when it finds any. A new `prune [--dry-run]` subcommand deletes completed checkpoints after one confirmation.
+- 4383ce9: The checkpoint script has a `prune` command. It lists completed checkpoints, and unmarked ones whose branch is merged, and deletes only the completed ones, only with `--yes`. `--dry-run` deletes nothing.
+- 4383ce9: The checkpoint script has a `show <slug|path>` command that prints a whole checkpoint. The skill's `save`, `resume` and `prune` read checkpoints with it, so they work where the harness's file-read tool cannot reach the home store.
+- c2d6e98: Add the `decisions` skill. It keeps project decisions on living pages that hold only what is current: record a decision, change or withdraw one in place, and migrate numbered ADRs.
+
+### Patch Changes
+
+- 024ec82: `buddy checkpoint` no longer takes a checkpoint for one of a same-named repository on another host. `repo:` now records the host, such as `github.com/acme/app`, and a checkpoint with a host matches only that host. An older one that records only `owner/name` still matches by name, and gains the host when it is next written.
+
 ## 6.2.0
 
 ### Minor Changes
