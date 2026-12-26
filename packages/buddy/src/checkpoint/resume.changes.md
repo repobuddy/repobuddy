@@ -36,6 +36,8 @@ Induced 2026-12-25 from resume, pick at 3daa3447. The code is the evidence.
 
 Induced 2026-12-25 from resume, pick at 3daa3447. The code is the evidence.
 
+Text changed 2026-12-25: a file in the store's root that records a repository is looked for too.
+
 ## E8
 
 Induced 2026-12-25 from resume at 3daa3447. The code is the evidence.

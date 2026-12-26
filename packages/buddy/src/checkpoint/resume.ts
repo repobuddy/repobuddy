@@ -302,9 +302,11 @@ export function resumeCheckpoint(options: ResumeOptions): ResumeResult {
 	const byName = (rows: CheckpointRow[]) => rows.filter((r) => r.slug === slug)
 	let rows = byName(list.checkpoints)
 	// A name this folder lacks may be another repository's, which the developer may mean.
-	// Only store folders: a file outside one stays matched by what its `repo:` records, host included.
+	// A file outside the store folders counts when it records a repository; `otherRepo` then matches it by host.
 	if (!isPath(target) && rows.length === 0) {
-		rows = byName(listCheckpoints({ ...options, all: true }).checkpoints).filter((r) => r.key !== undefined)
+		rows = byName(listCheckpoints({ ...options, all: true }).checkpoints).filter(
+			(r) => r.key !== undefined || r.repo !== undefined,
+		)
 	}
 	const several = rows.length > 1 && rows.every((r) => r.kind === undefined && r.namesThisRepo === false)
 	const named = isPath(target) ? { row: rowAt(list, target, options) } : namedRow(rows)
