@@ -22,7 +22,7 @@ flowchart TD
   P -->|E2: delete question| o2[holds]
 ```
 
-- **E1** (induced) of a plan file and a checkpoint of one name, an unfinished checkpoint makes both be named and a completed one gives the plan; otherwise the one there is.
+- **E1** (derived) of a plan file and a checkpoint of one name, an unfinished checkpoint makes both be named and a completed one gives the plan; otherwise the one there is.
   <!-- ail sdd.from: pick -->
-- **E2** (induced) the question names each slug, offers all, some or none for several, deletes nothing when no one can answer, and gives `prune --yes` with one `--only` per slug.
+- **E2** (derived) the question names each slug, offers all, some or none for several, deletes nothing when no one can answer, and gives `prune --yes` with one `--only` per slug.
   <!-- ail sdd.from: pick -->

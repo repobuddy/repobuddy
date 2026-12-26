@@ -27,17 +27,17 @@ flowchart TD
   P -->|E7: output| o7[holds]
 ```
 
-- **E1** (induced) a fresh session answers `resume`; otherwise unsaved work answers `save`; neither reads a checkpoint.
+- **E1** (derived) a fresh session answers `resume`; otherwise unsaved work answers `save`; neither reads a checkpoint.
   <!-- ail sdd.from: bare -->
-- **E2** (induced) when exactly one of the session's slugs is an unfinished checkpoint, in any repository's store, and the session did not stray, it answers `save` with that slug.
+- **E2** (derived) when exactly one of the session's slugs is an unfinished checkpoint, in any repository's store, and the session did not stray, it answers `save` with that slug.
   <!-- ail sdd.from: bare -->
-- **E3** (induced) with two or more of its own, or one and strayed work, it answers `help`, but `save` in a repository with nothing unfinished.
+- **E3** (derived) with two or more of its own, or one and strayed work, it answers `help`, but `save` in a repository with nothing unfinished.
   <!-- ail sdd.from: bare -->
-- **E4** (induced) with none of its own outside a repository, it answers `help` and asks also whether to show the checkpoints outside this folder, with `checkpoint list --others` on yes.
+- **E4** (derived) with none of its own outside a repository, it answers `help` and asks also whether to show the checkpoints outside this folder, with `checkpoint list --others` on yes.
   <!-- ail sdd.from: bare -->
-- **E5** (induced) in a repository with something unfinished, it answers `help`, asking which action, and asking nothing when no one can answer.
+- **E5** (derived) in a repository with something unfinished, it answers `help`, asking which action, and asking nothing when no one can answer.
   <!-- ail sdd.from: bare -->
-- **E6** (induced) otherwise it answers `nothing to save`: with completed checkpoints it asks whether to delete them, deleting nothing without an answer; with none it offers the checkpoints outside this repository.
+- **E6** (derived) otherwise it answers `nothing to save`: with completed checkpoints it asks whether to delete them, deleting nothing without an answer; with none it offers the checkpoints outside this repository.
   <!-- ail sdd.from: bare -->
-- **E7** (induced) it prints `do:`, with the slug when there is one, then `ask:`, `no one to ask:` and the steps.
+- **E7** (derived) it prints `do:`, with the slug when there is one, then `ask:`, `no one to ask:` and the steps.
   <!-- ail sdd.from: bare -->
