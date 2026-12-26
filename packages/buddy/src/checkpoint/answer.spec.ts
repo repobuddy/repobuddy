@@ -178,6 +178,31 @@ describe('a name a plan file and a checkpoint share', () => {
 	})
 })
 
+describe('the next action of a consolidated plan', () => {
+	const later = { updated: '2100-01-01T00:00:00Z' }
+
+	it.each([
+		['after its title', '# Plan\n\nWhy.\n', /# Plan\n\n## NEXT — resume here\n\nCheckpoint step\./],
+		['at its end without a title', 'Why.\n', /Why\.\n\n## NEXT — resume here\n\nCheckpoint step\./],
+	])('goes into a plan that has none, %s', (_, text, expected) => {
+		const { root, home } = make()
+		put(store(home), 'x', body(later, 'Checkpoint step.'))
+		const planPath = plan(root, 'x')
+		writeFileSync(planPath, readFileSync(planPath, 'utf8').replace(/# Plan[\s\S]*$/, text))
+		consolidateCheckpoint({ cwd: root, home, slug: 'x' })
+		expect(readFileSync(planPath, 'utf8')).toMatch(expected)
+	})
+
+	it('stays the plan’s when the later checkpoint names none', () => {
+		const { root, home } = make()
+		const path = put(store(home), 'x', body(later))
+		writeFileSync(path, readFileSync(path, 'utf8').replace(/## NEXT[\s\S]*?(?=## Not in git)/, ''))
+		const planPath = plan(root, 'x')
+		expect(consolidateCheckpoint({ cwd: root, home, slug: 'x' }).nextFrom).toBe('plan')
+		expect(readFileSync(planPath, 'utf8')).toContain('Plan step.')
+	})
+})
+
 describe('a checkpoint of another repository', () => {
 	const lib = 'github.com/acme/lib'
 

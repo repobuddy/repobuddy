@@ -24,11 +24,10 @@ function nextSection(lines: string[]): { start: number; end: number } | undefine
 	return { start, end }
 }
 
-/** `text` with the `## NEXT` section of `from`, in place of its own, or after its title when it has none. */
+/** `text` with the `## NEXT` section `from` has, in place of its own, or after its title when it has none. */
 function takeNext(text: string, from: string): string {
 	const source = from.replace(/\r\n/g, '\n').split('\n')
-	const theirs = nextSection(source)
-	if (!theirs) return text
+	const theirs = nextSection(source) as { start: number; end: number }
 	const section = source.slice(theirs.start, theirs.end)
 	while (!section[section.length - 1]?.trim()) section.pop()
 	const lines = text.replace(/\r\n/g, '\n').replace(/\n+$/, '').split('\n')
@@ -54,9 +53,11 @@ export function consolidateCheckpoint(options: ConsolidateOptions): Consolidated
 		throw new InvalidCheckpointError(`no unfinished plan file and unfinished checkpoint both named ${options.slug}`)
 	}
 	const text = readFileSync(checkpoint.path, 'utf8')
-	const saved = Date.parse(parseCheckpoint(text).fields['updated'] ?? '')
+	const { fields, next } = parseCheckpoint(text)
+	const saved = Date.parse(fields['updated'] ?? '')
 	// A plan records no time of its own, so its file's does: `list` gives that as `updated`.
-	const later = saved > Date.parse(plan.updated as string)
+	// A checkpoint edited by hand may have no next action to give.
+	const later = next !== undefined && saved > Date.parse(plan.updated as string)
 	const merged = carryOver(readFileSync(plan.path, 'utf8'), text)
 	writeFileSync(plan.path, later ? takeNext(merged, text) : merged)
 	return { plan: plan.path, checkpoint: checkpoint.path, nextFrom: later ? 'checkpoint' : 'plan' }
