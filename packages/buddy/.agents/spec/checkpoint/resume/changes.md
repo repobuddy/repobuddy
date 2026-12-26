@@ -30,6 +30,8 @@ Induced 2026-12-24 from resume-ref, resume at 4383ce92. Read out of what is on m
 
 Cyberlegion thread repobuddy-checkpoint-spec, message 1798236087564-eeceae, q22: a repository not on this machine is resumed where the session is. Updated through the command: state induced to directed; text; added sdd.decided-by Council 2026-12-25.
 
+Approved by the owner in the session, relayed by d4f9f8 2026-12-25: "q27: ok", "Will do this regardless".
+
 ## UC2.4
 
 Induced 2026-12-24 from resume-ref, resume at 4383ce92. Read out of what is on main; the Council has not stated or approved it.
@@ -737,3 +739,27 @@ Induced 2026-12-24 from skill at 4383ce92: how the code is split.
 ## R208.1
 
 Induced 2026-12-24 from skill at 4383ce92: how the code is split.
+
+## R209
+
+Approved by the owner in the session, relayed by d4f9f8 2026-12-25: "q27: ok", "Will do this regardless".
+
+## R210
+
+Approved by the owner in the session, relayed by d4f9f8 2026-12-25: "q27: ok", "Will do this regardless".
+
+## R211
+
+Approved by the owner in the session, relayed by d4f9f8 2026-12-25: "q27: ok", "Will do this regardless".
+
+## R212
+
+Approved by the owner in the session, relayed by d4f9f8 2026-12-25: "q27: ok", "Will do this regardless".
+
+## R213
+
+Owner, relayed by d4f9f8 (cyberlegion message 1798248048151-b76e76, 2026-12-25): "q49: o34", put to the owner as "keep both, with the single command first. `/cd` keeps the current conversation, which sometimes helps."
+
+## R214
+
+Owner, relayed by d4f9f8 (cyberlegion message 1798248048151-b76e76, 2026-12-25): "q49: o34", put to the owner as "keep both, with the single command first. `/cd` keeps the current conversation, which sometimes helps."

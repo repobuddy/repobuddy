@@ -40,7 +40,7 @@ The terms of the parent project spec, [checkpoint: a developer stops unfinished 
     <!-- ail sdd.from: resume-ref -->
   - **UC2.2** (decided) Several checkpoints could be meant: the developer picks one, and with no one to ask none is opened and all are listed.
     <!-- ail sdd.from: resume-ref; sdd.decided-by: Council 2026-12-25 -->
-  - **UC2.3** (decided) The work belongs to another repository on this machine, another worktree, or a branch that no checkout holds: the session stops and says where to go.
+  - **UC2.3** (decided) The work belongs to another repository on this machine, or to a branch that no checkout holds: the session stops and says where to go. When another worktree holds the branch, the session moves there after an approval, or says how to get there.
     <!-- ail sdd.from: resume-ref, resume; sdd.decided-by: Council 2026-12-25 -->
   - **UC2.4** (derived) The checkpoint may be open in another session, is completed, waits on another topic, or no longer matches the checkout: the developer agrees before the work goes on.
     <!-- ail sdd.from: resume-ref, resume -->
@@ -73,7 +73,7 @@ flowchart TD
   found -->|E39: only completed ones| askDelete[developer asked whether to delete]
   pick -->|E65: picked| whose
   pick -->|E110: no one to ask| listedNone[none opened, all listed]
-  whose -->|E29: another, on this machine| linesOut[lines to continue there]
+  whose -->|E29: another, on this machine| linesOut[one command to continue there, then the move of this session where the harness has one]
   whose -->|E92: another, not on this machine| noted[told which repository it belongs to]
   noted -->|E93: then| warned
   whose -->|E30: this one| branch{Its branch checked out here?}
@@ -83,6 +83,13 @@ flowchart TD
   where -->|E106: not on it| noted
   where -->|E107: no one to answer| noted
   branch -->|E31: elsewhere or nowhere| stopped[stopped, the branch named]
+  stopped -->|E114: another worktree has it| canMove{Can the harness move the session?}
+  canMove -->|E115: yes| approve{Developer approves the move?}
+  canMove -->|E116: no| oneCommand[one command that resumes there]
+  approve -->|E117: yes| moved[session moved there]
+  moved -->|E118: then| found
+  approve -->|E119: no, or no one to answer| notMoved[not moved]
+  stopped -->|E120: an extension offers something| offered[offered beside the move]
   branch -->|E32: here| warned{Anything that needs agreement?}
   warned -->|E33: nothing| done{Goal found met during this resume?}
   warned -->|E72: commits already met the goal| done
@@ -232,6 +239,18 @@ flowchart TD
   <!-- ail sdd.from: UC2, resume, E25 -->
 - **R46** (decided) A resume given no name never offers a completed checkpoint's work to continue.
   <!-- ail sdd.from: finish-spec#UC5, resume-ref, list, write, E26, E27, E28, E39; sdd.decided-by: Council 2026-12-25 -->
+- **R209** (decided) When another worktree of the repository has the checkpoint's branch checked out, a session whose harness can move it moves there after one approval of the developer and goes on with the resume.
+  <!-- ail sdd.from: UC2, resume-ref, E114, E115, E117, E118; sdd.decided-by: Council 2026-12-25 -->
+- **R210** (decided) Without the developer's approval, or with no one to answer, the session is not moved into another worktree.
+  <!-- ail sdd.from: UC2, resume-ref, E119; sdd.decided-by: Council 2026-12-25 -->
+- **R211** (decided) A harness that cannot move the session is given one command that starts a fresh session in the worktree that has the branch and resumes the checkpoint there.
+  <!-- ail sdd.from: UC2, resume-ref, E116; sdd.decided-by: Council 2026-12-25 -->
+- **R212** (decided) What another plugin's step offers for a branch checked out in another worktree is listed beside the move and never taken on the developer's behalf.
+  <!-- ail sdd.from: UC2, extensions, resume-ref, E120; sdd.decided-by: Council 2026-12-25 -->
+- **R213** (decided) For a checkpoint of another repository that is on this machine, the reply gives first one command that starts a fresh session in that repository and resumes the checkpoint.
+  <!-- ail sdd.from: UC2, resume-ref, E29; sdd.decided-by: Council 2026-12-25 -->
+- **R214** (decided) Where the harness can move a session to another repository, the lines that move this session there and resume come after that command, as the way that keeps the current conversation.
+  <!-- ail sdd.from: UC2, resume-ref, E29; sdd.decided-by: Council 2026-12-25 -->
 
 ## Open questions
 
