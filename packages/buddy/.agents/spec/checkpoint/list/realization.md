@@ -13,6 +13,7 @@ metadata:
   ail.imports.commit: ../../../../src/checkpoint/commit.ts
   ail.imports.command: ../../../../src/skills/checkpoint.ts
   ail.imports.skill: ../../../../skills/checkpoint/SKILL.md
+  ail.imports.pick: ../../../../src/checkpoint/pick.ts
 ---
 
 # Realization: list
@@ -48,6 +49,15 @@ which calls one module.
 - **R38.3** (derived) caller -> list: integration test `src/checkpoint/list.spec.ts` `names the worktree that holds the branch, and none when no checkout does`.
   <!-- ail sdd.from: list -->
 
+## R39
+
+- **R39.1** (derived) caller -> skill: [skill intent](../../../../skills/checkpoint/checkpoint.spec.md#intent).
+  <!-- ail sdd.from: skill -->
+- **R39.2** (derived) caller -> list: [list intent](../../../../src/checkpoint/list.spec.md#intent).
+  <!-- ail sdd.from: list -->
+- **R39.3** (derived) caller -> list: integration test `src/checkpoint/answer.spec.ts` `leaves out this repository, and says which nearby ones are completed`.
+  <!-- ail sdd.from: list -->
+
 ## R40
 
 - **R40.1** (derived) caller -> list: [list intent](../../../../src/checkpoint/list.spec.md#intent).
@@ -61,6 +71,17 @@ which calls one module.
   <!-- ail sdd.from: skill -->
 - **R41.2** (derived) caller -> list: [list intent](../../../../src/checkpoint/list.spec.md#intent).
   <!-- ail sdd.from: list -->
+
+## R42
+
+- **R42.1** (derived) caller -> skill: [skill intent](../../../../skills/checkpoint/checkpoint.spec.md#intent).
+  <!-- ail sdd.from: skill -->
+- **R42.2** (derived) caller -> show: [show intent](../../../../src/checkpoint/show.spec.md#intent).
+  <!-- ail sdd.from: show -->
+- **R42.3** (derived) caller -> pick: [pick intent](../../../../src/checkpoint/pick.spec.md#intent).
+  <!-- ail sdd.from: pick -->
+- **R42.4** (derived) caller -> show: integration test `src/checkpoint/answer.spec.ts` `opens the plan when the checkpoint is completed`.
+  <!-- ail sdd.from: show -->
 
 ## R43
 
@@ -162,6 +183,17 @@ which calls one module.
   <!-- ail sdd.from: list -->
 - **R136.2** (derived) caller -> list: integration test `src/checkpoint/list.spec.ts` `finds the repos under the folder that hold checkpoints outside a repo, once per common dir`.
   <!-- ail sdd.from: list -->
+
+## R178
+
+- **R178.1** (derived) caller -> skill: [skill intent](../../../../skills/checkpoint/checkpoint.spec.md#intent).
+  <!-- ail sdd.from: skill -->
+- **R178.2** (derived) caller -> show: [show intent](../../../../src/checkpoint/show.spec.md#intent).
+  <!-- ail sdd.from: show -->
+- **R178.3** (derived) caller -> pick: [pick intent](../../../../src/checkpoint/pick.spec.md#intent).
+  <!-- ail sdd.from: pick -->
+- **R178.4** (derived) caller -> show: integration test `src/checkpoint/answer.spec.ts` `shows both`.
+  <!-- ail sdd.from: show -->
 
 ## R201
 
