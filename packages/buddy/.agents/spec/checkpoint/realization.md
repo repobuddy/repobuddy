@@ -121,7 +121,7 @@ which calls one module.
 
 ## R153
 
-- **R153.1** (derived) caller -> skill: [skill intent](../../../skills/checkpoint/checkpoint.spec.md#intent).
+- **R153.1** (derived) caller -> skill: [skill intent](../../../skills/checkpoint/checkpoint.spec.md#intent). Tests: checkpoint cases `bare-save-updates`.
   <!-- ail sdd.from: skill -->
 - **R153.2** (derived) caller -> bare: [bare intent](../../../src/checkpoint/bare.spec.md#intent).
   <!-- ail sdd.from: bare -->

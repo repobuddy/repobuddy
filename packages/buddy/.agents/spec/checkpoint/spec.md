@@ -32,7 +32,7 @@ A developer stops with work unfinished: the session ends, its context fills, or 
 
 This capability writes each unfinished topic down as a checkpoint kept in the developer's home folder, and lets a later session, in any harness, clone or worktree, find it, check it against the repository, and go on from the next action. It also finishes and clears away checkpoints whose work is done. It is delivered as the `checkpoint` skill and the `buddy checkpoint` command.
 
-The criteria describe what `main` does, except R153 and R191 here and R212 of [resume](resume/spec.md), which the Council decided on 2026-12-24 and 2026-12-25 and no test or eval case shows yet.
+The criteria describe what `main` does.
 
 ## Key terms
 
