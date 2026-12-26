@@ -24,7 +24,7 @@ flowchart TD
   P -->|E2: a path| o2[holds]
 ```
 
-- **E1** (induced) a slug is looked up in the listing: an unfinished plan file and an unfinished checkpoint of the name are both answered, the plan first; with a completed checkpoint the plan is answered; none is refused.
+- **E1** (derived) a slug is looked up in the listing: an unfinished plan file and an unfinished checkpoint of the name are both answered, the plan first; with a completed checkpoint the plan is answered; none is refused.
   <!-- ail sdd.from: show, pick -->
-- **E2** (induced) a target with a path separator or ending `.md` is a path; a missing file, or a file not named `.plan.md` that is no checkpoint, is refused.
+- **E2** (derived) a target with a path separator or ending `.md` is a path; a missing file, or a file not named `.plan.md` that is no checkpoint, is refused.
   <!-- ail sdd.from: show -->

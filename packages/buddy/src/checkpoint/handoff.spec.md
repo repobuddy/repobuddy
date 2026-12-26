@@ -25,13 +25,13 @@ flowchart TD
   P -->|E5: other worktree| o5[holds]
 ```
 
-- **E1** (induced) a fresh session is one command of the harness that starts in the root and resumes the slug, the path quoted when needed; Gemini gets a prompt naming the skill, and an unknown harness the folder and that prompt.
+- **E1** (derived) a fresh session is one command of the harness that starts in the root and resumes the slug, the path quoted when needed; Gemini gets a prompt naming the skill, and an unknown harness the folder and that prompt.
   <!-- ail sdd.from: handoff -->
-- **E2** (induced) Claude Code, Codex and Copilot CLI get a fresh session first, then, to keep the conversation, which stays in context, `/cd <root>` and the resume line, Copilot with `/env` after `/cd`; Cursor its command or the folder opened in the editor; any other the fresh session.
+- **E2** (derived) Claude Code, Codex and Copilot CLI get a fresh session first, then, to keep the conversation, which stays in context, `/cd <root>` and the resume line, Copilot with `/env` after `/cd`; Cursor its command or the folder opened in the editor; any other the fresh session.
   <!-- ail sdd.from: handoff -->
-- **E3** (induced) Claude Code is told to call `EnterWorktree`, asking first only for a worktree inside the main checkout's `.claude/worktrees/`, with a fresh session if the tool is missing or refuses.
+- **E3** (derived) Claude Code is told to call `EnterWorktree`, asking first only for a worktree inside the main checkout's `.claude/worktrees/`, with a fresh session if the tool is missing or refuses.
   <!-- ail sdd.from: handoff -->
-- **E4** (induced) Copilot CLI asks, then moves with its tool that changes the session's folder, or without it gives a fresh session.
+- **E4** (derived) Copilot CLI asks, then moves with its tool that changes the session's folder, or without it gives a fresh session.
   <!-- ail sdd.from: handoff -->
-- **E5** (induced) any other harness gets one fresh session, Cursor also the choice of opening the folder, and no question.
+- **E5** (derived) any other harness gets one fresh session, Cursor also the choice of opening the folder, and no question.
   <!-- ail sdd.from: handoff -->

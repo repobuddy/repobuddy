@@ -22,7 +22,7 @@ flowchart TD
   P -->|E2: what it refuses| o2[holds]
 ```
 
-- **E1** (induced) it writes the two fields, the time in UTC to the second, and removes `resumed:`.
+- **E1** (derived) it writes the two fields, the time in UTC to the second, and removes `resumed:`.
   <!-- ail sdd.from: complete -->
-- **E2** (induced) a slug with no checkpoint, a plan's slug included, is refused, and so is one another session resumed since, unless forced.
+- **E2** (derived) a slug with no checkpoint, a plan's slug included, is refused, and so is one another session resumed since, unless forced.
   <!-- ail sdd.from: complete -->
