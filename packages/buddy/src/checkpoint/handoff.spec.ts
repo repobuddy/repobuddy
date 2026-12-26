@@ -20,11 +20,11 @@ describe('freshSession', () => {
 })
 
 describe('handoffLines', () => {
-	it.each(['claude-code', 'codex', 'copilot'])('gives %s its in-session move first, then a fresh session', (h) => {
+	it.each(['claude-code', 'codex', 'copilot'])('gives %s the fresh session first, then its in-session move', (h) => {
 		const lines = handoffLines(h, '/r', 'x')
-		expect(lines[0]).toBe('type here: /cd /r')
-		expect(lines).toContain('then type: <command> resume x')
-		expect(lines[lines.length - 1]).toContain('or in a fresh session: ')
+		expect(lines[0]).toBe(`run: ${freshSession(h, '/r', 'x')}`)
+		expect(lines.indexOf('type here: /cd /r')).toBeGreaterThan(0)
+		expect(lines[lines.length - 1]).toBe('then type: <command> resume x')
 	})
 
 	it('has no in-session move for the others', () => {

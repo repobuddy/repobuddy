@@ -7,8 +7,8 @@ is in Codex's source and merged pull request, not yet in the published docs.
 ## Another repo and another worktree
 
 Only the user can move a session: `/cd <path>` (0.150.0 or later), on an idle session. It keeps the history and
-reloads the destination's configuration, instructions, permissions and hooks. `checkpoint handoff` prints it for
-another repo, with the fresh session `codex -C <repo-root> '<command> resume <slug>'`. For another worktree,
+reloads the destination's configuration, instructions, permissions and hooks. For another repo, `checkpoint handoff`
+prints the fresh session `codex -C <repo-root> '<command> resume <slug>'` first, then `/cd`. For another worktree,
 `resume` prints only the fresh session. Keep the single quotes so the shell doesn't expand the `$` mention.
 
 `/cd` refuses with active or queued work, background terminals, a remote environment, an untrusted destination or
