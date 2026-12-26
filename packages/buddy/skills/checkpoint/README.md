@@ -259,8 +259,8 @@ permissions.
 
 | Harness | Moves the live session? | Hand-off |
 | --- | --- | --- |
-| Claude Code | Yes: `/cd` (v2.1.246+) | `cd <repo> && claude "/repobuddy:checkpoint resume <slug>"`, or `/cd <repo>` then the resume line |
-| Codex CLI | Yes: `/cd` (0.150.0+) | `codex -C <repo> '$repobuddy:checkpoint resume <slug>'`, or `/cd <repo>` then the resume line |
+| Claude Code | Yes: `/cd` (v2.1.246+) | `cd <repo> && claude "<command> resume <slug>"`, or `/cd <repo>` then the resume line |
+| Codex CLI | Yes: `/cd` (0.150.0+) | `codex -C <repo> '<command> resume <slug>'`, or `/cd <repo>` then the resume line |
 | Copilot CLI | Partly: `/cd` changes directory, but no instruction reload is documented | `copilot -C <repo> -i "/checkpoint resume <slug>"` (Skills CLI install), or `/cd <repo>`, check `/env`, then the resume line |
 | Gemini CLI | No (`/directory add` only adds a directory) | `cd <repo> && gemini -i "…"` |
 | Cursor | No | `cd <repo> && cursor-agent "Use the checkpoint skill to resume <slug>"`, or open the folder in the editor and type `/checkpoint resume <slug>` (Skills CLI install) |
