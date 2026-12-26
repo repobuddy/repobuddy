@@ -32,7 +32,7 @@ A developer stops with work unfinished: the session ends, its context fills, or 
 
 This capability writes each unfinished topic down as a checkpoint kept in the developer's home folder, and lets a later session, in any harness, clone or worktree, find it, check it against the repository, and go on from the next action. It also finishes and clears away checkpoints whose work is done. It is delivered as the `checkpoint` skill and the `buddy checkpoint` command.
 
-The criteria describe what `main` does, except R14, R153, R162, R83, R84, R163, R165, R166, R167, R106, R161, R24, R39, R82, R46, R174, R175, R176, R177, R178, R179, R181, R182, R183, R184, R185, R186, R65, R81, R157, R189, R190, R191, R194, R42, R193 and R156, which the Council decided on 2026-12-24 and 2026-12-25 and `main` does not meet yet.
+The criteria describe what `main` does, except R153 and R191 here and R212 of [resume](resume/spec.md), which the Council decided on 2026-12-24 and 2026-12-25 and no test or eval case shows yet.
 
 ## Key terms
 
@@ -78,8 +78,8 @@ The criteria describe what `main` does, except R14, R153, R162, R83, R84, R163, 
 
 - **N1** (approved) Restoring a harness's conversation transcript: a checkpoint records the state of the work, not the conversation.
   <!-- ail sdd.from: readme; sdd.decided-by: Council 2026-12-24 -->
-- **N2** (approved) Switching a branch, making a worktree, or moving the session into another folder.
-  <!-- ail sdd.from: resume-ref; sdd.decided-by: Council 2026-12-24 -->
+- **N2** (decided) Switching a branch, making a worktree, or moving the session into any folder but a worktree of its own repository that has the checkpoint's branch checked out.
+  <!-- ail sdd.from: resume-ref; sdd.decided-by: Council 2026-12-24, Council 2026-12-25 -->
 - **N3** (approved) Carrying uncommitted changes with a checkpoint.
   <!-- ail sdd.from: save; sdd.decided-by: Council 2026-12-24 -->
 - **N4** (approved) Deleting a checkpoint because of its age or because its branch was merged.

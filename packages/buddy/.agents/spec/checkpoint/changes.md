@@ -120,6 +120,8 @@ Induced 2026-12-24 from resume-ref at 4383ce92. Read out of what is on main; the
 
 Cyberlegion thread repobuddy-checkpoint-spec, message 1798184240931-c4082f, relaying the words typed in the session on 2026-12-24: "ok with q6 8 9". Its q6 asked: "approve the spec's purpose, goals, non-goals and user as written." Updated through the command: state induced to approved; added sdd.decided-by Council 2026-12-24.
 
+Revised for the move into the worktree that has the branch. Approved by the owner in the session, relayed by d4f9f8 2026-12-25: "q27: ok", "Will do this regardless".
+
 ## N3
 
 Induced 2026-12-24 from save at 4383ce92. Read out of what is on main; the Council has not stated or approved it.
