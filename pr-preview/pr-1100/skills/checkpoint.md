@@ -98,7 +98,8 @@ With several live topics, `save` asks whether to split them, which can stall an 
   them.
 - When a plan file and a checkpoint share the name, it asks which to open, or whether to consolidate the checkpoint
   into the plan.
-- For another repo's checkpoint, gives the lines that move to that repo, or asks where it is when it cannot find it.
+- For another repo's checkpoint, gives the command that resumes it in a fresh session there, then the in-session move
+  where the harness has one, or asks where the repo is when it cannot find it.
 - Opens with a short summary before any action: what the work is and its goal, what is done, what is left, and the
   next step, with any open question waiting on you. Branch state, commit ids and the marker come after it, briefly.
   A checkpoint without `## Done so far`, written by an earlier version, still resumes.

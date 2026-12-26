@@ -169,7 +169,8 @@ with no one to ask. It never opens a completed one unasked; with only completed 
 them.</li>
 <li>When a plan file and a checkpoint share the name, it asks which to open, or whether to consolidate the checkpoint
 into the plan.</li>
-<li>For another repo’s checkpoint, gives the lines that move to that repo, or asks where it is when it cannot find it.</li>
+<li>For another repo’s checkpoint, gives the command that resumes it in a fresh session there, then the in-session move
+where the harness has one, or asks where the repo is when it cannot find it.</li>
 <li>Opens with a short summary before any action: what the work is and its goal, what is done, what is left, and the
 next step, with any open question waiting on you. Branch state, commit ids and the marker come after it, briefly.
 A checkpoint without <code dir="auto">## Done so far</code>, written by an earlier version, still resumes.</li>
