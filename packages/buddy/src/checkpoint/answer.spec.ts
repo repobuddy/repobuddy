@@ -249,6 +249,18 @@ describe('a checkpoint of another repository', () => {
 		expect(run(join(base, 'repos'), home, { target: 'h' }).verdict).toBe('other-repo')
 	})
 
+	it('is found by name from another repository when it sits in the root of the store', () => {
+		const { base, root, home } = make()
+		put(storeRoot(home), 'far', body({ repo: lib }))
+		const asked = run(root, home, { target: 'far' })
+		expect(asked).toMatchObject({ verdict: 'repo-unknown', stop: true })
+		expect(asked.otherwise).toContain('--repo-at none')
+		init(join(base, 'repos', 'lib'), 'https://github.com/acme/lib.git')
+		const found = run(root, home, { target: 'far' })
+		expect(found.verdict).toBe('other-repo')
+		expect(found.steps).toContain(`type here: /cd ${join(base, 'repos', 'lib')}`)
+	})
+
 	it('asks which when several repositories hold the name', () => {
 		const { root, home } = make()
 		put(store(home, lib), 'far', body({}))
