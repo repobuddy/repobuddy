@@ -511,6 +511,9 @@ which calls one module.
 - **R191.2** (derived) caller -> consolidate: [consolidate intent](../../../../src/checkpoint/consolidate.spec.md#intent).
   <!-- ail sdd.from: consolidate -->
 
+- **R191.3** (derived) caller -> consolidate: integration test `src/checkpoint/answer.spec.ts` `consolidates into the plan, with the decisions and the later next action, and keeps the checkpoint`.
+  <!-- ail sdd.from: consolidate -->
+
 ## R192
 
 - **R192.1** (derived) caller -> skill: [skill intent](../../../../skills/checkpoint/checkpoint.spec.md#intent).
@@ -595,7 +598,7 @@ which calls one module.
 
 ## R212
 
-- **R212.1** (derived) caller -> skill: [skill intent](../../../../skills/checkpoint/checkpoint.spec.md#intent).
+- **R212.1** (derived) caller -> skill: [skill intent](../../../../skills/checkpoint/checkpoint.spec.md#intent). Tests: checkpoint cases `resume-elsewhere`.
   <!-- ail sdd.from: skill -->
 - **R212.2** (derived) caller -> extensions: [extension points](../../../../skills/checkpoint/references/checkpoint.extensions.default.md).
   <!-- ail sdd.from: extensions -->
