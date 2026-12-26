@@ -13,6 +13,7 @@ metadata:
   ail.imports.commit: ../../../../src/checkpoint/commit.ts
   ail.imports.command: ../../../../src/skills/checkpoint.ts
   ail.imports.skill: ../../../../skills/checkpoint/SKILL.md
+  ail.imports.handoff: ../../../../src/checkpoint/handoff.ts
 ---
 
 # Realization: save
@@ -246,11 +247,15 @@ which calls one module.
 
 - **R96.1** (derived) caller -> skill: [skill intent](../../../../skills/checkpoint/checkpoint.spec.md#intent). Tests: checkpoint cases `save-one-topic`, `save-commit`, `save-outside-repo`.
   <!-- ail sdd.from: skill -->
+- **R96.2** (derived) caller -> handoff: [handoff intent](../../../../src/checkpoint/handoff.spec.md#intent).
+  <!-- ail sdd.from: handoff -->
 
 ## R97
 
 - **R97.1** (derived) caller -> skill: [skill intent](../../../../skills/checkpoint/checkpoint.spec.md#intent). Tests: checkpoint cases `save-one-topic`, `save-commit`, `save-outside-repo`.
   <!-- ail sdd.from: skill -->
+- **R97.2** (derived) caller -> handoff: [handoff intent](../../../../src/checkpoint/handoff.spec.md#intent).
+  <!-- ail sdd.from: handoff -->
 
 ## R101
 
@@ -279,6 +284,11 @@ which calls one module.
 ## R105
 
 - **R105.1** (derived) caller -> skill: [skill intent](../../../../skills/checkpoint/checkpoint.spec.md#intent).
+  <!-- ail sdd.from: skill -->
+
+## R106
+
+- **R106.1** (derived) caller -> skill: [skill intent](../../../../skills/checkpoint/checkpoint.spec.md#intent). Tests: checkpoint cases `save-unattended-two`.
   <!-- ail sdd.from: skill -->
 
 ## R107
@@ -317,6 +327,11 @@ which calls one module.
 ## R154
 
 - **R154.1** (derived) caller -> skill: [skill intent](../../../../skills/checkpoint/checkpoint.spec.md#intent).
+  <!-- ail sdd.from: skill -->
+
+## R161
+
+- **R161.1** (derived) caller -> skill: [skill intent](../../../../skills/checkpoint/checkpoint.spec.md#intent). Tests: checkpoint cases `save-mission`.
   <!-- ail sdd.from: skill -->
 
 ## R169
