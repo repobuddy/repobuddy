@@ -1,0 +1,561 @@
+# Changes
+
+The record of the statements of `spec.md`.
+
+## Section: finish: finish saved work and clear it away
+
+Created through the command (derived), from e856b89a.
+
+## UC5
+
+Induced 2026-12-24 from complete-ref, complete at 4383ce92.
+
+## UC5.1
+
+Induced 2026-12-24 from complete-ref at 4383ce92. Read out of what is on main; the Council has not stated or approved it. Replaced the line of UC5: "- Extensions (induced) none yet".
+
+## UC5.2
+
+Induced 2026-12-24 from complete, complete-ref at 4383ce92. Read out of what is on main; the Council has not stated or approved it.
+
+## UC6
+
+Induced 2026-12-24 from prune-ref, prune at 4383ce92.
+
+## UC6.1
+
+Induced 2026-12-24 from prune-ref, prune at 4383ce92. Read out of what is on main; the Council has not stated or approved it. Replaced the line of UC6: "- Extensions (induced) none yet".
+
+## UC6.2
+
+Induced 2026-12-24 from prune-ref at 4383ce92. Read out of what is on main; the Council has not stated or approved it.
+
+## UC6.3
+
+Induced 2026-12-24 from prune-ref at 4383ce92. Read out of what is on main; the Council has not stated or approved it.
+
+## R44
+
+Induced 2026-12-24 from complete-ref at 4383ce92. Read out of what is on main; the Council has not stated or approved it.
+
+Split 2026-12-24 so each criterion passes or fails on one rule. Updated through the command: text; added sdd.from E47; added sdd.from E48.
+
+## R45
+
+Induced 2026-12-24 from complete at 4383ce92. Read out of what is on main; the Council has not stated or approved it.
+
+Cold judge F24, 2026-12-24. Updated through the command: text.
+
+Split 2026-12-24 so each criterion passes or fails on one rule. Updated through the command: text; added sdd.from E48.
+
+## R47
+
+Induced 2026-12-24 from prune, prune-ref at 4383ce92. Read out of what is on main; the Council has not stated or approved it.
+
+Cold judge F13, 2026-12-24. Updated through the command: text.
+
+Split 2026-12-24 so each criterion passes or fails on one rule. Updated through the command: text; added sdd.from E55; added sdd.from E57.
+
+## R48
+
+Induced 2026-12-24 from prune, delete at 4383ce92. Read out of what is on main; the Council has not stated or approved it.
+
+Cold judge F18, 2026-12-24. Updated through the command: text.
+
+Split 2026-12-24 so each criterion passes or fails on one rule. Updated through the command: text; added sdd.from E57.
+
+## R49
+
+Induced 2026-12-24 from prune, merged at 4383ce92. Read out of what is on main; the Council has not stated or approved it.
+
+Cold judge F16, 2026-12-24. Updated through the command: text.
+
+Cold judge F1, 2026-12-24. Updated through the command: text.
+
+Split 2026-12-24 so each criterion passes or fails on one rule. Updated through the command: text; added sdd.from E52.
+
+## R50
+
+Induced 2026-12-24 from prune, merged at 4383ce92. Read out of what is on main; the Council has not stated or approved it.
+
+Cold judge F15, 2026-12-24. Updated through the command: text.
+
+## R51
+
+Induced 2026-12-24 from prune at 4383ce92. Read out of what is on main; the Council has not stated or approved it.
+
+## R52
+
+Induced 2026-12-24 from delete, cli at 4383ce92. Read out of what is on main; the Council has not stated or approved it.
+
+Cold judge F18, 2026-12-24. Updated through the command: text.
+
+Split 2026-12-24 so each criterion passes or fails on one rule. Updated through the command: text; added sdd.from E58.
+
+Cyberlegion thread repobuddy-checkpoint-spec, message 1798184240931-c4082f, relaying the words typed in the session on 2026-12-24: "ok with q6 8 9". Its q9 asked: "keep `delete` as a command for tools, and say so in goal G4." main meets this. Updated through the command: state induced to directed; added sdd.decided-by Council 2026-12-24.
+
+## R59
+
+Induced 2026-12-24 from prune-ref at 4383ce92; added on cold judge F13.
+
+Follows the redrawn decision graph, cold judge round three, 2026-12-24. Updated through the command: added sdd.from E74; added sdd.from E57.
+
+## R70
+
+Induced 2026-12-24 from complete-ref at 4383ce92; added on cold judge F1.
+
+Split 2026-12-24 so each criterion passes or fails on one rule. Updated through the command: text; added sdd.from E46.
+
+Follows the redrawn decision graph, cold judge round three, 2026-12-24. Updated through the command: added sdd.from E71.
+
+Split by capability, 2026-12-25: the citation of edge E71 left this criterion's sources, since SDD resolves an edge only in the spec whose graph holds it. That graph is in another spec of this capability.
+
+## R71
+
+Induced 2026-12-24 from complete, complete-ref at 4383ce92; added on cold judge F1.
+
+Cites its decision graph edges, 2026-12-24. Updated through the command: added sdd.from E49; added sdd.from E50.
+
+## R72
+
+Induced 2026-12-24 from prune, prune-ref at 4383ce92; added on cold judge F1.
+
+Split 2026-12-24 so each criterion passes or fails on one rule. Updated through the command: text; added sdd.from E51.
+
+## R73
+
+Induced 2026-12-24 from prune-ref at 4383ce92; added on cold judge F1.
+
+Cold judge N4, 2026-12-24. Updated through the command: text.
+
+Split 2026-12-24 so each criterion passes or fails on one rule. Updated through the command: text; added sdd.from E56.
+
+Cold judge round three, 2026-12-24, checked against the skill text and code. P8. Updated through the command: text; added sdd.from E73.
+
+Follows the redrawn decision graph, cold judge round three, 2026-12-24. Updated through the command: removed sdd.from E56.
+
+## R79
+
+Induced 2026-12-24 from prune-ref at 4383ce92; added on cold judge F1.
+
+Split 2026-12-24 so each criterion passes or fails on one rule. Updated through the command: text; added sdd.from E52.
+
+Cold judge round three, 2026-12-24, checked against the skill text and code. P8. Updated through the command: text.
+
+## R44.1
+
+Induced 2026-12-24 from skill at 4383ce92: how the code is split.
+
+## R45.1
+
+Induced 2026-12-24 from complete at 4383ce92: how the code is split.
+
+## R45.2
+
+Induced 2026-12-24 from complete at 4383ce92: how the code is split.
+
+## R47.1
+
+Induced 2026-12-24 from skill at 4383ce92: how the code is split.
+
+## R47.2
+
+Induced 2026-12-24 from prune at 4383ce92: how the code is split.
+
+## R47.3
+
+Induced 2026-12-24 from command at 4383ce92: how the code is split.
+
+## R47.4
+
+Induced 2026-12-24 from prune at 4383ce92: how the code is split.
+
+## R47.5
+
+Induced 2026-12-24 from prune at 4383ce92: how the code is split.
+
+## R47.6
+
+Induced 2026-12-24 from prune at 4383ce92: how the code is split.
+
+## R48.1
+
+Induced 2026-12-24 from prune at 4383ce92: how the code is split.
+
+## R48.2
+
+Induced 2026-12-24 from delete at 4383ce92: how the code is split.
+
+## R48.3
+
+Induced 2026-12-24 from prune at 4383ce92: how the code is split.
+
+## R48.4
+
+Induced 2026-12-24 from delete at 4383ce92: how the code is split.
+
+## R49.1
+
+Induced 2026-12-24 from prune at 4383ce92: how the code is split.
+
+## R49.2
+
+Induced 2026-12-24 from prune at 4383ce92: how the code is split.
+
+## R49.3
+
+Induced 2026-12-24 from prune at 4383ce92: how the code is split.
+
+## R49.4
+
+Induced 2026-12-24 from prune at 4383ce92: how the code is split.
+
+## R49.5
+
+Induced 2026-12-24 from prune at 4383ce92: how the code is split.
+
+## R50.1
+
+Induced 2026-12-24 from prune at 4383ce92: how the code is split.
+
+## R50.2
+
+Induced 2026-12-24 from prune at 4383ce92: how the code is split.
+
+## R51.1
+
+Induced 2026-12-24 from prune at 4383ce92: how the code is split.
+
+## R52.1
+
+Induced 2026-12-24 from delete at 4383ce92: how the code is split.
+
+## R52.2
+
+Induced 2026-12-24 from command at 4383ce92: how the code is split.
+
+## R52.3
+
+Induced 2026-12-24 from delete at 4383ce92: how the code is split.
+
+## R52.4
+
+Induced 2026-12-24 from delete at 4383ce92: how the code is split.
+
+## R52.5
+
+Induced 2026-12-24 from command at 4383ce92: how the code is split.
+
+## R59.1
+
+Induced 2026-12-24 from skill at 4383ce92: how the code is split.
+
+## R59.2
+
+Induced 2026-12-24 from prune at 4383ce92: how the code is split.
+
+## R59.3
+
+Induced 2026-12-24 from prune at 4383ce92: how the code is split.
+
+## R70.1
+
+Induced 2026-12-24 from skill at 4383ce92: how the code is split.
+
+## R71.1
+
+Induced 2026-12-24 from complete at 4383ce92: how the code is split.
+
+## R71.2
+
+Induced 2026-12-24 from skill at 4383ce92: how the code is split.
+
+## R71.3
+
+Induced 2026-12-24 from complete at 4383ce92: how the code is split.
+
+## R72.1
+
+Induced 2026-12-24 from prune at 4383ce92: how the code is split.
+
+## R72.2
+
+Induced 2026-12-24 from skill at 4383ce92: how the code is split.
+
+## R72.3
+
+Induced 2026-12-24 from prune at 4383ce92: how the code is split.
+
+## R73.1
+
+Induced 2026-12-24 from skill at 4383ce92: how the code is split.
+
+## R73.2
+
+Induced 2026-12-24 from prune at 4383ce92: how the code is split.
+
+## R73.3
+
+Induced 2026-12-24 from prune at 4383ce92: how the code is split.
+
+## R79.1
+
+Induced 2026-12-24 from skill at 4383ce92: how the code is split.
+
+## R79.2
+
+Induced 2026-12-24 from prune at 4383ce92: how the code is split.
+
+## R137
+
+Split 2026-12-24 so each criterion passes or fails on one rule. Taken from R44.
+
+## R138
+
+Split 2026-12-24 so each criterion passes or fails on one rule. Taken from R45.
+
+## R139
+
+Split 2026-12-24 so each criterion passes or fails on one rule. Taken from R46.
+
+## R140
+
+Split 2026-12-24 so each criterion passes or fails on one rule. Taken from R46.
+
+Cold judge round three, 2026-12-24, checked against the skill text and code. P10. Updated through the command: text.
+
+## R141
+
+Split 2026-12-24 so each criterion passes or fails on one rule. Taken from R70.
+
+Follows the redrawn decision graph, cold judge round three, 2026-12-24. Updated through the command: added sdd.from E71.
+
+Split by capability, 2026-12-25: the citation of edge E71 left this criterion's sources, since SDD resolves an edge only in the spec whose graph holds it. That graph is in another spec of this capability.
+
+## R142
+
+Split 2026-12-24 so each criterion passes or fails on one rule. Taken from R47.
+
+## R143
+
+Split 2026-12-24 so each criterion passes or fails on one rule. Taken from R47.
+
+Follows the redrawn decision graph, cold judge round three, 2026-12-24. Updated through the command: added sdd.from E75; removed sdd.from E56.
+
+## R144
+
+Split 2026-12-24 so each criterion passes or fails on one rule. Taken from R48.
+
+## R145
+
+Split 2026-12-24 so each criterion passes or fails on one rule. Taken from R52.
+
+## R146
+
+Split 2026-12-24 so each criterion passes or fails on one rule. Taken from R73.
+
+## R147
+
+Split 2026-12-24 so each criterion passes or fails on one rule. Taken from R79.
+
+Cold judge round three, 2026-12-24, checked against the skill text and code. F25. Updated through the command: text.
+
+Cyberlegion thread repobuddy-checkpoint-spec, message 1798240296323-26f5f1, 2026-12-25: W5. Updated through the command: text.
+
+## R148
+
+Split 2026-12-24 so each criterion passes or fails on one rule. Taken from R79.
+
+## R137.1
+
+Induced 2026-12-24 from skill at 4383ce92: how the code is split.
+
+## R138.1
+
+Induced 2026-12-24 from complete at 4383ce92: how the code is split.
+
+## R138.2
+
+Induced 2026-12-24 from complete at 4383ce92: how the code is split.
+
+## R139.1
+
+Induced 2026-12-24 from complete at 4383ce92: how the code is split.
+
+## R139.2
+
+Induced 2026-12-24 from list at 4383ce92: how the code is split.
+
+## R139.3
+
+Induced 2026-12-24 from resume at 4383ce92: how the code is split.
+
+## R139.4
+
+Induced 2026-12-24 from write at 4383ce92: how the code is split.
+
+## R139.5
+
+Induced 2026-12-24 from complete at 4383ce92: how the code is split.
+
+## R140.1
+
+Induced 2026-12-24 from complete at 4383ce92: how the code is split.
+
+## R140.2
+
+Induced 2026-12-24 from list at 4383ce92: how the code is split.
+
+## R140.3
+
+Induced 2026-12-24 from resume at 4383ce92: how the code is split.
+
+## R140.4
+
+Induced 2026-12-24 from write at 4383ce92: how the code is split.
+
+## R140.5
+
+Induced 2026-12-24 from complete at 4383ce92: how the code is split.
+
+## R141.1
+
+Induced 2026-12-24 from skill at 4383ce92: how the code is split.
+
+## R142.1
+
+Induced 2026-12-24 from skill at 4383ce92: how the code is split.
+
+## R142.2
+
+Induced 2026-12-24 from prune at 4383ce92: how the code is split.
+
+## R142.3
+
+Induced 2026-12-24 from command at 4383ce92: how the code is split.
+
+## R142.4
+
+Induced 2026-12-24 from prune at 4383ce92: how the code is split.
+
+## R143.1
+
+Induced 2026-12-24 from skill at 4383ce92: how the code is split.
+
+## R143.2
+
+Induced 2026-12-24 from prune at 4383ce92: how the code is split.
+
+## R143.3
+
+Induced 2026-12-24 from command at 4383ce92: how the code is split.
+
+## R143.4
+
+Induced 2026-12-24 from prune at 4383ce92: how the code is split.
+
+## R144.1
+
+Induced 2026-12-24 from prune at 4383ce92: how the code is split.
+
+## R144.2
+
+Induced 2026-12-24 from delete at 4383ce92: how the code is split.
+
+## R144.3
+
+Induced 2026-12-24 from prune at 4383ce92: how the code is split.
+
+## R145.1
+
+Induced 2026-12-24 from delete at 4383ce92: how the code is split.
+
+## R145.2
+
+Induced 2026-12-24 from command at 4383ce92: how the code is split.
+
+## R145.3
+
+Induced 2026-12-24 from delete at 4383ce92: how the code is split.
+
+## R146.1
+
+Induced 2026-12-24 from skill at 4383ce92: how the code is split.
+
+## R146.2
+
+Induced 2026-12-24 from prune at 4383ce92: how the code is split.
+
+## R147.1
+
+Induced 2026-12-24 from skill at 4383ce92: how the code is split.
+
+## R147.2
+
+Induced 2026-12-24 from prune at 4383ce92: how the code is split.
+
+## R148.1
+
+Induced 2026-12-24 from skill at 4383ce92: how the code is split.
+
+## R148.2
+
+Induced 2026-12-24 from prune at 4383ce92: how the code is split.
+
+## R155
+
+Split 2026-12-24 so each criterion passes or fails on one rule. Taken from R147.
+
+## R159
+
+Cold judge round three, 2026-12-24, checked against the skill text and code. P8.
+
+## R155.1
+
+Induced 2026-12-24 from skill at 4383ce92: how the code is split.
+
+## R155.2
+
+Induced 2026-12-24 from prune at 4383ce92: how the code is split.
+
+## R159.1
+
+Induced 2026-12-24 from skill at 4383ce92: how the code is split.
+
+## R159.2
+
+Induced 2026-12-24 from prune at 4383ce92: how the code is split.
+
+## R195
+
+Cyberlegion thread repobuddy-checkpoint-spec, message 1798239295808-d614c4, 2026-12-25: F3: what main does, save.md step 2.
+
+Cyberlegion thread repobuddy-checkpoint-spec, message 1798240296323-26f5f1, 2026-12-25: W5. Updated through the command: text.
+
+## R195.1
+
+Induced 2026-12-24 from skill at 4383ce92: how the code is split.
+
+## R202
+
+Cyberlegion thread repobuddy-checkpoint-spec, message 1798240296323-26f5f1, 2026-12-25: the sweep it asked for, run on main in a throwaway home: complete refuses a plan name.
+
+## R203
+
+Cyberlegion thread repobuddy-checkpoint-spec, message 1798240296323-26f5f1, 2026-12-25: the sweep it asked for, run on main in a throwaway home: delete refuses a plan name.
+
+## R204
+
+Cyberlegion thread repobuddy-checkpoint-spec, message 1798240296323-26f5f1, 2026-12-25: the sweep it asked for, run on main in a throwaway home: both act on the checkpoint only.
+
+## R202.1
+
+Induced 2026-12-24 from skill at 4383ce92: how the code is split.
+
+## R203.1
+
+Induced 2026-12-24 from skill at 4383ce92: how the code is split.
+
+## R204.1
+
+Induced 2026-12-24 from skill at 4383ce92: how the code is split.

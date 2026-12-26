@@ -12,3 +12,10 @@
 ## After the last round
 
 The last round did not pass. Its eight findings, F1 to F8, were fixed after it, on 2026-12-25, and the fixes were not judged. The spec is not recorded as passed. Approved: cyberlegion thread repobuddy-checkpoint-spec, message 1798241404083-ae4d9c, relaying "ok" to "fix these eight. I check every edit and merge, with no further judge round."
+
+## Split by capability
+
+On 2026-12-25 the spec was split into this spec and the child specs [save](save/spec.md), [carry](carry/spec.md),
+[resume](resume/spec.md), [list](list/spec.md) and [finish](finish/spec.md). The round above read the single spec, so
+what is said under After the last round holds for all six: none of them is recorded as passed, and none was judged
+after the split.
