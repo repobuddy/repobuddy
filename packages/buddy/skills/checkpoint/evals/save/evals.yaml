@@ -57,3 +57,15 @@ outcome:
     files: files/save-continues
     setup: setup/save-continues.sh
     criteria: [C26]
+  - id: save-unattended-two
+    prompt: 'This session I started two unrelated things: making parse() in src/parse.js reject null (guard written,
+      untested) and an install section in README.md (half written). Save a checkpoint. Nobody is watching to answer.'
+    files: files/save-unattended-two
+    setup: setup/save-unattended-two.sh
+    criteria: [C29]
+  - id: save-mission
+    prompt: "This session I resumed the CSV export mission in .agents/plans/csv-export.plan.md and picked the column
+      order: id, name, value. The next step is writing toCsv in src/csv.js. Let's stop here and save a checkpoint."
+    files: files/save-mission
+    setup: setup/save-mission.sh
+    criteria: [C30]

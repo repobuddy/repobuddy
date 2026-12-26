@@ -3,36 +3,18 @@
 Cursor has no command that moves a live agent session to another directory. The CLI's slash commands
 have no `/cd`. In the editor, each folder opens with its own agent chats. Hand back a fresh session.
 
-## Hand-off
+## Another repo and another worktree
 
-Cursor CLI: give the user this command to run in a terminal, then stop:
+The Cursor CLI has no command that moves a session. `checkpoint handoff` and `resume` print
+`cd <repo-root> && cursor-agent "<command> resume <slug>"`, or open the folder in the editor and type
+`<command> resume <slug>` in Agent chat. The command is `cursor-agent`, not `agent`: the Grok Build installer also
+links `agent` (and `cursor-agent` when no Cursor install holds it), so `cursor-agent --version` starting `2.` means
+it now runs Grok.
 
-```sh
-cd <repo-root> && agent "<command> resume <slug>"
-```
+The editor has a `move_agent_to_root` tool that the official docs don't describe and users report failing, so open
+the folder instead.
 
-`<command>` is the skill's name as this harness invokes it, from [command.md](../command.md).
-
-`agent "prompt"` starts the CLI with an initial prompt. `agent --workspace <repo-root> "..."` does the
-same without the `cd`.
-
-Cursor editor: tell the user to open `<repo-root>` as a folder (File > Open Folder) and type
-`<command> resume <slug>` in that window's Agent chat. Typing `/` in Agent chat and picking the skill by
-name is how the docs say to invoke a skill.
-
-## Fallback
-
-If `<command> resume` isn't recognized, use plain text instead:
-`agent "Use the checkpoint skill to resume <slug>"`. Cursor loads skills from `.agents/skills/`,
-`.cursor/skills/`, `~/.agents/skills/` and `~/.cursor/skills/`, and picks one when the request matches
-its description.
-
-## Caveats
-
-- The docs don't say whether `--workspace` loads that repo's rules, AGENTS.md and skills the way starting
-  in the directory does. When in doubt, use the `cd` form.
-- No minimum version is documented for any of this.
-- `/open` in the CLI opens the repository in the Cursor editor. It does not move the CLI session.
+Cursor's documentation pages now redirect to `docs.grok.com`, and the pages the CLI facts below came from are gone.
 
 ## Resume marker
 
@@ -48,12 +30,11 @@ use and names no session.
 
 ## Sources
 
-- CLI slash commands (no `/cd`): https://cursor.com/docs/cli/reference/slash-commands
-- CLI overview, `agent "prompt"`: https://cursor.com/docs/cli/overview
-- CLI parameters, the prompt argument and `--workspace`: https://cursor.com/docs/cli/reference/parameters
-- Skills, load locations and `/` invocation: https://cursor.com/docs/skills
-- `/new` (alias `/clear`) and `/resume`: the CLI slash commands page above.
-- Hook input `session_id`, "same as conversation_id": https://cursor.com/docs/hooks#sessionstart
+- `cursor.com/docs/*` answers with a redirect to Grok Build's docs (checked 2026-12-25):
+  https://docs.grok.com/build/agents-window/skills
+- `move_agent_to_root` failures:
+  https://forum.cursor.com/t/move-agent-to-root-fails-for-valid-published-git-worktrees/171140
+- Which command the Grok installer links: https://x.ai/cli/unified/install.sh
 - Read in the cursor-agent 2026.07.13-7fe37d2 bundle (`index.js` in its install folder): shell commands get
   `CURSOR_AGENT=1` and `CURSOR_CONVERSATION_ID` and no process id; `.running/<pid>` comes from
   `install-in-use-marker.ts`. `meta.json` keys on this machine: `schemaVersion`, `createdAtMs`,

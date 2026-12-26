@@ -30,6 +30,8 @@ Induced 2026-12-24 from resume-ref, resume at 4383ce92. Read out of what is on m
 
 Cyberlegion thread repobuddy-checkpoint-spec, message 1798236087564-eeceae, q22: a repository not on this machine is resumed where the session is. Updated through the command: state induced to directed; text; added sdd.decided-by Council 2026-12-25.
 
+Approved by the owner in the session, relayed by d4f9f8 2026-12-25: "q27: ok", "Will do this regardless".
+
 ## UC2.4
 
 Induced 2026-12-24 from resume-ref, resume at 4383ce92. Read out of what is on main; the Council has not stated or approved it.
@@ -737,3 +739,411 @@ Induced 2026-12-24 from skill at 4383ce92: how the code is split.
 ## R208.1
 
 Induced 2026-12-24 from skill at 4383ce92: how the code is split.
+
+## R209
+
+Approved by the owner in the session, relayed by d4f9f8 2026-12-25: "q27: ok", "Will do this regardless".
+
+## R210
+
+Approved by the owner in the session, relayed by d4f9f8 2026-12-25: "q27: ok", "Will do this regardless".
+
+## R211
+
+Approved by the owner in the session, relayed by d4f9f8 2026-12-25: "q27: ok", "Will do this regardless".
+
+## R212
+
+Approved by the owner in the session, relayed by d4f9f8 2026-12-25: "q27: ok", "Will do this regardless".
+
+## R213
+
+Owner, relayed by d4f9f8 (cyberlegion message 1798248048151-b76e76, 2026-12-25): "q49: o34", put to the owner as "keep both, with the single command first. `/cd` keeps the current conversation, which sometimes helps."
+
+## R214
+
+Owner, relayed by d4f9f8 (cyberlegion message 1798248048151-b76e76, 2026-12-25): "q49: o34", put to the owner as "keep both, with the single command first. `/cd` keeps the current conversation, which sometimes helps."
+
+## R24.1
+
+Derived 2026-12-25 from skill.
+
+## R24.2
+
+Derived 2026-12-25 from resume.
+
+## R24.3
+
+Derived 2026-12-25 from resume.
+
+## R24.4
+
+Derived 2026-12-25 from resume.
+
+## R46.1
+
+Derived 2026-12-25 from skill.
+
+## R46.2
+
+Derived 2026-12-25 from resume.
+
+## R46.3
+
+Derived 2026-12-25 from pick.
+
+## R46.4
+
+Derived 2026-12-25 from resume.
+
+## R46.5
+
+Derived 2026-12-25 from resume.
+
+## R65.1
+
+Derived 2026-12-25 from skill.
+
+## R65.2
+
+Derived 2026-12-25 from resume.
+
+## R65.3
+
+Derived 2026-12-25 from handoff.
+
+## R65.4
+
+Derived 2026-12-25 from resume.
+
+## R65.5
+
+Derived 2026-12-25 from resume.
+
+## R83.1
+
+Derived 2026-12-25 from skill.
+
+## R83.2
+
+Derived 2026-12-25 from complete.
+
+## R84.1
+
+Derived 2026-12-25 from skill.
+
+## R84.2
+
+Derived 2026-12-25 from resume.
+
+## R84.3
+
+Derived 2026-12-25 from pick.
+
+## R84.4
+
+Derived 2026-12-25 from resume.
+
+## R163.1
+
+Derived 2026-12-25 from skill.
+
+## R163.2
+
+Derived 2026-12-25 from complete.
+
+## R165.1
+
+Derived 2026-12-25 from skill.
+
+## R165.2
+
+Derived 2026-12-25 from resume.
+
+## R165.3
+
+Derived 2026-12-25 from resume.
+
+## R166.1
+
+Derived 2026-12-25 from skill.
+
+## R166.2
+
+Derived 2026-12-25 from pick.
+
+## R166.3
+
+Derived 2026-12-25 from pick.
+
+## R167.1
+
+Derived 2026-12-25 from skill.
+
+## R167.2
+
+Derived 2026-12-25 from pick.
+
+## R167.3
+
+Derived 2026-12-25 from pick.
+
+## R174.1
+
+Derived 2026-12-25 from skill.
+
+## R174.2
+
+Derived 2026-12-25 from resume.
+
+## R174.3
+
+Derived 2026-12-25 from pick.
+
+## R174.4
+
+Derived 2026-12-25 from resume.
+
+## R175.1
+
+Derived 2026-12-25 from skill.
+
+## R175.2
+
+Derived 2026-12-25 from resume.
+
+## R175.3
+
+Derived 2026-12-25 from consolidate.
+
+## R175.4
+
+Derived 2026-12-25 from resume.
+
+## R176.1
+
+Derived 2026-12-25 from skill.
+
+## R176.2
+
+Derived 2026-12-25 from resume.
+
+## R176.3
+
+Derived 2026-12-25 from resume.
+
+## R177.1
+
+Derived 2026-12-25 from skill.
+
+## R177.2
+
+Derived 2026-12-25 from resume.
+
+## R177.3
+
+Derived 2026-12-25 from resume.
+
+## R179.1
+
+Derived 2026-12-25 from skill.
+
+## R179.2
+
+Derived 2026-12-25 from resume.
+
+## R179.3
+
+Derived 2026-12-25 from pick.
+
+## R179.4
+
+Derived 2026-12-25 from resume.
+
+## R181.1
+
+Derived 2026-12-25 from skill.
+
+## R181.2
+
+Derived 2026-12-25 from consolidate.
+
+## R181.3
+
+Derived 2026-12-25 from consolidate.
+
+## R182.1
+
+Derived 2026-12-25 from skill.
+
+## R182.2
+
+Derived 2026-12-25 from consolidate.
+
+## R182.3
+
+Derived 2026-12-25 from write.
+
+## R182.4
+
+Derived 2026-12-25 from consolidate.
+
+## R183.1
+
+Derived 2026-12-25 from skill.
+
+## R183.2
+
+Derived 2026-12-25 from consolidate.
+
+## R183.3
+
+Derived 2026-12-25 from consolidate.
+
+## R183.4
+
+Derived 2026-12-25 from consolidate.
+
+## R184.1
+
+Derived 2026-12-25 from skill.
+
+## R184.2
+
+Derived 2026-12-25 from consolidate.
+
+## R184.3
+
+Derived 2026-12-25 from consolidate.
+
+## R189.1
+
+Derived 2026-12-25 from skill.
+
+## R189.2
+
+Derived 2026-12-25 from resume.
+
+## R189.3
+
+Derived 2026-12-25 from resume.
+
+## R190.1
+
+Derived 2026-12-25 from skill.
+
+## R190.2
+
+Derived 2026-12-25 from resume.
+
+## R190.3
+
+Derived 2026-12-25 from resume.
+
+## R190.4
+
+Derived 2026-12-25 from resume.
+
+## R191.1
+
+Derived 2026-12-25 from skill.
+
+## R191.2
+
+Derived 2026-12-25 from consolidate.
+
+## R191.3
+
+Derived 2026-12-25 from consolidate.
+
+## R194.1
+
+Derived 2026-12-25 from skill.
+
+## R194.2
+
+Derived 2026-12-25 from resume.
+
+## R194.3
+
+Derived 2026-12-25 from pick.
+
+## R194.4
+
+Derived 2026-12-25 from resume.
+
+## R209.1
+
+Derived 2026-12-25 from skill.
+
+## R209.2
+
+Derived 2026-12-25 from resume.
+
+## R209.3
+
+Derived 2026-12-25 from handoff.
+
+## R209.4
+
+Derived 2026-12-25 from handoff.
+
+## R209.5
+
+Derived 2026-12-25 from resume.
+
+## R210.1
+
+Derived 2026-12-25 from skill.
+
+## R210.2
+
+Derived 2026-12-25 from handoff.
+
+## R210.3
+
+Derived 2026-12-25 from resume.
+
+## R211.1
+
+Derived 2026-12-25 from skill.
+
+## R211.2
+
+Derived 2026-12-25 from handoff.
+
+## R211.3
+
+Derived 2026-12-25 from handoff.
+
+## R212.1
+
+Derived 2026-12-25 from skill.
+
+## R212.2
+
+Derived 2026-12-25 from extensions.
+
+## R213.1
+
+Derived 2026-12-25 from skill.
+
+## R213.2
+
+Derived 2026-12-25 from handoff.
+
+## R213.3
+
+Derived 2026-12-25 from handoff.
+
+## R214.1
+
+Derived 2026-12-25 from skill.
+
+## R214.2
+
+Derived 2026-12-25 from handoff.
+
+## R214.3
+
+Derived 2026-12-25 from handoff.

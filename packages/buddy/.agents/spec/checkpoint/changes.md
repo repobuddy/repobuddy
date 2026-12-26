@@ -120,6 +120,8 @@ Induced 2026-12-24 from resume-ref at 4383ce92. Read out of what is on main; the
 
 Cyberlegion thread repobuddy-checkpoint-spec, message 1798184240931-c4082f, relaying the words typed in the session on 2026-12-24: "ok with q6 8 9". Its q6 asked: "approve the spec's purpose, goals, non-goals and user as written." Updated through the command: state induced to approved; added sdd.decided-by Council 2026-12-24.
 
+Revised for the move into the worktree that has the branch. Approved by the owner in the session, relayed by d4f9f8 2026-12-25: "q27: ok", "Will do this regardless".
+
 ## N3
 
 Induced 2026-12-24 from save at 4383ce92. Read out of what is on main; the Council has not stated or approved it.
@@ -493,3 +495,123 @@ Cyberlegion thread repobuddy-checkpoint-spec, message 1798240296323-26f5f1, 2026
 ## R198.1
 
 Induced 2026-12-24 from skill at 4383ce92: how the code is split.
+
+## R14.2
+
+Derived 2026-12-25 from skill.
+
+## R14.3
+
+Derived 2026-12-25 from bare.
+
+## R14.4
+
+Derived 2026-12-25 from bare.
+
+## R81.2
+
+Derived 2026-12-25 from skill.
+
+## R81.3
+
+Derived 2026-12-25 from bare.
+
+## R81.4
+
+Derived 2026-12-25 from bare.
+
+## R82.2
+
+Derived 2026-12-25 from skill.
+
+## R82.3
+
+Derived 2026-12-25 from bare.
+
+## R82.4
+
+Derived 2026-12-25 from bare.
+
+## R153.1
+
+Derived 2026-12-25 from skill.
+
+## R153.2
+
+Derived 2026-12-25 from bare.
+
+## R156.2
+
+Derived 2026-12-25 from skill.
+
+## R156.3
+
+Derived 2026-12-25 from bare.
+
+## R156.4
+
+Derived 2026-12-25 from bare.
+
+## R157.2
+
+Derived 2026-12-25 from skill.
+
+## R157.3
+
+Derived 2026-12-25 from bare.
+
+## R157.4
+
+Derived 2026-12-25 from bare.
+
+## R162.1
+
+Derived 2026-12-25 from skill.
+
+## R162.2
+
+Derived 2026-12-25 from bare.
+
+## R162.3
+
+Derived 2026-12-25 from pick.
+
+## R162.4
+
+Derived 2026-12-25 from bare.
+
+## R185.1
+
+Derived 2026-12-25 from skill.
+
+## R185.2
+
+Derived 2026-12-25 from bare.
+
+## R185.3
+
+Derived 2026-12-25 from bare.
+
+## R186.1
+
+Derived 2026-12-25 from skill.
+
+## R186.2
+
+Derived 2026-12-25 from bare.
+
+## R186.3
+
+Derived 2026-12-25 from list.
+
+## R186.4
+
+Derived 2026-12-25 from list.
+
+## R193.2
+
+Derived 2026-12-25 from skill.
+
+## R193.3
+
+Derived 2026-12-25 from bare.

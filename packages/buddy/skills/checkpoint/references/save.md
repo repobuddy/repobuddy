@@ -37,8 +37,7 @@ fresh session anywhere can continue: *enough to continue, nothing to relitigate.
 
 3. **Save a plan topic into its plan file.** A topic matched in step 1 to a `kind: plan` row (a plan in
    `.cursor/plans/` or `.agents/plans/`) is saved in that plan and gets no checkpoint: a second file would
-   split its state in two. Leave it out of steps 4 to 9. An SDD mission in `.agents/plans/` goes to
-   `pause-mission` when it is available. Otherwise edit the plan at the row's `path` with the file tool,
+   split its state in two. Leave it out of steps 4 to 9. Edit the plan at the row's `path` with the file tool,
    since it is in the working tree:
    - Set each todo's `status` as the session left it: `completed`, `in_progress` or `pending`. Keep each
      todo's `id` and `content` and every other front matter field; add a `pending` todo for remaining work
@@ -57,7 +56,8 @@ fresh session anywhere can continue: *enough to continue, nothing to relitigate.
    3. **Several:** ask whether to split them or keep them as one, showing each topic's slug, `## NEXT`
       and dependencies, with a recommendation: **split** when they can be resumed separately (the usual
       case); **keep as one** when each has a step or two one sitting clears, or they form one chain.
-   4. **No one to ask:** take the recommendation, and report which and why. Kept as one, `## NEXT`
+   4. **No one to ask:** split topics that can be resumed separately, however short, keep a chain as one, and
+      report which and why. Kept as one, `## NEXT`
       holds the first topic's action and `## Remaining topics` the others', in order.
 
 5. **Pick the home repo** of each topic: the repo its work changes, usually the current one. A topic
@@ -136,19 +136,16 @@ fresh session anywhere can continue: *enough to continue, nothing to relitigate.
 10. **Report** each checkpoint written: its path, new or updated, its `## NEXT` and `depends-on`, and
     whether it was committed. Then each topic skipped as done, with the commit or PR that finished it and
     whether its checkpoint was marked completed or kept for its leftovers; each topic left out by the
-    focus or handed to `pause-mission`; a split decided without asking, and why; a new slug given because
+    focus; a split decided without asking, and why; a new slug given because
     a match was unclear, naming both; and that uncommitted changes don't travel with the checkpoint.
 
     Then the resume line for each. A new session starts in the folder this one was **launched** in (the
     primary or project directory the harness names), not the shell's current one. When
     `git -C <launch folder> rev-parse --path-format=absolute --git-common-dir` prints the same as for the
     checkpoint's home repo, give `<command> resume <slug>`, with `<command>` exactly as [command.md](command.md) gives
-    it for this harness, never a short form such as `/repobuddy:resume`. Otherwise name the home repo and
-    give the hand-off lines of the reference for the current harness only, with `<repo-root>` and `<slug>`:
-    [Claude Code](harness/claude-code.md), [Codex](harness/codex.md), [Gemini CLI](harness/gemini.md),
-    [Copilot CLI](harness/copilot.md), [Cursor](harness/cursor.md); for any other harness, `cd <repo-root>`
-    then a harness start whose prompt runs `<command> resume <slug>`. For one in the home folder, give its
-    path to pass to `<command> resume` from a session in its home repo.
+    it for this harness, never a short form such as `/repobuddy:resume`. Otherwise name the home repo and give
+    the lines `checkpoint handoff <slug> <repo root> --harness <name>` prints, `<command>` filled in. For one in
+    the home folder, give its path to pass to `<command> resume` from a session in its home repo.
 
 ## Checkpoint format
 
@@ -198,5 +195,7 @@ self-referential (never explain how to resume), and not final-sounding (keep the
 - **C13.** With `--commit`, the commit's subject follows the repo's commit convention.
 - **C19.** When an extension owns the topic, its `sections` appear in the checkpoint between `## Working method` and
   `## Touched`, and its offers are in the report, not taken.
+- **C29.** With no one to ask, two topics that can be resumed separately got one checkpoint each.
+- **C30.** A mission plan was saved by this skill, not handed to another command.
 - **C26.** A checkpoint that carries on from a finished one has a new slug and holds that one's settled
   decisions and dead ends.

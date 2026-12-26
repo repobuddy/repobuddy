@@ -713,3 +713,19 @@ Cyberlegion thread repobuddy-checkpoint-spec, message 1798241404083-ae4d9c, 2026
 ## R206.1
 
 Induced 2026-12-24 from skill at 4383ce92: how the code is split.
+
+## R106.1
+
+Derived 2026-12-25 from skill.
+
+## R161.1
+
+Derived 2026-12-25 from skill.
+
+## R96.2
+
+Derived 2026-12-25 from handoff.
+
+## R97.2
+
+Derived 2026-12-25 from handoff.

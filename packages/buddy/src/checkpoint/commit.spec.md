@@ -23,9 +23,9 @@ flowchart TD
   P -->|E3: the message| o3[holds]
 ```
 
-- **E1** (induced) a line with a `/home/`, `/Users/` or drive-letter path, the home folder, the user name or the host name stops the commit, unless an allowed word is the user or host name; nothing is copied.
+- **E1** (derived) a line with a `/home/`, `/Users/` or drive-letter path, the home folder, the user name or the host name stops the commit, unless an allowed word is the user or host name; nothing is copied.
   <!-- ail sdd.from: commit -->
-- **E2** (induced) the copies are added with force, and the commit holds only them and the dropped copies.
+- **E2** (derived) the copies are added with force, and the commit holds only them and the dropped copies.
   <!-- ail sdd.from: commit -->
-- **E3** (induced) the message is the one given, or `docs: checkpoint <slugs>`, or `docs: drop checkpoint <slugs>` with drops alone; an empty one, no slug, or a slug with no checkpoint is refused.
+- **E3** (derived) the message is the one given, or `docs: checkpoint <slugs>`, or `docs: drop checkpoint <slugs>` with drops alone; an empty one, no slug, or a slug with no checkpoint is refused.
   <!-- ail sdd.from: commit -->

@@ -4,44 +4,16 @@ Recent Codex CLI (0.150.0 or later) can move an idle session to another director
 `/cd [path]`. Only the user can type it: it is a slash command, and the agent cannot call it. The command
 is in Codex's source and merged pull request, not yet in the published docs.
 
-## Hand-off
+## Another repo and another worktree
 
-Give the user these two lines to type in this session once the current turn has finished, then stop:
+Only the user can move a session: `/cd <path>` (0.150.0 or later), on an idle session. It keeps the history and
+reloads the destination's configuration, instructions, permissions and hooks. For another repo, `checkpoint handoff`
+prints the fresh session `codex -C <repo-root> '<command> resume <slug>'` first, then `/cd`. For another worktree,
+`resume` prints only the fresh session. Keep the single quotes so the shell doesn't expand the `$` mention.
 
-```
-/cd <repo-root>
-<command> resume <slug>
-```
-
-`<command>` is the skill's name as this harness invokes it, from [command.md](../command.md).
-
-`/cd` keeps the conversation history. It reloads the destination's project configuration,
-instructions, permissions, keybindings, file search and hooks before the session continues there.
-`$` followed by a skill name mentions the skill.
-
-## Fallback
-
-When `/cd` is missing (older Codex) or refuses the move, start a fresh session in the repo:
-
-```sh
-codex -C <repo-root> '<command> resume <slug>'
-```
-
-`--cd`/`-C` sets the working directory before the agent starts. The optional prompt starts the session
-with that text. Keep the single quotes so the shell doesn't expand the `$` mention. If the mention
-isn't picked up, use plain text instead: `"Use the checkpoint skill to resume <slug>"`.
-
-## Caveats
-
-- **The previous repo's conversation stays in context** after `/cd`. Suggest the fresh session when that
-  conversation is long or unrelated.
-- `/cd` refuses to move when the session has active or queued work, background terminals, a remote
-  environment, an untrusted destination or an incompatible permission profile. An untrusted repo
-  therefore needs the fresh session.
-- `/cd` is in tag `rust-v0.150.0` and later, and not in `rust-v0.149.2`. No release note states a
-  minimum version.
-- `--add-dir` is not a move. It grants write access to another directory alongside the main workspace,
-  and nothing in the docs says it loads that directory's AGENTS.md.
+`/cd` refuses with active or queued work, background terminals, a remote environment, an untrusted destination or
+an incompatible permission profile. `/worktree` (a user command) starts or continues in a new managed worktree, not
+in an existing checkout. `--add-dir` is not a move.
 
 ## Resume marker
 

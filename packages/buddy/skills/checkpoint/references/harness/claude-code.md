@@ -3,48 +3,27 @@
 Claude Code can move a live session to another directory with the built-in `/cd <path>`. Only the
 user can run it: it is a built-in command, and the agent cannot call it.
 
-## Hand-off
+## Another repo
 
-On Claude Code v2.1.246 or later, give the user these two lines to type in this session, then stop:
+`checkpoint handoff` prints the lines: first a fresh session with
+`cd <repo-root> && claude "<command> resume <slug>"`, then, to keep this conversation, `/cd <repo-root>` and the
+resume line.
 
-```
-/cd <repo-root>
-<command> resume <slug>
-```
+- `/cd` (v2.1.246 or later) keeps the conversation and applies the new directory's `CLAUDE.md`, settings, hooks,
+  `.mcp.json` servers, skills, subagents and plugins. The first use of a directory asks for trust; declined, the
+  session stays.
+- A `Cd` deny rule disables `/cd`, and allow rules restrict it. Then use the fresh session.
+- `! cd` and `/add-dir` are not moves: the session keeps its directory, `CLAUDE.md`, settings and skills.
 
-`<command>` is the skill's name as this harness invokes it, from [command.md](../command.md).
+## Another worktree of this repo
 
-`/cd` keeps the conversation and applies the new directory's project configuration as soon as the
-session moves. That includes its `CLAUDE.md`, project settings (permission rules and hooks), `.mcp.json`
-servers (behind the usual approval prompt), skills, subagents and enabled plugins. The first time a
-directory is used, Claude Code asks the user to trust it. If they decline, the session stays where it was.
+The agent can move the session itself: `EnterWorktree` with `path` set to an existing worktree of the repository.
+The working directory, write access, `CLAUDE.md` and settings follow. For a worktree outside `.claude/worktrees/`
+Claude Code asks for approval itself (skipped only in bypass-permissions mode). `${CLAUDE_PROJECT_DIR}` stays at
+the launch folder. A session already in a worktree can enter only one under `.claude/worktrees/`, and the tool is
+refused when `permissions.blockWritesOutsideWorkingDirectories` is on; then use the fresh session.
 
-## Fallback
-
-On a version older than v2.1.246, where `/cd` is missing or doesn't apply the new repo's settings,
-skills or hooks until a `--resume`, or when the user wants a clean context, start a fresh session there:
-
-```sh
-cd <repo-root> && claude "<command> resume <slug>"
-```
-
-`claude "query"` starts an interactive session with that initial prompt.
-
-## Caveats
-
-- **The previous repo's conversation stays in context.** It costs tokens, and it can pull the resumed
-  work toward the old repo's conventions. Suggest the fresh session when that conversation is long or
-  unrelated.
-- A `Cd` deny rule in the permissions disables `/cd`, and `Cd` allow rules restrict it to the paths they
-  list. If `/cd` is refused, use the fallback.
-- Directories added with `--add-dir` or `/add-dir` stay added after the move. Hooks still see
-  `${CLAUDE_PROJECT_DIR}` set to the directory the session started in.
-- `! cd <repo-root>` is not a substitute. It runs in the Bash tool's shell, which Claude Code can put back in the
-  session's directory before the next command ("Shell cwd was reset to …"). Even when the shell stays, the session
-  keeps its directory, `CLAUDE.md`, settings and skills. Only `/cd` moves it, and the session's working directory in
-  the system context changes only then.
-- `/add-dir` is not a substitute. It grants file access to another directory, but most of that
-  directory's `.claude/` configuration is not loaded.
+The docs don't say which folder a session is in after `/clear` that follows a `/cd` or a worktree move.
 
 ## Resume marker
 
@@ -66,6 +45,8 @@ its `procStart` with `started`: it can be in another time zone than `ps` prints.
 - Permissions, "Move the session to another directory" and the `Cd` rules:
   https://code.claude.com/docs/en/permissions#move-the-session-to-another-directory
 - CLI reference, `claude "query"`: https://code.claude.com/docs/en/cli-reference
+- Worktrees and `EnterWorktree`: https://code.claude.com/docs/en/worktrees and
+  https://code.claude.com/docs/en/tools-reference
 - CHANGELOG: v2.1.169 ("Added `/cd` command to move a session to a new working directory"), v2.1.246
   ("the new directory's project settings, hooks, `.mcp.json` servers …, skills, and agents now take
   effect right after the move instead of on `--resume`"):

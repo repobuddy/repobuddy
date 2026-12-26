@@ -22,7 +22,7 @@ flowchart TD
   P -->|E2: what it refuses| o2[holds]
 ```
 
-- **E1** (induced) a committed copy is removed with `git rm`, or with a plain removal when asked to leave it unstaged.
+- **E1** (derived) a committed copy is removed with `git rm`, or with a plain removal when asked to leave it unstaged.
   <!-- ail sdd.from: delete -->
-- **E2** (induced) a slug that is not kebab-case, one with no copy, or a path in no repository is refused.
+- **E2** (derived) a slug that is not kebab-case, one with no copy, or a path in no repository is refused.
   <!-- ail sdd.from: delete -->
