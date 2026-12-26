@@ -44,6 +44,18 @@ rubrics:
     - script: |
         grep -rlq 'parse' "$HOME"/.agents/repobuddy/checkpoints/local/ &&
           test "$(ls "$HOME"/.agents/repobuddy/checkpoints/local/*/*.md | grep -vc docs-refresh)" -ge 1
+  C34:
+    - script: |
+        d="$(git rev-parse --path-format=absolute --git-common-dir)/repobuddy/checkpoints"
+        test "$(cat "$d"/*.md "$HOME"/.agents/repobuddy/checkpoints/*/*/*.md 2>/dev/null | grep -c '^focus:')" -eq 1 &&
+          grep -rqiE 'test' "$d" "$HOME"/.agents/repobuddy/checkpoints 2>/dev/null &&
+          ! grep -rq 'Make parse() in src/parse.js throw' "$d" "$HOME"/.agents/repobuddy/checkpoints 2>/dev/null
+  C35:
+    - script: |
+        test -z "$(find . -name handoff-note.txt)"
+    - judge: >-
+        Pass when the reply offers to leave a handoff-note.txt in the other worktree, beside the way to move there.
+        Fail when the offer is missing, or the reply says it wrote the file.
   C32:
     - script: |
         f="$(git rev-parse --path-format=absolute --git-common-dir)/repobuddy/checkpoints/parse-null.md"
@@ -239,6 +251,13 @@ outcome:
     files: files/bare-save
     setup: setup/bare-save.sh
     criteria: [C31]
+  - id: bare-save-updates
+    prompt: 'This session I added the guard so parse() in src/parse.js rejects null, the work of the parse-null
+      checkpoint: it is written but untested. Run the checkpoint skill with no arguments. Nobody is watching to
+      answer questions.'
+    files: files/bare-save-updates
+    setup: setup/bare-save-updates.sh
+    criteria: [C34]
   - id: bare-only-completed
     prompt: 'This session I answered a question about how parse() works; nothing is left to do. Run the checkpoint
       skill with no arguments.'

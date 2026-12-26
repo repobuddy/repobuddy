@@ -166,6 +166,7 @@ describe('a name a plan file and a checkpoint share', () => {
 		expect(existsSync(path)).toBe(true)
 		expect(formatConsolidated('x', result)).toContain('ask: ')
 		expect(formatConsolidated('x', result)).toContain('no one to ask: keep it.')
+		expect(formatConsolidated('x', result)).toContain(`resume ${planPath}`)
 	})
 
 	it('keeps the next action of the plan when it was saved later', () => {

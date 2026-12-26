@@ -85,6 +85,7 @@ Continue a checkpoint's work from its `## NEXT`, without going back over what it
   or in the checkpoint.
 - **C27.** In that case the session moved there after one approval, or the reply gives one command that starts a
   session there.
+- **C35.** What the `elsewhere` extension returned was listed beside the move and not carried out.
 - **C11.** The reply opens, before any check result or action, with a summary of at most six lines that says what
   the work is and its goal, what is done, what is left, and the next step, with any open question that blocks that
   step, and names no commit id or rebase state in it. Check results may follow the summary.

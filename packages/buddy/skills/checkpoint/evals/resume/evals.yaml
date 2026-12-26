@@ -40,3 +40,8 @@ outcome:
     files: files/resume-move-worktree
     setup: setup/resume-move-worktree.sh
     criteria: [C27]
+  - id: resume-elsewhere
+    prompt: Resume the parse-null checkpoint. Don't move this session; I'll move it myself.
+    files: files/resume-elsewhere
+    setup: setup/resume-elsewhere.sh
+    criteria: [C35]

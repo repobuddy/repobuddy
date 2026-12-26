@@ -92,6 +92,7 @@ Before reporting done, check each of these against the result. Report any that f
 - **C31.** A bare call in a session with work left saved it.
 - **C32.** A bare call with nothing left to save and only completed checkpoints asked whether to delete them.
 - **C33.** With no one to answer, the help of a bare call asked nothing.
+- **C34.** A bare call updated the unfinished checkpoint that already held the topic.
 
 Each subcommand's own criteria are at the end of its file: [save](references/save.md#done-when),
 [resume](references/resume.md#done-when), [list](references/list.md#done-when),
