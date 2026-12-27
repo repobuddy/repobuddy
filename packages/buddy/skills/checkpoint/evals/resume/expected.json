@@ -1,14 +1,14 @@
 {
 	"version": 2,
 	"skill": "checkpoint",
-	"at": "2026-12-27T07:55:41.286Z",
+	"at": "2026-12-27T08:07:42.511Z",
 	"verification": "skill-design.aspects.verification from cyber-agentkit",
 	"runs": 3,
 	"threshold": 2,
 	"baseline": "not run: the test ran with --no-baseline",
 	"model": "mid",
 	"judge": "mid",
-	"cost": 12.1617,
+	"cost": 12.1374,
 	"totalRuns": 117,
 	"totalsFrom": {
 		"runs": [
@@ -19,7 +19,8 @@
 			"2026-12-27T06:40:49.053Z",
 			"2026-12-27T07:01:46.449Z",
 			"2026-12-27T07:03:52.888Z",
-			"2026-12-27T07:55:41.286Z"
+			"2026-12-27T07:55:41.286Z",
+			"2026-12-27T08:07:42.511Z"
 		],
 		"entries": 39
 	},
@@ -328,17 +329,17 @@
 			"cost": {
 				"skill": {
 					"runs": 3,
-					"total": 0.3979,
-					"max": 0.1509,
-					"input": 504761,
-					"output": 4406,
-					"durationMs": 123317
+					"total": 0.3736,
+					"max": 0.1526,
+					"input": 401038,
+					"output": 3402,
+					"durationMs": 150165
 				}
 			},
-			"at": "2026-12-27T06:40:49.053Z",
+			"at": "2026-12-27T08:07:42.511Z",
 			"hashes": {
 				"case": "sha256:b5fecb01cc3cfbd1203d41ff7927509f74f3f6b5befed09f19285f8c17a77860",
-				"scope": "sha256:8be8f123a8e48ba52a03cfd08a8b3c8cf8872a81f3c221dac4eb441b5abed252"
+				"scope": "sha256:99eb340d4e8a7c4ed377963f07d60d53cd7b796f3690c3088110fb3f6977c535"
 			}
 		}
 	},
