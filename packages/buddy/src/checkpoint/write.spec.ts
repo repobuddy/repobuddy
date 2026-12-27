@@ -3,7 +3,7 @@ import { existsSync, mkdirSync, mkdtempSync, readFileSync, realpathSync, writeFi
 import { homedir, tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { describe, expect, it } from '@jest/globals'
-import { NotARepoError, parseCheckpoint, readRepo } from './list.js'
+import { NotARepoError, parseCheckpoint, procStartId, readRepo } from './list.js'
 import { storeFolder } from './store.js'
 import {
 	carryOver,
@@ -168,6 +168,7 @@ describe('writeCheckpoint', () => {
 			pid: 42,
 			now: new Date('2026-11-22T09:00:00Z'),
 			startOf: () => 'Sun Nov 22 08:59:00 2026',
+			startIdOf: () => undefined,
 		})
 		writeCheckpoint({ slug: 'fix-it', content: TEXT, cwd: root, home, resumedAt: at, keepResumed: true })
 		expect(parseCheckpoint(readFileSync(path, 'utf8')).resumed).toEqual({
@@ -238,6 +239,7 @@ describe('markResumed', () => {
 			pid: 42,
 			now,
 			startOf: () => 'Sun Nov 22 10:00:00 2026',
+			startIdOf: () => 'boot-a:100',
 		})
 		expect(result).toEqual({ path, at: '2026-11-22T10:15:00Z' })
 		expect(parseCheckpoint(readFileSync(path, 'utf8')).resumed).toEqual({
@@ -246,6 +248,7 @@ describe('markResumed', () => {
 			session: 's1',
 			pid: '42',
 			started: 'Sun Nov 22 10:00:00 2026',
+			'start-id': 'boot-a:100',
 		})
 		expect(readFileSync(path, 'utf8')).toMatch(/\nupdated: \S+\nresumed:\n {2}at: 2026-11-22T10:15:00Z\n/)
 	})
@@ -283,7 +286,15 @@ describe('markResumed', () => {
 	it('leaves started out when the start time cannot be read', () => {
 		const { root, home } = makeRepo()
 		const path = writeCheckpoint({ slug: 'fix-it', content: TEXT, cwd: root, home })
-		markResumed({ path, harness: 'claude-code', session: 's1', pid: 42, now, startOf: () => undefined })
+		markResumed({
+			path,
+			harness: 'claude-code',
+			session: 's1',
+			pid: 42,
+			now,
+			startOf: () => undefined,
+			startIdOf: () => undefined,
+		})
 		expect(parseCheckpoint(readFileSync(path, 'utf8')).resumed).toEqual({
 			at: '2026-11-22T10:15:00Z',
 			harness: 'claude-code',
@@ -301,6 +312,7 @@ describe('markResumed', () => {
 		const resumed = parseCheckpoint(readFileSync(path, 'utf8')).resumed
 		expect(resumed?.pid).toBe(String(process.pid))
 		expect(resumed?.started).toMatch(/\d{4}$/)
+		expect((resumed as Record<string, string>)['start-id']).toBe(procStartId(process.pid))
 	})
 
 	it('leaves started out for a process that does not exist', () => {

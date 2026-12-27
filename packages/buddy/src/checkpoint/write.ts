@@ -2,7 +2,15 @@ import { spawnSync } from 'node:child_process'
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { homedir } from 'node:os'
 import { join, resolve } from 'node:path'
-import { listCheckpoints, NotARepoError, parseCheckpoint, type RepoInfo, readRepo, savedCopies } from './list.js'
+import {
+	listCheckpoints,
+	NotARepoError,
+	parseCheckpoint,
+	procStartId,
+	type RepoInfo,
+	readRepo,
+	savedCopies,
+} from './list.js'
 import { storeFolder, storeRoot } from './store.js'
 
 /** Raised for a slug or checkpoint text the skill's format does not allow. */
@@ -259,6 +267,8 @@ export interface MarkOptions {
 	now?: Date | undefined
 	/** The start time of a process, as `ps -o lstart=` prints it; undefined when it cannot be read. */
 	startOf?: ((pid: number) => string | undefined) | undefined
+	/** Default `procStartId`, which answers on Linux only. */
+	startIdOf?: ((pid: number) => string | undefined) | undefined
 }
 
 const psStart = (pid: number): string | undefined => {
@@ -300,6 +310,8 @@ export function markResumed(options: MarkOptions): { path: string; at: string } 
 		block.push(`  pid: ${options.pid}`)
 		const started = (options.startOf ?? psStart)(options.pid)
 		if (started) block.push(`  started: ${started}`)
+		const startId = (options.startIdOf ?? procStartId)(options.pid)
+		if (startId) block.push(`  start-id: ${startId}`)
 	}
 	// A plan's `status` is its own; a checkpoint's says it is completed, which resuming it ends.
 	const drop = path.endsWith('.plan.md') ? ['resumed'] : ['resumed', 'status', 'completed']

@@ -43,7 +43,7 @@ flowchart TD
   <!-- ail sdd.from: list -->
 - **E6** (derived) its branch is reported as `here`, another worktree's path, or not checked out; a branch `none`, another key's row, and a listing outside a repository report nothing.
   <!-- ail sdd.from: list -->
-- **E7** (derived) a `resumed:` block reads `alive` only when its pid runs the harness's process, started at the recorded time, and the harness says that process runs the recorded session; `dead` when the process is gone, is another program, has another start time, or runs another session; otherwise `unknown`, a committed marker included.
+- **E7** (derived) a `resumed:` block reads `alive` only when its pid runs the harness's process, the one recorded, and the harness says that process runs the recorded session; `dead` when the process is gone, is another program, is another process, or runs another session, where another process is another `start-id`, or, without one on both sides, another `started` time while the harness does not say the pid runs the recorded session; otherwise `unknown`, a committed marker included.
   <!-- ail sdd.from: list -->
 - **E8** (derived) a `.plan.md` file of `.cursor/plans/` or `.agents/plans/` is a row of kind `plan` while a todo is neither `completed` nor `cancelled` and the plan's `status` does not end it, dated by the file's modification time.
   <!-- ail sdd.from: list -->

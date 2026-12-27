@@ -32,6 +32,8 @@ Induced 2026-12-24 from list at 4383ce92. The code is the evidence.
 
 Induced 2026-12-24 from list at 4383ce92. The code is the evidence.
 
+Updated by hand 2026-12-27 for repobuddy#1107: the start time `ps` prints moves with the clock.
+
 ## E8
 
 Induced 2026-12-24 from list at 4383ce92. The code is the evidence.
