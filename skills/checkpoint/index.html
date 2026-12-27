@@ -117,8 +117,10 @@ skill hands back use the same form.</p>
 <p>Natural phrasing routes too: “let’s stop here” saves a checkpoint, “pick up the auth refactor” resumes, “what checkpoints do I have” lists them, “clean up finished checkpoints” prunes them, “can we close this session?” wraps up.</p>
 <p>A bare <code dir="auto">/checkpoint</code> runs <code dir="auto">resume</code> in a new or just-cleared session. Otherwise it runs <code dir="auto">save</code> when the session has work
 left, and a session that stayed on the one checkpoint it resumed or wrote updates or finishes that one with no prompt.
-With nothing to save, it shows help when the repo has unfinished checkpoints or outside a repo, asks whether to delete
-when only completed ones are left, and offers to list checkpoints elsewhere when there are none.</p>
+With nothing to save, it lists the unfinished checkpoints, the session’s own first, and asks you to <code dir="auto">/clear</code> the
+session before you resume one with the line shown; it opens none in the current session. With only completed ones left
+it asks whether to delete them, with none it offers to list checkpoints elsewhere, and outside a repo, with none of the
+session’s own, it shows the help.</p>
 <div class="sl-heading-wrapper level-h3"><h3 id="keep-a-checkpoint-current">Keep a checkpoint current</h3><a class="sl-anchor-link" href="#keep-a-checkpoint-current"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Keep a checkpoint current”</span></a></div>
 <p>The skill cannot wake itself, but Claude Code can run the bare invocation on a schedule. In a session on one
 checkpoint, <code dir="auto">/loop 20m /repobuddy:checkpoint</code> updates it every 20 minutes while the session is idle. A <code dir="auto">Stop</code> hook can

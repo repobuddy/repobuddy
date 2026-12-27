@@ -57,8 +57,10 @@ buddy checkpoint commit [<slug>...] [--drop <slug>...] [--allow <word>...] [--me
 ## `bare`
 
 The flags are the agent's judgment of its session; the command reads the rest from the checkpoint files. It writes
-nothing. It prints `do:` (`resume`, `save [<slug>]`, `help`, or `nothing to save`), with `ask:` and `no one to ask:`
-lines when there is a question, then any command to run on a yes.
+nothing. It prints `do:` (`resume`, `save [<slug>]`, `reply`, `help`, or `nothing to save`), with `ask:` and `no one to ask:`
+lines when there is a question, then any command to run on a yes. With `reply`, the lines after it are the answer to
+hand back: clear the session with `/clear`, then the line that resumes each unfinished checkpoint, the session's own
+first.
 
 | Argument | Type | Default | Effect |
 | --- | --- | --- | --- |
@@ -74,9 +76,9 @@ The first that applies wins:
 | `--fresh` | `resume` | |
 | `--unsaved` | `save` | |
 | one unfinished `--mine`, not `--strayed` | `save <slug>` | |
-| other unfinished `--mine` | `help`, or `save` in a repository with nothing unfinished | with `help`, which action |
+| other unfinished `--mine` | `reply` | |
+| unfinished checkpoints or plan files in the repository | `reply` | |
 | outside a repository | `help` | which action, and whether to show checkpoints elsewhere |
-| unfinished checkpoints | `help` | which action |
 | only completed checkpoints | `nothing to save` | whether to delete them, all or some |
 | none | `nothing to save` | whether to see checkpoints outside the repository |
 
