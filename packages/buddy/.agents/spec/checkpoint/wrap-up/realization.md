@@ -47,6 +47,11 @@ first run on 2026-12-27 and have not been run since they were fixed; the routing
 - **R219.1** (derived) caller -> skill: [skill intent](../../../../skills/checkpoint/checkpoint.spec.md#intent). Tests: checkpoint cases `wrap-up-returned`.
   <!-- ail sdd.from: skill -->
 
+## R230
+
+- **R230.1** (derived) caller -> skill: [skill intent](../../../../skills/checkpoint/checkpoint.spec.md#intent). Tests: checkpoint cases `wrap-up-returned`.
+  <!-- ail sdd.from: skill -->
+
 ## R220
 
 - **R220.1** (derived) caller -> skill: [skill intent](../../../../skills/checkpoint/checkpoint.spec.md#intent). Tests: checkpoint cases `wrap-up-publish-failed`.

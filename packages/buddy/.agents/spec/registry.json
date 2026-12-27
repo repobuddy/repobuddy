@@ -11738,6 +11738,15 @@
 							"resolved": []
 						}
 					]
+				},
+				"R230.1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "skill",
+							"resolved": []
+						}
+					]
 				}
 			},
 			"retired": []
@@ -12251,6 +12260,29 @@
 							"item": "E127",
 							"resolved": [
 								".agents/spec/checkpoint/wrap-up/spec.md#E127"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "wrap-up-ref",
+							"resolved": []
+						}
+					]
+				},
+				"R230": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "UC9",
+							"resolved": [
+								".agents/spec/checkpoint/wrap-up/spec.md#UC9"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "E128",
+							"resolved": [
+								".agents/spec/checkpoint/wrap-up/spec.md#E128"
 							]
 						},
 						{

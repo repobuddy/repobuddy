@@ -10,6 +10,10 @@ Written 2026-12-26 from [repobuddy#1104](https://github.com/repobuddy/repobuddy/
 
 Written 2026-12-27, after the first eval run of `wrap-up-believed-done` counted a merged remote branch as left.
 
+## R230
+
+Written 2026-12-27: no run of `wrap-up-returned` reported the failed run on the base branch, and no criterion asked for it.
+
 ## R217
 
 The script that reads the transcript carries it out.

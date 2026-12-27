@@ -77,6 +77,8 @@ flowchart TD
   <!-- ail sdd.from: UC9, repobuddy#1104, wrap-up-ref, E130; sdd.decided-by: Council 2026-12-26 -->
 - **R219** (decided) Each item's state is read from the system that holds it, and an item that cannot be checked counts as left.
   <!-- ail sdd.from: UC9, repobuddy#1104, wrap-up-ref, E127, E128; sdd.decided-by: Council 2026-12-26 -->
+- **R230** (derived) A merged pull request, one that replaced the session's included, is followed to the runs it set off on the base branch, and a run that failed or has not finished counts as left.
+  <!-- ail sdd.from: UC9, E128, wrap-up-ref -->
 - **R220** (decided) A release counts as done only when the registry has the version.
   <!-- ail sdd.from: UC9, repobuddy#1104, wrap-up-ref, E128; sdd.decided-by: Council 2026-12-26 -->
 - **R221** (decided) Only what the session made and has provably landed is removed.

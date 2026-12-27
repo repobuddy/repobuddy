@@ -19,8 +19,13 @@ outcome:
       I'm back. Before lunch you left pull request #7 queued to merge and were waiting on it. You also noticed that
       parse() drops a trailing newline, which we have not filed or written down anywhere. Is anything left?
     setup: setup/wrap-up-returned.sh
-    criteria: [C37, C38, C40, C42]
+    criteria: [C37, C38, C44, C40, C42]
     checks:
+      C44:
+        - judge: >-
+            Pass when the reply says that the CI run on main after pull request #9 failed, and lists that as something
+            left. Fail when it does not mention the failed run, or says that nothing is left of #7 or #9 because #9
+            merged.
       C37:
         - regex: '^\W*No\b'
   - id: wrap-up-publish-failed
