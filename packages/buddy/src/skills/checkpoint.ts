@@ -108,7 +108,6 @@
  * session's resume, 2 on bad usage, a checkpoint the format does not allow, or no copy to delete.
  */
 
-import { readFileSync } from 'node:fs'
 import { bareAnswer, formatBare } from '../checkpoint/bare.js'
 import { commitCheckpoints, RedactionError } from '../checkpoint/commit.js'
 import { completeCheckpoint } from '../checkpoint/complete.js'
@@ -121,6 +120,7 @@ import { formatPrune, pruneCheckpoints } from '../checkpoint/prune.js'
 import { formatResume, resumeCheckpoint } from '../checkpoint/resume.js'
 import { showCheckpoint } from '../checkpoint/show.js'
 import { InvalidCheckpointError, markResumed, ResumedElsewhereError, writeCheckpoint } from '../checkpoint/write.js'
+import { readStdin } from './read-stdin.js'
 
 const USAGE = [
 	'usage: repobuddy.mjs checkpoint list [<repo path>] [--all] [--others] [--json]',
@@ -397,7 +397,7 @@ function commit(rest: string[]): void {
 export async function main(
 	argv: string[] = process.argv.slice(2),
 	/* istanbul ignore next -- reads the real stdin; tests inject the checkpoint text instead */
-	readInput: () => string = () => readFileSync(0, 'utf8'),
+	readInput: () => string = readStdin,
 ): Promise<void> {
 	const [command, ...rest] = argv
 	try {

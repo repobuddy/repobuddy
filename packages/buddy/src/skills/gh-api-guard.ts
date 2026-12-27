@@ -15,8 +15,8 @@
  * treats as no decision.
  */
 
-import { readFileSync } from 'node:fs'
 import { decide } from '../gh-api-guard/decide.js'
+import { readStdin } from './read-stdin.js'
 
 /** Turn the hook's stdin payload into the hook's stdout payload, or undefined for no decision. */
 export function respond(input: string): string | undefined {
@@ -38,7 +38,7 @@ export function respond(input: string): string | undefined {
 	})
 }
 
-export function main(stdin: () => string = () => readFileSync(0, 'utf8')): void {
+export function main(stdin: () => string = readStdin): void {
 	let input: string
 	try {
 		input = stdin()
