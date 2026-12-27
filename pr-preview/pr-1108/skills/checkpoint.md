@@ -62,7 +62,7 @@ With several live topics, `save` asks whether to split them, which can stall an 
 - Reads each item's live state: a release is done when the registry has the version.
 - Removes only what the session made and whose work has landed.
 - Saves a decision or finding that only the conversation holds, asking first where others would see it.
-- Answers yes or no, then what is left and who has to act. It never closes the session.
+- Answers yes or no, then what is left and who has to act. A merged remote branch does not make the answer no. It never closes the session.
 
 "Wrap up" runs it; "wrap up for now" still saves a checkpoint.
 
