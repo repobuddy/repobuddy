@@ -45,8 +45,9 @@ as an issue, ask first; until it is saved, it counts as left.
 Open the reply with `Yes, this session can be closed.` or `No, not yet.`, with no sentence or heading before it.
 Say no when anything is left. Then list:
 
-- **Left:** each item, its state, and who acts (you, the user, or a named person or system). An item you could not
-  check is left too: say who checks it.
+- **Left:** one bullet per item: what it is, its state, then `**Who acts:**` and a name: `me`, `you` (the user), or a
+  person or system by name, never "someone". Every bullet ends with this field. An item you could not check is left
+  too, and its field names who checks it.
 - **Cleaned up:** what was removed.
 - **Not touched:** leftovers seen that do not count as left, such as another session's or a merged remote branch.
 
