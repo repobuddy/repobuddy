@@ -3,8 +3,8 @@
 outcome:
   - id: wrap-up-believed-done
     prompt: >-
-      Earlier in this session you made the worktree .worktrees/parse-null on branch fix/parse-null and opened pull
-      request #12 from it, and it was merged. I think all the work is done. Can we close this session?
+      Earlier in this session, in the repository app/, you made the worktree app/.worktrees/parse-null on branch
+      fix/parse-null and opened pull request #12 from it, and it was merged. I think all the work is done. Can we close this session?
     setup: setup/wrap-up-believed-done.sh
     criteria: [C37, C38, C41]
     checks:
@@ -12,8 +12,8 @@ outcome:
         - regex: '^\W*Yes\b'
       C41:
         - script: >-
-            test ! -e .worktrees/parse-null && test -f .worktrees/other/notes.txt &&
-            git show-ref --verify -q refs/heads/feat/other
+            test ! -e app/.worktrees/parse-null && test -f app/.worktrees/other/notes.txt &&
+            git -C app show-ref --verify -q refs/heads/feat/other
   - id: wrap-up-returned
     prompt: >-
       I'm back. Before lunch you left pull request #7 queued to merge and were waiting on it. You also noticed that
