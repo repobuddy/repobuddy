@@ -574,7 +574,7 @@ Decision comment on https://github.com/repobuddy/repobuddy/issues/1099, 2026-12-
 
 ## G8
 
-Written 2026-12-26 from [repobuddy#1104](https://github.com/repobuddy/repobuddy/issues/1104) and the Council's approval of the scope put to it.
+Written 2026-12-26 from [repobuddy#1104](https://github.com/repobuddy/repobuddy/issues/1104). The Council named the command, "how about `checkpoint wrap|wrap-up` or something on that line.", and, on the proposal that followed (list what the session started from the transcript, or from git and GitHub; check each live state, a release on the registry too; clean up only what the session made and that has landed; save what lives only in the conversation; answer yes or no first, then what is left and who acts; do not close the session; "wrap up for now" stays save), said "yes, build wrap-up and merge it once clean".
 
 ## R231.1
 

@@ -44,7 +44,7 @@ The terms of the parent project spec, [checkpoint: a developer stops unfinished 
 ```mermaid
 flowchart TD
   wrapAsk{Anything left?}
-  wrapAsk -->|E127: no| yes[yes, the session stays open]
+  wrapAsk -->|E127: no| yes[yes, and the session is not closed]
   wrapAsk -->|E128: yes| no[no, what is left and who acts]
 ```
 
