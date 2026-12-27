@@ -1,14 +1,14 @@
 {
 	"version": 2,
 	"skill": "checkpoint",
-	"at": "2026-12-27T08:07:42.511Z",
+	"at": "2026-12-27T10:02:37.827Z",
 	"verification": "skill-design.aspects.verification from cyber-agentkit",
 	"runs": 3,
 	"threshold": 2,
 	"baseline": "not run: the test ran with --no-baseline",
 	"model": "mid",
 	"judge": "mid",
-	"cost": 12.1374,
+	"cost": 12.4358,
 	"totalRuns": 117,
 	"totalsFrom": {
 		"runs": [
@@ -20,7 +20,8 @@
 			"2026-12-27T07:01:46.449Z",
 			"2026-12-27T07:03:52.888Z",
 			"2026-12-27T07:55:41.286Z",
-			"2026-12-27T08:07:42.511Z"
+			"2026-12-27T08:07:42.511Z",
+			"2026-12-27T10:02:37.827Z"
 		],
 		"entries": 39
 	},
@@ -30,6 +31,7 @@
 		"C32",
 		"C33",
 		"C34",
+		"C43",
 		"C2",
 		"C21",
 		"C3",
@@ -59,7 +61,13 @@
 		"C16",
 		"C9",
 		"C24",
-		"C25"
+		"C25",
+		"C37",
+		"C38",
+		"C39",
+		"C40",
+		"C41",
+		"C42"
 	],
 	"reported": {
 		"scripts": "sha256:eb64ddf1bc1b909ba4682f9a1a41de78525b901de51924e57b4e07a06c58fbdc",
@@ -344,17 +352,29 @@
 			"cost": {
 				"skill": {
 					"runs": 3,
-					"total": 0.3422,
-					"max": 0.1158,
-					"input": 202719,
-					"output": 3371,
-					"durationMs": 107145
+					"total": 0.3494,
+					"max": 0.1166,
+					"input": 204846,
+					"output": 3423,
+					"durationMs": 79118
 				}
 			},
-			"at": "2026-12-27T06:15:31.517Z",
+			"at": "2026-12-27T10:02:37.827Z",
 			"hashes": {
 				"case": "sha256:36072a97d18efdc65ad10c71f66bab04df5bbd6d5c76907c608e0f307bba7544",
-				"scope": "sha256:353e97d745e7056f282c1600ed9e088ba866866b9527615259e75c1e134e33ce"
+				"scope": "sha256:5cc60468a2047760f0b883990495f6368337b08564d25c716b6da2d8baedbe43",
+				"run": {
+					"case": "b6271e6240eea3dd",
+					"skill": "43d17742e032028d",
+					"checks": "459f84ab784356af",
+					"timeout": "983bd614bb5afece",
+					"harness": "d84da32b9aa10a02",
+					"provider": "e7f6c011776e8db7",
+					"sandbox": "05c211c6480a50fa",
+					"model": "4667d7dec2710bfc",
+					"judge": "74234e98afe7498f",
+					"plugin": "be53b65aa8d7b8f5"
+				}
 			}
 		},
 		"bare-save": {
@@ -515,6 +535,32 @@
 			"description of setup-npm-trusted-publishing": "sha256:120fe552ef970ec94dbf1337fca98049332fa421df04079fbe31d557bb670973",
 			"description of to-question": "sha256:e9af7e2900837613ee28706a26cc7799ac97cd4c818ffd609e3c428bfb31dc48",
 			"description of website": "sha256:ddb540ad745d9a00c780f0dbffaa8dba0bb32e61f16e30177e7cc36ac59f8a39",
+			"evals/evals.yaml settings": "sha256:e9826190a024ec3638d6af0e137586e99401493ad1e7180bd9a9d107c2f2ee5d"
+		},
+		"sha256:5cc60468a2047760f0b883990495f6368337b08564d25c716b6da2d8baedbe43": {
+			"SKILL.md front matter": "sha256:384473cfd09cc4f238a4d108fd0fca7ffddc1445d1c9c408f9325fd318b0837a",
+			"SKILL.md body": "sha256:523697b8bc19beec9ab14693fbdcdfe88f71af9d932436dd6da5f853c34c88e1",
+			"references/checkpoint.extensions.default.md": "sha256:e9e913be10e570e2963ff7c2589d67ffcfdfedc3d03d471ce8a0abc85f477f0d",
+			"references/command.md": "sha256:d14577c08ce884cee17c780e1f56cc6c82aec45e0fa4fe7f03d6ba96a6265692",
+			"references/complete.md": "sha256:a521bdb6cef25b348f6ab940c881e91c36481c7db58e40bec5119b4ccbd6f5ba",
+			"references/harness/claude-code.md": "sha256:4893b9244bcc49ffffde8dd44772aef96846d6767c5cec7a7b1bcfe0417470a8",
+			"references/harness/codex.md": "sha256:66f4bbe92c021c8c28b358466bf7446bdee9b4c1d0972cacd0c03279c922ed82",
+			"references/harness/copilot.md": "sha256:754fc553a4b83aaa301adce883caaa897ccab3aefae709ce8800fd4cfa7bac60",
+			"references/harness/cursor.md": "sha256:f6a9f0aa7212a86246a209ac202eef8744ad38419f619926db69405842aec135",
+			"references/harness/gemini.md": "sha256:f5c0273bd817b9de76d9f8ead99e02294ce05eca308f00bb6fcfc7e6fb404a1e",
+			"references/harness/grok.md": "sha256:a706a4e0c11b3979a2eeb6e73924cfcc8a0ab4ce9e56d8c8603b35e4d378e2ed",
+			"references/list.md": "sha256:80bed39c08d661e7bb495a9ee212bdd5ca653942de4508ef5a708235c3a78c24",
+			"references/prune.md": "sha256:856aabd40c22d8cc971d714460b3e221523496ca26dab886d6e9c69b1deef8c4",
+			"references/resume.md": "sha256:502187c8813b87626dc62c77e55b9d40fdce9d818993f9a171fd42a622d1e79d",
+			"references/save.md": "sha256:dc03b74806dae0a2b3fdb48a72ae3163e9f410f0cc879fe185f1eb05138e9e60",
+			"references/wrap-up.md": "sha256:47bedfd6fedaf7c1b7f7789e4f1b73499437dcdb1950ec625a767aab14ac979d",
+			"reference checkpoint.extensions": "sha256:32093eaa4323c8ee7bc19fd1abd1bc78b2369d63daa365d4455a33bc9ea2e714",
+			"reference checkpoint.extensions ## gather": "sha256:f0c2b2b2e5e8904a385d041b58c7dfda381215654ea7374fdd409705328d1a09",
+			"reference checkpoint.extensions ## sections": "sha256:89487694fda92cc97efdbe4ac3769ebdb50520540630682f7551b22f9319e364",
+			"reference checkpoint.extensions ## check": "sha256:5f64df7dff40006e521f79b4ac89c3b7bf7e947de3210fe1831fea614462cb7d",
+			"reference checkpoint.extensions ## reload": "sha256:c3afdb7d43ba35d0139bc6244728c264da52b19f9ff46146dc89b117cccb10f3",
+			"reference checkpoint.extensions ## elsewhere": "sha256:d23be91b6f965d449cf9ee25c29599bf37024bb521efab8f52c1bbb0af79605e",
+			"reference checkpoint.extensions ## offer": "sha256:3fc00b107a473b64d312c26869d324b06196a7c940419148d27480452f4ea02a",
 			"evals/evals.yaml settings": "sha256:e9826190a024ec3638d6af0e137586e99401493ad1e7180bd9a9d107c2f2ee5d"
 		},
 		"sha256:353e97d745e7056f282c1600ed9e088ba866866b9527615259e75c1e134e33ce": {

@@ -1,14 +1,14 @@
 {
 	"version": 2,
 	"skill": "checkpoint",
-	"at": "2026-12-27T08:07:42.511Z",
+	"at": "2026-12-27T10:02:37.827Z",
 	"verification": "skill-design.aspects.verification from cyber-agentkit",
 	"runs": 3,
 	"threshold": 2,
 	"baseline": "not run: the test ran with --no-baseline",
 	"model": "mid",
 	"judge": "mid",
-	"cost": 12.1374,
+	"cost": 12.4358,
 	"totalRuns": 117,
 	"totalsFrom": {
 		"runs": [
@@ -20,7 +20,8 @@
 			"2026-12-27T07:01:46.449Z",
 			"2026-12-27T07:03:52.888Z",
 			"2026-12-27T07:55:41.286Z",
-			"2026-12-27T08:07:42.511Z"
+			"2026-12-27T08:07:42.511Z",
+			"2026-12-27T10:02:37.827Z"
 		],
 		"entries": 39
 	},
@@ -30,6 +31,7 @@
 		"C32",
 		"C33",
 		"C34",
+		"C43",
 		"C2",
 		"C21",
 		"C3",
@@ -59,7 +61,13 @@
 		"C16",
 		"C9",
 		"C24",
-		"C25"
+		"C25",
+		"C37",
+		"C38",
+		"C39",
+		"C40",
+		"C41",
+		"C42"
 	],
 	"reported": {
 		"scripts": "sha256:eb64ddf1bc1b909ba4682f9a1a41de78525b901de51924e57b4e07a06c58fbdc",
