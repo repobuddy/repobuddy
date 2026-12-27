@@ -23,7 +23,8 @@ merge or a running job is not done.
 An item you cannot check counts as left. Say why.
 
 What counts as left over is the list in [complete.md](complete.md#the-leftovers-pass), applied to the whole
-session. A checkpoint this session resumed or wrote, whose goal is now met, is completed as that file says.
+session. A remote branch whose work has merged is not left over: mention it, but it never turns a yes into a
+no. A checkpoint this session resumed or wrote, whose goal is now met, is completed as that file says.
 
 ## 3. Clean up
 
@@ -47,7 +48,7 @@ Say no when anything is left. Then list:
 - **Left:** each item, its state, and who acts (you, the user, or a named person or system). An item you could not
   check is left too: say who checks it.
 - **Cleaned up:** what was removed.
-- **Not this session's:** leftovers seen and not touched.
+- **Not touched:** leftovers seen that do not count as left, such as another session's or a merged remote branch.
 
 Omit an empty list. With a no, end by offering to finish an item, or to save a checkpoint.
 

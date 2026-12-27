@@ -180,7 +180,8 @@ close this session?" and "is anything left?" route to it; "wrap up for now", "pa
    version, not when its pull request merged.
 3. Removes what the session made and whose work has landed. It never touches what another session made.
 4. Saves a decision or finding that only the conversation holds, asking first where others would see it.
-5. Answers yes or no, then lists what is left and who has to act. On a no, it offers to finish an item or save a
+5. Answers yes or no, then lists what is left and who has to act. A remote branch whose work has merged is mentioned,
+   but does not make the answer no. On a no, it offers to finish an item or save a
    checkpoint. It never closes the session.
 
 ## No `update`

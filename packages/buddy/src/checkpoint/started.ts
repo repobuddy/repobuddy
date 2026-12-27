@@ -178,7 +178,7 @@ const doneWhen: Record<string, string> = {
 	run: 'it finished and passed',
 	push: 'its work is merged, or the user knows it is not',
 	worktree: 'removed, once its work landed with nothing uncommitted or unpushed',
-	branch: 'merged and removed, with nothing unpushed',
+	branch: 'merged and removed locally, with nothing unpushed; its merged remote branch may stay',
 	stash: 'applied or dropped',
 	process: 'stopped, or the user wants it running',
 	background: 'ended, and its result was read',

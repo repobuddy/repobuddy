@@ -10,7 +10,8 @@ metadata:
 # Realization: wrap-up
 
 The realization of the [wrap-up](spec.md) project spec: for each criterion, the pieces that carry it out and
-the tests and eval cases that stand on them. The eval cases have not been run.
+the tests and eval cases that stand on them. The three `wrap-up-*` eval cases failed when
+first run on 2026-12-27 and have not been run since they were fixed; the routing cases have not been run.
 
 ## R215
 
@@ -20,6 +21,11 @@ the tests and eval cases that stand on them. The eval cases have not been run.
 ## R216
 
 - **R216.1** (derived) caller -> skill: [skill intent](../../../../skills/checkpoint/checkpoint.spec.md#intent). Tests: checkpoint cases `wrap-up-believed-done`, `wrap-up-returned`.
+  <!-- ail sdd.from: skill -->
+
+## R229
+
+- **R229.1** (derived) caller -> skill: [skill intent](../../../../skills/checkpoint/checkpoint.spec.md#intent). Tests: checkpoint cases `wrap-up-believed-done`.
   <!-- ail sdd.from: skill -->
 
 ## R217

@@ -69,6 +69,8 @@ flowchart TD
   <!-- ail sdd.from: UC9, repobuddy#1104, wrap-up-ref, E127; sdd.decided-by: Council 2026-12-26 -->
 - **R216** (decided) The answer is yes only when nothing is left: no unfinished work, unanswered question, or decision or finding held only in the conversation.
   <!-- ail sdd.from: UC9, repobuddy#1104, wrap-up-ref, E127, E128; sdd.decided-by: Council 2026-12-26 -->
+- **R229** (derived) A remote branch whose work has merged is not left over: it may be mentioned, and does not turn a yes into a no.
+  <!-- ail sdd.from: UC9, E127, wrap-up-ref -->
 - **R217** (decided) What the session started or promised is listed from the harness's transcript on disk, so a summarized conversation drops none of it, and from the conversation.
   <!-- ail sdd.from: UC9, repobuddy#1104, wrap-up-ref, E129, started; sdd.decided-by: Council 2026-12-26 -->
 - **R218** (decided) Where no transcript can be read, the list is built from git and the git host, and the developer is told the answer is partial and why.

@@ -11729,6 +11729,15 @@
 							"resolved": []
 						}
 					]
+				},
+				"R229.1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "skill",
+							"resolved": []
+						}
+					]
 				}
 			},
 			"retired": []
@@ -12224,6 +12233,29 @@
 						{
 							"list": "sdd.decided-by",
 							"item": "Council 2026-12-26",
+							"resolved": []
+						}
+					]
+				},
+				"R229": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "UC9",
+							"resolved": [
+								".agents/spec/checkpoint/wrap-up/spec.md#UC9"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "E127",
+							"resolved": [
+								".agents/spec/checkpoint/wrap-up/spec.md#E127"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "wrap-up-ref",
 							"resolved": []
 						}
 					]
