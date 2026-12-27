@@ -305,6 +305,7 @@ describe('the question a finding asks', () => {
 		expect(copilot.otherwise).toContain('do not move')
 		expect(run(root, home, { target: 'x', harness: 'codex' }).steps).toEqual([
 			`start a fresh session there: codex -C ${linked} '<command> resume x'`,
+			expect.stringContaining('`elsewhere` section of checkpoint.extensions'),
 		])
 	})
 

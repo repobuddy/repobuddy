@@ -16,6 +16,8 @@ The two messages moved here from the project spec R25 on cold judge F26. Updated
 
 Induced again 2026-12-25 from resume at 3daa3447. The code is the evidence. The other-repository stop moved to E8; four stops are new, and a held branch now gives its move. Updated by hand: text.
 
+Text changed 2026-12-26: the move says to list the `elsewhere` offers; a stop never reached the step that loads them.
+
 ## E3
 
 Induced 2026-12-24 from resume at 4383ce92. The code is the evidence.

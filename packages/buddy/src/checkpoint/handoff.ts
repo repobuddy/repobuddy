@@ -32,7 +32,9 @@ export function freshSession(harness: string, root: string, slug: string): strin
  */
 export function handoffLines(harness: string, root: string, slug: string): string[] {
 	const fresh = `run: ${freshSession(harness, root, slug)}`
+	// Agents tend to lead with the in-session move, so say the order to hand the two back in.
 	const move = (extra: string[] = []) => [
+		'give both of these, the fresh session first:',
 		fresh,
 		'or, to keep this conversation, which stays in context after the move:',
 		`type here: /cd ${root}`,

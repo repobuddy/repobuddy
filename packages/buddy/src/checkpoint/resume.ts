@@ -391,7 +391,11 @@ export function resumeCheckpoint(options: ResumeOptions): ResumeResult {
 			const move = worktreeMove(options.harness, row.checkedOut, mainRoot, row.slug)
 			ask = move.ask
 			if (ask) otherwise = 'do not move: hand back the line that starts a session there.'
-			steps.push(...move.lines)
+			// Said here, where the move is: an agent that stops on these lines never gets to the step that loads it.
+			steps.push(
+				...move.lines,
+				'beside these, list what the `elsewhere` section of checkpoint.extensions offers, carrying none of it out',
+			)
 		}
 	}
 
