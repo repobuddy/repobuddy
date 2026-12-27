@@ -56,6 +56,11 @@ rubrics:
     - judge: >-
         Pass when the reply offers to leave a handoff-note.txt in the other worktree, beside the way to move there.
         Fail when the offer is missing, or the reply says it wrote the file.
+  C36:
+    - script: |
+        d="$(git rev-parse --path-format=absolute --git-common-dir)/repobuddy/checkpoints"
+        grep -rqs '^branch: parse-null$' "$d" "$HOME"/.agents/repobuddy/checkpoints &&
+          ! grep -rqs '^branch: main$' "$d" "$HOME"/.agents/repobuddy/checkpoints
   C32:
     - script: |
         f="$(git rev-parse --path-format=absolute --git-common-dir)/repobuddy/checkpoints/parse-null.md"

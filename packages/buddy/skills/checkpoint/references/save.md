@@ -77,12 +77,12 @@ fresh session anywhere can continue: *enough to continue, nothing to relitigate.
    a file tool (only the script knows the path and moves an older copy):
 
    ```sh
-   node <this-skill-dir>/scripts/repobuddy.mjs checkpoint write <slug> [<path in its home repo>] [--home] [--resumed-at <at> [--keep-resumed]] [--continues <old-slug>] <<'CHECKPOINT'
+   node <this-skill-dir>/scripts/repobuddy.mjs checkpoint write <slug> [<checkout worked in>] [--home] [--resumed-at <at> [--keep-resumed]] [--continues <old-slug>] <<'CHECKPOINT'
    <the checkpoint>
    CHECKPOINT
    ```
 
-   It sets `repo`, `branch` and `commit` from the home repo's checkout, `updated` to now and keeps
+   It sets `repo`, `branch` and `commit` from that checkout, a worktree included, `updated` to now and keeps
    `created`, removes a `resumed:` block, and prints the path. Exit 2 means a bad slug or a missing front
    matter, `## NEXT` or `## Not in git`: fix the text and run it again. Pass `--resumed-at` with the `at`
    this session's resume printed, and `--keep-resumed` too only to rewrite it mid-session as resume's step 6
@@ -199,3 +199,4 @@ self-referential (never explain how to resume), and not final-sounding (keep the
 - **C30.** A mission plan was saved by this skill, not handed to another command.
 - **C26.** A checkpoint that carries on from a finished one has a new slug and holds that one's settled
   decisions and dead ends.
+- **C36.** The checkpoint of work done in a worktree records that worktree's branch.

@@ -8,6 +8,7 @@ import { listCheckpoints } from './list.js'
 import { formatResume, type ResumeOptions, resumeCheckpoint } from './resume.js'
 import { showCheckpoint } from './show.js'
 import { storeFolder, storeRoot } from './store.js'
+import { writeCheckpoint } from './write.js'
 
 const NOW = new Date('2026-11-22T12:00:00Z')
 
@@ -120,6 +121,19 @@ describe('resume given nothing', () => {
 		const result = run(join(base, 'repos'), home)
 		expect(formatResume(result)).toContain(join(base, 'repos', 'app'))
 		expect(result.steps[0]).toContain('checkpoint handoff <slug> <repo root>')
+	})
+})
+
+describe('work done in a worktree through the shell, the session still in the main checkout', () => {
+	it('records the worktree written to, so a resume from the main checkout moves there', () => {
+		const { base, root, home } = make()
+		const linked = join(base, 'shell-worktree')
+		sh(root, 'worktree', 'add', '-q', '-b', 'side', linked)
+		const content = body({}).replace(/^(repo|branch|commit):.*\n/gm, '')
+		writeCheckpoint({ cwd: root, home, slug: 'x', repoPath: linked, content, now: NOW })
+		const result = run(root, home, { target: 'x' })
+		expect(result).toMatchObject({ verdict: 'checked-out-elsewhere', stop: true })
+		expect(formatResume(result)).toContain(linked)
 	})
 })
 
