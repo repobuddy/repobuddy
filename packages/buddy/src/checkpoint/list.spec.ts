@@ -15,6 +15,7 @@ import {
 	parseCheckpoint,
 	parsePlan,
 	planUnfinished,
+	procStartId,
 	rowForFile,
 	type SessionLookup,
 } from './list.js'
@@ -253,9 +254,83 @@ describe('liveness', () => {
 		expect(
 			liveness(
 				marker,
-				opts(() => ({ comm: 'claude', started: 'Mon Nov 23 08:59:00 2026' })),
-			).state,
-		).toBe('dead')
+				opts(() => ({ comm: 'claude', started: 'Mon Nov 23 08:59:00 2026' }), false, runs('s2')),
+			),
+		).toMatchObject({ state: 'dead', reason: 'pid 42 was restarted' })
+	})
+
+	// `ps` derives the time from the boot time and the clock, so the text moves when the clock does.
+	const drifted = { comm: 'claude', started: 'Sun Nov 22 09:00:23 2026' }
+
+	describe('after the clock moved', () => {
+		it('is alive when the start id still matches, whatever the time text says', () => {
+			const withId = { ...marker, 'start-id': 'boot-a:100' }
+			expect(
+				liveness(
+					withId,
+					opts(() => ({ ...drifted, startId: 'boot-a:100' })),
+				).state,
+			).toBe('alive')
+		})
+
+		it.each([
+			['a reused pid', 'boot-a:200'],
+			['a reboot', 'boot-b:100'],
+		])('is dead after %s, even when the time text and the session match', (_, startId) => {
+			const withId = { ...marker, 'start-id': 'boot-a:100' }
+			expect(
+				liveness(
+					withId,
+					opts(() => ({ comm: 'claude', started: marker.started, startId })),
+				),
+			).toMatchObject({ state: 'dead', reason: 'pid 42 was restarted' })
+		})
+
+		it('is alive with a marker that has no start id when the harness says the pid runs its session', () => {
+			expect(
+				liveness(
+					marker,
+					opts(() => ({ ...drifted, startId: 'boot-a:100' })),
+				).state,
+			).toBe('alive')
+		})
+
+		it('is dead with a marker that has no start id when the harness cannot name its session', () => {
+			for (const lookup of [runs(undefined), runs('s2')]) {
+				expect(
+					liveness(
+						marker,
+						opts(() => drifted, false, lookup),
+					),
+				).toMatchObject({ state: 'dead', reason: 'pid 42 was restarted' })
+			}
+			expect(
+				liveness(
+					{ ...marker, session: undefined },
+					opts(() => drifted, false, runs(undefined)),
+				).state,
+			).toBe('dead')
+		})
+
+		it('compares the time text when the probe reads no start id', () => {
+			const withId = { ...marker, 'start-id': 'boot-a:100' }
+			expect(liveness(withId, opts(claude)).state).toBe('alive')
+		})
+	})
+
+	it('reads the start id from the boot id and field 22 of the process stat', () => {
+		const proc = mkdtempSync(join(tmpdir(), 'proc-'))
+		mkdirSync(join(proc, 'sys', 'kernel', 'random'), { recursive: true })
+		writeFileSync(join(proc, 'sys', 'kernel', 'random', 'boot_id'), 'boot-a\n')
+		mkdirSync(join(proc, '42'))
+		// The name may hold spaces and parentheses, so the fields count from the last `)`.
+		const fields = Array.from({ length: 30 }, (_, i) => String(i + 3))
+		writeFileSync(join(proc, '42', 'stat'), `42 (a) b (c) ${fields.join(' ')}\n`)
+
+		expect(procStartId(42, proc)).toBe('boot-a:22')
+		expect(procStartId(43, proc)).toBeUndefined()
+		writeFileSync(join(proc, '42', 'stat'), '42 (short) S 1\n')
+		expect(procStartId(42, proc)).toBeUndefined()
 	})
 
 	it('is unknown when it cannot be checked, never dead', () => {

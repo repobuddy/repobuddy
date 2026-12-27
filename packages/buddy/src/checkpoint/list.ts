@@ -17,12 +17,14 @@ export interface ResumedMarker {
 	session?: string | undefined
 	pid?: string | undefined
 	started?: string | undefined
+	/** `<boot id>:<start time in ticks since boot>`, on Linux. */
+	'start-id'?: string | undefined
 }
 
 /**
  * Whether the session a `resumed:` block names still has the checkpoint open. `alive`: its pid runs
- * that harness, started at the recorded time, and the harness's lookup says it runs that session now.
- * `dead`: the pid is gone, or runs another program, start time or session. `unknown`: anything that
+ * that harness, is the process that was recorded, and the harness's lookup says it runs that session now.
+ * `dead`: the pid is gone, or runs another program, process or session. `unknown`: anything that
  * cannot be checked, such as no pid, a harness with no lookup, or a marker in the committed file.
  */
 export interface Liveness {
@@ -108,7 +110,9 @@ export interface CheckpointList {
 	nearby?: { under: string; repos: NearbyRepo[] } | undefined
 }
 
-export type ProcessProbe = (pid: number) => { comm: string; started: string } | 'gone' | 'error'
+export type ProcessProbe = (
+	pid: number,
+) => { comm: string; started: string; startId?: string | undefined } | 'gone' | 'error'
 
 /** The harness's current-session lookup: the session a process of `harness` runs now. `undefined`
  *  when the harness has no lookup, or it cannot say (no file, unreadable, no session id). */
@@ -127,7 +131,7 @@ export interface ListOptions {
 	home?: string | undefined
 	/** Default `new Date()`. */
 	now?: Date | undefined
-	/** Default reads `ps`. */
+	/** Default reads `ps`, and `/proc` for the start id. */
 	probe?: ProcessProbe | undefined
 	/** Default reads each harness's per-process state, such as Claude Code's `~/.claude/sessions/<pid>.json`. */
 	sessionLookup?: SessionLookup | undefined
@@ -369,7 +373,23 @@ const psProbe: ProcessProbe = (pid) => {
 	if (lstart.status !== 0 || !lstart.stdout.trim()) return lstart.status === 1 ? 'gone' : 'error'
 	const comm = spawnSync('ps', ['-o', 'comm=', '-p', String(pid)], { encoding: 'utf8' })
 	if (comm.error || comm.status !== 0) return 'error'
-	return { comm: basename(comm.stdout.trim()), started: lstart.stdout.trim() }
+	return { comm: basename(comm.stdout.trim()), started: lstart.stdout.trim(), startId: procStartId(pid) }
+}
+
+/**
+ * The start of a process as `<boot id>:<ticks since boot>`, which, unlike the time `ps` prints, does not
+ * move with the system clock. Undefined without a Linux `/proc`, or when the process cannot be read.
+ */
+export function procStartId(pid: number, proc = '/proc'): string | undefined {
+	try {
+		const boot = readFileSync(join(proc, 'sys', 'kernel', 'random', 'boot_id'), 'utf8').trim()
+		const stat = readFileSync(join(proc, String(pid), 'stat'), 'utf8')
+		// Field 2, the name in parentheses, may hold spaces and `)`; the start time is field 22.
+		const ticks = stat.slice(stat.lastIndexOf(')') + 2).split(' ')[19]
+		return boot && ticks ? `${boot}:${ticks}` : undefined
+	} catch {
+		return undefined
+	}
 }
 
 const squash = (s: string) => s.replace(/\s+/g, ' ').trim()
@@ -393,11 +413,17 @@ export function liveness(
 	if (proc === 'error') return { ...base, reason: 'the process check failed' }
 	if (proc === 'gone') return { ...base, state: 'dead', reason: 'the process is gone' }
 	if (proc.comm !== name) return { ...base, state: 'dead', reason: `pid ${pid} is now ${proc.comm}` }
-	if (squash(proc.started) !== squash(marker.started)) {
-		return { ...base, state: 'dead', reason: `pid ${pid} was restarted` }
-	}
-	if (!marker.harness || !marker.session) return { ...base, reason: 'no session id' }
-	const current = opts.sessionLookup?.(marker.harness, pid)
+	// `name` was found, so the marker names a harness.
+	const current = marker.session ? opts.sessionLookup?.(marker.harness as string, pid) : undefined
+	const recorded = marker['start-id']
+	// Without a start id on both sides, only the time text is left, which moves with the clock: the
+	// harness's word that the pid runs the marker's session outweighs it.
+	const restarted =
+		recorded && proc.startId
+			? recorded !== proc.startId
+			: squash(proc.started) !== squash(marker.started) && (current === undefined || current !== marker.session)
+	if (restarted) return { ...base, state: 'dead', reason: `pid ${pid} was restarted` }
+	if (!marker.session) return { ...base, reason: 'no session id' }
 	if (current === undefined) return { ...base, reason: `cannot tell which session pid ${pid} runs` }
 	if (current !== marker.session) return { ...base, state: 'dead', reason: `pid ${pid} now runs session ${current}` }
 	return { ...base, state: 'alive', reason: undefined }

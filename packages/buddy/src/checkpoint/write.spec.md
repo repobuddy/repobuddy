@@ -39,5 +39,5 @@ flowchart TD
   <!-- ail sdd.from: write -->
 - **E6** (derived) each continued slug's `## Settled decisions` and `## Dead ends` entries the text lacks are merged in; continuing itself or a slug with no checkpoint is refused.
   <!-- ail sdd.from: write -->
-- **E7** (derived) marking writes `resumed:` with `at`, `harness`, `session`, and `pid` and `started` when known, replacing an older block; on a checkpoint it also removes `status` and `completed`, on a plan file it keeps them.
+- **E7** (derived) marking writes `resumed:` with `at`, `harness`, `session`, and `pid`, `started`, and on Linux `start-id` when known, replacing an older block; on a checkpoint it also removes `status` and `completed`, on a plan file it keeps them.
   <!-- ail sdd.from: write -->
