@@ -322,6 +322,9 @@ describe('the question a finding asks', () => {
 		expect(result.ask).toContain('Open it anyway?')
 		expect(result.ask).toContain('Resume dep first')
 		expect(result.ask).toContain('Go on?')
+		// A goal the commits met is finished without agreement, so the question does not cover it.
+		expect(result.ask).toContain('Unless those commits met the goal')
+		expect(result.steps.join('\n')).toContain('if it met the goal, ask nothing below')
 		expect(result.ask).toContain('Go on without what is missing?')
 		expect(result.otherwise).toBe('open nothing, and report what is above.')
 	})

@@ -19,7 +19,7 @@ Continue a checkpoint's work from its `## NEXT`, without going back over what it
    [Cursor](harness/cursor.md), [Grok](harness/grok.md). With no name it opens the only unfinished one.
 
 2. **Act on what it prints.** Repeat its finding lines as printed (a tool may read them). The lines after them are
-   what to do or hand back; write `<command>` in them as [command.md](command.md) gives it. `ask:` is your question
+   what to do, or to hand back in that order; write `<command>` in them as [command.md](command.md) gives it. `ask:` is your question
    to the user, and `no one to ask:` what to do without an answer. After a yes to go past a finding, run it
    again with `--confirmed`. A stop cannot be confirmed past.
 

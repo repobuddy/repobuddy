@@ -276,9 +276,9 @@ function question(finding: Finding, slug: string): { ask: string; steps?: string
 			return { ask: `Resume ${finding.waitsOn.join(', ')} first, or go on with ${slug}?` }
 		case 'commits-since':
 			return {
-				ask: 'Go on?',
+				ask: 'Unless those commits met the goal: Go on?',
 				steps: [
-					'read that git log range first, and say whether it did ## NEXT or changed a settled decision; if it met the goal, finish the checkpoint instead of doing ## NEXT',
+					'read that git log range first, and say whether it did ## NEXT or changed a settled decision; if it met the goal, ask nothing below and finish the checkpoint now instead of doing ## NEXT',
 				],
 			}
 		default:
