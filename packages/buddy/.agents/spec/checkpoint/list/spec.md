@@ -18,9 +18,10 @@ The terms of the parent project spec, [checkpoint: a developer stops unfinished 
 
 ## Use cases
 
-### **UC3** (derived) — See the saved work (A1, A3)
+### **UC3** — See the saved work (A1, A3)
 
 <!-- ail sdd.from: list-ref, list; sdd.serves: checkpoint#G3 -->
+(derived)
 
 - Trigger (derived) the developer asks which checkpoints there are.
   <!-- ail sdd.from: list-ref, list -->
@@ -40,9 +41,10 @@ The terms of the parent project spec, [checkpoint: a developer stops unfinished 
   - **UC3.3** (derived) The session is outside every repository: the checkpoints that belong to none are shown, with the repositories below the current folder that have some.
     <!-- ail sdd.from: list -->
 
-### **UC4** (derived) — Read one checkpoint (A1, A3)
+### **UC4** — Read one checkpoint (A1, A3)
 
 <!-- ail sdd.from: show, readme; sdd.serves: checkpoint#G1 -->
+(derived)
 
 - Trigger (derived) a session or a tool needs the whole text of a checkpoint.
   <!-- ail sdd.from: show, readme -->

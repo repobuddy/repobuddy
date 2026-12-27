@@ -222,15 +222,3 @@ which calls one module.
   <!-- ail sdd.from: bare -->
 - **R233.3** (derived) caller -> bare: integration test `src/checkpoint/bare.spec.ts` `lists the unfinished ones, its own first, for two of its own or strayed work`.
   <!-- ail sdd.from: bare -->
-
-## Untraced
-
-- R14
-- R153
-- R162
-- R82
-- R185
-- R186
-- R157
-- R193
-- R156

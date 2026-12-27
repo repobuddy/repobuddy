@@ -15,9 +15,10 @@ The terms of the parent project spec, [checkpoint: a developer stops unfinished 
 
 ## Use cases
 
-### **UC7** (derived) — Carry a checkpoint with the branch (A2, A1, A3)
+### **UC7** — Carry a checkpoint with the branch (A2, A1, A3)
 
 <!-- ail sdd.from: save, commit; sdd.serves: checkpoint#G6 -->
+(derived)
 
 - Trigger (derived) the developer asks for a save to be committed.
   <!-- ail sdd.from: save, commit -->

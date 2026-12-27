@@ -18,9 +18,10 @@ The terms of the parent project spec, [checkpoint: a developer stops unfinished 
 
 ## Use cases
 
-### **UC9** (decided) — Ask whether the session can be closed (A1)
+### **UC9** — Ask whether the session can be closed (A1)
 
 <!-- ail sdd.from: repobuddy#1104; sdd.decided-by: Council 2026-12-26; sdd.serves: checkpoint#G8 -->
+(decided)
 
 - Trigger (decided) the developer asks whether the work is done, the session can be closed, or anything is left.
   <!-- ail sdd.from: repobuddy#1104, skill; sdd.decided-by: Council 2026-12-26 -->

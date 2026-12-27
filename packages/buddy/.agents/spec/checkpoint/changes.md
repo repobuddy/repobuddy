@@ -260,30 +260,6 @@ Cold judge round three, 2026-12-24, checked against the skill text and code. P3.
 
 Cyberlegion thread repobuddy-checkpoint-spec, message 1798238471447-211f73, relaying the words typed in the session on 2026-12-25: "q39 applies to dirty/on-going session? new/newly-cleared session should trigger `resume`" and then "copilot updated. agree to the rest". The words on a new or cleared session decide this. main meets this. Updated through the command: state induced to directed; text; added sdd.decided-by Council 2026-12-25.
 
-## R81
-
-Taken from R14, what main does; whether it stays is Q6.
-
-Follows the redrawn decision graph, cold judge round three, 2026-12-24. Updated through the command: added sdd.from E77; removed sdd.from E7.
-
-Cyberlegion thread repobuddy-checkpoint-spec, message 1798185149323-cc4264, relaying the words typed in the session on 2026-12-24: "q13 yes, and I assume you are referring to dirty session. q15 allow both. most likely user would like to delete all completed checkpoints. yse to others". Its q13 asked: "Keep today's help; if only completed checkpoints are left, ask to delete them." main meets this. Updated through the command: state induced to directed; added sdd.decided-by Council 2026-12-24.
-
-Traced the edited branches, 2026-12-24: the help leaf reached from E7 is this rule. Updated through the command: added sdd.from E7.
-
-Cold judge findings of 2026-12-24, fixed 2026-12-25: F1: follows the redrawn graph. Updated through the command: added sdd.from E84.
-
-Cyberlegion thread repobuddy-checkpoint-spec, message 1798234655729-9f41ea, relaying the words typed in the session on 2026-12-25: "q22 in what case this could happen? q23 and if no completed checkpoints to delete, ask if user want to see checkpoints outside the repo/folder. q24 yes. q25 ask and offer to consolidate. q26 o13". Its q23 asked whether the session's own checkpoint counts when already completed, on a bare call with nothing to save; recommended: no, outside a repository show help, inside one ask to delete if only completed are left. The answer adds to that. Updated through the command: text; added sdd.decided-by Council 2026-12-25.
-
-Cyberlegion thread repobuddy-checkpoint-spec, message 1798236861350-0ada6e, 2026-12-25: W2. Updated through the command: text.
-
-Cyberlegion thread repobuddy-checkpoint-spec, message 1798239295808-d614c4, 2026-12-25: W7. Updated through the command: text.
-
-Cyberlegion thread repobuddy-checkpoint-spec, message 1798240296323-26f5f1, 2026-12-25: W2: R157 covers outside. Updated through the command: text.
-
-Cyberlegion thread repobuddy-checkpoint-spec, message 1798240296323-26f5f1, 2026-12-25: W2. Updated through the command: text.
-
-Cyberlegion thread repobuddy-checkpoint-spec, message 1798240296323-26f5f1, 2026-12-25: N2: sessions that hold some are R156 and R196. Updated through the command: text.
-
 ## R82
 
 Taken from R14, what main does; whether it stays is Q6.
@@ -476,26 +452,6 @@ Cyberlegion thread repobuddy-checkpoint-spec, message 1798239295808-d614c4, 2026
 
 Cyberlegion thread repobuddy-checkpoint-spec, message 1798240296323-26f5f1, 2026-12-25: W1. Updated through the command: text.
 
-## R196
-
-Cyberlegion thread repobuddy-checkpoint-spec, message 1798239295808-d614c4, 2026-12-25: F4: what main does, routing rules 4 and 6. Not decided: the Council said, "q41: not sure. We can leave the current behavior as is and file an issue to track. Maybe we should switch over to resume." Tracked in https://github.com/repobuddy/repobuddy/issues/1099.
-
-Cyberlegion thread repobuddy-checkpoint-spec, message 1798240296323-26f5f1, 2026-12-25: N2, what main does, routing rule 6. Not decided. Tracked in https://github.com/repobuddy/repobuddy/issues/1099. Updated through the command: text; added sdd.from E114; added sdd.from E115.
-
-## R196.1
-
-Induced 2026-12-24 from skill at 4383ce92: how the code is split.
-
-## R198
-
-Cyberlegion thread repobuddy-checkpoint-spec, message 1798240296323-26f5f1, 2026-12-25: N2: what main does, routing rule 5; "such a session" is the one of R196. Not decided. Tracked in https://github.com/repobuddy/repobuddy/issues/1099.
-
-Cyberlegion thread repobuddy-checkpoint-spec, message 1798240296323-26f5f1, 2026-12-25: N2. Updated through the command: text.
-
-## R198.1
-
-Induced 2026-12-24 from skill at 4383ce92: how the code is split.
-
 ## R14.2
 
 Derived 2026-12-25 from skill.
@@ -505,18 +461,6 @@ Derived 2026-12-25 from skill.
 Derived 2026-12-25 from bare.
 
 ## R14.4
-
-Derived 2026-12-25 from bare.
-
-## R81.2
-
-Derived 2026-12-25 from skill.
-
-## R81.3
-
-Derived 2026-12-25 from bare.
-
-## R81.4
 
 Derived 2026-12-25 from bare.
 
@@ -627,3 +571,43 @@ Decision comment on https://github.com/repobuddy/repobuddy/issues/1099, 2026-12-
 ## R233
 
 Decision comment on https://github.com/repobuddy/repobuddy/issues/1099, 2026-12-27: "in a session that is not fresh, a bare `/checkpoint` with nothing left to save lists the unfinished checkpoints and asks the user to clear the session first, before resuming one. It does not resume in the current session."
+
+## G8
+
+Written 2026-12-26 from [repobuddy#1104](https://github.com/repobuddy/repobuddy/issues/1104) and the Council's approval of the scope put to it.
+
+## R231.1
+
+Derived from skill at d4581e14.
+
+## R231.2
+
+Derived from bare at d4581e14.
+
+## R231.3
+
+Derived from bare at d4581e14.
+
+## R232.1
+
+Derived from skill at d4581e14.
+
+## R232.2
+
+Derived from bare at d4581e14.
+
+## R232.3
+
+Derived from bare at d4581e14.
+
+## R233.1
+
+Derived from skill at d4581e14.
+
+## R233.2
+
+Derived from bare at d4581e14.
+
+## R233.3
+
+Derived from bare at d4581e14.

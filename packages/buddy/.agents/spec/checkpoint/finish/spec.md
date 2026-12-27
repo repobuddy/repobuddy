@@ -24,9 +24,10 @@ The terms of the parent project spec, [checkpoint: a developer stops unfinished 
 
 ## Use cases
 
-### **UC5** (derived) — Finish saved work (A1)
+### **UC5** — Finish saved work (A1)
 
 <!-- ail sdd.from: complete-ref, complete; sdd.serves: checkpoint#G4 -->
+(derived)
 
 - Trigger (derived) a topic with a checkpoint is found finished while saving, resuming, or pruning.
   <!-- ail sdd.from: complete-ref, complete -->
@@ -44,9 +45,10 @@ The terms of the parent project spec, [checkpoint: a developer stops unfinished 
   - **UC5.2** (derived) Another session resumed the checkpoint since: it is not marked until the developer agrees.
     <!-- ail sdd.from: complete, complete-ref -->
 
-### **UC6** (derived) — Clear finished checkpoints away (A1, A3)
+### **UC6** — Clear finished checkpoints away (A1, A3)
 
 <!-- ail sdd.from: prune-ref, prune; sdd.serves: checkpoint#G4 -->
+(derived)
 
 - Trigger (derived) the developer asks to prune or clean up checkpoints.
   <!-- ail sdd.from: prune-ref, prune -->

@@ -17,9 +17,10 @@ The terms of the parent project spec, [checkpoint: a developer stops unfinished 
 
 ## Use cases
 
-### **UC1** (derived) — Save unfinished work (A1, A3)
+### **UC1** — Save unfinished work (A1, A3)
 
 <!-- ail sdd.from: save, write; sdd.serves: checkpoint#{G1, G2, G5, G7} -->
+(derived)
 
 - Trigger (derived) the developer asks to pause, stop, save, or hand off the session's work.
   <!-- ail sdd.from: save, write -->
