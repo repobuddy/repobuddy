@@ -22,6 +22,7 @@ these. If you can't tell where the skill's files are, use the fallback.
 | Cursor editor | the fallback | `/checkpoint` |
 | Cursor CLI | the fallback | the fallback |
 | Gemini CLI | not a plugin harness | the fallback |
+| Grok Build | `/repobuddy:checkpoint` (pnpm install: `pnpm-repobuddy-checkpoint`) | `/checkpoint` |
 | Any other | the fallback | the fallback |
 
 **Fallback.** Where the form is unknown, give plain text that names the skill instead of a command:
@@ -36,6 +37,7 @@ it or matches its description.
 - **Copilot CLI and Cursor, plugin.** Neither documents whether a plugin's skills are namespaced, so the
   form is unconfirmed.
 - **Cursor CLI.** The docs describe `/` skill invocation only in the editor's Agent chat.
+- **Grok Build.** `/<skill-name>`, with `/plugin:name` when names clash, so the plugin form always works.
 
 ## Sources
 
@@ -52,4 +54,6 @@ it or matches its description.
 - Copilot CLI, plugin skills "are deduplicated by their name field" (no namespace stated):
   https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-plugin-reference
 - Cursor, "typing `/` in Agent chat and searching for the skill name", and plugin skills "appear in
-  Customize alongside your other skills": https://cursor.com/docs/skills
+  Customize alongside your other skills": https://cursor.com/docs/skills (now redirects to
+  https://docs.grok.com/build/agents-window/skills)
+- Grok Build, skill invocation: https://docs.grok.com/build/modes-and-commands

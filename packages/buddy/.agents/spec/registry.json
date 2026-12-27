@@ -2326,6 +2326,33 @@
 						}
 					]
 				},
+				"R39.1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "skill",
+							"resolved": []
+						}
+					]
+				},
+				"R39.2": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "list",
+							"resolved": []
+						}
+					]
+				},
+				"R39.3": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "list",
+							"resolved": []
+						}
+					]
+				},
 				"R40.1": {
 					"references": [
 						{
@@ -2358,6 +2385,42 @@
 						{
 							"list": "sdd.from",
 							"item": "list",
+							"resolved": []
+						}
+					]
+				},
+				"R42.1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "skill",
+							"resolved": []
+						}
+					]
+				},
+				"R42.2": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "show",
+							"resolved": []
+						}
+					]
+				},
+				"R42.3": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "pick",
+							"resolved": []
+						}
+					]
+				},
+				"R42.4": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "show",
 							"resolved": []
 						}
 					]
@@ -2637,6 +2700,42 @@
 						{
 							"list": "sdd.from",
 							"item": "list",
+							"resolved": []
+						}
+					]
+				},
+				"R178.1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "skill",
+							"resolved": []
+						}
+					]
+				},
+				"R178.2": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "show",
+							"resolved": []
+						}
+					]
+				},
+				"R178.3": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "pick",
+							"resolved": []
+						}
+					]
+				},
+				"R178.4": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "show",
 							"resolved": []
 						}
 					]
@@ -3209,6 +3308,33 @@
 		},
 		".agents/spec/checkpoint/realization.md": {
 			"statements": {
+				"R14.2": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "skill",
+							"resolved": []
+						}
+					]
+				},
+				"R14.3": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "bare",
+							"resolved": []
+						}
+					]
+				},
+				"R14.4": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "bare",
+							"resolved": []
+						}
+					]
+				},
 				"R15.1": {
 					"references": [
 						{
@@ -3317,6 +3443,60 @@
 						}
 					]
 				},
+				"R81.2": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "skill",
+							"resolved": []
+						}
+					]
+				},
+				"R81.3": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "bare",
+							"resolved": []
+						}
+					]
+				},
+				"R81.4": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "bare",
+							"resolved": []
+						}
+					]
+				},
+				"R82.2": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "skill",
+							"resolved": []
+						}
+					]
+				},
+				"R82.3": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "bare",
+							"resolved": []
+						}
+					]
+				},
+				"R82.4": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "bare",
+							"resolved": []
+						}
+					]
+				},
 				"R98.1": {
 					"references": [
 						{
@@ -3367,6 +3547,114 @@
 						{
 							"list": "sdd.from",
 							"item": "skill",
+							"resolved": []
+						}
+					]
+				},
+				"R153.1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "skill",
+							"resolved": []
+						}
+					]
+				},
+				"R153.2": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "bare",
+							"resolved": []
+						}
+					]
+				},
+				"R156.2": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "skill",
+							"resolved": []
+						}
+					]
+				},
+				"R156.3": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "bare",
+							"resolved": []
+						}
+					]
+				},
+				"R156.4": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "bare",
+							"resolved": []
+						}
+					]
+				},
+				"R157.2": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "skill",
+							"resolved": []
+						}
+					]
+				},
+				"R157.3": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "bare",
+							"resolved": []
+						}
+					]
+				},
+				"R157.4": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "bare",
+							"resolved": []
+						}
+					]
+				},
+				"R162.1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "skill",
+							"resolved": []
+						}
+					]
+				},
+				"R162.2": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "bare",
+							"resolved": []
+						}
+					]
+				},
+				"R162.3": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "pick",
+							"resolved": []
+						}
+					]
+				},
+				"R162.4": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "bare",
 							"resolved": []
 						}
 					]
@@ -3425,11 +3713,92 @@
 						}
 					]
 				},
+				"R185.1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "skill",
+							"resolved": []
+						}
+					]
+				},
+				"R185.2": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "bare",
+							"resolved": []
+						}
+					]
+				},
+				"R185.3": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "bare",
+							"resolved": []
+						}
+					]
+				},
+				"R186.1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "skill",
+							"resolved": []
+						}
+					]
+				},
+				"R186.2": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "bare",
+							"resolved": []
+						}
+					]
+				},
+				"R186.3": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "list",
+							"resolved": []
+						}
+					]
+				},
+				"R186.4": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "list",
+							"resolved": []
+						}
+					]
+				},
 				"R187.1": {
 					"references": [
 						{
 							"list": "sdd.from",
 							"item": "skill",
+							"resolved": []
+						}
+					]
+				},
+				"R193.2": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "skill",
+							"resolved": []
+						}
+					]
+				},
+				"R193.3": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "bare",
 							"resolved": []
 						}
 					]
@@ -3917,6 +4286,42 @@
 						}
 					]
 				},
+				"R24.1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "skill",
+							"resolved": []
+						}
+					]
+				},
+				"R24.2": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "resume",
+							"resolved": []
+						}
+					]
+				},
+				"R24.3": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "resume",
+							"resolved": []
+						}
+					]
+				},
+				"R24.4": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "resume",
+							"resolved": []
+						}
+					]
+				},
 				"R25.1": {
 					"references": [
 						{
@@ -4214,6 +4619,51 @@
 						}
 					]
 				},
+				"R46.1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "skill",
+							"resolved": []
+						}
+					]
+				},
+				"R46.2": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "resume",
+							"resolved": []
+						}
+					]
+				},
+				"R46.3": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "pick",
+							"resolved": []
+						}
+					]
+				},
+				"R46.4": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "resume",
+							"resolved": []
+						}
+					]
+				},
+				"R46.5": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "resume",
+							"resolved": []
+						}
+					]
+				},
 				"R58.1": {
 					"references": [
 						{
@@ -4232,11 +4682,110 @@
 						}
 					]
 				},
+				"R65.1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "skill",
+							"resolved": []
+						}
+					]
+				},
+				"R65.2": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "resume",
+							"resolved": []
+						}
+					]
+				},
+				"R65.3": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "handoff",
+							"resolved": []
+						}
+					]
+				},
+				"R65.4": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "resume",
+							"resolved": []
+						}
+					]
+				},
+				"R65.5": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "resume",
+							"resolved": []
+						}
+					]
+				},
 				"R78.1": {
 					"references": [
 						{
 							"list": "sdd.from",
 							"item": "skill",
+							"resolved": []
+						}
+					]
+				},
+				"R83.1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "skill",
+							"resolved": []
+						}
+					]
+				},
+				"R83.2": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "complete",
+							"resolved": []
+						}
+					]
+				},
+				"R84.1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "skill",
+							"resolved": []
+						}
+					]
+				},
+				"R84.2": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "resume",
+							"resolved": []
+						}
+					]
+				},
+				"R84.3": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "pick",
+							"resolved": []
+						}
+					]
+				},
+				"R84.4": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "resume",
 							"resolved": []
 						}
 					]
@@ -4529,11 +5078,110 @@
 						}
 					]
 				},
+				"R163.1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "skill",
+							"resolved": []
+						}
+					]
+				},
+				"R163.2": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "complete",
+							"resolved": []
+						}
+					]
+				},
 				"R164.1": {
 					"references": [
 						{
 							"list": "sdd.from",
 							"item": "skill",
+							"resolved": []
+						}
+					]
+				},
+				"R165.1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "skill",
+							"resolved": []
+						}
+					]
+				},
+				"R165.2": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "resume",
+							"resolved": []
+						}
+					]
+				},
+				"R165.3": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "resume",
+							"resolved": []
+						}
+					]
+				},
+				"R166.1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "skill",
+							"resolved": []
+						}
+					]
+				},
+				"R166.2": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "pick",
+							"resolved": []
+						}
+					]
+				},
+				"R166.3": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "pick",
+							"resolved": []
+						}
+					]
+				},
+				"R167.1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "skill",
+							"resolved": []
+						}
+					]
+				},
+				"R167.2": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "pick",
+							"resolved": []
+						}
+					]
+				},
+				"R167.3": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "pick",
 							"resolved": []
 						}
 					]
@@ -4547,11 +5195,299 @@
 						}
 					]
 				},
+				"R174.1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "skill",
+							"resolved": []
+						}
+					]
+				},
+				"R174.2": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "resume",
+							"resolved": []
+						}
+					]
+				},
+				"R174.3": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "pick",
+							"resolved": []
+						}
+					]
+				},
+				"R174.4": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "resume",
+							"resolved": []
+						}
+					]
+				},
+				"R175.1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "skill",
+							"resolved": []
+						}
+					]
+				},
+				"R175.2": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "resume",
+							"resolved": []
+						}
+					]
+				},
+				"R175.3": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "consolidate",
+							"resolved": []
+						}
+					]
+				},
+				"R175.4": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "resume",
+							"resolved": []
+						}
+					]
+				},
+				"R176.1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "skill",
+							"resolved": []
+						}
+					]
+				},
+				"R176.2": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "resume",
+							"resolved": []
+						}
+					]
+				},
+				"R176.3": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "resume",
+							"resolved": []
+						}
+					]
+				},
+				"R177.1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "skill",
+							"resolved": []
+						}
+					]
+				},
+				"R177.2": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "resume",
+							"resolved": []
+						}
+					]
+				},
+				"R177.3": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "resume",
+							"resolved": []
+						}
+					]
+				},
+				"R179.1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "skill",
+							"resolved": []
+						}
+					]
+				},
+				"R179.2": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "resume",
+							"resolved": []
+						}
+					]
+				},
+				"R179.3": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "pick",
+							"resolved": []
+						}
+					]
+				},
+				"R179.4": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "resume",
+							"resolved": []
+						}
+					]
+				},
 				"R180.1": {
 					"references": [
 						{
 							"list": "sdd.from",
 							"item": "skill",
+							"resolved": []
+						}
+					]
+				},
+				"R181.1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "skill",
+							"resolved": []
+						}
+					]
+				},
+				"R181.2": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "consolidate",
+							"resolved": []
+						}
+					]
+				},
+				"R181.3": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "consolidate",
+							"resolved": []
+						}
+					]
+				},
+				"R182.1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "skill",
+							"resolved": []
+						}
+					]
+				},
+				"R182.2": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "consolidate",
+							"resolved": []
+						}
+					]
+				},
+				"R182.3": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "write",
+							"resolved": []
+						}
+					]
+				},
+				"R182.4": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "consolidate",
+							"resolved": []
+						}
+					]
+				},
+				"R183.1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "skill",
+							"resolved": []
+						}
+					]
+				},
+				"R183.2": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "consolidate",
+							"resolved": []
+						}
+					]
+				},
+				"R183.3": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "consolidate",
+							"resolved": []
+						}
+					]
+				},
+				"R183.4": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "consolidate",
+							"resolved": []
+						}
+					]
+				},
+				"R184.1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "skill",
+							"resolved": []
+						}
+					]
+				},
+				"R184.2": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "consolidate",
+							"resolved": []
+						}
+					]
+				},
+				"R184.3": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "consolidate",
 							"resolved": []
 						}
 					]
@@ -4565,11 +5501,128 @@
 						}
 					]
 				},
+				"R189.1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "skill",
+							"resolved": []
+						}
+					]
+				},
+				"R189.2": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "resume",
+							"resolved": []
+						}
+					]
+				},
+				"R189.3": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "resume",
+							"resolved": []
+						}
+					]
+				},
+				"R190.1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "skill",
+							"resolved": []
+						}
+					]
+				},
+				"R190.2": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "resume",
+							"resolved": []
+						}
+					]
+				},
+				"R190.3": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "resume",
+							"resolved": []
+						}
+					]
+				},
+				"R190.4": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "resume",
+							"resolved": []
+						}
+					]
+				},
+				"R191.1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "skill",
+							"resolved": []
+						}
+					]
+				},
+				"R191.2": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "consolidate",
+							"resolved": []
+						}
+					]
+				},
 				"R192.1": {
 					"references": [
 						{
 							"list": "sdd.from",
 							"item": "skill",
+							"resolved": []
+						}
+					]
+				},
+				"R194.1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "skill",
+							"resolved": []
+						}
+					]
+				},
+				"R194.2": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "resume",
+							"resolved": []
+						}
+					]
+				},
+				"R194.3": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "pick",
+							"resolved": []
+						}
+					]
+				},
+				"R194.4": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "resume",
 							"resolved": []
 						}
 					]
@@ -4588,6 +5641,177 @@
 						{
 							"list": "sdd.from",
 							"item": "skill",
+							"resolved": []
+						}
+					]
+				},
+				"R209.1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "skill",
+							"resolved": []
+						}
+					]
+				},
+				"R209.2": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "resume",
+							"resolved": []
+						}
+					]
+				},
+				"R209.3": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "handoff",
+							"resolved": []
+						}
+					]
+				},
+				"R209.4": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "handoff",
+							"resolved": []
+						}
+					]
+				},
+				"R209.5": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "resume",
+							"resolved": []
+						}
+					]
+				},
+				"R210.1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "skill",
+							"resolved": []
+						}
+					]
+				},
+				"R210.2": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "handoff",
+							"resolved": []
+						}
+					]
+				},
+				"R210.3": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "resume",
+							"resolved": []
+						}
+					]
+				},
+				"R211.1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "skill",
+							"resolved": []
+						}
+					]
+				},
+				"R211.2": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "handoff",
+							"resolved": []
+						}
+					]
+				},
+				"R211.3": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "handoff",
+							"resolved": []
+						}
+					]
+				},
+				"R212.1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "skill",
+							"resolved": []
+						}
+					]
+				},
+				"R212.2": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "extensions",
+							"resolved": []
+						}
+					]
+				},
+				"R213.1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "skill",
+							"resolved": []
+						}
+					]
+				},
+				"R213.2": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "handoff",
+							"resolved": []
+						}
+					]
+				},
+				"R213.3": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "handoff",
+							"resolved": []
+						}
+					]
+				},
+				"R214.1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "skill",
+							"resolved": []
+						}
+					]
+				},
+				"R214.2": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "handoff",
+							"resolved": []
+						}
+					]
+				},
+				"R214.3": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "handoff",
 							"resolved": []
 						}
 					]
@@ -6355,6 +7579,200 @@
 						}
 					]
 				},
+				"R209": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "UC2",
+							"resolved": [
+								".agents/spec/checkpoint/resume/spec.md#UC2"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "resume-ref",
+							"resolved": []
+						},
+						{
+							"list": "sdd.from",
+							"item": "E114",
+							"resolved": [
+								".agents/spec/checkpoint/resume/spec.md#E114"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "E115",
+							"resolved": [
+								".agents/spec/checkpoint/resume/spec.md#E115"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "E117",
+							"resolved": [
+								".agents/spec/checkpoint/resume/spec.md#E117"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "E118",
+							"resolved": [
+								".agents/spec/checkpoint/resume/spec.md#E118"
+							]
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-25",
+							"resolved": []
+						}
+					]
+				},
+				"R210": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "UC2",
+							"resolved": [
+								".agents/spec/checkpoint/resume/spec.md#UC2"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "resume-ref",
+							"resolved": []
+						},
+						{
+							"list": "sdd.from",
+							"item": "E119",
+							"resolved": [
+								".agents/spec/checkpoint/resume/spec.md#E119"
+							]
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-25",
+							"resolved": []
+						}
+					]
+				},
+				"R211": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "UC2",
+							"resolved": [
+								".agents/spec/checkpoint/resume/spec.md#UC2"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "resume-ref",
+							"resolved": []
+						},
+						{
+							"list": "sdd.from",
+							"item": "E116",
+							"resolved": [
+								".agents/spec/checkpoint/resume/spec.md#E116"
+							]
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-25",
+							"resolved": []
+						}
+					]
+				},
+				"R212": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "UC2",
+							"resolved": [
+								".agents/spec/checkpoint/resume/spec.md#UC2"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "extensions",
+							"resolved": []
+						},
+						{
+							"list": "sdd.from",
+							"item": "resume-ref",
+							"resolved": []
+						},
+						{
+							"list": "sdd.from",
+							"item": "E120",
+							"resolved": [
+								".agents/spec/checkpoint/resume/spec.md#E120"
+							]
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-25",
+							"resolved": []
+						}
+					]
+				},
+				"R213": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "UC2",
+							"resolved": [
+								".agents/spec/checkpoint/resume/spec.md#UC2"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "resume-ref",
+							"resolved": []
+						},
+						{
+							"list": "sdd.from",
+							"item": "E29",
+							"resolved": [
+								".agents/spec/checkpoint/resume/spec.md#E29"
+							]
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-25",
+							"resolved": []
+						}
+					]
+				},
+				"R214": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "UC2",
+							"resolved": [
+								".agents/spec/checkpoint/resume/spec.md#UC2"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "resume-ref",
+							"resolved": []
+						},
+						{
+							"list": "sdd.from",
+							"item": "E29",
+							"resolved": [
+								".agents/spec/checkpoint/resume/spec.md#E29"
+							]
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-25",
+							"resolved": []
+						}
+					]
+				},
 				"UC2": {
 					"references": [
 						{
@@ -7052,11 +8470,29 @@
 						}
 					]
 				},
+				"R96.2": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "handoff",
+							"resolved": []
+						}
+					]
+				},
 				"R97.1": {
 					"references": [
 						{
 							"list": "sdd.from",
 							"item": "skill",
+							"resolved": []
+						}
+					]
+				},
+				"R97.2": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "handoff",
 							"resolved": []
 						}
 					]
@@ -7116,6 +8552,15 @@
 					]
 				},
 				"R105.1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "skill",
+							"resolved": []
+						}
+					]
+				},
+				"R106.1": {
 					"references": [
 						{
 							"list": "sdd.from",
@@ -7206,6 +8651,15 @@
 					]
 				},
 				"R154.1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "skill",
+							"resolved": []
+						}
+					]
+				},
+				"R161.1": {
 					"references": [
 						{
 							"list": "sdd.from",
@@ -8939,6 +10393,11 @@
 							"list": "sdd.decided-by",
 							"item": "Council 2026-12-24",
 							"resolved": []
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-25",
+							"resolved": []
 						}
 					]
 				},
@@ -10252,6 +11711,74 @@
 			},
 			"retired": []
 		},
+		"src/checkpoint/bare.spec.md": {
+			"statements": {
+				"E1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "bare",
+							"resolved": []
+						}
+					]
+				},
+				"E2": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "bare",
+							"resolved": []
+						}
+					]
+				},
+				"E3": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "bare",
+							"resolved": []
+						}
+					]
+				},
+				"E4": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "bare",
+							"resolved": []
+						}
+					]
+				},
+				"E5": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "bare",
+							"resolved": []
+						}
+					]
+				},
+				"E6": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "bare",
+							"resolved": []
+						}
+					]
+				},
+				"E7": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "bare",
+							"resolved": []
+						}
+					]
+				}
+			},
+			"retired": []
+		},
 		"src/checkpoint/commit.spec.md": {
 			"statements": {
 				"E1": {
@@ -10307,6 +11834,47 @@
 			},
 			"retired": []
 		},
+		"src/checkpoint/consolidate.spec.md": {
+			"statements": {
+				"E1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "consolidate",
+							"resolved": []
+						}
+					]
+				},
+				"E2": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "consolidate",
+							"resolved": []
+						}
+					]
+				},
+				"E3": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "consolidate",
+							"resolved": []
+						}
+					]
+				},
+				"E4": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "consolidate",
+							"resolved": []
+						}
+					]
+				}
+			},
+			"retired": []
+		},
 		"src/checkpoint/delete.spec.md": {
 			"statements": {
 				"E1": {
@@ -10323,6 +11891,56 @@
 						{
 							"list": "sdd.from",
 							"item": "delete",
+							"resolved": []
+						}
+					]
+				}
+			},
+			"retired": []
+		},
+		"src/checkpoint/handoff.spec.md": {
+			"statements": {
+				"E1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "handoff",
+							"resolved": []
+						}
+					]
+				},
+				"E2": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "handoff",
+							"resolved": []
+						}
+					]
+				},
+				"E3": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "handoff",
+							"resolved": []
+						}
+					]
+				},
+				"E4": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "handoff",
+							"resolved": []
+						}
+					]
+				},
+				"E5": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "handoff",
 							"resolved": []
 						}
 					]
@@ -10409,6 +12027,38 @@
 						{
 							"list": "sdd.from",
 							"item": "list",
+							"resolved": []
+						}
+					]
+				},
+				"E10": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "list",
+							"resolved": []
+						}
+					]
+				}
+			},
+			"retired": []
+		},
+		"src/checkpoint/pick.spec.md": {
+			"statements": {
+				"E1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "pick",
+							"resolved": []
+						}
+					]
+				},
+				"E2": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "pick",
 							"resolved": []
 						}
 					]
@@ -10531,6 +12181,52 @@
 							"resolved": []
 						}
 					]
+				},
+				"E6": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "resume",
+							"resolved": []
+						},
+						{
+							"list": "sdd.from",
+							"item": "pick",
+							"resolved": []
+						}
+					]
+				},
+				"E7": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "resume",
+							"resolved": []
+						},
+						{
+							"list": "sdd.from",
+							"item": "pick",
+							"resolved": []
+						}
+					]
+				},
+				"E8": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "resume",
+							"resolved": []
+						}
+					]
+				},
+				"E9": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "resume",
+							"resolved": []
+						}
+					]
 				}
 			},
 			"retired": []
@@ -10542,6 +12238,11 @@
 						{
 							"list": "sdd.from",
 							"item": "show",
+							"resolved": []
+						},
+						{
+							"list": "sdd.from",
+							"item": "pick",
 							"resolved": []
 						}
 					]
@@ -10697,6 +12398,24 @@
 					]
 				},
 				"E4": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "cli",
+							"resolved": []
+						}
+					]
+				},
+				"E5": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "cli",
+							"resolved": []
+						}
+					]
+				},
+				"E6": {
 					"references": [
 						{
 							"list": "sdd.from",

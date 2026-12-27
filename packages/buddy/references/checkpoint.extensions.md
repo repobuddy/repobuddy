@@ -44,6 +44,13 @@ Runs in `resume`, with step 3.
 - **Returns:** the context to load besides the working method and settled decisions: files to read, skills
   to use, state to restore. Nothing is reloaded that the checkpoint does not name.
 
+## elsewhere
+
+Runs in `resume` when the checkpoint's branch is checked out in another worktree of the repository.
+
+- **Receives:** the slug, the branch, and that worktree's path.
+- **Returns:** zero or more offers, listed beside the move and never taken on the user's behalf.
+
 ## offer
 
 Runs at the end of `save` (after step 9, before the report) and at the end of `resume` (step 7).

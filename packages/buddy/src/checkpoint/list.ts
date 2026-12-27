@@ -95,6 +95,7 @@ interface NearbyRepo {
 		branch?: string | undefined
 		updated?: string | undefined
 		next?: string | undefined
+		completed?: string | undefined
 	}>
 }
 
@@ -118,6 +119,8 @@ export interface ListOptions {
 	repoPath?: string | undefined
 	/** Add every other repository's checkpoints in the home store. */
 	all?: boolean | undefined
+	/** Only the checkpoints outside this repo: every other repo's, and those of none. Implies `all`. */
+	others?: boolean | undefined
 	/** Default `process.cwd()`. */
 	cwd?: string | undefined
 	/** Default `os.homedir()`. */
@@ -620,7 +623,7 @@ export function listCheckpoints(options: ListOptions = {}): CheckpointList {
 
 	// One group of slugs per repo: a slug names one checkpoint only within its repo.
 	const groups = [bySlugMap(repo ? repoCopies(home, repo) : readCopies('home', storeRoot(home)))]
-	if (options.all) {
+	if (options.all || options.others) {
 		const listed = new Set([...(groups[0] as Map<string, CheckpointCopy[]>).values()].flat().map((c) => c.path))
 		for (const key of storeKeys(home)) {
 			if (key === repo?.key) continue
@@ -658,6 +661,11 @@ export function listCheckpoints(options: ListOptions = {}): CheckpointList {
 		}
 	}
 	rows.sort((a, b) => time(b.updated) - time(a.updated) || a.slug.localeCompare(b.slug))
+	if (options.others) {
+		// Outside a repo every row is outside the folder; in one, leave out this repo's and its plan files.
+		const outside = repo ? rows.filter((r) => r.kind === undefined && r.namesThisRepo !== true) : rows
+		return { repo, folders, checkpoints: outside }
+	}
 	if (repo || options.all) return { repo, folders, checkpoints: rows }
 	const nearby = { under: cwd, repos: nearbyRepos(cwd, home, options.scanDepth ?? 3) }
 	return { repo, folders, checkpoints: rows, nearby }
@@ -667,9 +675,9 @@ export function listCheckpoints(options: ListOptions = {}): CheckpointList {
 const SCAN_LIMIT = 5000
 
 /** The repos below `dir`, at most `depth` levels down, that have checkpoints in the store or their
- *  common git dir. It skips hidden folders and `node_modules`, does not descend into a repo, and lists each common dir
+ *  common git dir, or with `withNone` every one of them. It skips hidden folders and `node_modules`, does not descend into a repo, and lists each common dir
  *  once, so the worktrees of one repo show as the first checkout found. */
-function nearbyRepos(dir: string, home: string, depth: number): NearbyRepo[] {
+export function nearbyRepos(dir: string, home: string, depth: number, withNone = false): NearbyRepo[] {
 	const found: NearbyRepo[] = []
 	const seen = new Set<string>()
 	let budget = SCAN_LIMIT
@@ -696,10 +704,11 @@ function nearbyRepos(dir: string, home: string, depth: number): NearbyRepo[] {
 			const checkpoints = [...bySlugMap(copies).values()].map((group) => {
 				const [{ slug, path, parsed }] = group.sort(byNewest) as [CheckpointCopy]
 				const { fields, title, next } = parsed
-				return { slug, title: title ?? slug, path, branch: fields['branch'], updated: fields['updated'], next }
+				const { branch, updated } = fields
+				return { slug, title: title ?? slug, path, branch, updated, next, completed: completedAt(fields) }
 			})
 			checkpoints.sort((a, b) => time(b.updated) - time(a.updated) || a.slug.localeCompare(b.slug))
-			if (checkpoints.length > 0) found.push({ root: folder, commonDir, checkpoints })
+			if (withNone || checkpoints.length > 0) found.push({ root: folder, commonDir, checkpoints })
 			return
 		}
 		for (const e of entries.sort((a, b) => a.name.localeCompare(b.name))) {
@@ -780,6 +789,7 @@ function formatNearby(nearby: NonNullable<CheckpointList['nearby']>): string[] {
 			out.push(`  ${c.title} (${c.slug})`)
 			if (c.branch !== undefined) out.push(`    branch: ${c.branch}`)
 			if (c.updated) out.push(`    updated: ${c.updated}`)
+			if (c.completed) out.push(`    completed: ${c.completed}`)
 			if (c.next) out.push(`    next: ${c.next}`)
 		}
 	}

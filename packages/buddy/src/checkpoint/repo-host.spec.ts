@@ -6,7 +6,7 @@ import { describe, expect, it } from '@jest/globals'
 import { deleteCheckpoint } from './delete.js'
 import { listCheckpoints } from './list.js'
 import { pruneCheckpoints } from './prune.js'
-import { resumeCheckpoint } from './resume.js'
+import { formatResume, resumeCheckpoint } from './resume.js'
 import { showCheckpoint } from './show.js'
 import { writeCheckpoint } from './write.js'
 
@@ -45,8 +45,14 @@ describe('a checkpoint that records its host', () => {
 
 		expect(slugs(gitlab, home)).toEqual([])
 		expect(() => showCheckpoint({ cwd: gitlab, home, target: 'task' })).toThrow('no checkpoint task')
-		expect(resumeCheckpoint({ cwd: gitlab, home, target: 'task', ...session }).verdict).toBe('not-found')
-		expect(resumeCheckpoint({ cwd: gitlab, home, target: file, ...session }).verdict).toBe('other-repo')
+		const asked = resumeCheckpoint({ cwd: gitlab, home, target: 'task', ...session })
+		expect(asked).toMatchObject({ verdict: 'repo-unknown', stop: true })
+		expect(asked.resumedAt).toBeUndefined()
+		// It names both hosts, so the clone is not taken for the checkpoint's repository.
+		expect(asked.findings[0]?.message).toContain('github.com/acme/app')
+		expect(asked.findings[0]?.message).toContain('gitlab.com/acme/app')
+		expect(readFileSync(file, 'utf8')).toBe(saved)
+		expect(resumeCheckpoint({ cwd: gitlab, home, target: file, ...session }).verdict).toBe('repo-unknown')
 		writeCheckpoint({ cwd: gitlab, home, slug: 'task', content: text('x') })
 		expect(readFileSync(file, 'utf8')).toBe(saved)
 		deleteCheckpoint({ cwd: gitlab, home, slug: 'task' })
@@ -54,6 +60,16 @@ describe('a checkpoint that records its host', () => {
 		expect(readFileSync(file, 'utf8')).toBe(saved)
 	})
 
+	it('resumes where the session is, naming the other host, once told the repository is not here', () => {
+		const { home, store, gitlab } = twoHosts()
+		const file = join(store, 'task.md')
+		writeFileSync(file, text('github.com/acme/app'))
+
+		const result = resumeCheckpoint({ cwd: gitlab, home, target: 'task', repoAt: 'none', ...session })
+		expect(result.verdict).toBe('continue')
+		expect(formatResume(result)).toContain('is for repo github.com/acme/app, which is not on this machine.')
+		expect(readFileSync(file, 'utf8')).toContain('repo: github.com/acme/app')
+	})
 	it('is listed, resumed and moved in its own repo', () => {
 		const { home, store, github } = twoHosts()
 		const file = join(store, 'task.md')

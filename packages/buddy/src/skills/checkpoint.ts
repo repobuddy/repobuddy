@@ -2,12 +2,15 @@
  * The checkpoint skill's file work: list the checkpoints, resume one, write one, delete one, and
  * commit copies.
  *
- *   node scripts/repobuddy.mjs checkpoint list [<repo path>] [--all] [--json]
- *   node scripts/repobuddy.mjs checkpoint resume <slug|path> --harness <name> --session <id> [--pid <pid>] [--confirmed] [--json]
+ *   node scripts/repobuddy.mjs checkpoint bare [--fresh] [--unsaved] [--mine <slug>]... [--strayed]
+ *   node scripts/repobuddy.mjs checkpoint list [<repo path>] [--all] [--others] [--json]
+ *   node scripts/repobuddy.mjs checkpoint resume [<slug|path>] --harness <name> --session <id> [--pid <pid>] [--repo-at <path>|none] [--confirmed] [--json]
+ *   node scripts/repobuddy.mjs checkpoint consolidate <slug>
+ *   node scripts/repobuddy.mjs checkpoint handoff <slug> <repo root> --harness <name>
  *   node scripts/repobuddy.mjs checkpoint write <slug> [<repo path>] [--home] [--resumed-at <at> [--keep-resumed]] [--continues <slug>]... [--force] < checkpoint.md
  *   node scripts/repobuddy.mjs checkpoint delete <slug> [<repo path>] [--unstaged]
  *   node scripts/repobuddy.mjs checkpoint show <slug|path> [<repo path>]
- *   node scripts/repobuddy.mjs checkpoint complete <slug> [<repo path>] [--resumed-at <at>] [--force]
+ *   node scripts/repobuddy.mjs checkpoint complete <slug> [<repo path>] [--resumed-at <at>] [--force] [--ask-delete]
  *   node scripts/repobuddy.mjs checkpoint prune [<repo path>] [--dry-run] [--yes] [--only <slug>]... [--json]
  *   node scripts/repobuddy.mjs checkpoint mark-resumed <path> --harness <name> --session <id> [--pid <pid>]
  *   node scripts/repobuddy.mjs checkpoint commit [<slug>...] [--drop <slug>...] [--allow <word>...] [--message <msg>]
@@ -15,6 +18,20 @@
  * Checkpoints live under `~/.agents/repobuddy/checkpoints/` (checkpoint/store.ts): a repo's in
  * `<host>/<path>/` of its `origin` remote, or `local/<folder>-<hash>/` without one; those of no repo in
  * the root.
+ *
+ * `bare` answers the skill named with nothing else asked. The flags are the agent's judgment of its session:
+ * `--fresh` (no earlier request and no tool use), `--unsaved` (work to save), `--mine <slug>` for each
+ * checkpoint it resumed or wrote, and `--strayed` (work outside that one's goal). It prints `do:` (`resume`,
+ * `save [<slug>]`, `help`, or `nothing to save`), with `ask:` and `no one to ask:` lines when there is a
+ * question, and writes nothing.
+ *
+ * `list --others` lists only the checkpoints outside the current repo: every other repo's, and those of none.
+ *
+ * `consolidate` adds an unfinished checkpoint's settled decisions and dead ends to the unfinished plan file of
+ * the same name, gives the plan the checkpoint's `## NEXT` when that was saved later, and asks whether to
+ * delete the checkpoint.
+ *
+ * `handoff` prints the lines that resume a checkpoint from another repository's root, for the harness.
  *
  * `list` writes nothing. Inside a git repo, or given a path in one, it reads the repo's store folder,
  * the common git dir's `repobuddy/checkpoints/` (where earlier versions wrote), the checkout's
@@ -34,12 +51,14 @@
  * `cancelled`, and no plan `status` that ends it. A plan row has `kind: plan`, the plan's `name` as its
  * title, its todo count, its first unfinished todo and its `## NEXT` line. `mark-resumed` also marks a plan file.
  *
- * `resume` runs the checks of the skill's references/resume.md on one checkpoint and prints one
- * verdict: `continue`; a stop (`not-found`, `other-repo`, `checked-out-elsewhere` with the line
+ * `resume` picks the checkpoint the name means, or with none the only unfinished one, checks it, and prints one
+ * verdict: `continue`; a stop (`not-found`, `pick`, `shared-name`, `only-completed`, `repo-unknown`,
+ * `other-repo`, `checked-out-elsewhere` with the line
  * `Branch <branch> is checked out at <path>.`, `not-checked-out` with the line
  * `Branch <branch> is not checked out in any worktree of this repo.`); or a finding the user has to
  * agree to go past (`in-use`, `completed`, `depends-on`, `commits-since` with its `git log` range,
- * `missing-not-in-git`), which `--confirmed` accepts. It writes the `resumed:` marker, as
+ * `missing-not-in-git`), which `--confirmed` accepts. The lines after the findings are what to carry out or
+ * hand back, `ask:` is the question for the user, and `no one to ask:` what to do without an answer. It writes the `resumed:` marker, as
  * `mark-resumed` does, only on `continue`.
  *
  * `write` reads the whole checkpoint file from stdin and writes it to `<slug>.md` in the store folder of
@@ -90,22 +109,29 @@
  */
 
 import { readFileSync } from 'node:fs'
+import { bareAnswer, formatBare } from '../checkpoint/bare.js'
 import { commitCheckpoints, RedactionError } from '../checkpoint/commit.js'
 import { completeCheckpoint } from '../checkpoint/complete.js'
+import { consolidateCheckpoint, formatConsolidated } from '../checkpoint/consolidate.js'
 import { deleteCheckpoint } from '../checkpoint/delete.js'
+import { handoffLines } from '../checkpoint/handoff.js'
 import { formatList, listCheckpoints, NotARepoError } from '../checkpoint/list.js'
+import { deleteQuestion } from '../checkpoint/pick.js'
 import { formatPrune, pruneCheckpoints } from '../checkpoint/prune.js'
 import { formatResume, resumeCheckpoint } from '../checkpoint/resume.js'
 import { showCheckpoint } from '../checkpoint/show.js'
 import { InvalidCheckpointError, markResumed, ResumedElsewhereError, writeCheckpoint } from '../checkpoint/write.js'
 
 const USAGE = [
-	'usage: repobuddy.mjs checkpoint list [<repo path>] [--all] [--json]',
-	'       repobuddy.mjs checkpoint resume <slug|path> --harness <name> --session <id> [--pid <pid>] [--confirmed] [--json]',
+	'usage: repobuddy.mjs checkpoint list [<repo path>] [--all] [--others] [--json]',
+	'       repobuddy.mjs checkpoint bare [--fresh] [--unsaved] [--mine <slug>]... [--strayed]',
+	'       repobuddy.mjs checkpoint resume [<slug|path>] --harness <name> --session <id> [--pid <pid>] [--repo-at <path>|none] [--confirmed] [--json]',
+	'       repobuddy.mjs checkpoint consolidate <slug>',
+	'       repobuddy.mjs checkpoint handoff <slug> <repo root> --harness <name>',
 	'       repobuddy.mjs checkpoint write <slug> [<repo path>] [--home] [--resumed-at <at> [--keep-resumed]] [--continues <slug>]... [--force] < checkpoint.md',
 	'       repobuddy.mjs checkpoint delete <slug> [<repo path>] [--unstaged]',
 	'       repobuddy.mjs checkpoint show <slug|path> [<repo path>]',
-	'       repobuddy.mjs checkpoint complete <slug> [<repo path>] [--resumed-at <at>] [--force]',
+	'       repobuddy.mjs checkpoint complete <slug> [<repo path>] [--resumed-at <at>] [--force] [--ask-delete]',
 	'       repobuddy.mjs checkpoint prune [<repo path>] [--dry-run] [--yes] [--only <slug>]... [--json]',
 	'       repobuddy.mjs checkpoint mark-resumed <path> --harness <name> --session <id> [--pid <pid>]',
 	'       repobuddy.mjs checkpoint commit [<slug>...] [--drop <slug>...] [--allow <word>...] [--message <msg>]',
@@ -116,18 +142,45 @@ function usage(message: string): never {
 	process.exit(2)
 }
 
+function bare(rest: string[]): void {
+	const flags = new Set<string>()
+	const mine: string[] = []
+	for (let i = 0; i < rest.length; i++) {
+		const a = rest[i] as string
+		if (a === '--fresh' || a === '--unsaved' || a === '--strayed') flags.add(a)
+		else if (a === '--mine') {
+			const slug = rest[++i]
+			if (slug === undefined) usage(`missing value for ${a}`)
+			mine.push(slug)
+		} else usage(`unknown argument "${a}"`)
+	}
+	const answer = bareAnswer({
+		fresh: flags.has('--fresh'),
+		unsaved: flags.has('--unsaved'),
+		strayed: flags.has('--strayed'),
+		mine,
+	})
+	process.stdout.write(formatBare(answer))
+}
+
 function list(rest: string[]): void {
 	let json = false
+	let others = false
 	let all = false
 	let repoPath: string | undefined
 	for (const a of rest) {
 		if (a === '--json') json = true
 		else if (a === '--all') all = true
+		else if (a === '--others') others = true
 		else if (a.startsWith('-')) usage(`unknown argument "${a}"`)
 		else if (repoPath === undefined) repoPath = a
 		else usage(`unexpected argument "${a}"`)
 	}
-	const result = listCheckpoints({ ...(repoPath === undefined ? {} : { repoPath }), ...(all ? { all } : {}) })
+	const result = listCheckpoints({
+		...(repoPath === undefined ? {} : { repoPath }),
+		...(all ? { all } : {}),
+		...(others ? { others } : {}),
+	})
 	process.stdout.write(json ? `${JSON.stringify(result, null, 2)}\n` : formatList(result))
 }
 
@@ -171,46 +224,70 @@ function write(rest: string[], readInput: () => string): void {
 	process.stdout.write(`${path}\n`)
 }
 
-/** The one positional argument, `--harness`, `--session` and `--pid`, and the switches in `switches`. */
-function sessionArgs(rest: string[], what: string, switches: string[] = []) {
+/** The positional argument, the valued flags in `valued` and `--harness`, and the switches in `switches`. */
+function sessionArgs(rest: string[], valued: string[], switches: string[] = []) {
 	const flags: Record<string, string> = {}
 	const on = new Set<string>()
-	let target: string | undefined
+	const positional: string[] = []
 	for (let i = 0; i < rest.length; i++) {
 		const a = rest[i] as string
-		if (a === '--harness' || a === '--session' || a === '--pid') {
+		if (a === '--harness' || valued.includes(a)) {
 			const value = rest[++i]
 			if (value === undefined) usage(`missing value for ${a}`)
 			flags[a.slice(2)] = value
 		} else if (switches.includes(a)) on.add(a)
 		else if (a.startsWith('-')) usage(`unknown argument "${a}"`)
-		else if (target === undefined) target = a
-		else usage(`unexpected argument "${a}"`)
+		else positional.push(a)
 	}
-	if (target === undefined) usage(`missing ${what}`)
 	const { harness, session } = flags
-	if (!harness || !session) usage('--harness and --session are required')
+	if (!harness) usage('--harness is required')
 	let pid: number | undefined
 	if (flags['pid'] !== undefined) {
 		pid = Number(flags['pid'])
 		if (!Number.isInteger(pid) || pid <= 0) usage(`--pid must be a process id, not "${flags['pid']}"`)
 	}
-	return { target, harness, session, pid, on }
+	return { positional, harness, session, pid, on, repoAt: flags['repo-at'] }
 }
 
 function mark(rest: string[]): void {
-	const { target: path, harness, session, pid } = sessionArgs(rest, 'checkpoint path')
+	const { positional, harness, session, pid } = sessionArgs(rest, ['--session', '--pid'])
+	const [path, extra] = positional
+	if (path === undefined) usage('missing checkpoint path')
+	if (extra !== undefined) usage(`unexpected argument "${extra}"`)
+	if (!session) usage('--session is required')
 	const { at } = markResumed({ path, harness, session, pid })
 	process.stdout.write(`${at}\n`)
 }
 
 function resume(rest: string[]): void {
-	const { target, harness, session, pid, on } = sessionArgs(rest, 'checkpoint slug or path', ['--confirmed', '--json'])
-	const result = resumeCheckpoint({ target, harness, session, pid, confirmed: on.has('--confirmed') })
+	const { positional, harness, session, pid, on, repoAt } = sessionArgs(
+		rest,
+		['--session', '--pid', '--repo-at'],
+		['--confirmed', '--json'],
+	)
+	const [target, extra] = positional
+	if (extra !== undefined) usage(`unexpected argument "${extra}"`)
+	if (!session) usage('--session is required')
+	const result = resumeCheckpoint({ target, harness, session, pid, repoAt, confirmed: on.has('--confirmed') })
 	if (on.has('--json')) {
 		const { row: _row, ...rest } = result
 		process.stdout.write(`${JSON.stringify(rest, null, 2)}\n`)
 	} else process.stdout.write(formatResume(result))
+}
+
+function consolidate(rest: string[]): void {
+	const [slug, extra] = rest
+	if (slug === undefined || slug.startsWith('-')) usage('missing slug')
+	if (extra !== undefined) usage(`unexpected argument "${extra}"`)
+	process.stdout.write(formatConsolidated(slug, consolidateCheckpoint({ slug })))
+}
+
+function handoff(rest: string[]): void {
+	const { positional, harness } = sessionArgs(rest, [])
+	const [slug, root, extra] = positional
+	if (slug === undefined || root === undefined) usage('missing checkpoint slug or repo root')
+	if (extra !== undefined) usage(`unexpected argument "${extra}"`)
+	process.stdout.write(`${handoffLines(harness, root, slug).join('\n')}\n`)
 }
 
 function remove(rest: string[]): void {
@@ -235,17 +312,20 @@ function show(rest: string[]): void {
 	if (flag !== undefined) usage(`unknown argument "${flag}"`)
 	if (target === undefined) usage('missing checkpoint slug or path')
 	if (extra !== undefined) usage(`unexpected argument "${extra}"`)
-	const { path, content } = showCheckpoint({ target, repoPath })
-	process.stdout.write(`path: ${path}\n\n${content}`)
+	const { path, content, also = [] } = showCheckpoint({ target, repoPath })
+	const shown = [{ path, content }, ...also].map((c) => `path: ${c.path}\n\n${c.content}`)
+	process.stdout.write(shown.join('\n'))
 }
 
 function complete(rest: string[]): void {
 	let force = false
+	let askDelete = false
 	let resumedAt: string | undefined
 	const positional: string[] = []
 	for (let i = 0; i < rest.length; i++) {
 		const a = rest[i] as string
 		if (a === '--force') force = true
+		else if (a === '--ask-delete') askDelete = true
 		else if (a === '--resumed-at') {
 			resumedAt = rest[++i]
 			if (resumedAt === undefined) usage(`missing value for ${a}`)
@@ -257,6 +337,10 @@ function complete(rest: string[]): void {
 	if (extra !== undefined) usage(`unexpected argument "${extra}"`)
 	const done = completeCheckpoint({ slug, repoPath, resumedAt, force })
 	process.stdout.write(`completed ${done.path}\n`)
+	if (askDelete) {
+		const { ask, otherwise, steps } = deleteQuestion([slug])
+		process.stdout.write(`ask: ${ask}\nno one to ask: ${otherwise}\n${steps.join('\n')}\n`)
+	}
 }
 
 function prune(rest: string[]): void {
@@ -317,7 +401,10 @@ export async function main(
 ): Promise<void> {
 	const [command, ...rest] = argv
 	try {
-		if (command === 'list') list(rest)
+		if (command === 'bare') bare(rest)
+		else if (command === 'list') list(rest)
+		else if (command === 'consolidate') consolidate(rest)
+		else if (command === 'handoff') handoff(rest)
 		else if (command === 'resume') resume(rest)
 		else if (command === 'write') write(rest, readInput)
 		else if (command === 'delete') remove(rest)

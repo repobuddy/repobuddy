@@ -88,7 +88,11 @@ describe('resumeCheckpoint', () => {
 		const result = run(root, home, 'fix-it', { confirmed: true })
 		expect(result.verdict).toBe('checked-out-elsewhere')
 		expect(result.stop).toBe(true)
-		expect(formatResume(result)).toContain(`\nBranch side is checked out at ${linked}.\n`)
+		// The line before it says to copy it: printed bare, agents fold it into a sentence of their own.
+		expect(formatResume(result)).toMatch(
+			/^verdict: checked-out-elsewhere\nreport this stop with the next line first, .*:\n/,
+		)
+		expect(formatResume(result)).toContain(`:\nBranch side is checked out at ${linked}.\n`)
 		expect(formatResume(result)).toContain('not resumed: this verdict stops the resume')
 		expect(readFileSync(path, 'utf8')).toBe(before)
 	})
@@ -99,12 +103,15 @@ describe('resumeCheckpoint', () => {
 		const result = run(root, home, 'fix-it')
 		expect(result.verdict).toBe('not-checked-out')
 		expect(result.findings[0]?.message).toBe('Branch gone is not checked out in any worktree of this repo.')
+		expect(formatResume(result)).toMatch(
+			/\nreport this stop with the next line first, .*:\nBranch gone is not checked out/,
+		)
 	})
 
 	it('stops when the checkpoint names another repo', () => {
 		const { root, home } = makeRepo()
 		save(root, 'fix-it', { repo: 'acme/other', branch: 'main' })
-		expect(run(root, home, 'fix-it').verdict).toBe('other-repo')
+		expect(run(root, home, 'fix-it').verdict).toBe('repo-unknown')
 	})
 
 	it('reports the commits since the checkpoint with their range, and asks', () => {
@@ -198,7 +205,7 @@ describe('resumeCheckpoint', () => {
 		save(root, 'near', { repo: 'app', branch: 'none' })
 		const path = save(other.root, 'far', { repo: 'elsewhere', branch: 'main', 'depends-on': '[near, gone]' })
 		const result = run(root, home, path)
-		expect(result).toMatchObject({ verdict: 'other-repo', slug: 'far', path })
+		expect(result).toMatchObject({ verdict: 'repo-unknown', slug: 'far', path })
 		expect(result.row?.waitsOn).toEqual(['near'])
 	})
 

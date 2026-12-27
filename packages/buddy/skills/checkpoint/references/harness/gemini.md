@@ -3,36 +3,22 @@
 Gemini CLI has no command that moves a live session to another directory. Its built-in commands have
 no `/cd`. Hand back a fresh session.
 
-## Hand-off
+## Another repo and another worktree
 
-Give the user this command to run in a terminal, then stop:
+No command moves a session. `checkpoint handoff` and `resume` print
+`cd <repo-root> && gemini -i "Use the checkpoint skill to resume <slug>"`: `-i` runs the prompt and stays
+interactive, there is no working-directory flag, and a skill is picked by the model, so the prompt names it. If it
+doesn't activate, check `/skills list`. `/directory add` is not a move: instructions and skills stay the launch
+directory's.
 
-```sh
-cd <repo-root> && gemini -i "Use the checkpoint skill to resume <slug>"
-```
-
-`-i`/`--prompt-interactive` runs the prompt and continues in interactive mode. There is no documented
-flag that sets the working directory, so `cd` first. Gemini CLI documents no syntax for invoking a skill
-directly. The model activates a skill when the request matches it, so the prompt names the skill.
-
-## Fallback
-
-None needed: the fresh session is the only hand-off. If the skill doesn't activate, run `/skills list`
-in the new session to check that `checkpoint` is installed and enabled.
-
-## Caveats
-
-- `/directory add <path>` (alias `/dir`) is not a move. It adds a directory to the workspace, but the
-  project root, instructions and skills stay the launch directory's. `/memory reload` scans an added
-  directory's `GEMINI.md` only when `context.loadMemoryFromIncludeDirectories` is `true`, and it is
-  `false` by default. `--include-directories` at startup has the same limits.
-- No minimum version is documented for any of this.
+The project's README says free and Google AI Pro and Ultra users moved to Antigravity CLI (`agy`) on 2026-06-18;
+Gemini CLI is now for enterprise and paid API keys. These notes don't cover `agy`.
 
 ## Resume marker
 
 For the `resumed:` block: `harness` is `gemini`. Gemini CLI gives the agent's shell commands no session id
 or process id: it adds only `GEMINI_CLI=1` and `GEMINI_CLI_IN_SHELL=1`. The session id reaches hooks, as
-`$GEMINI_SESSION_ID` and as `session_id` in their input. Write `session` only when the id is known, and no
+`$GEMINI_SESSION_ID` and as `session_id` in their input. Pass `--session unknown` when the id is not known, and no
 `pid` or `started`: liveness reads as unknown.
 
 **Current-session lookup: none.** One process can switch sessions: `/clear` (alias `/new`) starts a new
@@ -48,6 +34,7 @@ lock or per-process state file.
 - Configuration, `context.loadMemoryFromIncludeDirectories`:
   https://github.com/google-gemini/gemini-cli/blob/main/docs/reference/configuration.md
 - Skills, model activation and `/skills list`: https://geminicli.com/docs/cli/skills/
+- Antigravity CLI notice: https://github.com/google-gemini/gemini-cli#readme
 - Hook input `session_id` ("Unique ID for the current session"):
   https://github.com/google-gemini/gemini-cli/blob/main/docs/hooks/reference.md
 - Read in the `@google/gemini-cli` 0.73.0 npm bundle (`npm pack`, not run): the shell tool's environment adds

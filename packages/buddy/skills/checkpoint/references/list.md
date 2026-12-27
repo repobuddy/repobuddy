@@ -50,7 +50,7 @@ never `cd`. `checkpoint resume` uses the same listing when it has to ask which c
 
 4. **Stop.** Name `<command> resume <slug>` as the way to open one, with `<command>` from
    [command.md](command.md). For another repo's list, or a repo found under the current folder,
-   resume hands off with the move lines of [resume.md](resume.md); `list` only shows.
+   resume hands off as [resume.md](resume.md) says; `list` only shows.
 
 ## Done when
 
