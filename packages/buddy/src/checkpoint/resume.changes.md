@@ -18,6 +18,8 @@ Induced again 2026-12-25 from resume at 3daa3447. The code is the evidence. The 
 
 Text changed 2026-12-26: the move says to list the `elsewhere` offers; a stop never reached the step that loads them.
 
+Text changed 2026-12-26: a line before the two branch messages says to copy them; agents folded them into their own reason for stopping.
+
 ## E3
 
 Induced 2026-12-24 from resume at 4383ce92. The code is the evidence.

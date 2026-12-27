@@ -508,10 +508,20 @@ export function resumeCheckpoint(options: ResumeOptions): ResumeResult {
 	return result
 }
 
+/**
+ * Said before a branch stop. Printed bare, the line reads as a status: agents fold its branch and path into their
+ * own reason for stopping, and then leave the line itself out.
+ */
+const COPY_NEXT_LINE =
+	'report this stop with the next line first, copied exactly and on a line of its own, since a tool reads it:'
+
 /** The verdict as text: the verdict line, each finding's message (a stop line word for word), then the rest. */
 export function formatResume(result: ResumeResult): string {
 	const out = [`verdict: ${result.verdict}`]
-	for (const f of result.findings) out.push(f.message)
+	for (const f of result.findings) {
+		if (f.kind === 'checked-out-elsewhere' || f.kind === 'not-checked-out') out.push(COPY_NEXT_LINE)
+		out.push(f.message)
+	}
 	out.push(...result.notes, ...result.steps)
 	if (result.ask) out.push(`ask: ${result.ask}`)
 	if (result.otherwise) out.push(`no one to ask: ${result.otherwise}`)
