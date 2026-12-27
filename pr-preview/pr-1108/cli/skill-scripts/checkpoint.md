@@ -140,12 +140,17 @@ no session id or no transcript, and what to look at instead. It writes nothing.
 - `waits on <slug>` appears for each `depends-on` slug that still has an unfinished checkpoint. A completed one is
   not waited on.
 - For a checkpoint with a `resumed:` block, it adds a liveness note:
-  - **alive**: the recorded `pid` runs the harness's process, started at the recorded `started` time, and runs the
+  - **alive**: the recorded `pid` runs the harness's process, the one that was marked, and runs the
     recorded session now. The note says `open in session <session>`.
-  - **dead**: the process is gone, runs another program, started at another time, or runs another session now.
+  - **dead**: the process is gone, runs another program, is another process, or runs another session now.
   - **unknown**: the marker has no `pid`, `started` or `session`, the harness's process name is not known, `ps` fails,
     the harness cannot say which session the process runs, or the committed copy of the file carries the marker.
     Unknown is never read as dead.
+
+  On Linux, the process is the one marked when its boot id and start time in ticks since boot match `start-id`.
+  A marker without `start-id`, such as one written on macOS or by an earlier version, is compared by the `started`
+  text. That text can move when the system clock does, so a harness that says the pid runs the recorded session
+  outweighs a different time.
 
   Only Claude Code can say which session a process runs, from `sessions/<pid>.json` in its config folder
   (`CLAUDE_CONFIG_DIR`, else `~/.claude`).
@@ -349,6 +354,7 @@ resumed:
   session: <id>
   pid: <pid>
   started: <the process's start time, from ps -o lstart=>
+  start-id: <boot id>:<start time in ticks since boot>   # Linux only
 ```
 
 | Argument | Type | Default | Effect |
@@ -356,7 +362,7 @@ resumed:
 | `<path>` | path | required | The checkpoint file, such as a row's `path` from `list --json`. |
 | `--harness` | name | required | The harness that resumed it, such as `claude-code`. |
 | `--session` | id | required | The harness's session id. |
-| `--pid` | process id | none | The harness's process. Without it, `pid` and `started` are left out, and `list` reads the marker as unknown. When `ps` cannot read the start time, only `started` is left out. |
+| `--pid` | process id | none | The harness's process. Without it, `pid`, `started` and `start-id` are left out, and `list` reads the marker as unknown. When `ps` cannot read the start time, only `started` is left out. |
 
 It exits `2` when the file is missing or is not a checkpoint.
 
