@@ -1,7 +1,7 @@
 import { spawnSync } from 'node:child_process'
 import { existsSync, readFileSync } from 'node:fs'
 import { homedir } from 'node:os'
-import { dirname, resolve } from 'node:path'
+import { dirname, join, resolve } from 'node:path'
 import { handoffLines, worktreeMove } from './handoff.js'
 import {
 	type CheckpointList,
@@ -260,6 +260,28 @@ function otherRepo(row: CheckpointRow, list: CheckpointList, options: ResumeOpti
 	)
 }
 
+/**
+ * What the `elsewhere` extension point offers beside a move: the section itself, from the first of `roots` whose
+ * `checkpoint.extensions` fills it. An agent that stops on the move often leaves unopened a file it is only told of.
+ */
+function elsewhereOffers(roots: string[]): string[] {
+	for (const root of roots) {
+		const path = join(root, '.agents', 'references', 'checkpoint.extensions.md')
+		if (!existsSync(path)) continue
+		const lines = readFileSync(path, 'utf8').split(/\r?\n/)
+		const start = lines.findIndex((l) => /^##\s+elsewhere\s*$/.test(l))
+		if (start === -1) continue
+		const rest = lines.slice(start + 1)
+		const end = rest.findIndex((l) => /^#{1,2}\s/.test(l))
+		const text = rest
+			.slice(0, end === -1 ? undefined : end)
+			.join('\n')
+			.trim()
+		if (text) return [`beside the move, also give the user this offer, carrying none of it out (from ${path}):`, text]
+	}
+	return ['beside these, list what the `elsewhere` section of checkpoint.extensions offers, carrying none of it out']
+}
+
 /** What the developer is asked for a finding they can go past. */
 function question(finding: Finding, slug: string): { ask: string; steps?: string[] } {
 	switch (finding.kind) {
@@ -391,11 +413,7 @@ export function resumeCheckpoint(options: ResumeOptions): ResumeResult {
 			const move = worktreeMove(options.harness, row.checkedOut, mainRoot, row.slug)
 			ask = move.ask
 			if (ask) otherwise = 'do not move: hand back the line that starts a session there.'
-			// Said here, where the move is: an agent that stops on these lines never gets to the step that loads it.
-			steps.push(
-				...move.lines,
-				'beside these, list what the `elsewhere` section of checkpoint.extensions offers, carrying none of it out',
-			)
+			steps.push(...move.lines, ...elsewhereOffers([(repo as RepoInfo).root, options.home ?? homedir()]))
 		}
 	}
 

@@ -20,6 +20,8 @@ Text changed 2026-12-26: the move says to list the `elsewhere` offers; a stop ne
 
 Text changed 2026-12-26: a line before the two branch messages says to copy them; agents folded them into their own reason for stopping.
 
+Text changed 2026-12-27: the `elsewhere` section is printed, not only named; agents left its file unopened.
+
 ## E3
 
 Induced 2026-12-24 from resume at 4383ce92. The code is the evidence.

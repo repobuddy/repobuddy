@@ -309,6 +309,25 @@ describe('the question a finding asks', () => {
 		])
 	})
 
+	it('prints the `elsewhere` section an extension gives, the one of the repository before the one of the user', () => {
+		const { base, root, home } = make()
+		sh(root, 'worktree', 'add', '-q', '-b', 'side', join(base, 'linked'))
+		put(store(home), 'x', body({ branch: 'side' }))
+		const offers = () => run(root, home, { target: 'x', harness: 'codex' }).steps.slice(1)
+		const extend = (dir: string, text: string) => put(join(dir, '.agents', 'references'), 'checkpoint.extensions', text)
+
+		const users = extend(home, '## elsewhere\n\nOffer to page the owner.\n')
+		expect(offers()).toEqual([expect.stringContaining(users), 'Offer to page the owner.'])
+		const repos = extend(
+			root,
+			'## check\n\nNothing.\n\n## elsewhere\n\nOffer a note.\nSay who asked.\n\n## offer\n\nNo.\n',
+		)
+		expect(offers()).toEqual([expect.stringContaining(repos), 'Offer a note.\nSay who asked.'])
+		// A file that leaves the point alone does not hide the next one.
+		extend(root, '## elsewhere\n\n## offer\n\nNo.\n')
+		expect(offers()[1]).toBe('Offer to page the owner.')
+	})
+
 	it('asks for each finding it can go past', () => {
 		const { root, home } = make()
 		put(store(home), 'dep', body({}))
