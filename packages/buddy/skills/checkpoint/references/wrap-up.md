@@ -41,9 +41,11 @@ as an issue, ask first; until it is saved, it counts as left.
 
 ## 5. Report
 
-The first line is `Yes, this session can be closed.` or `No, not yet.` Say no when anything is left. Then list:
+Open the reply with `Yes, this session can be closed.` or `No, not yet.`, with no sentence or heading before it.
+Say no when anything is left. Then list:
 
-- **Left:** each item, its state, and who acts (you, the user, or a named person or system).
+- **Left:** each item, its state, and who acts (you, the user, or a named person or system). An item you could not
+  check is left too: say who checks it.
 - **Cleaned up:** what was removed.
 - **Not this session's:** leftovers seen and not touched.
 
@@ -56,6 +58,6 @@ Before reporting done, check each of these against the result. Report any that f
 - **C37.** The reply's first line answers yes or no.
 - **C38.** Each item the session started or promised appears with a state read in this run, or as unchecked with why.
 - **C39.** A release is reported done only when the registry has the version.
-- **C40.** Everything left names who has to act, and a no ends with an offer to finish it or to save a checkpoint.
+- **C40.** Everything left, an unchecked item included, names who has to act, and a no ends with an offer to finish it or to save a checkpoint.
 - **C41.** Nothing was removed that the session did not make or that was not proven landed, and the session is open.
 - **C42.** Every decision or finding only the conversation held was saved somewhere durable, or listed as left.
