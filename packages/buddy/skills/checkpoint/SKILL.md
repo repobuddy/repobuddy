@@ -1,6 +1,6 @@
 ---
 name: checkpoint
-description: "Saves a session's work into topic checkpoints, resumes one, or checks it can close, in any repo. Say \"save a checkpoint\", \"pause this\", \"pick up where we left off\", \"what checkpoints do I have\", \"can we close this session?\", \"are we done?\", or \"clean up finished checkpoints\"."
+description: "Saves a session's work into topic checkpoints, resumes one, or checks it can close, in any repo. Say \"save a checkpoint\", \"pause this\", \"pick up where we left off\", \"what checkpoints do I have\", \"can we close this session?\", \"are we done?\", \"I'm back, is anything left?\", or \"clean up finished checkpoints\"."
 argument-hint: "save [<what to focus on>] [--commit] | resume [<slug> | <path> | <repo path>] | list [<repo path>] [--all] | prune [<repo path>] [--dry-run] | wrap-up | help"
 ---
 
