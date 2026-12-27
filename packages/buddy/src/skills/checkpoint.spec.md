@@ -26,7 +26,7 @@ flowchart TD
   P -->|E6: what follows| o6[holds]
 ```
 
-- **E1** (derived) the commands are `bare`, `list`, `resume`, `consolidate`, `handoff`, `write`, `delete`, `show`, `complete`, `prune`, `mark-resumed` and `commit`; an unknown command, flag or argument prints the usage and exits 2.
+- **E1** (derived) the commands are `bare`, `list`, `resume`, `consolidate`, `handoff`, `write`, `delete`, `show`, `complete`, `prune`, `mark-resumed`, `commit` and `started`; an unknown command, flag or argument prints the usage and exits 2.
   <!-- ail sdd.from: cli -->
 - **E2** (derived) it exits 1 for a path in no repository, a leak, or a resume by another session, and 2 for a text, slug or checkpoint the format does not allow.
   <!-- ail sdd.from: cli -->
