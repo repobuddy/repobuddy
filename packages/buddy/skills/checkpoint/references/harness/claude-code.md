@@ -23,7 +23,8 @@ Claude Code asks for approval itself (skipped only in bypass-permissions mode). 
 the launch folder. A session already in a worktree can enter only one under `.claude/worktrees/`, and the tool is
 refused when `permissions.blockWritesOutsideWorkingDirectories` is on; then use the fresh session.
 
-The docs don't say which folder a session is in after `/clear` that follows a `/cd` or a worktree move.
+Observed on 2026-12-26, not documented: after `EnterWorktree` into a worktree outside `.claude/worktrees/`,
+`/clear` keeps the session in the worktree. `/cd` followed by `/clear` is untested.
 
 ## Resume marker
 
