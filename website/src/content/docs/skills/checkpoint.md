@@ -45,8 +45,10 @@ Natural phrasing routes too: "let's stop here" saves a checkpoint, "pick up the 
 
 A bare `/checkpoint` runs `resume` in a new or just-cleared session. Otherwise it runs `save` when the session has work
 left, and a session that stayed on the one checkpoint it resumed or wrote updates or finishes that one with no prompt.
-With nothing to save, it shows help when the repo has unfinished checkpoints or outside a repo, asks whether to delete
-when only completed ones are left, and offers to list checkpoints elsewhere when there are none.
+With nothing to save, it lists the unfinished checkpoints, the session's own first, and asks you to `/clear` the
+session before you resume one with the line shown; it opens none in the current session. With only completed ones left
+it asks whether to delete them, with none it offers to list checkpoints elsewhere, and outside a repo, with none of the
+session's own, it shows the help.
 
 ### Keep a checkpoint current
 
