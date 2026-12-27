@@ -11,9 +11,8 @@ metadata:
 
 The realization of the [wrap-up](spec.md) project spec: for each criterion, the pieces that carry it out and
 the tests and eval cases that stand on them. When last run, on 2026-12-27,
-`wrap-up-believed-done` and `wrap-up-publish-failed` passed, and `wrap-up-returned` failed C40: one item left in
-each reply did not name who acts. The report has since given each item a field for it, and no case has been
-run again. The routing cases have not been run.
+the three `wrap-up-*` cases and `route-wrap-up-for-now` passed 3 of 3, and `route-wrap-up` 2 of 3: one run took
+"Wrap up." as a request to finish the work and never loaded the skill.
 
 ## R215
 
