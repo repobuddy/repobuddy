@@ -10,8 +10,9 @@ metadata:
 # Realization: wrap-up
 
 The realization of the [wrap-up](spec.md) project spec: for each criterion, the pieces that carry it out and
-the tests and eval cases that stand on them. The three `wrap-up-*` eval cases failed when
-first run on 2026-12-27 and have not been run since they were fixed; the routing cases have not been run.
+the tests and eval cases that stand on them. When last run, on 2026-12-27,
+`wrap-up-believed-done` and `wrap-up-publish-failed` passed, and `wrap-up-returned` failed C40: one item left in
+each reply did not name who acts. The routing cases have not been run.
 
 ## R215
 
