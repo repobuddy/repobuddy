@@ -1,24 +1,25 @@
 {
 	"version": 2,
 	"skill": "checkpoint",
-	"at": "2026-12-27T06:25:03.912Z",
+	"at": "2026-12-27T06:40:49.053Z",
 	"verification": "skill-design.aspects.verification from cyber-agentkit",
 	"runs": 3,
 	"threshold": 2,
 	"baseline": "not run: the test ran with --no-baseline",
 	"model": "mid",
 	"judge": "mid",
-	"cost": 11.9018,
-	"totalRuns": 114,
+	"cost": 12.2311,
+	"totalRuns": 117,
 	"totalsFrom": {
 		"runs": [
 			"2026-12-25T05:32:01.256Z",
 			"2026-12-25T06:40:22.783Z",
 			"2026-12-27T06:15:31.517Z",
 			"2026-12-27T06:20:47.238Z",
-			"2026-12-27T06:25:03.912Z"
+			"2026-12-27T06:25:03.912Z",
+			"2026-12-27T06:40:49.053Z"
 		],
-		"entries": 38
+		"entries": 39
 	},
 	"criteria": [
 		"C1",
@@ -205,17 +206,17 @@
 			"cost": {
 				"skill": {
 					"runs": 3,
-					"total": 0.4044,
-					"max": 0.1502,
-					"input": 537703,
-					"output": 4197,
-					"durationMs": 83023
+					"total": 0.3358,
+					"max": 0.1158,
+					"input": 389807,
+					"output": 3384,
+					"durationMs": 107942
 				}
 			},
-			"at": "2026-12-25T06:40:22.783Z",
+			"at": "2026-12-27T06:40:49.053Z",
 			"hashes": {
-				"case": "sha256:ec3d220749491d2f3cfe3ddb67f1519d9334e55d4cff182ed1505b53cf122ec8",
-				"scope": "sha256:5572d8bb472f2a8ba276a81c7b70ddea30fa8f0b50c2038e2394e3e8344fb533"
+				"case": "sha256:d4ed5fc063a3040152147489104698590023b20d88e53e821a0fc13143440a9c",
+				"scope": "sha256:8be8f123a8e48ba52a03cfd08a8b3c8cf8872a81f3c221dac4eb441b5abed252"
 			}
 		},
 		"resume-moved-by-shell": {
@@ -305,6 +306,36 @@
 			"at": "2026-12-27T06:20:47.238Z",
 			"hashes": {
 				"case": "sha256:0d58ee22e220c5a4fa686617fd5bbc3a806aac15ab92940a9b67124e445e18c7",
+				"scope": "sha256:8be8f123a8e48ba52a03cfd08a8b3c8cf8872a81f3c221dac4eb441b5abed252"
+			}
+		},
+		"resume-elsewhere": {
+			"scope": "resume",
+			"status": "pass",
+			"passed": 3,
+			"ran": 3,
+			"criteria": {
+				"C35": {
+					"status": "pass",
+					"passed": 3,
+					"ran": 3
+				}
+			},
+			"model": "mid",
+			"actualModel": "claude-sonnet-5-5",
+			"cost": {
+				"skill": {
+					"runs": 3,
+					"total": 0.3979,
+					"max": 0.1509,
+					"input": 504761,
+					"output": 4406,
+					"durationMs": 123317
+				}
+			},
+			"at": "2026-12-27T06:40:49.053Z",
+			"hashes": {
+				"case": "sha256:b5fecb01cc3cfbd1203d41ff7927509f74f3f6b5befed09f19285f8c17a77860",
 				"scope": "sha256:8be8f123a8e48ba52a03cfd08a8b3c8cf8872a81f3c221dac4eb441b5abed252"
 			}
 		}
