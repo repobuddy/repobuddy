@@ -1,7 +1,35 @@
 #!/usr/bin/env node
 // Compiled by `universal-plugin plugin build` from src/skills/check-format.ts. Edit the source, not this file.
 globalThis.__SKILL_SCRIPT__ = {"package":"repobuddy","bin":"repobuddy","version":"6.2.0","entry":"skills/to-question/scripts/check-format.mjs","commands":{}};
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readFileSync, readSync } from "node:fs";
+// src/skills/read-stdin.ts
+/**
+* Read standard input until it ends, however late it arrives.
+*
+* `readFileSync(0)` throws `EAGAIN` on a non-blocking pipe with nothing in it yet. A pipe turns
+* non-blocking as soon as anything reads `process.stdin`, which importing `node:process` as a module
+* does, so this waits and reads again.
+*/
+function readStdin(fd = 0, read = readSync) {
+	const chunks = [];
+	const buffer = Buffer.alloc(65536);
+	const pause = new Int32Array(new SharedArrayBuffer(4));
+	for (;;) {
+		let count;
+		try {
+			count = read(fd, buffer);
+		} catch (error) {
+			const code = error.code;
+			if (code === "EOF") break;
+			if (code !== "EAGAIN") throw error;
+			Atomics.wait(pause, 0, 0, 10);
+			continue;
+		}
+		if (count === 0) break;
+		chunks.push(Buffer.from(buffer.subarray(0, count)));
+	}
+	return Buffer.concat(chunks).toString("utf8");
+}
 // src/skills/check-format.ts
 /**
 * Check a composed question against its target platform's markup rules.
@@ -60,7 +88,7 @@ if (!target || !TARGETS.includes(target)) {
 	process.stderr.write(`usage: node scripts/check-format.mjs <${TARGETS.join("|")}> [file] [--json]\n`);
 	process.exit(2);
 }
-const lines = (file ? existsSync(file) ? readFileSync(file, "utf8") : (process.stderr.write(`no such file: ${file}\n`), process.exit(2)) : readFileSync(0, "utf8")).split("\n");
+const lines = (file ? existsSync(file) ? readFileSync(file, "utf8") : (process.stderr.write(`no such file: ${file}\n`), process.exit(2)) : readStdin()).split("\n");
 const findings = [];
 const add = (line, msg, fix) => findings.push({
 	line,

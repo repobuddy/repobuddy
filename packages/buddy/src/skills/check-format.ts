@@ -27,6 +27,7 @@
  */
 
 import { existsSync, readFileSync } from 'node:fs'
+import { readStdin } from './read-stdin.js'
 
 const TARGETS = [
 	'slack',
@@ -70,7 +71,7 @@ const text = file
 	? existsSync(file)
 		? readFileSync(file, 'utf8')
 		: (process.stderr.write(`no such file: ${file}\n`), process.exit(2))
-	: readFileSync(0, 'utf8')
+	: readStdin()
 
 const lines = text.split('\n')
 interface Finding {
