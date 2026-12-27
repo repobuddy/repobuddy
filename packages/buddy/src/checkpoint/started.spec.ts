@@ -131,6 +131,61 @@ describe('startedBySession()', () => {
 		expect(startedBySession({ env }).items.map((item) => item.kind)).toEqual(['push', 'tag'])
 	})
 
+	it('lists the same command twice when it opened two pull requests', () => {
+		const found = items([
+			call('Bash', { command: 'gh pr create --fill' }, 'a'),
+			result('a', 'https://github.com/acme/app/pull/7'),
+			call('Bash', { command: 'gh pr create --fill' }, 'b'),
+			result('b', 'https://github.com/acme/app/pull/8'),
+		])
+
+		expect(found.map((item) => item.url)).toEqual([
+			'https://github.com/acme/app/pull/7',
+			'https://github.com/acme/app/pull/8',
+		])
+	})
+
+	it('shortens a long command', () => {
+		const [item] = items([call('Bash', { command: `git push origin ${'x'.repeat(200)}` })])
+
+		expect(item?.what).toHaveLength(160)
+		expect(item?.what).toMatch(/\.\.\.$/)
+	})
+
+	it('reports a background command without a description, and not a loop that was stopped', () => {
+		const found = items([
+			call('Bash', { command: 'pnpm dev', run_in_background: true }),
+			call('ScheduleWakeup', { stop: true }),
+			call('Task', { description: 'look around' }),
+		])
+
+		expect(found.map((item) => `${item.kind}: ${item.what}`)).toEqual(['background: pnpm dev', 'subagent: look around'])
+	})
+
+	it('passes over rows that hold no tool call, and calls with nothing in them', () => {
+		const rows = [
+			'',
+			{ type: 'system' },
+			{ type: 'user', message: { content: 'git push' } },
+			{ type: 'assistant', message: { content: [{ type: 'text', text: 'git push' }, { type: 'tool_use' }] } },
+			{ type: 'assistant', message: { content: [{ type: 'tool_use', name: 'Bash', input: { command: 'git push' } }] } },
+			result('z', null),
+		]
+
+		expect(items(rows)).toEqual([{ kind: 'push', what: 'git push' }])
+	})
+
+	it('is partial when Claude Code keeps no projects', () => {
+		const config = mkdtempSync(join(tmpdir(), 'checkpoint-started-'))
+
+		expect(startedBySession({ session, env: { CLAUDE_CONFIG_DIR: config } }).partial).toContain('no Claude Code')
+	})
+
+	it('reads the environment and home folder of the process by default', () => {
+		expect(startedBySession({ session: 'no-such-session', env: {} }).partial).toContain('no-such-session')
+		expect(startedBySession()).toHaveProperty('items')
+	})
+
 	it('is partial when a line cannot be read', () => {
 		const env = transcript(['not json', call('Bash', { command: 'git push' })])
 		const found = startedBySession({ env })

@@ -143,8 +143,8 @@ export function startedBySession({
 			if (!Array.isArray(content)) continue
 			for (const block of content as Block[]) {
 				if (block.type === 'tool_result' && block.tool_use_id) results.set(block.tool_use_id, block)
-				if (block.type !== 'tool_use' || !block.name) continue
-				for (const [kind, what] of startedBy(block.name, block.input ?? {})) {
+				if (block.type !== 'tool_use') continue
+				for (const [kind, what] of startedBy(str(block.name), block.input ?? {})) {
 					calls.push({ id: block.id, kind, what: clip(what) })
 				}
 			}
@@ -157,7 +157,8 @@ export function startedBySession({
 		const url =
 			/^(pr|issue|release)$/.test(call.kind) &&
 			textOf(result?.content).match(/https:\/\/[^\s"'\\)]+\/(pull|pulls|issues|merge_requests|releases)\/[^\s"'\\)]+/)
-		items.set(`${call.kind}: ${call.what}`, {
+		// The same command can open two pull requests: the address tells them apart.
+		items.set(`${call.kind}: ${call.what} ${url ? url[0] : ''}`, {
 			kind: call.kind,
 			what: call.what,
 			...(url ? { url: url[0] } : {}),
