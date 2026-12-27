@@ -27,7 +27,7 @@ Continue a checkpoint's work from its `## NEXT`, without going back over what it
      instruction to call it. For `checked-out-elsewhere`, also offer what the **`elsewhere`** extension returns.
    - Never `cd` into another repo or worktree to continue: a shell `cd` does not move the session.
      **When the user says they moved**, run `git rev-parse --show-toplevel` with no `cd` in front; unless it (and any
-     working directory the harness names) is that root, say the session did not move, repeat the lines, and stop.
+     working directory the harness names) is that root, say the session did not move, run step 1's command, hand back the lines it prints, and stop.
 
    On `continue` the `resumed:` marker is written and `resumed at:` printed: remember that `at` for `save`. Read
    the whole checkpoint with `checkpoint show <path>`, never a file-read tool: it may lie outside the working folder.
