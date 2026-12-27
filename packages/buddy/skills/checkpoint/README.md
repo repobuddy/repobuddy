@@ -51,8 +51,9 @@ A bare `/checkpoint` runs `resume` in a new or just-cleared session. Otherwise i
 work left. A session that resumed or wrote exactly one unfinished checkpoint and stayed on its goal updates or
 finishes that one, with no prompt and no new file. With nothing to save:
 
-- it shows the help when the repo has unfinished checkpoints, and outside a repo, where it also offers to list the
-  checkpoints elsewhere;
+- it lists the unfinished checkpoints, the session's own first, and asks you to `/clear` the session and then
+  resume one with the line shown. It opens none in the current session;
+- outside a repo, with none of the session's own, it shows the help and offers to list the checkpoints elsewhere;
 - with only completed checkpoints, it asks whether to delete them, all or some;
 - with none, it offers to list the checkpoints outside the repo.
 

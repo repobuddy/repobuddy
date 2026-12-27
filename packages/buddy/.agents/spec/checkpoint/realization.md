@@ -77,15 +77,6 @@ which calls one module.
 - **R80.1** (derived) caller -> skill: [skill intent](../../../skills/checkpoint/checkpoint.spec.md#intent).
   <!-- ail sdd.from: skill -->
 
-## R81
-
-- **R81.2** (derived) caller -> skill: [skill intent](../../../skills/checkpoint/checkpoint.spec.md#intent).
-  <!-- ail sdd.from: skill -->
-- **R81.3** (derived) caller -> bare: [bare intent](../../../src/checkpoint/bare.spec.md#intent).
-  <!-- ail sdd.from: bare -->
-- **R81.4** (derived) caller -> bare: integration test `src/checkpoint/bare.spec.ts` `shows the help while something is unfinished, and offers the outside ones outside a repository`.
-  <!-- ail sdd.from: bare -->
-
 ## R82
 
 - **R82.2** (derived) caller -> skill: [skill intent](../../../skills/checkpoint/checkpoint.spec.md#intent).
@@ -141,7 +132,7 @@ which calls one module.
   <!-- ail sdd.from: skill -->
 - **R157.3** (derived) caller -> bare: [bare intent](../../../src/checkpoint/bare.spec.md#intent).
   <!-- ail sdd.from: bare -->
-- **R157.4** (derived) caller -> bare: integration test `src/checkpoint/bare.spec.ts` `shows the help while something is unfinished, and offers the outside ones outside a repository`.
+- **R157.4** (derived) caller -> bare: integration test `src/checkpoint/bare.spec.ts` `shows the help outside a repository, offering the checkpoints outside the folder`.
   <!-- ail sdd.from: bare -->
 
 ## R162
@@ -179,7 +170,7 @@ which calls one module.
   <!-- ail sdd.from: skill -->
 - **R185.2** (derived) caller -> bare: [bare intent](../../../src/checkpoint/bare.spec.md#intent).
   <!-- ail sdd.from: bare -->
-- **R185.3** (derived) caller -> bare: integration test `src/checkpoint/bare.spec.ts` `shows the help while something is unfinished, and offers the outside ones outside a repository`.
+- **R185.3** (derived) caller -> bare: integration test `src/checkpoint/bare.spec.ts` `shows the help outside a repository, offering the checkpoints outside the folder`.
   <!-- ail sdd.from: bare -->
 
 ## R186
@@ -200,20 +191,37 @@ which calls one module.
 
 ## R193
 
-- **R193.2** (derived) caller -> skill: [skill intent](../../../skills/checkpoint/checkpoint.spec.md#intent). Tests: checkpoint cases `bare-help-unattended`.
+- **R193.2** (derived) caller -> skill: [skill intent](../../../skills/checkpoint/checkpoint.spec.md#intent). 
   <!-- ail sdd.from: skill -->
 - **R193.3** (derived) caller -> bare: [bare intent](../../../src/checkpoint/bare.spec.md#intent).
   <!-- ail sdd.from: bare -->
 
-## R196
+## R231
 
-- **R196.1** (derived) caller -> skill: [skill intent](../../../skills/checkpoint/checkpoint.spec.md#intent).
+- **R231.1** (derived) caller -> skill: [skill intent](../../../skills/checkpoint/checkpoint.spec.md#intent). Tests: checkpoint cases `bare-list-unattended`, `bare-list-own`, `bare-list-strayed`.
   <!-- ail sdd.from: skill -->
+- **R231.2** (derived) caller -> bare: [bare intent](../../../src/checkpoint/bare.spec.md#intent).
+  <!-- ail sdd.from: bare -->
+- **R231.3** (derived) caller -> bare: integration test `src/checkpoint/bare.spec.ts` `lists the unfinished ones, its own first, for two of its own or strayed work`.
+  <!-- ail sdd.from: bare -->
 
-## R198
+## R232
 
-- **R198.1** (derived) caller -> skill: [skill intent](../../../skills/checkpoint/checkpoint.spec.md#intent).
+- **R232.1** (derived) caller -> skill: [skill intent](../../../skills/checkpoint/checkpoint.spec.md#intent). Tests: checkpoint cases `bare-list-unattended`, `bare-list-own`, `bare-list-strayed`.
   <!-- ail sdd.from: skill -->
+- **R232.2** (derived) caller -> bare: [bare intent](../../../src/checkpoint/bare.spec.md#intent).
+  <!-- ail sdd.from: bare -->
+- **R232.3** (derived) caller -> bare: integration test `src/checkpoint/bare.spec.ts` `lists the unfinished ones, its own first, for two of its own or strayed work`.
+  <!-- ail sdd.from: bare -->
+
+## R233
+
+- **R233.1** (derived) caller -> skill: [skill intent](../../../skills/checkpoint/checkpoint.spec.md#intent). Tests: checkpoint cases `bare-list-unattended`, `bare-list-own`, `bare-list-strayed`.
+  <!-- ail sdd.from: skill -->
+- **R233.2** (derived) caller -> bare: [bare intent](../../../src/checkpoint/bare.spec.md#intent).
+  <!-- ail sdd.from: bare -->
+- **R233.3** (derived) caller -> bare: integration test `src/checkpoint/bare.spec.ts` `lists the unfinished ones, its own first, for two of its own or strayed work`.
+  <!-- ail sdd.from: bare -->
 
 ## Untraced
 
@@ -223,7 +231,6 @@ which calls one module.
 - R82
 - R185
 - R186
-- R81
 - R157
 - R193
 - R156

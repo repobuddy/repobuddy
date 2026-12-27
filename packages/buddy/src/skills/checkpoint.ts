@@ -23,7 +23,7 @@
  * `bare` answers the skill named with nothing else asked. The flags are the agent's judgment of its session:
  * `--fresh` (no earlier request and no tool use), `--unsaved` (work to save), `--mine <slug>` for each
  * checkpoint it resumed or wrote, and `--strayed` (work outside that one's goal). It prints `do:` (`resume`,
- * `save [<slug>]`, `help`, or `nothing to save`), with `ask:` and `no one to ask:` lines when there is a
+ * `save [<slug>]`, `reply`, `help`, or `nothing to save`), with `ask:` and `no one to ask:` lines when there is a
  * question, and writes nothing.
  *
  * `list --others` lists only the checkpoints outside the current repo: every other repo's, and those of none.

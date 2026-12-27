@@ -615,3 +615,15 @@ Derived 2026-12-25 from skill.
 ## R193.3
 
 Derived 2026-12-25 from bare.
+
+## R231
+
+Decision comment on https://github.com/repobuddy/repobuddy/issues/1099, 2026-12-27: "in a session that is not fresh, a bare `/checkpoint` with nothing left to save lists the unfinished checkpoints and asks the user to clear the session first, before resuming one. It does not resume in the current session." Replaces R81, R196 and R198, and closes Q25.
+
+## R232
+
+Decision comment on https://github.com/repobuddy/repobuddy/issues/1099, 2026-12-27: "in a session that is not fresh, a bare `/checkpoint` with nothing left to save lists the unfinished checkpoints and asks the user to clear the session first, before resuming one. It does not resume in the current session." The clear command is `/clear`, which every harness of the skill takes.
+
+## R233
+
+Decision comment on https://github.com/repobuddy/repobuddy/issues/1099, 2026-12-27: "in a session that is not fresh, a bare `/checkpoint` with nothing left to save lists the unfinished checkpoints and asks the user to clear the session first, before resuming one. It does not resume in the current session."

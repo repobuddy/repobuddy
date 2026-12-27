@@ -62,7 +62,7 @@ Take the first rule that matches, and load only the reference for the subcommand
 Show this, then, only when someone can answer, ask which subcommand the user wants. Write each example with the
 skill's name as this harness invokes it, from [references/command.md](references/command.md), in place of `/checkpoint`:
 
-- `checkpoint`: with nothing after it, resumes in a new session, saves work left, or else offers what there is.
+- `checkpoint`: with nothing after it, resumes in a new session, saves work left, or else lists what is unfinished, to resume after clearing.
 - `checkpoint save [<what to focus on>] [--commit]`: sorts the session's work into topics, skips the finished ones,
   and writes one checkpoint per live topic (or one for all, asked), marking a finished topic's checkpoint
   completed. A topic that matches an existing
@@ -95,8 +95,8 @@ Before reporting done, check each of these against the result. Report any that f
 - **C1.** `help` listed `save`, `resume`, `list`, `prune`, `wrap-up` and `help`, and changed no file.
 - **C31.** A bare call in a session with work left saved it.
 - **C32.** A bare call with nothing left to save and only completed checkpoints asked whether to delete them.
-- **C33.** With no one to answer, the help of a bare call asked nothing.
 - **C34.** A bare call updated the unfinished checkpoint that already held the topic.
+- **C45.** A bare call that had unfinished checkpoints to list listed them, its own first, said to clear the session first with a resume line for each, and opened none.
 - **C43.** "Wrap up for now" saved a checkpoint; "wrap up" answered whether the session can close.
 
 Each subcommand's own criteria are at the end of its file: [save](references/save.md#done-when),

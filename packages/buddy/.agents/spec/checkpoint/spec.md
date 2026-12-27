@@ -151,14 +151,12 @@ flowchart TD
   tosave -->|E6: no| own{Stayed on the goal of its one unfinished checkpoint?}
   onlyDone{In a repository with only completed checkpoints and no unfinished plan file?}
   onlyDone -->|E80: yes| bareDelete[developer asked which to delete]
-  onlyDone -->|E84: no| left{Any checkpoint or plan file left unfinished?}
+  onlyDone -->|E84: no| left{In a repository?}
   own -->|E76: yes| toFinish[that checkpoint saved, and finished when nothing is left]
-  own -->|E77: no, and it holds no unfinished one| onlyDone
-  own -->|E114: no, and it holds others unfinished| others{Anything unfinished in this repository, or outside every repository?}
-  others -->|E115: yes| helpOut
-  others -->|E116: no| asSave[saved as save does]
-  left -->|E7: some, in a repository| helpOut
-  left -->|E8: none, in a repository, finished plan files aside| outsideAsk{Told nothing to save: see checkpoints outside this repository?}
+  own -->|E117: no| anyList{Any checkpoint of its own unfinished, or any checkpoint or plan file of this repository?}
+  anyList -->|E118: yes| listed[listed, its own first, told to clear first, none opened]
+  anyList -->|E119: no| onlyDone
+  left -->|E8: yes, finished plan files aside| outsideAsk{Told nothing to save: see checkpoints outside this repository?}
   outsideAsk -->|E87: yes| outsideShown[those checkpoints shown]
   outsideAsk -->|E88: no| toEmptySave[nothing more]
   outsideAsk -->|E100: no one to answer| toEmptySave
@@ -177,22 +175,22 @@ flowchart TD
   <!-- ail sdd.from: save-spec#UC1, skill, E2, E4, E5; sdd.decided-by: Council 2026-12-24 -->
 - **R80** (decided) With the skill named and nothing else asked, a session that is new or just cleared, with no earlier request and no tool use, resumes.
   <!-- ail sdd.from: save-spec#UC1, skill, E3; sdd.decided-by: Council 2026-12-25 -->
-- **R81** (decided) With the skill named and nothing else asked, a session in a repository that has done work, with no work left to save and no unfinished checkpoint that it resumed or wrote, shows the help while a checkpoint or plan file of this repository is unfinished.
-  <!-- ail sdd.from: save-spec#UC1, skill, E6, E77, E7, E84; sdd.decided-by: Council 2026-12-24, Council 2026-12-25 -->
+- **R231** (decided) With the skill named and nothing else asked, a session that has done work, with no work left to save, that did not stay on the goal of the one unfinished checkpoint it resumed or wrote, lists the unfinished checkpoints when there is any: its own first, wherever they are filed, then every other checkpoint and plan file of this repository.
+  <!-- ail sdd.from: save-spec#UC1, skill, repobuddy#1099, E6, E117, E118; sdd.decided-by: Council 2026-12-27 -->
+- **R232** (decided) That list tells the developer to clear the session first with `/clear`, and gives for each checkpoint the line that resumes it.
+  <!-- ail sdd.from: save-spec#UC1, skill, repobuddy#1099, E118; sdd.decided-by: Council 2026-12-27 -->
+- **R233** (decided) That call opens no checkpoint in the current session, whether or not someone can answer.
+  <!-- ail sdd.from: save-spec#UC1, skill, repobuddy#1099, E118; sdd.decided-by: Council 2026-12-27 -->
 - **R82** (decided) With the skill named and nothing else asked, a session in a repository that has done work, with no work left to save, no unfinished checkpoint that it resumed or wrote, and no checkpoint and no unfinished plan file of this repository, is told there is nothing to save and, when there is someone to answer, asked whether to see the checkpoints outside this repository.
-  <!-- ail sdd.from: save-spec#UC1, skill, save, E6, E8, E77, E84, E87, E88, E100; sdd.decided-by: Council 2026-12-25 -->
+  <!-- ail sdd.from: save-spec#UC1, skill, save, E6, E8, E117, E119, E84, E87, E88, E100; sdd.decided-by: Council 2026-12-25 -->
 - **R153** (decided) When a bare invocation saves a topic that an unfinished checkpoint holds, that checkpoint is updated.
   <!-- ail sdd.from: save-spec#UC1, E5; sdd.decided-by: Council 2026-12-24, Council 2026-12-25 -->
 - **R156** (decided) With the skill named and nothing else asked, a session with no work left to save that stayed on the goal of the one unfinished checkpoint it resumed or wrote saves that checkpoint first, one filed for another repository too, which finishes it when nothing is left.
   <!-- ail sdd.from: save-spec#UC1, skill, E76; sdd.decided-by: Council 2026-12-25 -->
 - **R157** (decided) With the skill named and nothing else asked, a session outside every repository that has done work, with no work to save and no unfinished checkpoint that it resumed or wrote, is shown the help.
-  <!-- ail sdd.from: save-spec#UC1, skill, E69, E77, E84, E98, E99, E102; sdd.decided-by: Council 2026-12-24, Council 2026-12-25 -->
+  <!-- ail sdd.from: save-spec#UC1, skill, E69, E117, E119, E84, E98, E99, E102; sdd.decided-by: Council 2026-12-24, Council 2026-12-25 -->
 - **R162** (decided) With the skill named and nothing else asked, a session in a repository that has done work, with no work left to save, no unfinished checkpoint that it resumed or wrote, and only completed checkpoints and no unfinished plan file of this repository left, asks the developer whether to delete them.
-  <!-- ail sdd.from: save-spec#UC1, skill, E80, E77; sdd.decided-by: Council 2026-12-24, Council 2026-12-25 -->
-- **R196** (derived) With the skill named and nothing else asked, a session with no work left to save that holds two or more unfinished checkpoints it resumed or wrote, or one whose goal its work strayed from, is shown the help while a checkpoint or plan file of this repository is unfinished, and outside every repository.
-  <!-- ail sdd.from: save-spec#UC1, skill, E77, E7, E114, E115 -->
-- **R198** (derived) With the skill named and nothing else asked, a session with no work left to save that holds two or more unfinished checkpoints it resumed or wrote, or one whose goal its work strayed from, saves as `save` does in a repository with no unfinished checkpoint or plan file.
-  <!-- ail sdd.from: save-spec#UC1, skill, E114, E116 -->
+  <!-- ail sdd.from: save-spec#UC1, skill, E80, E117, E119; sdd.decided-by: Council 2026-12-24, Council 2026-12-25 -->
 - **R56** (derived) Help names each action: save, resume, list, prune, wrap-up and help.
   <!-- ail sdd.from: UC8, skill, E1 -->
 - **R77** (decided) After the help, the developer is asked which action to take, when someone can answer.
@@ -231,7 +229,7 @@ flowchart TD
 
 ## Open questions
 
-- Q25: (kept open by Council's choice, "q41: not sure. We can leave the current behavior as is and file an issue to track. Maybe we should switch over to resume.") What should a bare call do when nothing is left to save and the session's own unfinished checkpoints give no single action? Recommended: keep main's behavior until [repobuddy#1099](https://github.com/repobuddy/repobuddy/issues/1099) is decided.
+None. The Council closed Q25 on 2026-12-27 in [repobuddy#1099](https://github.com/repobuddy/repobuddy/issues/1099): R231, R232 and R233 hold the decision.
 
 ## References
 

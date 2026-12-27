@@ -11,7 +11,7 @@ metadata:
 
 ## Intent
 
-Takes the agent's judgment of its session, reads the checkpoints, and answers `resume`, `save`, `help` or `nothing to save`, with the question to ask. It writes nothing.
+Takes the agent's judgment of its session, reads the checkpoints, and answers `resume`, `save`, `reply`, `help` or `nothing to save`, with the question to ask. It writes nothing.
 
 ## Decision graph
 
@@ -20,9 +20,8 @@ flowchart TD
   P([call])
   P -->|E1: the session alone| o1[holds]
   P -->|E2: one of its own| o2[holds]
-  P -->|E3: several or strayed| o3[holds]
+  P -->|E3: something to list| o3[holds]
   P -->|E4: outside a repository| o4[holds]
-  P -->|E5: something unfinished| o5[holds]
   P -->|E6: nothing unfinished| o6[holds]
   P -->|E7: output| o7[holds]
 ```
@@ -31,11 +30,9 @@ flowchart TD
   <!-- ail sdd.from: bare -->
 - **E2** (derived) when exactly one of the session's slugs is an unfinished checkpoint, in any repository's store, and the session did not stray, it answers `save` with that slug.
   <!-- ail sdd.from: bare -->
-- **E3** (derived) with two or more of its own, or one and strayed work, it answers `help`, but `save` in a repository with nothing unfinished.
+- **E3** (derived) otherwise, with an unfinished checkpoint of its own, or in a repository with an unfinished checkpoint or plan file, it answers `reply`: the lines to hand back, opening none, which say to clear the session with `/clear` and list its own first, then the rest of the repository's, each with its title, its next action and the line that resumes it, by path when it is filed where this folder does not look.
   <!-- ail sdd.from: bare -->
-- **E4** (derived) with none of its own outside a repository, it answers `help` and asks also whether to show the checkpoints outside this folder, with `checkpoint list --others` on yes.
-  <!-- ail sdd.from: bare -->
-- **E5** (derived) in a repository with something unfinished, it answers `help`, asking which action, and asking nothing when no one can answer.
+- **E4** (derived) outside a repository with none of its own, it answers `help` and asks also whether to show the checkpoints outside this folder, with `checkpoint list --others` on yes, and asking nothing when no one can answer.
   <!-- ail sdd.from: bare -->
 - **E6** (derived) otherwise it answers `nothing to save`: with completed checkpoints it asks whether to delete them, deleting nothing without an answer; with none it offers the checkpoints outside this repository.
   <!-- ail sdd.from: bare -->

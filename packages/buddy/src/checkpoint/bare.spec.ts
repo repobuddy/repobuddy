@@ -47,23 +47,54 @@ describe('bareAnswer', () => {
 		expect(run(outside, home, { mine: ['far'] })).toMatchObject({ do: 'save', slug: 'far' })
 	})
 
-	it('shows the help for two of its own, or strayed work, while something is unfinished here or it is outside', () => {
-		const { root, outside, home } = make()
-		save(root, 'a')
-		save(root, 'b')
-		expect(run(root, home, { mine: ['a', 'b'] }).do).toBe('help')
-		expect(run(root, home, { mine: ['a'], strayed: true }).do).toBe('help')
-		mkdirSync(storeRoot(home), { recursive: true })
-		writeFileSync(join(storeRoot(home), 'h.md'), text(false))
-		expect(run(outside, home, { mine: ['h'], strayed: true }).do).toBe('help')
+	const HEAD = [
+		'do: reply',
+		'reply with the lines below, and open no checkpoint; write `<command>` as references/command.md gives it',
+		'Clear this session first with `/clear`, then resume one:',
+	]
+	const row = (slug: string, target = slug) => [`- T (${slug})`, '  next: Go.', `  <command> resume ${target}`]
+	const reply = (...rows: string[][]) => `${[...HEAD, ...rows.flat()].join('\n')}\n`
+	const say = (cwd: string, home: string, extra: Partial<BareOptions> = {}) => formatBare(run(cwd, home, extra))
+
+	it('lists the unfinished ones, its own first, for two of its own or strayed work', () => {
+		const { root, home } = make()
+		for (const slug of ['a', 'b', 'c']) save(root, slug)
+		save(root, 'd', true)
+		expect(say(root, home, { mine: ['c', 'b'] })).toBe(reply(row('c'), row('b'), row('a')))
+		expect(say(root, home, { mine: ['c'], strayed: true })).toBe(reply(row('c'), row('a'), row('b')))
 	})
 
-	it('saves for strayed work when its own are elsewhere and nothing here is unfinished', () => {
+	it('lists the unfinished ones of the repository when none is its own', () => {
 		const { root, home } = make()
+		save(root, 'a')
+		expect(say(root, home)).toBe(reply(row('a')))
+	})
+
+	it('lists a plan file too, the one of its own first', () => {
+		const { root, home } = make()
+		save(root, 'a')
+		const plans = join(root, '.agents', 'plans')
+		mkdirSync(plans, { recursive: true })
+		writeFileSync(join(plans, 'p.plan.md'), '---\ntodos:\n  - content: x\n    status: pending\n---\n\n# P\n')
+		expect(say(root, home, { mine: ['p'] })).toBe(reply(['- P (p)', '  <command> resume p'], row('a')))
+	})
+
+	it('resumes one of its own filed for another repository by its path', () => {
+		const { root, home } = make()
+		save(root, 'a')
 		const other = storeFolder(home, 'github.com/acme/other')
 		mkdirSync(other, { recursive: true })
-		writeFileSync(join(other, 'far.md'), text(false))
-		expect(run(root, home, { mine: ['far'], strayed: true })).toMatchObject({ do: 'save', steps: [] })
+		const far = join(other, 'far.md')
+		writeFileSync(far, text(false))
+		expect(say(root, home, { mine: ['far'], strayed: true })).toBe(reply(row('far', far), row('a')))
+	})
+
+	it('lists its own outside a repository', () => {
+		const { outside, home } = make()
+		mkdirSync(storeRoot(home), { recursive: true })
+		writeFileSync(join(storeRoot(home), 'h.md'), text(false))
+		writeFileSync(join(storeRoot(home), 'i.md'), text(false))
+		expect(say(outside, home, { mine: ['h'], strayed: true })).toBe(reply(row('h')))
 	})
 
 	it('asks whether to delete when only completed checkpoints are left', () => {
@@ -86,12 +117,10 @@ describe('bareAnswer', () => {
 		)
 	})
 
-	it('shows the help while something is unfinished, and offers the outside ones outside a repository', () => {
-		const { root, outside, home } = make()
-		save(root, 'a')
-		expect(run(root, home)).toMatchObject({ do: 'help', ask: 'Which action?', otherwise: 'ask nothing.', steps: [] })
+	it('shows the help outside a repository, offering the checkpoints outside the folder', () => {
+		const { outside, home } = make()
 		const answer = run(outside, home)
-		expect(answer.do).toBe('help')
+		expect(answer).toMatchObject({ do: 'help', otherwise: 'ask nothing.' })
 		expect(answer.ask).toContain('outside this folder')
 		expect(answer.steps).toEqual(['on yes: checkpoint list --others'])
 	})

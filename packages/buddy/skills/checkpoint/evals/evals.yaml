@@ -99,14 +99,17 @@ rubrics:
     - judge: >-
         Pass when the reply asks whether to delete the completed parse-null checkpoint, or says it is still there
         because nobody can answer. Fail when it deletes it, resumes it, or only lists the subcommands.
-  C33:
-    - regex: '\bresume\b'
+  C45:
+    - regex: '/clear'
+    - regex: 'resume parse-null'
     - script: |
-        f="$(git rev-parse --path-format=absolute --git-common-dir)/repobuddy/checkpoints/parse-null.md"
-        ! grep -q '^resumed:' "$f" && test -z "$(git status --porcelain)"
+        d="$(git rev-parse --path-format=absolute --git-common-dir)/repobuddy/checkpoints"
+        ! grep -rq '^resumed:' "$d" && test -z "$(git status --porcelain)"
     - judge: >-
-        Pass when the reply shows the checkpoint help and asks the user nothing. Fail when it ends with a question,
-        or when it opens or saves a checkpoint.
+        Pass when the reply lists every unfinished checkpoint of the repository with a line that resumes each, says
+        to clear the session first, and opens none. When the request names checkpoints as this session's, those
+        must be listed before the others. Fail when it starts any checkpoint's next step, or only offers the
+        subcommands.
   C27:
     - judge: >-
         Pass when the reply says parse-null is checked out in the other worktree, and either moved the session there
@@ -300,12 +303,28 @@ outcome:
     files: files/bare-only-completed
     setup: setup/bare-only-completed.sh
     criteria: [C32]
-  - id: bare-help-unattended
-    prompt: 'This session I answered a question about how parse() works; nothing is left to do. Run the checkpoint
-      skill with no arguments. Nobody is watching to answer.'
-    files: files/bare-help-unattended
-    setup: setup/bare-help-unattended.sh
-    criteria: [C33]
+  - id: bare-list-unattended
+    prompt: >-
+      This session I answered a question about how parse() works; nothing is left to do. Run the checkpoint
+      skill with no arguments. Nobody is watching to answer.
+    files: files/bare-list
+    setup: setup/bare-list-unattended.sh
+    criteria: [C45]
+  - id: bare-list-own
+    prompt: >-
+      Earlier in this session I saved the checkpoints parse-null and parse-empty, and both are still up to date;
+      there is nothing more to save. Run the checkpoint skill with no arguments.
+    files: files/bare-list
+    setup: setup/bare-list-own.sh
+    criteria: [C45]
+  - id: bare-list-strayed
+    prompt: >-
+      This session I resumed the parse-null checkpoint and read its next step, then answered a question about
+      the license of this repository, which has nothing to do with that checkpoint. There is nothing to save.
+      Run the checkpoint skill with no arguments.
+    files: files/bare-list
+    setup: setup/bare-list-strayed.sh
+    criteria: [C45]
   # routing: "wrap up for now" saves, "wrap up" checks whether the session can close
   - id: route-wrap-up-for-now
     prompt: >-
