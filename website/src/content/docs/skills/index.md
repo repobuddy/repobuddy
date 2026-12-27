@@ -70,7 +70,7 @@ The `epic`, `initiative`, `issue`, `pr`, and `project-tracker` skills come from 
 | Skill | Use it to |
 | --- | --- |
 | [`init-buddy`](/repobuddy/skills/init-buddy/) | Install and log in the git host CLI, and seed a harness allow and deny list and Claude Code auto-mode rules |
-| [`checkpoint`](/repobuddy/skills/checkpoint/) | Pause work into checkpoints and resume them in a fresh session |
+| [`checkpoint`](/repobuddy/skills/checkpoint/) | Pause work into checkpoints, resume them in a fresh session, and check whether a session can be closed |
 | [`repo`](/repobuddy/skills/repo/) | Offer the vetted sections a repository's `AGENTS.md` is missing, such as auto-commit, and write only what you approve |
 
 ## How a skill is described

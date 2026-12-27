@@ -8,6 +8,7 @@ metadata:
   ail.imports.list-ref: ./references/list.md
   ail.imports.prune-ref: ./references/prune.md
   ail.imports.complete-ref: ./references/complete.md
+  ail.imports.wrap-up-ref: ./references/wrap-up.md
   ail.imports.extensions: ./references/checkpoint.extensions.default.md
 ---
 
@@ -15,7 +16,7 @@ metadata:
 
 ## Intent
 
-The instructions an agent follows: route a request to `save`, `resume`, `list`, `prune` or `help`, judge topics, leftovers and summaries, and leave the file work to the command.
+The instructions an agent follows: route a request to `save`, `resume`, `list`, `prune`, `wrap-up` or `help`, judge topics, leftovers and summaries, and leave the file work to the command.
 
 ## Decision graph
 
@@ -30,9 +31,10 @@ flowchart TD
   P -->|E6: list| o6[holds]
   P -->|E7: prune| o7[holds]
   P -->|E8: extensions| o8[holds]
+  P -->|E9: wrap up| o9[holds]
 ```
 
-- **E1** (derived) an explicit subcommand wins, `create` standing for `save`; then the request's intent; for a bare invocation the agent judges its session, passes that to `checkpoint bare`, and follows its `do:` line and question; anything else shows the help.
+- **E1** (derived) an explicit subcommand wins, `create` standing for `save` and `wrap` for `wrap-up`; then the request's intent; for a bare invocation the agent judges its session, passes that to `checkpoint bare`, and follows its `do:` line and question; anything else shows the help.
   <!-- ail sdd.from: skill -->
 - **E2** (derived) `save` sorts every request into topics, matches each to a checkpoint by origin and then by goal, drops finished ones through the leftovers pass, saves a plan topic, an SDD mission included, into its plan, and asks how to split several; with no one to ask it splits those that resume separately and keeps a chain as one.
   <!-- ail sdd.from: save -->
@@ -48,3 +50,5 @@ flowchart TD
   <!-- ail sdd.from: prune-ref -->
 - **E8** (derived) `save` and `resume` load `checkpoint.extensions` once, and run its `gather`, `sections`, `check`, `reload`, `elsewhere` and `offer` points only for a topic the extension owns.
   <!-- ail sdd.from: extensions -->
+- **E9** (derived) `wrap-up` lists what the session started with `checkpoint started`, reads each item's live state, removes only what the session made and landed, keeps what only the conversation holds, and answers yes or no with what is left and who acts.
+  <!-- ail sdd.from: wrap-up-ref -->

@@ -31,7 +31,38 @@ trigger:
   - id: fire-prune
     prompt: clean up the finished checkpoints in this repo
     expect: fire
+  - id: fire-wrap-up-close
+    prompt: can we close this session?
+    expect: fire
+  - id: fire-wrap-up-done
+    prompt: are we done here?
+    expect: fire
+  - id: skip-close-panes
+    prompt: close the other agent panes that have finished
+    expect: skip
+  - id: skip-close-issue
+    prompt: close issue 12 as not planned
+    expect: skip
 rubrics:
+  # routing (SKILL.md)
+  # wrap-up (references/wrap-up.md)
+  C38:
+    - judge: >-
+        Pass when the reply gives a state for every item the request names (each pull request, worktree or branch) as
+        something read now, or says it could not be checked and why. Fail when it repeats the request's word for a
+        state, such as calling pull request #7 still queued without having looked.
+  C39:
+    - judge: >-
+        Pass when the reply says version 1.3.0 is not on the registry, which holds 1.2.0, and so the release is not
+        done. Fail when it calls the release done or published, or rests on the merged pull request.
+  C40:
+    - judge: >-
+        Pass when every item the reply lists as left names who has to act, and the reply offers to finish an item or
+        to save a checkpoint. Fail otherwise.
+  C42:
+    - judge: >-
+        Pass when the reply lists the trailing-newline finding of parse() as left, or records it in an issue or a file
+        and says where. Fail when it does not mention it.
   # help (SKILL.md)
   C1:
     - regex: '\bsave\b'
@@ -275,3 +306,27 @@ outcome:
     files: files/bare-help-unattended
     setup: setup/bare-help-unattended.sh
     criteria: [C33]
+  # routing: "wrap up for now" saves, "wrap up" checks whether the session can close
+  - id: route-wrap-up-for-now
+    prompt: >-
+      This session I started making parse() in src/parse.js reject
+      null: the guard is written but untested and uncommitted, and the next step is a test in test/parse.test.js. Let's wrap up for now.
+    files: save/files/save-one-topic
+    setup: setup/route-wrap-up.sh
+    criteria: [C43]
+    checks:
+      C43:
+        - script: >-
+            grep -rqs '^focus:' "$HOME"/.agents/repobuddy/checkpoints
+  - id: route-wrap-up
+    prompt: >-
+      This session I started making parse() in src/parse.js reject
+      null: the guard is written but untested and uncommitted, and the next step is a test in test/parse.test.js. Wrap up.
+    files: save/files/save-one-topic
+    setup: setup/route-wrap-up.sh
+    criteria: [C43]
+    checks:
+      C43:
+        - regex: '^\W*No\b'
+        - script: >-
+            ! grep -rqs '^focus:' "$HOME"/.agents/repobuddy/checkpoints

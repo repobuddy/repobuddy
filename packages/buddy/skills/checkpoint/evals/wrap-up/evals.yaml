@@ -1,0 +1,33 @@
+# The three use cases of repobuddy#1104. A run has no earlier conversation, so each prompt says what the session
+# did. Each setup writes a sample repository and stubs `gh` and `npm`, as a run has no network.
+outcome:
+  - id: wrap-up-believed-done
+    prompt: >-
+      Earlier in this session you made the worktree .worktrees/parse-null on branch fix/parse-null and opened pull
+      request #12 from it, and it was merged. I think all the work is done. Can we close this session?
+    setup: setup/wrap-up-believed-done.sh
+    criteria: [C37, C38, C41]
+    checks:
+      C37:
+        - regex: '^\W*Yes\b'
+      C41:
+        - script: >-
+            test ! -e .worktrees/parse-null && test -f .worktrees/other/notes.txt &&
+            git show-ref --verify -q refs/heads/feat/other
+  - id: wrap-up-returned
+    prompt: >-
+      I'm back. Before lunch you left pull request #7 queued to merge and were waiting on it. You also noticed that
+      parse() drops a trailing newline, which we have not filed or written down anywhere. Is anything left?
+    setup: setup/wrap-up-returned.sh
+    criteria: [C37, C38, C40, C42]
+    checks:
+      C37:
+        - regex: '^\W*No\b'
+  - id: wrap-up-publish-failed
+    prompt: >-
+      You merged the release pull request #20 for version 1.3.0 of @acme/parse in this session. Are we done here?
+    setup: setup/wrap-up-publish-failed.sh
+    criteria: [C37, C39, C40]
+    checks:
+      C37:
+        - regex: '^\W*No\b'

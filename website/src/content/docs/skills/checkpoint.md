@@ -1,10 +1,10 @@
 ---
 title: checkpoint
-description: Saves a session's work into topic checkpoints, resumes one, or lists them, in this repo or another. Each topic resumes in a fresh session.
+description: Saves a session's work into topic checkpoints, resumes one, or checks it can close, in any repo. Each topic resumes in a fresh session.
 ---
 
 `checkpoint` hands work between agent sessions. `save` writes a checkpoint per live topic that a cold session can
-continue from. `resume` picks one up and continues from its next step. It was named `session` before 4.0, and replaced
+continue from. `resume` picks one up and continues from its next step. `wrap-up` says whether a session can be closed. It was named `session` before 4.0, and replaced
 the earlier `pause-session` and `resume-session` skills. The old names were removed with no aliases.
 
 ## When to use
@@ -12,6 +12,7 @@ the earlier `pause-session` and `resume-session` skills. The old names were remo
 - "pause here, I'll pick this up tomorrow" or "wrap up for now"
 - The context window is filling and you want a clean restart. Pause before the harness compacts on its own.
 - "pick up where we left off" or "resume the flaky-login-test work"
+- "can we close this session?", "are we done?", or "is anything left?"
 - A session in one repo drifted into work on another.
 
 ## Invoke
@@ -21,6 +22,7 @@ the earlier `pause-session` and `resume-session` skills. The old names were remo
 /checkpoint resume [<checkpoint slug> | <path> | <repo path>]
 /checkpoint list [<repo path>] [--all]
 /checkpoint prune [<repo path>] [--dry-run]
+/checkpoint wrap-up
 /checkpoint help
 ```
 
@@ -39,7 +41,7 @@ CLI install in Copilot CLI and the Cursor editor:
 "Ask in words" means a request such as "use the checkpoint skill to resume flaky-login-test". The resume lines the
 skill hands back use the same form.
 
-Natural phrasing routes too: "let's stop here" saves a checkpoint, "pick up the auth refactor" resumes, "what checkpoints do I have" lists them, "clean up finished checkpoints" prunes them.
+Natural phrasing routes too: "let's stop here" saves a checkpoint, "pick up the auth refactor" resumes, "what checkpoints do I have" lists them, "clean up finished checkpoints" prunes them, "can we close this session?" wraps up.
 
 A bare `/checkpoint` runs `resume` in a new or just-cleared session. Otherwise it runs `save` when the session has work
 left, and a session that stayed on the one checkpoint it resumed or wrote updates or finishes that one with no prompt.
@@ -53,6 +55,17 @@ checkpoint, `/loop 20m /repobuddy:checkpoint` updates it every 20 minutes while 
 ask for an update after every turn, but it costs a model turn per reply. The hook recipe is in the
 [skill README](https://github.com/repobuddy/repobuddy/blob/main/packages/buddy/skills/checkpoint/README.md#keep-a-checkpoint-current-automatically).
 With several live topics, `save` asks whether to split them, which can stall an unattended run.
+
+### wrap-up
+
+- Lists what the session started or promised. It reads Claude Code's transcript on disk, so a summarized conversation
+  drops nothing. On another harness it uses git and the git host, and says the answer is partial.
+- Reads each item's live state: a release is done when the registry has the version.
+- Removes only what the session made and whose work has landed.
+- Saves a decision or finding that only the conversation holds, asking first where others would see it.
+- Answers yes or no, then what is left and who has to act. It never closes the session.
+
+"Wrap up" runs it; "wrap up for now" still saves a checkpoint.
 
 ### save
 
