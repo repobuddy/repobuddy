@@ -1,6 +1,6 @@
 /*
  * The checkpoint skill's file work: list the checkpoints, resume one, write one, delete one, and
- * commit copies.
+ * commit copies, and list what a session started.
  *
  *   node scripts/repobuddy.mjs checkpoint bare [--fresh] [--unsaved] [--mine <slug>]... [--strayed]
  *   node scripts/repobuddy.mjs checkpoint list [<repo path>] [--all] [--others] [--json]
@@ -13,6 +13,7 @@
  *   node scripts/repobuddy.mjs checkpoint complete <slug> [<repo path>] [--resumed-at <at>] [--force] [--ask-delete]
  *   node scripts/repobuddy.mjs checkpoint prune [<repo path>] [--dry-run] [--yes] [--only <slug>]... [--json]
  *   node scripts/repobuddy.mjs checkpoint mark-resumed <path> --harness <name> --session <id> [--pid <pid>]
+ *   node scripts/repobuddy.mjs checkpoint started [--session <id>]
  *   node scripts/repobuddy.mjs checkpoint commit [<slug>...] [--drop <slug>...] [--allow <word>...] [--message <msg>]
  *
  * Checkpoints live under `~/.agents/repobuddy/checkpoints/` (checkpoint/store.ts): a repo's in
@@ -102,6 +103,10 @@
  * with drops alone). It prints the commit and its message. On a hit it
  * prints each line to stderr, commits nothing, and exits 1.
  *
+ * `started` lists what a session started, read from Claude Code's transcript on disk (`--session`, by
+ * default `$CLAUDE_CODE_SESSION_ID`), one `<kind>: <command>` line each. A `partial:` line says why the list
+ * may miss something, such as no transcript. It writes nothing and exits 0.
+ *
  * stdout: the listing or the verdict (JSON with --json), the path written or removed, or the `at`. stderr: errors.
  * Exit 0 on success (also with no checkpoints, and for every `resume` verdict), 1 when the repo path
  * is not in a git repo, a commit would leak a path or name, or `write` would overwrite another
@@ -119,6 +124,7 @@ import { deleteQuestion } from '../checkpoint/pick.js'
 import { formatPrune, pruneCheckpoints } from '../checkpoint/prune.js'
 import { formatResume, resumeCheckpoint } from '../checkpoint/resume.js'
 import { showCheckpoint } from '../checkpoint/show.js'
+import { formatStarted, startedBySession } from '../checkpoint/started.js'
 import { InvalidCheckpointError, markResumed, ResumedElsewhereError, writeCheckpoint } from '../checkpoint/write.js'
 import { readStdin } from './read-stdin.js'
 
@@ -134,6 +140,7 @@ const USAGE = [
 	'       repobuddy.mjs checkpoint complete <slug> [<repo path>] [--resumed-at <at>] [--force] [--ask-delete]',
 	'       repobuddy.mjs checkpoint prune [<repo path>] [--dry-run] [--yes] [--only <slug>]... [--json]',
 	'       repobuddy.mjs checkpoint mark-resumed <path> --harness <name> --session <id> [--pid <pid>]',
+	'       repobuddy.mjs checkpoint started [--session <id>]',
 	'       repobuddy.mjs checkpoint commit [<slug>...] [--drop <slug>...] [--allow <word>...] [--message <msg>]',
 ].join('\n')
 
@@ -366,6 +373,14 @@ function prune(rest: string[]): void {
 	process.stdout.write(json ? `${JSON.stringify(result, null, 2)}\n` : formatPrune(result))
 }
 
+function started(rest: string[]): void {
+	const [flag, session, extra] = rest
+	if (flag !== undefined && flag !== '--session') usage(`unknown argument "${flag}"`)
+	if (flag !== undefined && session === undefined) usage('missing value for --session')
+	if (extra !== undefined) usage(`unexpected argument "${extra}"`)
+	process.stdout.write(formatStarted(startedBySession(session === undefined ? {} : { session })))
+}
+
 function commit(rest: string[]): void {
 	const slugs: string[] = []
 	const drops: string[] = []
@@ -413,6 +428,7 @@ export async function main(
 		else if (command === 'prune') prune(rest)
 		else if (command === 'mark-resumed') mark(rest)
 		else if (command === 'commit') commit(rest)
+		else if (command === 'started') started(rest)
 		else usage(command === undefined ? 'missing command' : `unknown command "${command}"`)
 	} catch (error) {
 		if (error instanceof NotARepoError) {

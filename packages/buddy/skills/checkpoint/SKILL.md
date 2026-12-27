@@ -1,7 +1,7 @@
 ---
 name: checkpoint
-description: "Saves a session's work into topic checkpoints, resumes one, or lists them, in this repo or another. Say \"save a checkpoint\", \"pause this\", \"pick up where we left off\", \"what checkpoints do I have\", or \"clean up finished checkpoints\"."
-argument-hint: "save [<what to focus on>] [--commit] | resume [<slug> | <path> | <repo path>] | list [<repo path>] [--all] | prune [<repo path>] [--dry-run] | help"
+description: "Saves a session's work into topic checkpoints, resumes one, or checks it can close, in any repo. Say \"save a checkpoint\", \"pause this\", \"pick up where we left off\", \"what checkpoints do I have\", \"can we close this session?\", \"are we done?\", \"I'm back, is anything left?\", or \"clean up finished checkpoints\"."
+argument-hint: "save [<what to focus on>] [--commit] | resume [<slug> | <path> | <repo path>] | list [<repo path>] [--all] | prune [<repo path>] [--dry-run] | wrap-up | help"
 ---
 
 # Checkpoint
@@ -17,6 +17,7 @@ here.
 | `resume [<slug> \| <path> \| <repo path>]` | The user wants to continue work a checkpoint holds, or to see another repo's checkpoints | [references/resume.md](references/resume.md) |
 | `list [<repo path>] [--all]` | The user wants to see the checkpoints, not open one | [references/list.md](references/list.md) |
 | `prune [<repo path>] [--dry-run]` | The user wants finished checkpoints cleared away | [references/prune.md](references/prune.md) |
+| `wrap-up` | The user asks whether the session is done or can be closed | [references/wrap-up.md](references/wrap-up.md) |
 | `help` | The user asks what the skill does, or `checkpoint bare` answers `help` | the **Help** section below |
 
 ## References
@@ -32,13 +33,15 @@ default's section of the same heading. An extension adds to the subcommand and n
 
 Take the first rule that matches, and load only the reference for the subcommand it picks:
 
-1. **An explicit subcommand.** `save`, `resume auth-refactor`, `list`, `prune` or `help` right after the skill's
+1. **An explicit subcommand.** `save`, `resume auth-refactor`, `list`, `prune`, `wrap-up` or `help` right after the skill's
    name, in whatever form the harness invoked it. The rest of the arguments go to that subcommand.
-   `create`, the name `save` had before, is an alias: it routes to `save` with its arguments.
+   `create`, the name `save` had before, is an alias: it routes to `save` with its arguments;
+   `wrap` is an alias of `wrap-up`.
 2. **Intent read from the request.** "Save a checkpoint", "pause", "let's stop here", "wrap up for now",
    "checkpoint this", "create a checkpoint", "update the checkpoint", "hand this off" route to `save`. "Pick up X", "continue from the checkpoint", "where did we leave off"
    route to `resume`. "What checkpoints are there", "list checkpoints", "show my checkpoints"
-   route to `list`. "Prune the checkpoints", "clean up finished checkpoints" route to `prune`. If the request could be either, ask which one.
+   route to `list`. "Prune the checkpoints", "clean up finished checkpoints" route to `prune`. "Wrap up", "are we
+   done?", "can we close this session?", "is anything left?" route to `wrap-up`; "wrap up for now" stays `save`. If the request could be either, ask which one.
 3. **A bare `/checkpoint`,** with no request around it. Judge your own conversation, then ask the script:
 
    ```sh
@@ -71,6 +74,7 @@ skill's name as this harness invokes it, from [references/command.md](references
   every repo's) with their next steps, and stops without opening one. Example: `/checkpoint list --all`.
 - `checkpoint prune [<repo path>] [--dry-run]`: deletes the checkpoints marked completed, after one yes;
   `--dry-run` only lists them. Example: `/checkpoint prune --dry-run`.
+- `checkpoint wrap-up`: says whether this session can be closed, and what is left.
 - `checkpoint help`: this list.
 
 Checkpoints live in your home folder, at `~/.agents/repobuddy/checkpoints/<repo key>/<slug>.md`, so every
@@ -88,12 +92,13 @@ move there.
 
 Before reporting done, check each of these against the result. Report any that fails.
 
-- **C1.** `help` listed `save`, `resume`, `list`, `prune` and `help`, and changed no file.
+- **C1.** `help` listed `save`, `resume`, `list`, `prune`, `wrap-up` and `help`, and changed no file.
 - **C31.** A bare call in a session with work left saved it.
 - **C32.** A bare call with nothing left to save and only completed checkpoints asked whether to delete them.
 - **C33.** With no one to answer, the help of a bare call asked nothing.
 - **C34.** A bare call updated the unfinished checkpoint that already held the topic.
+- **C43.** "Wrap up for now" saved a checkpoint; "wrap up" answered whether the session can close.
 
 Each subcommand's own criteria are at the end of its file: [save](references/save.md#done-when),
 [resume](references/resume.md#done-when), [list](references/list.md#done-when),
-[prune](references/prune.md#done-when).
+[prune](references/prune.md#done-when), [wrap-up](references/wrap-up.md#done-when).

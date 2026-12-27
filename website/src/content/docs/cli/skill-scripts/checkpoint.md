@@ -41,6 +41,7 @@ while `origin` still has the old URL. Once the URL changes, the commands use the
 
 ```sh
 buddy checkpoint bare [--fresh] [--unsaved] [--mine <slug>]... [--strayed]
+buddy checkpoint started [--session <id>]
 buddy checkpoint list [<repo path>] [--all] [--others] [--json]
 buddy checkpoint resume [<slug|path>] --harness <name> --session <id> [--pid <pid>] [--repo-at <path>|none] [--confirmed] [--json]
 buddy checkpoint consolidate <slug>
@@ -79,6 +80,21 @@ The first that applies wins:
 | unfinished checkpoints | `help` | which action |
 | only completed checkpoints | `nothing to save` | whether to delete them, all or some |
 | none | `nothing to save` | whether to see checkpoints outside the repository |
+
+## `started`
+
+Lists what a session started, read from Claude Code's transcript on disk, its subagents' included. The skill's
+`wrap-up` uses it, so that a summarized conversation drops nothing.
+
+| Argument | Values | Default | Meaning |
+| --- | --- | --- | --- |
+| `--session <id>` | session id | `$CLAUDE_CODE_SESSION_ID` | The session to read. |
+
+It prints one `<kind>: <command or description>` line for each tool call that started something, such as `pr`,
+`issue`, `push`, `worktree`, `branch`, `process`, `background`, `scheduled`, `subagent` or `file`, with the address the
+call printed. The lines are candidates: check each against its live state. After them it says when each kind is done,
+such as a release once the registry has the version. A `partial:` line says why the list may miss something, such as
+no session id or no transcript, and what to look at instead. It writes nothing.
 
 ## `list`
 

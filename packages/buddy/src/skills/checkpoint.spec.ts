@@ -11,6 +11,7 @@ const showMock = jest.fn<(options: unknown) => { path: string; content: string }
 const completeMock = jest.fn<(options: unknown) => { path: string; at: string }>()
 const deleteMock = jest.fn<(options: unknown) => Array<{ path: string; how: string }>>()
 
+const startedMock = jest.fn<(options: unknown) => { items: unknown[] }>()
 const bareMock = jest.fn<(options: unknown) => { do: string }>()
 const consolidateMock = jest.fn<(options: unknown) => Record<string, unknown>>()
 
@@ -35,6 +36,10 @@ jest.unstable_mockModule('../checkpoint/prune.js', () => ({
 	formatPrune: () => 'pruned\n',
 }))
 jest.unstable_mockModule('../checkpoint/show.js', () => ({ showCheckpoint: showMock }))
+jest.unstable_mockModule('../checkpoint/started.js', () => ({
+	startedBySession: startedMock,
+	formatStarted: () => 'started\n',
+}))
 jest.unstable_mockModule('../checkpoint/complete.js', () => ({ completeCheckpoint: completeMock }))
 jest.unstable_mockModule('../checkpoint/delete.js', () => ({ deleteCheckpoint: deleteMock }))
 jest.unstable_mockModule('../checkpoint/list.js', () => ({
@@ -377,6 +382,23 @@ test('bare passes the judgments of the session and prints the answer', async () 
 	expect(bareMock).toHaveBeenCalledWith({ fresh: true, unsaved: true, strayed: true, mine: ['a', 'b'] })
 	expect(stdout.join('')).toBe('do: save\n')
 })
+
+test.each([
+	[['started'], {}],
+	[['started', '--session', 's1'], { session: 's1' }],
+])('%j prints what the session started', async (argv, options) => {
+	startedMock.mockReturnValue({ items: [] })
+	await main(argv)
+	expect(startedMock).toHaveBeenCalledWith(options)
+	expect(stdout.join('')).toBe('started\n')
+})
+
+test.each([[['started', '--nope']], [['started', '--session']], [['started', '--session', 's', 'x']]])(
+	'rejects %j with exit 2',
+	async (argv) => {
+		await expect(main(argv)).rejects.toThrow('exit:2')
+	},
+)
 
 test('consolidate names the slug it consolidated', async () => {
 	consolidateMock.mockReturnValue({})

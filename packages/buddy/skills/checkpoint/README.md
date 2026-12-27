@@ -2,7 +2,7 @@
 
 Hand work between agent sessions. `save` writes a checkpoint per topic that a fresh session can pick
 up without going back over settled ground; `resume` picks one up and continues from its next step;
-`prune` deletes the finished ones. A
+`prune` deletes the finished ones, and `wrap-up` says whether a session can be closed. A
 topic that drifted into another repo is checkpointed in that repo, ready for a session started there.
 
 ## Research
@@ -27,6 +27,7 @@ Skipped: written before the research step. The harness built-ins it differs from
 /checkpoint resume [<checkpoint slug> | <path> | <repo path>]
 /checkpoint list [<repo path>] [--all]
 /checkpoint prune [<repo path>] [--dry-run]
+/checkpoint wrap-up
 /checkpoint help
 ```
 
@@ -44,7 +45,7 @@ for a Skills CLI install in Copilot CLI and the Cursor editor:
 
 The skill hands back lines in the same form. Sources are in [`references/command.md`](references/command.md).
 
-Natural phrasing routes too: "let's stop here" saves a checkpoint, "pick up the auth refactor" resumes, "what checkpoints do I have" lists them, "clean up finished checkpoints" prunes them.
+Natural phrasing routes too: "let's stop here" saves a checkpoint, "pick up the auth refactor" resumes, "what checkpoints do I have" lists them, "clean up finished checkpoints" prunes them, "can we close this session?" wraps up.
 
 A bare `/checkpoint` runs `resume` in a new or just-cleared session. Otherwise it runs `save` when the session has
 work left. A session that resumed or wrote exactly one unfinished checkpoint and stayed on its goal updates or
@@ -166,6 +167,22 @@ an empty point does nothing. The default is [`checkpoint.extensions.default.md`]
 9. Reports every checkpoint written with its next step, and the topics it skipped as done. For a
    checkpoint written to another repo, or to a repo the session was not launched in (a session
    started in a folder above several repos, say), it gives the line to type to start a session there.
+
+## `wrap-up`
+
+Says whether this session can be closed. `/checkpoint wrap` is the same command. "Wrap up", "are we done?", "can we
+close this session?" and "is anything left?" route to it; "wrap up for now", "pause" and "let's stop here" still save.
+
+1. Lists what the session started or promised. `buddy checkpoint started` reads Claude Code's transcript on disk, so a
+   summarized conversation drops nothing. On another harness it uses git and the git host, and says the answer is
+   partial.
+2. Reads each item's live state, following it to where it takes effect: a release is done when the registry has the
+   version, not when its pull request merged.
+3. Removes what the session made and whose work has landed. It never touches what another session made.
+4. Saves a decision or finding that only the conversation holds, asking first where others would see it.
+5. Answers yes or no, then lists what is left and who has to act. A remote branch whose work has merged is mentioned,
+   but does not make the answer no. On a no, it offers to finish an item or save a
+   checkpoint. It never closes the session.
 
 ## No `update`
 

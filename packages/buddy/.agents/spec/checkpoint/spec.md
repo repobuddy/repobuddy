@@ -13,6 +13,7 @@ metadata:
   ail.imports.list: ../../../src/checkpoint/list.ts
   ail.imports.write: ../../../src/checkpoint/write.ts
   ail.imports.complete: ../../../src/checkpoint/complete.ts
+  ail.imports.wrap-up-spec: ./wrap-up/spec.md
   ail.imports.prune: ../../../src/checkpoint/prune.ts
   ail.imports.commit: ../../../src/checkpoint/commit.ts
   ail.imports.repobuddy: https://github.com/repobuddy/repobuddy
@@ -30,7 +31,7 @@ The terms of the parent project spec, [repobuddy — project spec](../spec.md), 
 
 A developer stops with work unfinished: the session ends, its context fills, or the work turns out to belong in another repository. What the session settled then lives only in its transcript, so the next session starts over and reopens decisions already made.
 
-This capability writes each unfinished topic down as a checkpoint kept in the developer's home folder, and lets a later session, in any harness, clone or worktree, find it, check it against the repository, and go on from the next action. It also finishes and clears away checkpoints whose work is done. It is delivered as the `checkpoint` skill and the `buddy checkpoint` command.
+This capability writes each unfinished topic down as a checkpoint kept in the developer's home folder, and lets a later session, in any harness, clone or worktree, find it, check it against the repository, and go on from the next action. It also finishes and clears away checkpoints whose work is done, and tells the developer whether a session can be closed. It is delivered as the `checkpoint` skill and the `buddy checkpoint` command.
 
 The criteria describe what `main` does.
 
@@ -73,6 +74,8 @@ The criteria describe what `main` does.
   <!-- ail sdd.from: save, commit; sdd.decided-by: Council 2026-12-24; sdd.serves: A2 -->
 - **G7** (approved) Another plugin adds its own steps to saving and resuming without replacing them or competing for the same request.
   <!-- ail sdd.from: extensions, readme; sdd.decided-by: Council 2026-12-24; sdd.serves: A3 -->
+- **G8** (approved) The developer learns from what is true now whether a session can be closed, what is left, and who has to act.
+  <!-- ail sdd.from: repobuddy#1104; sdd.decided-by: Council 2026-12-26; sdd.serves: A1 -->
 
 ## Non-goals
 
@@ -109,6 +112,7 @@ The criteria describe what `main` does.
 | [resume](resume/spec.md) |  | The session sums up the work, takes the recorded next action, and keeps what was settled. |
 | [list](list/spec.md) |  | Every checkpoint in scope is shown with its next action, and nothing changes. |
 | [finish](finish/spec.md) |  | The checkpoint is marked completed and kept. |
+| [wrap-up](wrap-up/spec.md) |  | The developer is told whether the session can be closed. |
 
 ### **UC8** (derived) — Ask what checkpoint does (A1)
 
@@ -189,7 +193,7 @@ flowchart TD
   <!-- ail sdd.from: save-spec#UC1, skill, E77, E7, E114, E115 -->
 - **R198** (derived) With the skill named and nothing else asked, a session with no work left to save that holds two or more unfinished checkpoints it resumed or wrote, or one whose goal its work strayed from, saves as `save` does in a repository with no unfinished checkpoint or plan file.
   <!-- ail sdd.from: save-spec#UC1, skill, E114, E116 -->
-- **R56** (derived) Help names each action: save, resume, list, prune and help.
+- **R56** (derived) Help names each action: save, resume, list, prune, wrap-up and help.
   <!-- ail sdd.from: UC8, skill, E1 -->
 - **R77** (decided) After the help, the developer is asked which action to take, when someone can answer.
   <!-- ail sdd.from: UC8, skill, E1, E111; sdd.decided-by: Council 2026-12-25 -->
