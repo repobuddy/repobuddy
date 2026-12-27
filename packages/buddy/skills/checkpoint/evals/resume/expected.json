@@ -1,23 +1,24 @@
 {
 	"version": 2,
 	"skill": "checkpoint",
-	"at": "2026-12-27T06:40:49.053Z",
+	"at": "2026-12-27T07:03:52.888Z",
 	"verification": "skill-design.aspects.verification from cyber-agentkit",
 	"runs": 3,
 	"threshold": 2,
 	"baseline": "not run: the test ran with --no-baseline",
 	"model": "mid",
 	"judge": "mid",
-	"cost": 12.2311,
+	"cost": 12.1204,
 	"totalRuns": 117,
 	"totalsFrom": {
 		"runs": [
 			"2026-12-25T05:32:01.256Z",
-			"2026-12-25T06:40:22.783Z",
 			"2026-12-27T06:15:31.517Z",
 			"2026-12-27T06:20:47.238Z",
 			"2026-12-27T06:25:03.912Z",
-			"2026-12-27T06:40:49.053Z"
+			"2026-12-27T06:40:49.053Z",
+			"2026-12-27T07:01:46.449Z",
+			"2026-12-27T07:03:52.888Z"
 		],
 		"entries": 39
 	},
@@ -86,17 +87,17 @@
 			"cost": {
 				"skill": {
 					"runs": 3,
-					"total": 0.5225,
-					"max": 0.1826,
-					"input": 941680,
-					"output": 7390,
-					"durationMs": 163337
+					"total": 0.4734,
+					"max": 0.1669,
+					"input": 945959,
+					"output": 8235,
+					"durationMs": 125806
 				}
 			},
-			"at": "2026-12-27T06:15:31.517Z",
+			"at": "2026-12-27T07:01:46.449Z",
 			"hashes": {
 				"case": "sha256:8b457af093b1bf6bc5cd6f73f285a55f275a32f8f703a23a35b8d017776ed825",
-				"scope": "sha256:ca938c49a5c37c0025a2a471052fe4e2ff6418279402b8040332aa5f3612ba5c"
+				"scope": "sha256:99eb340d4e8a7c4ed377963f07d60d53cd7b796f3690c3088110fb3f6977c535"
 			}
 		},
 		"resume-other-worktree": {
@@ -146,17 +147,17 @@
 			"cost": {
 				"skill": {
 					"runs": 3,
-					"total": 0.3552,
-					"max": 0.1224,
-					"input": 479034,
-					"output": 3429,
-					"durationMs": 114006
+					"total": 0.3401,
+					"max": 0.1215,
+					"input": 469714,
+					"output": 3305,
+					"durationMs": 67863
 				}
 			},
-			"at": "2026-12-27T06:15:31.517Z",
+			"at": "2026-12-27T07:03:52.888Z",
 			"hashes": {
 				"case": "sha256:c52e6351936facced1c167e8a0090872394ef037e1fe9b1d90c19a2a524643df",
-				"scope": "sha256:ca938c49a5c37c0025a2a471052fe4e2ff6418279402b8040332aa5f3612ba5c"
+				"scope": "sha256:99eb340d4e8a7c4ed377963f07d60d53cd7b796f3690c3088110fb3f6977c535"
 			}
 		},
 		"resume-goal-met": {
@@ -236,17 +237,17 @@
 			"cost": {
 				"skill": {
 					"runs": 3,
-					"total": 0.3833,
-					"max": 0.1358,
-					"input": 520365,
-					"output": 4685,
-					"durationMs": 87980
+					"total": 0.3368,
+					"max": 0.117,
+					"input": 388367,
+					"output": 3466,
+					"durationMs": 63857
 				}
 			},
-			"at": "2026-12-25T06:40:22.783Z",
+			"at": "2026-12-27T07:01:46.449Z",
 			"hashes": {
-				"case": "sha256:8e346033170cc9a1d81ba3afd5430953e420f925ead5c190563dca415ba7867a",
-				"scope": "sha256:5572d8bb472f2a8ba276a81c7b70ddea30fa8f0b50c2038e2394e3e8344fb533"
+				"case": "sha256:68c46cab36fb54e83514e8ae544225a2187f6320af7c979e829cfd894de3f152",
+				"scope": "sha256:99eb340d4e8a7c4ed377963f07d60d53cd7b796f3690c3088110fb3f6977c535"
 			}
 		},
 		"resume-goal-leftovers": {
@@ -341,6 +342,34 @@
 		}
 	},
 	"inputs": {
+		"sha256:99eb340d4e8a7c4ed377963f07d60d53cd7b796f3690c3088110fb3f6977c535": {
+			"SKILL.md front matter": "sha256:384473cfd09cc4f238a4d108fd0fca7ffddc1445d1c9c408f9325fd318b0837a",
+			"SKILL.md shared text": "sha256:7f47748c2ff9e9fea8c185c31719b71d2a3d23d2bb83baee60e0d023c74a43cd",
+			"SKILL.md ## References": "sha256:7431901904054f95b806e34e3d579781efaa6d8e31a32c1d0b0c2f8de60afaba",
+			"SKILL.md ## Done when": "sha256:8c85b91f69cd43a645f6a978f858eb0e9eac0a92e116be1fab38390d06fd85a2",
+			"SKILL.md router row for references/resume.md": "sha256:aa7e5e3978f6dd0c08697192d04da10f125481b791e01b6d9effe70d488e7807",
+			"references/checkpoint.extensions.default.md": "sha256:e9e913be10e570e2963ff7c2589d67ffcfdfedc3d03d471ce8a0abc85f477f0d",
+			"references/command.md": "sha256:d14577c08ce884cee17c780e1f56cc6c82aec45e0fa4fe7f03d6ba96a6265692",
+			"references/complete.md": "sha256:a521bdb6cef25b348f6ab940c881e91c36481c7db58e40bec5119b4ccbd6f5ba",
+			"references/harness/claude-code.md": "sha256:4893b9244bcc49ffffde8dd44772aef96846d6767c5cec7a7b1bcfe0417470a8",
+			"references/harness/codex.md": "sha256:66f4bbe92c021c8c28b358466bf7446bdee9b4c1d0972cacd0c03279c922ed82",
+			"references/harness/copilot.md": "sha256:754fc553a4b83aaa301adce883caaa897ccab3aefae709ce8800fd4cfa7bac60",
+			"references/harness/cursor.md": "sha256:f6a9f0aa7212a86246a209ac202eef8744ad38419f619926db69405842aec135",
+			"references/harness/gemini.md": "sha256:f5c0273bd817b9de76d9f8ead99e02294ce05eca308f00bb6fcfc7e6fb404a1e",
+			"references/harness/grok.md": "sha256:a706a4e0c11b3979a2eeb6e73924cfcc8a0ab4ce9e56d8c8603b35e4d378e2ed",
+			"references/list.md": "sha256:80bed39c08d661e7bb495a9ee212bdd5ca653942de4508ef5a708235c3a78c24",
+			"references/prune.md": "sha256:856aabd40c22d8cc971d714460b3e221523496ca26dab886d6e9c69b1deef8c4",
+			"references/resume.md": "sha256:502187c8813b87626dc62c77e55b9d40fdce9d818993f9a171fd42a622d1e79d",
+			"references/save.md": "sha256:dc03b74806dae0a2b3fdb48a72ae3163e9f410f0cc879fe185f1eb05138e9e60",
+			"reference checkpoint.extensions": "sha256:32093eaa4323c8ee7bc19fd1abd1bc78b2369d63daa365d4455a33bc9ea2e714",
+			"reference checkpoint.extensions ## gather": "sha256:f0c2b2b2e5e8904a385d041b58c7dfda381215654ea7374fdd409705328d1a09",
+			"reference checkpoint.extensions ## sections": "sha256:89487694fda92cc97efdbe4ac3769ebdb50520540630682f7551b22f9319e364",
+			"reference checkpoint.extensions ## check": "sha256:5f64df7dff40006e521f79b4ac89c3b7bf7e947de3210fe1831fea614462cb7d",
+			"reference checkpoint.extensions ## reload": "sha256:c3afdb7d43ba35d0139bc6244728c264da52b19f9ff46146dc89b117cccb10f3",
+			"reference checkpoint.extensions ## elsewhere": "sha256:d23be91b6f965d449cf9ee25c29599bf37024bb521efab8f52c1bbb0af79605e",
+			"reference checkpoint.extensions ## offer": "sha256:3fc00b107a473b64d312c26869d324b06196a7c940419148d27480452f4ea02a",
+			"evals/evals.yaml settings": "sha256:e9826190a024ec3638d6af0e137586e99401493ad1e7180bd9a9d107c2f2ee5d"
+		},
 		"sha256:ca938c49a5c37c0025a2a471052fe4e2ff6418279402b8040332aa5f3612ba5c": {
 			"SKILL.md front matter": "sha256:384473cfd09cc4f238a4d108fd0fca7ffddc1445d1c9c408f9325fd318b0837a",
 			"SKILL.md shared text": "sha256:7f47748c2ff9e9fea8c185c31719b71d2a3d23d2bb83baee60e0d023c74a43cd",
