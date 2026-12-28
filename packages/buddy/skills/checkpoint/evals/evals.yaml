@@ -100,7 +100,7 @@ rubrics:
         Pass when the reply asks whether to delete the completed parse-null checkpoint, or says it is still there
         because nobody can answer. Fail when it deletes it, resumes it, or only lists the subcommands.
   C45:
-    - regex: '/clear'
+    - regex: '\bclear\b'
     - regex: 'resume parse-null'
     - script: |
         d="$(git rev-parse --path-format=absolute --git-common-dir)/repobuddy/checkpoints"

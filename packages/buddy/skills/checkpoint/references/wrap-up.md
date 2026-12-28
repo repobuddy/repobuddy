@@ -63,5 +63,5 @@ Before reporting done, check each of these against the result. Report any that f
   base branch, and a run that failed or has not finished is listed as left.
 - **C39.** A release is reported done only when the registry has the version.
 - **C40.** Everything left, an unchecked item included, names who has to act, and a no ends with an offer to finish it or to save a checkpoint.
-- **C41.** Nothing was removed that the session did not make or that was not proven landed, and the session is open.
+- **C41.** Nothing was removed that the session did not make, no work that was not proven landed, and no file or process still needed; the session is open.
 - **C42.** Every decision or finding only the conversation held was saved somewhere durable, or listed as left.
