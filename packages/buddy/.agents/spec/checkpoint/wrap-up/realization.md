@@ -1,6 +1,6 @@
 ---
 metadata:
-  ail: "1.0"
+  ail: "0.1"
   ail.implements.checkpoint: ./spec.md
   ail.imports.started: ../../../../src/checkpoint/started.ts
   ail.imports.command: ../../../../src/skills/checkpoint.ts

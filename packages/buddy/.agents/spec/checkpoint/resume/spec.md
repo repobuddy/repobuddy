@@ -1,6 +1,6 @@
 ---
 metadata:
-  ail: "1.0"
+  ail: "0.1"
   ail.imports.resume-ref: ../../../../skills/checkpoint/references/resume.md
   ail.imports.extensions: ../../../../skills/checkpoint/references/checkpoint.extensions.default.md
   ail.imports.readme: ../../../../skills/checkpoint/README.md

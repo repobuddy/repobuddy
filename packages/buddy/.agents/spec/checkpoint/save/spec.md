@@ -1,6 +1,6 @@
 ---
 metadata:
-  ail: "1.0"
+  ail: "0.1"
   ail.imports.save: ../../../../skills/checkpoint/references/save.md
   ail.imports.extensions: ../../../../skills/checkpoint/references/checkpoint.extensions.default.md
   ail.imports.store: ../../../../src/checkpoint/store.ts
