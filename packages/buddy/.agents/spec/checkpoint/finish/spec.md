@@ -98,7 +98,7 @@ flowchart TD
   mergedCheck -->|E54: something| keptMerged[kept]
   candidates -->|E56: no one to ask| nothingDeleted[nothing deleted]
   candidates -->|E74: declines| nothingDeleted
-  candidates -->|E75: a named one is not completed| refusedPrune[refused, nothing deleted]
+  candidates -->|E75: a name no completed one has| refusedPrune[refused, nothing deleted]
   candidates -->|E57: agrees| deleted[deleted]
 ```
 
@@ -157,7 +157,7 @@ flowchart TD
   <!-- ail sdd.from: UC6, prune-ref, E52 -->
 - **R142** (derived) The prune command deletes nothing unless told to; being told to is the developer's agreement, so it then deletes the completed checkpoints, or only those named to it, without asking.
   <!-- ail sdd.from: UC6, prune, prune-ref, E56 -->
-- **R143** (derived) A prune command given the name of a checkpoint that is not completed is refused, and nothing is deleted.
+- **R143** (derived) A prune command given a name that no completed checkpoint has, one that no checkpoint has included, is refused, and nothing is deleted.
   <!-- ail sdd.from: UC6, prune, prune-ref, E75 -->
 - **R144** (derived) Pruning leaves the removal of a committed copy unstaged.
   <!-- ail sdd.from: UC6, prune, delete, E57 -->
@@ -179,7 +179,7 @@ flowchart TD
   <!-- ail sdd.from: UC6, prune -->
 - **R206** (derived) Pruning a path in no repository is refused, and nothing is deleted.
   <!-- ail sdd.from: UC6, prune -->
-- **R209** (derived) A delete that fails ends in an error, and the checkpoint is not reported as deleted; the error does not name checkpoints or copies deleted before it.
+- **R209** (derived) A delete that fails ends in an error, and the checkpoint is not reported as deleted; the error need not name what was deleted before it.
   <!-- ail sdd.from: UC6, delete, prune -->
 - **R210** (derived) Deleting a name, given a path that is in no repository, is refused.
   <!-- ail sdd.from: UC6, delete -->

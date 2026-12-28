@@ -374,6 +374,8 @@ Follows the redrawn decision graph, cold judge round three, 2026-12-24. Updated 
 
 Judged 2026-12-27, checked against the skill and code: prune.spec.md E2.
 
+Judged 2026-12-27, checked against the skill and code: the check in prune.ts refuses every name not among the completed ones.
+
 ## R144
 
 Split 2026-12-24 so each criterion passes or fails on one rule. Taken from R48.
@@ -637,6 +639,8 @@ Derived 2026-12-27 from complete.ts, which lets the write error through.
 Judged 2026-12-27, checked against the skill and code: the remove throws in delete.ts and the command exits with the error.
 
 Judged 2026-12-27, checked against the skill and code: delete.ts and prune.ts throw at the first failure, before anything is printed.
+
+Judged 2026-12-27, checked against the skill and code: naming it is allowed; the code does not do so today.
 
 ## R210
 
