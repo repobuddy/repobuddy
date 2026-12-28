@@ -83,7 +83,7 @@ flowchart TD
   heldBy -->|E50: yes, no agreement| unmarked[not marked]
 ```
 
-Clearing away with the skill, or by a tool that names one; the prune command deletes when told to, without asking (R142):
+Clearing away with the skill, or by a tool that names one; the prune command takes being told to delete as the agreement (R142):
 
 ```mermaid
 flowchart TD
@@ -155,7 +155,7 @@ flowchart TD
   <!-- ail sdd.from: UC6, prune-ref, E73 -->
 - **R79** (derived) The skill's prune, not asked only to look, checks a merged, unmarked checkpoint for leftovers before anything is deleted.
   <!-- ail sdd.from: UC6, prune-ref, E52 -->
-- **R142** (derived) The prune command deletes nothing unless told to.
+- **R142** (derived) The prune command deletes nothing unless told to; being told to is the developer's agreement, so it then deletes the completed checkpoints, or only those named to it, without asking.
   <!-- ail sdd.from: UC6, prune, prune-ref, E56 -->
 - **R143** (derived) A prune command given the name of a checkpoint that is not completed is refused, and nothing is deleted.
   <!-- ail sdd.from: UC6, prune, prune-ref, E75 -->

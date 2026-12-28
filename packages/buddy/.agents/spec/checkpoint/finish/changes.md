@@ -364,6 +364,8 @@ Judged 2026-12-27, checked against the skill and code: the agreement is resume R
 
 Split 2026-12-24 so each criterion passes or fails on one rule. Taken from R47.
 
+Judged 2026-12-27, checked against the skill and code: prune.spec.md E1 and E2; the flag is --yes.
+
 ## R143
 
 Split 2026-12-24 so each criterion passes or fails on one rule. Taken from R47.
