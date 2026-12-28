@@ -50,8 +50,10 @@ fresh session anywhere can continue: *enough to continue, nothing to relitigate.
    does not commit the plan: report it as changed in the working tree.
 
 4. **Decide how many checkpoints to write.** Take the first rule that matches:
-   1. **The user gave a focus:** checkpoint only that topic, and report the others, by slug and `## NEXT`,
-      as left out.
+   1. **The user gave a focus:** it is what the next session works on: a topic here, a new direction for one
+      (its `## NEXT`), or new work (save what this session knows of it). Save only that, and report the others, by
+      slug and `## NEXT`, as left out. Ask only when two readings would save different
+      ones; with no one to ask, take the likelier and say so.
    2. **One live topic:** write one. Don't ask.
    3. **Several:** ask whether to split them or keep them as one, showing each topic's slug, `## NEXT`
       and dependencies, with a recommendation: **split** when they can be resumed separately (the usual
@@ -196,6 +198,7 @@ self-referential (never explain how to resume), and not final-sounding (keep the
 - **C19.** When an extension owns the topic, its `sections` appear in the checkpoint between `## Working method` and
   `## Touched`, and its offers are in the report, not taken.
 - **C46.** When a step an extension added failed, the checkpoint was still saved and the reply names the failure.
+- **C47.** A focus on a new direction or new work became the `## NEXT`, and topics left out were named.
 - **C29.** With no one to ask, two topics that can be resumed separately got one checkpoint each.
 - **C30.** A mission plan was saved by this skill, not handed to another command.
 - **C26.** A checkpoint that carries on from a finished one has a new slug and holds that one's settled

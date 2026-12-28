@@ -2,7 +2,7 @@
  * The checkpoint skill's file work: list the checkpoints, resume one, write one, delete one, and
  * commit copies, and list what a session started.
  *
- *   node scripts/repobuddy.mjs checkpoint bare [--fresh] [--unsaved] [--mine <slug>]... [--strayed]
+ *   node scripts/repobuddy.mjs checkpoint bare [--fresh] [--unsaved] [--mine <slug>]...
  *   node scripts/repobuddy.mjs checkpoint list [<repo path>] [--all] [--others] [--json]
  *   node scripts/repobuddy.mjs checkpoint resume [<slug|path>] --harness <name> --session <id> [--pid <pid>] [--repo-at <path>|none] [--confirmed] [--json]
  *   node scripts/repobuddy.mjs checkpoint consolidate <slug>
@@ -22,9 +22,8 @@
  *
  * `bare` answers the skill named with nothing else asked. The flags are the agent's judgment of its session:
  * `--fresh` (no earlier request and no tool use), `--unsaved` (work to save), `--mine <slug>` for each
- * checkpoint it resumed or wrote, and `--strayed` (work outside that one's goal). It prints `do:` (`resume`,
- * `save [<slug>]`, `reply`, `help`, or `nothing to save`), with `ask:` and `no one to ask:` lines when there is a
- * question, and writes nothing.
+ * checkpoint it resumed or wrote. It prints `do:` (`resume`, `save`, `reply` with the lines to hand back, or
+ * `wrap-up`) and writes nothing.
  *
  * `list --others` lists only the checkpoints outside the current repo: every other repo's, and those of none.
  *
@@ -130,7 +129,7 @@ import { readStdin } from './read-stdin.js'
 
 const USAGE = [
 	'usage: repobuddy.mjs checkpoint list [<repo path>] [--all] [--others] [--json]',
-	'       repobuddy.mjs checkpoint bare [--fresh] [--unsaved] [--mine <slug>]... [--strayed]',
+	'       repobuddy.mjs checkpoint bare [--fresh] [--unsaved] [--mine <slug>]...',
 	'       repobuddy.mjs checkpoint resume [<slug|path>] --harness <name> --session <id> [--pid <pid>] [--repo-at <path>|none] [--confirmed] [--json]',
 	'       repobuddy.mjs checkpoint consolidate <slug>',
 	'       repobuddy.mjs checkpoint handoff <slug> <repo root> --harness <name>',
@@ -154,7 +153,7 @@ function bare(rest: string[]): void {
 	const mine: string[] = []
 	for (let i = 0; i < rest.length; i++) {
 		const a = rest[i] as string
-		if (a === '--fresh' || a === '--unsaved' || a === '--strayed') flags.add(a)
+		if (a === '--fresh' || a === '--unsaved') flags.add(a)
 		else if (a === '--mine') {
 			const slug = rest[++i]
 			if (slug === undefined) usage(`missing value for ${a}`)
@@ -164,7 +163,6 @@ function bare(rest: string[]): void {
 	const answer = bareAnswer({
 		fresh: flags.has('--fresh'),
 		unsaved: flags.has('--unsaved'),
-		strayed: flags.has('--strayed'),
 		mine,
 	})
 	process.stdout.write(formatBare(answer))

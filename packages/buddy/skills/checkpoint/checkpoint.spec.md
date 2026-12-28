@@ -34,7 +34,7 @@ flowchart TD
   P -->|E9: wrap up| o9[holds]
 ```
 
-- **E1** (derived) an explicit subcommand wins, `create` standing for `save` and `wrap` for `wrap-up`; then the request's intent; for a bare invocation the agent judges its session, passes that to `checkpoint bare`, and follows its `do:` line and question; anything else shows the help.
+- **E1** (derived) an explicit subcommand wins, `create` standing for `save` and `wrap` for `wrap-up`; then the request's intent; for a bare invocation the agent judges its session, passes that to `checkpoint bare`, and follows its `do:` line; anything else shows the help.
   <!-- ail sdd.from: skill -->
 - **E2** (derived) `save` sorts every request into topics, matches each to a checkpoint by origin and then by goal, drops finished ones through the leftovers pass, saves a plan topic, an SDD mission included, into its plan, and asks how to split several; with no one to ask it splits those that resume separately and keeps a chain as one.
   <!-- ail sdd.from: save -->

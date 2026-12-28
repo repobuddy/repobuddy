@@ -32,6 +32,10 @@ Remove only what this session made, and only once its work is proven landed: a m
 nothing uncommitted or unpushed, a temporary file or folder the session wrote, a process it started that nothing
 still needs. A squash or rebase merge counts when the pull request is merged and its head is the branch's tip.
 
+An agent this session started counts as its own: once its work landed, close that agent's session, then remove its worktree.
+Keep the worktree this session is in: git would remove it, and every later command here would fail. Give the command that
+removes it later. When its work landed, it does not make the answer no. A merged branch checked out here goes once you switch off it.
+
 Leave everything else and report it, including what another session made and what you cannot tell apart from it.
 
 ## 4. Keep what closing would lose

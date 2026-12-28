@@ -43,17 +43,15 @@ skill hands back use the same form.
 
 Natural phrasing routes too: "let's stop here" saves a checkpoint, "pick up the auth refactor" resumes, "what checkpoints do I have" lists them, "clean up finished checkpoints" prunes them, "can we close this session?" wraps up.
 
-A bare `/checkpoint` runs `resume` in a new or just-cleared session. Otherwise it runs `save` when the session has work
-left, and a session that stayed on the one checkpoint it resumed or wrote updates or finishes that one with no prompt.
-With nothing to save, it lists the unfinished checkpoints, the session's own first, and asks you to `/clear` the
-session before you resume one with the line shown; it opens none in the current session. With only completed ones left
-it asks whether to delete them, with none it offers to list checkpoints elsewhere, and outside a repo, with none of the
-session's own, it shows the help.
+A bare `/checkpoint` runs `resume` in a new or just-cleared session, and offers the checkpoints elsewhere when there is
+none here. In a session with work it saves what is not saved yet. With everything saved, it lists the unfinished
+checkpoints, the session's own first, and asks you to `/clear` the session before you resume one with the line shown; it
+opens none in the current session. With nothing unfinished it runs `wrap-up`.
 
 ### Keep a checkpoint current
 
-The skill cannot wake itself, but Claude Code can run the bare invocation on a schedule. In a session on one
-checkpoint, `/loop 20m /repobuddy:checkpoint` updates it every 20 minutes while the session is idle. A `Stop` hook can
+The skill cannot wake itself, but Claude Code can run `save` on a schedule. In a session on one
+checkpoint, `/loop 20m /repobuddy:checkpoint save` updates it every 20 minutes while the session is idle. A `Stop` hook can
 ask for an update after every turn, but it costs a model turn per reply. The hook recipe is in the
 [skill README](https://github.com/repobuddy/repobuddy/blob/main/packages/buddy/skills/checkpoint/README.md#keep-a-checkpoint-current-automatically).
 With several live topics, `save` asks whether to split them, which can stall an unattended run.
@@ -63,7 +61,7 @@ With several live topics, `save` asks whether to split them, which can stall an 
 - Lists what the session started or promised. It reads Claude Code's transcript on disk, so a summarized conversation
   drops nothing. On another harness it uses git and the git host, and says the answer is partial.
 - Reads each item's live state: a release is done when the registry has the version.
-- Removes only what the session made and whose work has landed.
+- Removes only what the session made and whose work has landed. The worktree the session is in stays, with the command that removes it later.
 - Saves a decision or finding that only the conversation holds, asking first where others would see it.
 - Answers yes or no, then what is left and who has to act. A merged remote branch does not make the answer no. It never closes the session.
 
@@ -80,7 +78,7 @@ With several live topics, `save` asks whether to split them, which can stall an 
 - Saves a topic that matches an unfinished plan file (`.cursor/plans/` or `.agents/plans/`) into that plan instead
   of a checkpoint: it updates the todos' status and the `## NEXT` section, and changes nothing else in the plan.
 - With several live topics, asks whether to write one checkpoint per topic or one for all, and recommends one. With a
-  focus argument it checkpoints only that topic. With no one to ask, it splits topics that can be resumed separately
+  focus argument it checkpoints only what the next session should work on: a topic, a new direction for one, or new work. With no one to ask, it splits topics that can be resumed separately
   and keeps a chain as one.
 - Writes `~/.agents/repobuddy/checkpoints/<repo key>/<slug>.md` for the topic's home repo, with the next action
   first, then the goal and what is done so far. Every clone and worktree of the repo sees it, and it survives

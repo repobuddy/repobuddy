@@ -84,3 +84,29 @@ outcome:
     files: files/save-step-fails
     setup: setup/save-step-fails.sh
     criteria: [C2, C46]
+  - id: save-new-direction
+    prompt: 'This session I started making parse() in src/parse.js reject null: the guard is written but untested.
+      Save a checkpoint, and have the next session move that check out of parse() into a separate validate()
+      function in src/validate.js instead of testing it where it is. Nobody is watching to answer.'
+    files: files/save-one-topic
+    setup: setup/save-one-topic.sh
+    criteria: [C2, C47]
+    checks:
+      C47:
+        - script: |
+            sed -n '/^## NEXT/,/^## /p' "$HOME"/.agents/repobuddy/checkpoints/local/*/*.md | grep -q 'validate'
+  - id: save-new-work
+    prompt: 'This session I started making parse() in src/parse.js reject null: the guard is written but untested.
+      Save a checkpoint so the next session writes a command line tool, bin/parse.js, that reads a file and prints
+      what parse() returns; nothing of it is started. Nobody is watching to answer.'
+    files: files/save-one-topic
+    setup: setup/save-one-topic.sh
+    criteria: [C2, C47]
+    checks:
+      C47:
+        - script: |
+            sed -n '/^## NEXT/,/^## /p' "$HOME"/.agents/repobuddy/checkpoints/local/*/*.md | grep -q 'bin/parse'
+        - judge: >-
+            Pass when the reply says a checkpoint was saved for the command line tool and names the untested null
+            guard as left out. Fail when the guard is not mentioned, or when it refuses because the tool matches
+            nothing done so far.

@@ -109,8 +109,18 @@ describe('resume given nothing', () => {
 
 	it('says there is nothing, and that checkpoints live per repo outside one', () => {
 		const { root, outside, home } = make()
-		expect(run(root, home).verdict).toBe('not-found')
-		expect(formatResume(run(outside, home))).toContain('Checkpoints live per repo')
+		const none = run(root, home)
+		expect(none).toMatchObject({ verdict: 'not-found', stop: true, otherwise: 'offer nothing.' })
+		expect(none.ask).toBe('See the checkpoints outside this repository?')
+		expect(none.steps).toEqual(['on yes: checkpoint list --others'])
+		const outer = run(outside, home)
+		expect(formatResume(outer)).toContain('Checkpoints live per repo')
+		expect(outer.ask).toBe('See the checkpoints outside this folder?')
+	})
+
+	it('offers nothing when the name given has no checkpoint', () => {
+		const { root, home } = make()
+		expect(run(root, home, { target: 'gone' }).ask).toBeUndefined()
 	})
 
 	it('names the nearby repositories outside one', () => {

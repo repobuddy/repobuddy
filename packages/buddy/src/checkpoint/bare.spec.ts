@@ -37,31 +37,22 @@ describe('bareAnswer', () => {
 		expect(run(root, home, { unsaved: true })).toMatchObject({ do: 'save', steps: [] })
 	})
 
-	it('saves the one unfinished checkpoint of a session that stayed on it, in another repository too', () => {
-		const { root, outside, home } = make()
-		save(root, 'a')
-		expect(run(root, home, { mine: ['a'] })).toMatchObject({ do: 'save', slug: 'a' })
-		const other = storeFolder(home, 'github.com/acme/other')
-		mkdirSync(other, { recursive: true })
-		writeFileSync(join(other, 'far.md'), text(false))
-		expect(run(outside, home, { mine: ['far'] })).toMatchObject({ do: 'save', slug: 'far' })
-	})
-
 	const HEAD = [
 		'do: reply',
 		'reply with the lines below, and open no checkpoint; write `<command>` as references/command.md gives it',
 		'Clear this session first with `/clear`, then resume one:',
 	]
 	const row = (slug: string, target = slug) => [`- T (${slug})`, '  next: Go.', `  <command> resume ${target}`]
-	const reply = (...rows: string[][]) => `${[...HEAD, ...rows.flat()].join('\n')}\n`
+	const TAIL = 'To see whether this session can be closed: <command> wrap-up'
+	const reply = (...rows: string[][]) => `${[...HEAD, ...rows.flat(), TAIL].join('\n')}\n`
 	const say = (cwd: string, home: string, extra: Partial<BareOptions> = {}) => formatBare(run(cwd, home, extra))
 
-	it('lists the unfinished ones, its own first, for two of its own or strayed work', () => {
+	it('lists the unfinished ones, its own first, for one of its own or several', () => {
 		const { root, home } = make()
 		for (const slug of ['a', 'b', 'c']) save(root, slug)
 		save(root, 'd', true)
 		expect(say(root, home, { mine: ['c', 'b'] })).toBe(reply(row('c'), row('b'), row('a')))
-		expect(say(root, home, { mine: ['c'], strayed: true })).toBe(reply(row('c'), row('a'), row('b')))
+		expect(say(root, home, { mine: ['c'] })).toBe(reply(row('c'), row('a'), row('b')))
 	})
 
 	it('lists the unfinished ones of the repository when none is its own', () => {
@@ -86,7 +77,7 @@ describe('bareAnswer', () => {
 		mkdirSync(other, { recursive: true })
 		const far = join(other, 'far.md')
 		writeFileSync(far, text(false))
-		expect(say(root, home, { mine: ['far'], strayed: true })).toBe(reply(row('far', far), row('a')))
+		expect(say(root, home, { mine: ['far'] })).toBe(reply(row('far', far), row('a')))
 	})
 
 	it('lists its own outside a repository', () => {
@@ -94,38 +85,21 @@ describe('bareAnswer', () => {
 		mkdirSync(storeRoot(home), { recursive: true })
 		writeFileSync(join(storeRoot(home), 'h.md'), text(false))
 		writeFileSync(join(storeRoot(home), 'i.md'), text(false))
-		expect(say(outside, home, { mine: ['h'], strayed: true })).toBe(reply(row('h')))
+		expect(say(outside, home, { mine: ['h'] })).toBe(reply(row('h')))
 	})
 
-	it('asks whether to delete when only completed checkpoints are left', () => {
-		const { root, home } = make()
+	it('wraps up when nothing is unfinished: only completed ones, none at all, or outside a repository', () => {
+		const { root, outside, home } = make()
+		expect(say(root, home)).toBe('do: wrap-up\n')
 		save(root, 'a', true)
-		save(root, 'b', true)
-		const answer = run(root, home, { mine: ['a'] })
-		expect(answer.do).toBe('nothing to save')
-		expect(answer.ask).toContain('a, b')
-		expect(answer.ask).toContain('only the ones you name')
-		expect(answer.steps[0]).toContain('prune --yes --only a --only b')
-		expect(answer.otherwise).toContain('delete nothing')
+		expect(say(root, home, { mine: ['a'] })).toBe('do: wrap-up\n')
+		expect(say(outside, home)).toBe('do: wrap-up\n')
 	})
 
-	it('offers the checkpoints outside an empty repository, and nothing when nobody answers', () => {
-		const { root, home } = make()
-		const answer = run(root, home)
-		expect(formatBare(answer)).toBe(
-			'do: nothing to save\nask: Nothing to save. See the checkpoints outside this repository?\nno one to ask: say there is nothing to save, and offer nothing.\non yes: checkpoint list --others\n',
-		)
-	})
-
-	it('shows the help outside a repository, offering the checkpoints outside the folder', () => {
+	it('wraps up outside a repository, whatever checkpoints of other sessions are filed there', () => {
 		const { outside, home } = make()
-		const answer = run(outside, home)
-		expect(answer).toMatchObject({ do: 'help', otherwise: 'ask nothing.' })
-		expect(answer.ask).toContain('outside this folder')
-		expect(answer.steps).toEqual(['on yes: checkpoint list --others'])
-	})
-
-	it('names the checkpoint in the first line', () => {
-		expect(formatBare({ do: 'save', slug: 'a', steps: [] })).toBe('do: save a\n')
+		mkdirSync(storeRoot(home), { recursive: true })
+		writeFileSync(join(storeRoot(home), 'h.md'), text(false))
+		expect(say(outside, home)).toBe('do: wrap-up\n')
 	})
 })
