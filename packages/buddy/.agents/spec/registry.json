@@ -1937,6 +1937,15 @@
 							"resolved": []
 						}
 					]
+				},
+				"R211.1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "delete",
+							"resolved": []
+						}
+					]
 				}
 			},
 			"retired": [
@@ -2874,6 +2883,29 @@
 							"list": "sdd.from",
 							"item": "delete",
 							"resolved": []
+						}
+					]
+				},
+				"R211": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "UC6",
+							"resolved": [
+								".agents/spec/checkpoint/finish/spec.md#UC6"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "delete",
+							"resolved": []
+						},
+						{
+							"list": "sdd.from",
+							"item": "E58",
+							"resolved": [
+								".agents/spec/checkpoint/finish/spec.md#E58"
+							]
 						}
 					]
 				},

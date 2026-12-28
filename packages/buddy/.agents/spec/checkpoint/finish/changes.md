@@ -36,11 +36,15 @@ Induced 2026-12-24 from prune-ref, prune at 4383ce92. Read out of what is on mai
 
 Judged 2026-12-27, checked against the skill and code: R52 lets a tool delete one not completed.
 
+Judged 2026-12-27, checked against the skill and code: R147 and R155 let the skill complete a merged one first.
+
 ## UC6.2
 
 Induced 2026-12-24 from prune-ref at 4383ce92. Read out of what is on main; the Council has not stated or approved it.
 
 Judged 2026-12-27, checked against the skill and code: R52 lets a tool delete with no one to ask.
+
+Judged 2026-12-27, checked against the skill and code: R142 lets the command delete when told to; R146 is about the skill.
 
 ## UC6.3
 
@@ -94,6 +98,8 @@ Split 2026-12-24 so each criterion passes or fails on one rule. Updated through 
 
 Cold judge round of 2026-12-27, checked against the skill text and code at d4581e14. Updated through the command: text.
 
+Judged 2026-12-27, checked against the skill and code: prune.ts looks at the mark as it is now, so a reopened one is reported.
+
 ## R50
 
 Induced 2026-12-24 from prune, merged at 4383ce92. Read out of what is on main; the Council has not stated or approved it.
@@ -137,6 +143,8 @@ Induced 2026-12-24 from prune, prune-ref at 4383ce92; added on cold judge F1.
 Split 2026-12-24 so each criterion passes or fails on one rule. Updated through the command: text; added sdd.from E51.
 
 Cold judge round of 2026-12-27, checked against the skill text and code at d4581e14. Updated through the command: text.
+
+Judged 2026-12-27, checked against the skill and code: R147 and R155.
 
 ## R73
 
@@ -350,6 +358,8 @@ Cold judge round three, 2026-12-24, checked against the skill text and code. P10
 
 Cold judge round of 2026-12-27, checked against the skill text and code at d4581e14. Updated through the command: text.
 
+Judged 2026-12-27, checked against the skill and code: the agreement is resume R117; marking resumed removes status and completed (write.spec.md E7).
+
 ## R142
 
 Split 2026-12-24 so each criterion passes or fails on one rule. Taken from R47.
@@ -360,6 +370,8 @@ Split 2026-12-24 so each criterion passes or fails on one rule. Taken from R47.
 
 Follows the redrawn decision graph, cold judge round three, 2026-12-24. Updated through the command: added sdd.from E75; removed sdd.from E56.
 
+Judged 2026-12-27, checked against the skill and code: prune.spec.md E2.
+
 ## R144
 
 Split 2026-12-24 so each criterion passes or fails on one rule. Taken from R48.
@@ -367,6 +379,8 @@ Split 2026-12-24 so each criterion passes or fails on one rule. Taken from R48.
 ## R145
 
 Split 2026-12-24 so each criterion passes or fails on one rule. Taken from R52.
+
+Judged 2026-12-27, checked against the skill and code: delete.spec.md E1; a prune is R144.
 
 ## R146
 
@@ -620,9 +634,13 @@ Derived 2026-12-27 from complete.ts, which lets the write error through.
 
 Judged 2026-12-27, checked against the skill and code: the remove throws in delete.ts and the command exits with the error.
 
+Judged 2026-12-27, checked against the skill and code: delete.ts and prune.ts throw at the first failure, before anything is printed.
+
 ## R210
 
 Judged 2026-12-27, checked against the skill and code: delete.spec.md E2.
+
+Judged 2026-12-27, checked against the skill and code: delete.ts refuses a given path only.
 
 ## R209.1
 
@@ -631,3 +649,11 @@ Derived 2026-12-27 from the skill and code as they are.
 ## R210.1
 
 Derived 2026-12-27 from the skill and code as they are.
+
+## R211
+
+Judged 2026-12-27, checked against the skill and code: deleteCheckpoint without a repo removes the copy in the root of the store.
+
+## R211.1
+
+Derived 2026-12-27 from the code as it is.

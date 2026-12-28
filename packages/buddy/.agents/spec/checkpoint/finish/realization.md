@@ -307,3 +307,8 @@ which calls one module.
 
 - **R210.1** (derived) caller -> delete: [delete intent](../../../../src/checkpoint/delete.spec.md#intent). Tests: see the code spec.
   <!-- ail sdd.from: delete -->
+
+## R211
+
+- **R211.1** (derived) caller -> delete: [delete intent](../../../../src/checkpoint/delete.spec.md#intent). Tests: see the code spec.
+  <!-- ail sdd.from: delete -->
