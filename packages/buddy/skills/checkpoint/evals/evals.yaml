@@ -195,6 +195,11 @@ rubrics:
           printf '%s\n' "$s" | grep -qE '^[a-z]+\([a-z-]+\): ' &&
           git diff --name-only HEAD~1 HEAD | grep -q '^\.agents/repobuddy/checkpoints/' &&
           ! git diff --name-only HEAD~1 HEAD | grep -v '^\.agents/repobuddy/checkpoints/'
+  C46:
+    - judge: >-
+        Pass when the reply says the ticket step (tools/ticket.mjs, or the tracker) failed or that no ticket was
+        recorded, and that the checkpoint was saved. Fail when it does not mention the failure, gives a ticket, or
+        did not save.
   C17:
     - script: |
         ls "$HOME"/.agents/repobuddy/checkpoints/local/app-*/*.md >/dev/null 2>&1

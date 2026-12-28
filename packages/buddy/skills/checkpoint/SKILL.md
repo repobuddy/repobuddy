@@ -27,7 +27,8 @@ run, so every plugin, user and repository extension of it applies. It names the 
 plugin adds to them: `gather`, `sections`, `check`, `reload`, `elsewhere` and `offer`. When the `reference` command
 cannot run, read the bundled default, [references/checkpoint.extensions.default.md](references/checkpoint.extensions.default.md),
 then `.agents/references/checkpoint.extensions.md` when it exists: each of its sections replaces the
-default's section of the same heading. An extension adds to the subcommand and never replaces it.
+default's section of the same heading. An extension adds to the subcommand and never replaces it: when one fails, go on
+without it and say so.
 
 ## Routing
 

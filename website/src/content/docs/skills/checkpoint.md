@@ -174,7 +174,8 @@ competes with this one on triggering. It extends the reference `checkpoint.exten
 in its own reference) and repeats the heading of each extension point it fills. Its own command then redirects: `/sdd save`
 runs `/repobuddy:checkpoint save`.
 
-An extension adds to a subcommand and never replaces it. A point takes effect only for a topic the extension owns, and
+An extension adds to a subcommand and never replaces it. When one fails, the save or resume goes on without it and
+says so. A point takes effect only for a topic the extension owns, and
 an empty point does nothing. The default is [`checkpoint.extensions.default.md`](https://github.com/repobuddy/repobuddy/blob/main/packages/buddy/skills/checkpoint/references/checkpoint.extensions.default.md).
 
 | Point | Runs | Receives | Returns |

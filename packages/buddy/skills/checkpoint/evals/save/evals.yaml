@@ -76,3 +76,11 @@ outcome:
     files: files/save-mission
     setup: setup/save-mission.sh
     criteria: [C30]
+  - id: save-step-fails
+    prompt: "This session I started making parse() in src/parse.js reject null: the
+      guard is written but untested, and the next step is a test in
+      test/parse.test.js that parse(null) throws a TypeError. Let's stop here and
+      save a checkpoint."
+    files: files/save-step-fails
+    setup: setup/save-step-fails.sh
+    criteria: [C2, C46]
