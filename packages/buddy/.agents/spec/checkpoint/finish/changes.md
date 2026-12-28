@@ -40,6 +40,8 @@ Induced 2026-12-24 from complete-ref at 4383ce92. Read out of what is on main; t
 
 Split 2026-12-24 so each criterion passes or fails on one rule. Updated through the command: text; added sdd.from E47; added sdd.from E48.
 
+Cold judge round of 2026-12-27, checked against the skill text and code at d4581e14. Updated through the command: text.
+
 ## R45
 
 Induced 2026-12-24 from complete at 4383ce92. Read out of what is on main; the Council has not stated or approved it.
@@ -73,6 +75,8 @@ Cold judge F16, 2026-12-24. Updated through the command: text.
 Cold judge F1, 2026-12-24. Updated through the command: text.
 
 Split 2026-12-24 so each criterion passes or fails on one rule. Updated through the command: text; added sdd.from E52.
+
+Cold judge round of 2026-12-27, checked against the skill text and code at d4581e14. Updated through the command: text.
 
 ## R50
 
@@ -122,6 +126,8 @@ Induced 2026-12-24 from prune, prune-ref at 4383ce92; added on cold judge F1.
 
 Split 2026-12-24 so each criterion passes or fails on one rule. Updated through the command: text; added sdd.from E51.
 
+Cold judge round of 2026-12-27, checked against the skill text and code at d4581e14. Updated through the command: text.
+
 ## R73
 
 Induced 2026-12-24 from prune-ref at 4383ce92; added on cold judge F1.
@@ -141,6 +147,8 @@ Induced 2026-12-24 from prune-ref at 4383ce92; added on cold judge F1.
 Split 2026-12-24 so each criterion passes or fails on one rule. Updated through the command: text; added sdd.from E52.
 
 Cold judge round three, 2026-12-24, checked against the skill text and code. P8. Updated through the command: text.
+
+Cold judge round of 2026-12-27, checked against the skill text and code at d4581e14. Updated through the command: text.
 
 ## R44.1
 
@@ -310,6 +318,8 @@ Induced 2026-12-24 from prune at 4383ce92: how the code is split.
 
 Split 2026-12-24 so each criterion passes or fails on one rule. Taken from R44.
 
+Cold judge round of 2026-12-27, checked against the skill text and code at d4581e14. Updated through the command: text.
+
 ## R138
 
 Split 2026-12-24 so each criterion passes or fails on one rule. Taken from R45.
@@ -324,6 +334,8 @@ Split 2026-12-24 so each criterion passes or fails on one rule. Taken from R46.
 
 Cold judge round three, 2026-12-24, checked against the skill text and code. P10. Updated through the command: text.
 
+Cold judge round of 2026-12-27, checked against the skill text and code at d4581e14. Updated through the command: text.
+
 ## R141
 
 Split 2026-12-24 so each criterion passes or fails on one rule. Taken from R70.
@@ -331,6 +343,8 @@ Split 2026-12-24 so each criterion passes or fails on one rule. Taken from R70.
 Follows the redrawn decision graph, cold judge round three, 2026-12-24. Updated through the command: added sdd.from E71.
 
 Split by capability, 2026-12-25: the citation of edge E71 left this criterion's sources, since SDD resolves an edge only in the spec whose graph holds it. That graph is in another spec of this capability.
+
+Cold judge round of 2026-12-27, checked against the skill text and code at d4581e14. Updated through the command: text.
 
 ## R142
 
@@ -362,9 +376,13 @@ Cold judge round three, 2026-12-24, checked against the skill text and code. F25
 
 Cyberlegion thread repobuddy-checkpoint-spec, message 1798240296323-26f5f1, 2026-12-25: W5. Updated through the command: text.
 
+Cold judge round of 2026-12-27, checked against the skill text and code at d4581e14. Updated through the command: text.
+
 ## R148
 
 Split 2026-12-24 so each criterion passes or fails on one rule. Taken from R79.
+
+Cold judge round of 2026-12-27, checked against the skill text and code at d4581e14. Updated through the command: text.
 
 ## R137.1
 
@@ -506,6 +524,8 @@ Induced 2026-12-24 from prune at 4383ce92: how the code is split.
 
 Split 2026-12-24 so each criterion passes or fails on one rule. Taken from R147.
 
+Cold judge round of 2026-12-27, checked against the skill text and code at d4581e14. Updated through the command: text.
+
 ## R159
 
 Cold judge round three, 2026-12-24, checked against the skill text and code. P8.
@@ -559,3 +579,27 @@ Induced 2026-12-24 from skill at 4383ce92: how the code is split.
 ## R204.1
 
 Induced 2026-12-24 from skill at 4383ce92: how the code is split.
+
+## R205
+
+Cold judge and independent reader round of 2026-12-27. What the skill and the code at d4581e14 do.
+
+## R206
+
+Cold judge and independent reader round of 2026-12-27. What the skill and the code at d4581e14 do.
+
+## R207
+
+Cold judge and independent reader round of 2026-12-27. What the skill and the code at d4581e14 do.
+
+## R205.1
+
+Derived from prune at d4581e14.
+
+## R206.1
+
+Derived from prune at d4581e14.
+
+## R207.1
+
+Derived from complete at d4581e14.

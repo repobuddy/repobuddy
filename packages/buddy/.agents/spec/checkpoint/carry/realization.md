@@ -101,3 +101,8 @@ which calls one module.
 
 - **R205.1** (derived) caller -> skill: [skill intent](../../../../skills/checkpoint/checkpoint.spec.md#intent).
   <!-- ail sdd.from: skill -->
+
+## R206
+
+- **R206.1** (derived) caller -> commit: [commit intent](../../../../src/checkpoint/commit.spec.md#intent).
+  <!-- ail sdd.from: commit -->

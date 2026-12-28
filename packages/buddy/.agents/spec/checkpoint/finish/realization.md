@@ -282,3 +282,18 @@ which calls one module.
 
 - **R204.1** (derived) caller -> skill: [skill intent](../../../../skills/checkpoint/checkpoint.spec.md#intent).
   <!-- ail sdd.from: skill -->
+
+## R205
+
+- **R205.1** (derived) caller -> prune: [prune intent](../../../../src/checkpoint/prune.spec.md#intent).
+  <!-- ail sdd.from: prune -->
+
+## R206
+
+- **R206.1** (derived) caller -> prune: [prune intent](../../../../src/checkpoint/prune.spec.md#intent).
+  <!-- ail sdd.from: prune -->
+
+## R207
+
+- **R207.1** (derived) caller -> complete: [complete intent](../../../../src/checkpoint/complete.spec.md#intent).
+  <!-- ail sdd.from: complete -->

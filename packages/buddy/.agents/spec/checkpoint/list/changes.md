@@ -42,6 +42,8 @@ Induced 2026-12-24 from list at 4383ce92. Read out of what is on main; the Counc
 
 Split 2026-12-24 so each criterion passes or fails on one rule. Updated through the command: text; added sdd.from E43.
 
+Cold judge round of 2026-12-27, checked against the skill text and code at d4581e14. Updated through the command: text.
+
 ## R37
 
 Induced 2026-12-24 from list at 4383ce92. Read out of what is on main; the Council has not stated or approved it.
@@ -72,6 +74,8 @@ Induced 2026-12-24 from list at 4383ce92. Read out of what is on main; the Counc
 
 Split 2026-12-24 so each criterion passes or fails on one rule. Updated through the command: text.
 
+Cold judge round of 2026-12-27, checked against the skill text and code at d4581e14. Updated through the command: text.
+
 ## R41
 
 Induced 2026-12-24 from list, list-ref at 4383ce92. Read out of what is on main; the Council has not stated or approved it.
@@ -95,6 +99,8 @@ Cyberlegion thread repobuddy-checkpoint-spec, message 1798240296323-26f5f1, 2026
 ## R43
 
 Induced 2026-12-24 from show at 4383ce92. Read out of what is on main; the Council has not stated or approved it.
+
+Cold judge round of 2026-12-27, checked against the skill text and code at d4581e14. Updated through the command: text.
 
 ## R66
 
@@ -278,6 +284,8 @@ Split 2026-12-24 so each criterion passes or fails on one rule. Taken from R40.
 
 Split 2026-12-24 so each criterion passes or fails on one rule. Taken from R68.
 
+Cold judge round of 2026-12-27, checked against the skill text and code at d4581e14. Updated through the command: text.
+
 ## R129.1
 
 Induced 2026-12-24 from list at 4383ce92: how the code is split.
@@ -399,3 +407,11 @@ Derived 2026-12-25 from pick.
 ## R178.4
 
 Derived 2026-12-25 from show.
+
+## R202
+
+Cold judge and independent reader round of 2026-12-27. What the skill and the code at d4581e14 do.
+
+## R202.1
+
+Derived from list at d4581e14.

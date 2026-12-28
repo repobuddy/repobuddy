@@ -540,6 +540,21 @@ which calls one module.
 - **R208.1** (derived) caller -> skill: [skill intent](../../../../skills/checkpoint/checkpoint.spec.md#intent).
   <!-- ail sdd.from: skill -->
 
+## R215
+
+- **R215.1** (derived) caller -> resume: [resume intent](../../../../src/checkpoint/resume.spec.md#intent).
+  <!-- ail sdd.from: resume -->
+
+## R216
+
+- **R216.1** (derived) caller -> resume: [resume intent](../../../../src/checkpoint/resume.spec.md#intent).
+  <!-- ail sdd.from: resume -->
+
+## R217
+
+- **R217.1** (derived) caller -> write: [write intent](../../../../src/checkpoint/write.spec.md#intent).
+  <!-- ail sdd.from: write -->
+
 ## Untraced
 
 - R83

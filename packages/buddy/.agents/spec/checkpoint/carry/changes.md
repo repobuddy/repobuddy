@@ -32,9 +32,13 @@ Induced 2026-12-24 from commit at 4383ce92. Read out of what is on main; the Cou
 
 Cold judge F14, 2026-12-24. Updated through the command: text.
 
+Cold judge round of 2026-12-27, checked against the skill text and code at d4581e14. Updated through the command: text.
+
 ## R55
 
 Induced 2026-12-24 from save, commit at 4383ce92. Read out of what is on main; the Council has not stated or approved it.
+
+Cold judge round of 2026-12-27, checked against the skill text and code at d4581e14. Updated through the command: text.
 
 ## R74
 
@@ -47,6 +51,8 @@ Split 2026-12-24 so each criterion passes or fails on one rule. Updated through 
 Induced 2026-12-24 from save at 4383ce92; added on cold judge F1.
 
 Split 2026-12-24 so each criterion passes or fails on one rule. Updated through the command: text; added sdd.from E60.
+
+Cold judge round of 2026-12-27, checked against the skill text and code at d4581e14. Updated through the command: text.
 
 ## R76
 
@@ -174,6 +180,16 @@ Induced 2026-12-24 from command at 4383ce92: how the code is split.
 
 Cyberlegion thread repobuddy-checkpoint-spec, message 1798241404083-ae4d9c, 2026-12-25. Fixed after the last judge round, which did not pass, and not judged. F1: main, commit.ts.
 
+Cold judge round of 2026-12-27, checked against the skill text and code at d4581e14. Updated through the command: text.
+
 ## R205.1
 
 Induced 2026-12-24 from skill at 4383ce92: how the code is split.
+
+## R206
+
+Cold judge and independent reader round of 2026-12-27. What the skill and the code at d4581e14 do.
+
+## R206.1
+
+Derived from commit at d4581e14.

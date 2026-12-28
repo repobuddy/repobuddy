@@ -18,65 +18,97 @@ Written 2026-12-27: no run of `wrap-up-returned` reported the failed run on the 
 
 Written 2026-12-26 from [repobuddy#1104](https://github.com/repobuddy/repobuddy/issues/1104). The Council named the command, "how about `checkpoint wrap|wrap-up` or something on that line.", and, on the proposal that followed (list what the session started from the transcript, or from git and GitHub; check each live state, a release on the registry too; clean up only what the session made and that has landed; save what lives only in the conversation; answer yes or no first, then what is left and who acts; do not close the session; "wrap up for now" stays save), said "yes, build wrap-up and merge it once clean".
 
+The approved proposal in full: "wrap up for now", "pause" and "let's stop here" run `save`; "wrap up", "are we done?" and "can we close this session?" run `wrap-up`. It lists what the session started, from the transcript on disk, or from git and GitHub where there is none; checks the live state of each item, including whether a release reached the registry; cleans up only what the session made and that has provably landed; saves any decision or finding that exists only in the conversation; answers yes or no first, then lists what is left and who has to act; if the answer is no, it offers to finish the item or save a checkpoint. It would not close the session itself.
+
 ## R227
 
 Written 2026-12-26 from [repobuddy#1104](https://github.com/repobuddy/repobuddy/issues/1104). The Council named the command, "how about `checkpoint wrap|wrap-up` or something on that line.", and, on the proposal that followed (list what the session started from the transcript, or from git and GitHub; check each live state, a release on the registry too; clean up only what the session made and that has landed; save what lives only in the conversation; answer yes or no first, then what is left and who acts; do not close the session; "wrap up for now" stays save), said "yes, build wrap-up and merge it once clean".
+
+The approved proposal in full: "wrap up for now", "pause" and "let's stop here" run `save`; "wrap up", "are we done?" and "can we close this session?" run `wrap-up`. It lists what the session started, from the transcript on disk, or from git and GitHub where there is none; checks the live state of each item, including whether a release reached the registry; cleans up only what the session made and that has provably landed; saves any decision or finding that exists only in the conversation; answers yes or no first, then lists what is left and who has to act; if the answer is no, it offers to finish the item or save a checkpoint. It would not close the session itself.
 
 ## UC9.1
 
 Written 2026-12-26 from [repobuddy#1104](https://github.com/repobuddy/repobuddy/issues/1104). The Council named the command, "how about `checkpoint wrap|wrap-up` or something on that line.", and, on the proposal that followed (list what the session started from the transcript, or from git and GitHub; check each live state, a release on the registry too; clean up only what the session made and that has landed; save what lives only in the conversation; answer yes or no first, then what is left and who acts; do not close the session; "wrap up for now" stays save), said "yes, build wrap-up and merge it once clean".
 
+The approved proposal in full: "wrap up for now", "pause" and "let's stop here" run `save`; "wrap up", "are we done?" and "can we close this session?" run `wrap-up`. It lists what the session started, from the transcript on disk, or from git and GitHub where there is none; checks the live state of each item, including whether a release reached the registry; cleans up only what the session made and that has provably landed; saves any decision or finding that exists only in the conversation; answers yes or no first, then lists what is left and who has to act; if the answer is no, it offers to finish the item or save a checkpoint. It would not close the session itself.
+
 ## UC9.2
 
 Written 2026-12-26 from [repobuddy#1104](https://github.com/repobuddy/repobuddy/issues/1104). The Council named the command, "how about `checkpoint wrap|wrap-up` or something on that line.", and, on the proposal that followed (list what the session started from the transcript, or from git and GitHub; check each live state, a release on the registry too; clean up only what the session made and that has landed; save what lives only in the conversation; answer yes or no first, then what is left and who acts; do not close the session; "wrap up for now" stays save), said "yes, build wrap-up and merge it once clean".
+
+The approved proposal in full: "wrap up for now", "pause" and "let's stop here" run `save`; "wrap up", "are we done?" and "can we close this session?" run `wrap-up`. It lists what the session started, from the transcript on disk, or from git and GitHub where there is none; checks the live state of each item, including whether a release reached the registry; cleans up only what the session made and that has provably landed; saves any decision or finding that exists only in the conversation; answers yes or no first, then lists what is left and who has to act; if the answer is no, it offers to finish the item or save a checkpoint. It would not close the session itself.
 
 ## R215
 
 Written 2026-12-26 from [repobuddy#1104](https://github.com/repobuddy/repobuddy/issues/1104). The Council named the command, "how about `checkpoint wrap|wrap-up` or something on that line.", and, on the proposal that followed (list what the session started from the transcript, or from git and GitHub; check each live state, a release on the registry too; clean up only what the session made and that has landed; save what lives only in the conversation; answer yes or no first, then what is left and who acts; do not close the session; "wrap up for now" stays save), said "yes, build wrap-up and merge it once clean".
 
+The approved proposal in full: "wrap up for now", "pause" and "let's stop here" run `save`; "wrap up", "are we done?" and "can we close this session?" run `wrap-up`. It lists what the session started, from the transcript on disk, or from git and GitHub where there is none; checks the live state of each item, including whether a release reached the registry; cleans up only what the session made and that has provably landed; saves any decision or finding that exists only in the conversation; answers yes or no first, then lists what is left and who has to act; if the answer is no, it offers to finish the item or save a checkpoint. It would not close the session itself.
+
 ## R216
 
 Written 2026-12-26 from [repobuddy#1104](https://github.com/repobuddy/repobuddy/issues/1104). The Council named the command, "how about `checkpoint wrap|wrap-up` or something on that line.", and, on the proposal that followed (list what the session started from the transcript, or from git and GitHub; check each live state, a release on the registry too; clean up only what the session made and that has landed; save what lives only in the conversation; answer yes or no first, then what is left and who acts; do not close the session; "wrap up for now" stays save), said "yes, build wrap-up and merge it once clean".
+
+The approved proposal in full: "wrap up for now", "pause" and "let's stop here" run `save`; "wrap up", "are we done?" and "can we close this session?" run `wrap-up`. It lists what the session started, from the transcript on disk, or from git and GitHub where there is none; checks the live state of each item, including whether a release reached the registry; cleans up only what the session made and that has provably landed; saves any decision or finding that exists only in the conversation; answers yes or no first, then lists what is left and who has to act; if the answer is no, it offers to finish the item or save a checkpoint. It would not close the session itself.
 
 ## R218
 
 Written 2026-12-26 from [repobuddy#1104](https://github.com/repobuddy/repobuddy/issues/1104). The Council named the command, "how about `checkpoint wrap|wrap-up` or something on that line.", and, on the proposal that followed (list what the session started from the transcript, or from git and GitHub; check each live state, a release on the registry too; clean up only what the session made and that has landed; save what lives only in the conversation; answer yes or no first, then what is left and who acts; do not close the session; "wrap up for now" stays save), said "yes, build wrap-up and merge it once clean".
 
+The approved proposal in full: "wrap up for now", "pause" and "let's stop here" run `save`; "wrap up", "are we done?" and "can we close this session?" run `wrap-up`. It lists what the session started, from the transcript on disk, or from git and GitHub where there is none; checks the live state of each item, including whether a release reached the registry; cleans up only what the session made and that has provably landed; saves any decision or finding that exists only in the conversation; answers yes or no first, then lists what is left and who has to act; if the answer is no, it offers to finish the item or save a checkpoint. It would not close the session itself.
+
 ## R219
 
 Written 2026-12-26 from [repobuddy#1104](https://github.com/repobuddy/repobuddy/issues/1104). The Council named the command, "how about `checkpoint wrap|wrap-up` or something on that line.", and, on the proposal that followed (list what the session started from the transcript, or from git and GitHub; check each live state, a release on the registry too; clean up only what the session made and that has landed; save what lives only in the conversation; answer yes or no first, then what is left and who acts; do not close the session; "wrap up for now" stays save), said "yes, build wrap-up and merge it once clean".
+
+The approved proposal in full: "wrap up for now", "pause" and "let's stop here" run `save`; "wrap up", "are we done?" and "can we close this session?" run `wrap-up`. It lists what the session started, from the transcript on disk, or from git and GitHub where there is none; checks the live state of each item, including whether a release reached the registry; cleans up only what the session made and that has provably landed; saves any decision or finding that exists only in the conversation; answers yes or no first, then lists what is left and who has to act; if the answer is no, it offers to finish the item or save a checkpoint. It would not close the session itself.
 
 ## R220
 
 Written 2026-12-26 from [repobuddy#1104](https://github.com/repobuddy/repobuddy/issues/1104). The Council named the command, "how about `checkpoint wrap|wrap-up` or something on that line.", and, on the proposal that followed (list what the session started from the transcript, or from git and GitHub; check each live state, a release on the registry too; clean up only what the session made and that has landed; save what lives only in the conversation; answer yes or no first, then what is left and who acts; do not close the session; "wrap up for now" stays save), said "yes, build wrap-up and merge it once clean".
 
+The approved proposal in full: "wrap up for now", "pause" and "let's stop here" run `save`; "wrap up", "are we done?" and "can we close this session?" run `wrap-up`. It lists what the session started, from the transcript on disk, or from git and GitHub where there is none; checks the live state of each item, including whether a release reached the registry; cleans up only what the session made and that has provably landed; saves any decision or finding that exists only in the conversation; answers yes or no first, then lists what is left and who has to act; if the answer is no, it offers to finish the item or save a checkpoint. It would not close the session itself.
+
 ## R221
 
 Written 2026-12-26 from [repobuddy#1104](https://github.com/repobuddy/repobuddy/issues/1104). The Council named the command, "how about `checkpoint wrap|wrap-up` or something on that line.", and, on the proposal that followed (list what the session started from the transcript, or from git and GitHub; check each live state, a release on the registry too; clean up only what the session made and that has landed; save what lives only in the conversation; answer yes or no first, then what is left and who acts; do not close the session; "wrap up for now" stays save), said "yes, build wrap-up and merge it once clean".
+
+The approved proposal in full: "wrap up for now", "pause" and "let's stop here" run `save`; "wrap up", "are we done?" and "can we close this session?" run `wrap-up`. It lists what the session started, from the transcript on disk, or from git and GitHub where there is none; checks the live state of each item, including whether a release reached the registry; cleans up only what the session made and that has provably landed; saves any decision or finding that exists only in the conversation; answers yes or no first, then lists what is left and who has to act; if the answer is no, it offers to finish the item or save a checkpoint. It would not close the session itself.
 
 ## R222
 
 Written 2026-12-26 from [repobuddy#1104](https://github.com/repobuddy/repobuddy/issues/1104). The Council named the command, "how about `checkpoint wrap|wrap-up` or something on that line.", and, on the proposal that followed (list what the session started from the transcript, or from git and GitHub; check each live state, a release on the registry too; clean up only what the session made and that has landed; save what lives only in the conversation; answer yes or no first, then what is left and who acts; do not close the session; "wrap up for now" stays save), said "yes, build wrap-up and merge it once clean".
 
+The approved proposal in full: "wrap up for now", "pause" and "let's stop here" run `save`; "wrap up", "are we done?" and "can we close this session?" run `wrap-up`. It lists what the session started, from the transcript on disk, or from git and GitHub where there is none; checks the live state of each item, including whether a release reached the registry; cleans up only what the session made and that has provably landed; saves any decision or finding that exists only in the conversation; answers yes or no first, then lists what is left and who has to act; if the answer is no, it offers to finish the item or save a checkpoint. It would not close the session itself.
+
 ## R223
 
 Written 2026-12-26 from [repobuddy#1104](https://github.com/repobuddy/repobuddy/issues/1104). The Council named the command, "how about `checkpoint wrap|wrap-up` or something on that line.", and, on the proposal that followed (list what the session started from the transcript, or from git and GitHub; check each live state, a release on the registry too; clean up only what the session made and that has landed; save what lives only in the conversation; answer yes or no first, then what is left and who acts; do not close the session; "wrap up for now" stays save), said "yes, build wrap-up and merge it once clean".
+
+The approved proposal in full: "wrap up for now", "pause" and "let's stop here" run `save`; "wrap up", "are we done?" and "can we close this session?" run `wrap-up`. It lists what the session started, from the transcript on disk, or from git and GitHub where there is none; checks the live state of each item, including whether a release reached the registry; cleans up only what the session made and that has provably landed; saves any decision or finding that exists only in the conversation; answers yes or no first, then lists what is left and who has to act; if the answer is no, it offers to finish the item or save a checkpoint. It would not close the session itself.
 
 ## R224
 
 Written 2026-12-26 from [repobuddy#1104](https://github.com/repobuddy/repobuddy/issues/1104). The Council named the command, "how about `checkpoint wrap|wrap-up` or something on that line.", and, on the proposal that followed (list what the session started from the transcript, or from git and GitHub; check each live state, a release on the registry too; clean up only what the session made and that has landed; save what lives only in the conversation; answer yes or no first, then what is left and who acts; do not close the session; "wrap up for now" stays save), said "yes, build wrap-up and merge it once clean".
 
+The approved proposal in full: "wrap up for now", "pause" and "let's stop here" run `save`; "wrap up", "are we done?" and "can we close this session?" run `wrap-up`. It lists what the session started, from the transcript on disk, or from git and GitHub where there is none; checks the live state of each item, including whether a release reached the registry; cleans up only what the session made and that has provably landed; saves any decision or finding that exists only in the conversation; answers yes or no first, then lists what is left and who has to act; if the answer is no, it offers to finish the item or save a checkpoint. It would not close the session itself.
+
 ## R225
 
 Written 2026-12-26 from [repobuddy#1104](https://github.com/repobuddy/repobuddy/issues/1104). The Council named the command, "how about `checkpoint wrap|wrap-up` or something on that line.", and, on the proposal that followed (list what the session started from the transcript, or from git and GitHub; check each live state, a release on the registry too; clean up only what the session made and that has landed; save what lives only in the conversation; answer yes or no first, then what is left and who acts; do not close the session; "wrap up for now" stays save), said "yes, build wrap-up and merge it once clean".
+
+The approved proposal in full: "wrap up for now", "pause" and "let's stop here" run `save`; "wrap up", "are we done?" and "can we close this session?" run `wrap-up`. It lists what the session started, from the transcript on disk, or from git and GitHub where there is none; checks the live state of each item, including whether a release reached the registry; cleans up only what the session made and that has provably landed; saves any decision or finding that exists only in the conversation; answers yes or no first, then lists what is left and who has to act; if the answer is no, it offers to finish the item or save a checkpoint. It would not close the session itself.
 
 ## R226
 
 Written 2026-12-26 from [repobuddy#1104](https://github.com/repobuddy/repobuddy/issues/1104). The Council named the command, "how about `checkpoint wrap|wrap-up` or something on that line.", and, on the proposal that followed (list what the session started from the transcript, or from git and GitHub; check each live state, a release on the registry too; clean up only what the session made and that has landed; save what lives only in the conversation; answer yes or no first, then what is left and who acts; do not close the session; "wrap up for now" stays save), said "yes, build wrap-up and merge it once clean".
 
+The approved proposal in full: "wrap up for now", "pause" and "let's stop here" run `save`; "wrap up", "are we done?" and "can we close this session?" run `wrap-up`. It lists what the session started, from the transcript on disk, or from git and GitHub where there is none; checks the live state of each item, including whether a release reached the registry; cleans up only what the session made and that has provably landed; saves any decision or finding that exists only in the conversation; answers yes or no first, then lists what is left and who has to act; if the answer is no, it offers to finish the item or save a checkpoint. It would not close the session itself.
+
 ## R228
 
 Written 2026-12-26 from [repobuddy#1104](https://github.com/repobuddy/repobuddy/issues/1104). The Council named the command, "how about `checkpoint wrap|wrap-up` or something on that line.", and, on the proposal that followed (list what the session started from the transcript, or from git and GitHub; check each live state, a release on the registry too; clean up only what the session made and that has landed; save what lives only in the conversation; answer yes or no first, then what is left and who acts; do not close the session; "wrap up for now" stays save), said "yes, build wrap-up and merge it once clean".
+
+The approved proposal in full: "wrap up for now", "pause" and "let's stop here" run `save`; "wrap up", "are we done?" and "can we close this session?" run `wrap-up`. It lists what the session started, from the transcript on disk, or from git and GitHub where there is none; checks the live state of each item, including whether a release reached the registry; cleans up only what the session made and that has provably landed; saves any decision or finding that exists only in the conversation; answers yes or no first, then lists what is left and who has to act; if the answer is no, it offers to finish the item or save a checkpoint. It would not close the session itself.
 
 ## R215.1
 
@@ -155,3 +187,23 @@ Derived from skill at f84ed134.
 Written 2026-12-26 from [repobuddy#1104](https://github.com/repobuddy/repobuddy/issues/1104) and the Council's approval of the scope put to it. The entry of UC9 dates it.
 
 Written 2026-12-26 from [repobuddy#1104](https://github.com/repobuddy/repobuddy/issues/1104). The Council named the command, "how about `checkpoint wrap|wrap-up` or something on that line.", and, on the proposal that followed (list what the session started from the transcript, or from git and GitHub; check each live state, a release on the registry too; clean up only what the session made and that has landed; save what lives only in the conversation; answer yes or no first, then what is left and who acts; do not close the session; "wrap up for now" stays save), said "yes, build wrap-up and merge it once clean".
+
+## R231
+
+Cold judge and independent reader round of 2026-12-27. What the skill and the code at d4581e14 do.
+
+## R232
+
+Cold judge and independent reader round of 2026-12-27. What the skill and the code at d4581e14 do.
+
+## R231.1
+
+Derived from skill at d4581e14.
+
+## R231.2
+
+Derived from started at d4581e14.
+
+## R232.1
+
+Derived from skill at d4581e14.

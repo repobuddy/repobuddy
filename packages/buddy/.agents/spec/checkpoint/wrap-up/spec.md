@@ -98,6 +98,10 @@ flowchart TD
   <!-- ail sdd.from: UC9, repobuddy#1104, wrap-up-ref, E133, skill; sdd.decided-by: Council 2026-12-26 -->
 - **R228** (decided) `wrap` names the same action as `wrap-up`.
   <!-- ail sdd.from: UC9, repobuddy#1104, wrap-up-ref, E133; sdd.decided-by: Council 2026-12-26 -->
+- **R231** (derived) When the transcript can be read only in part, the developer is told the answer is partial.
+  <!-- ail sdd.from: UC9, started, wrap-up-ref -->
+- **R232** (derived) A checkpoint this session resumed or wrote, whose goal is met with nothing left over, is marked completed.
+  <!-- ail sdd.from: UC9, wrap-up-ref -->
 
 ## Open questions
 

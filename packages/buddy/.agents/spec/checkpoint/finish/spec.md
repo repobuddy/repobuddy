@@ -106,7 +106,7 @@ flowchart TD
 
 ### UC5
 
-- **R44** (derived) A checkpoint is marked completed only after each recorded goal and to-do is checked against the repository.
+- **R44** (derived) The skill marks a checkpoint completed only after each recorded goal and to-do is checked against the repository.
   <!-- ail sdd.from: UC5, complete-ref, E47, E48 -->
 - **R45** (derived) Marking a checkpoint completed keeps its content.
   <!-- ail sdd.from: UC5, complete, E48 -->
@@ -114,15 +114,15 @@ flowchart TD
   <!-- ail sdd.from: UC5, complete-ref, E46 -->
 - **R71** (derived) A checkpoint another session resumed is not marked completed until the developer agrees.
   <!-- ail sdd.from: UC5, complete, complete-ref, E49, E50 -->
-- **R137** (derived) A checkpoint is marked completed only after one pass for leftovers finds none.
+- **R137** (derived) The skill marks a checkpoint completed only after one pass for leftovers finds none.
   <!-- ail sdd.from: UC5, complete-ref, E46, E48 -->
 - **R138** (derived) Marking a checkpoint completed removes its resumed mark.
   <!-- ail sdd.from: UC5, complete, E48 -->
 - **R139** (derived) A completed checkpoint holds nothing up that depends on it.
   <!-- ail sdd.from: UC5, resume-ref, list, write -->
-- **R140** (derived) Resuming a completed checkpoint reopens it.
+- **R140** (derived) Resuming a completed checkpoint reopens it, once the developer agrees.
   <!-- ail sdd.from: UC5, resume-ref, list, write -->
-- **R141** (derived) A checkpoint with something left over is not marked completed.
+- **R141** (derived) The skill does not mark a checkpoint with something left over completed.
   <!-- ail sdd.from: UC5, complete-ref, E46 -->
 - **R195** (derived) A save that finds a checkpoint's topic finished, with nothing left over, marks the checkpoint completed, waiting for the developer to agree when another session resumed it.
   <!-- ail sdd.from: UC5, save, E47, E48 -->
@@ -130,6 +130,8 @@ flowchart TD
   <!-- ail sdd.from: UC5, complete, E121 -->
 - **R204** (derived) Marking completed or deleting a name that a plan file and a checkpoint share leaves the plan file as it was.
   <!-- ail sdd.from: UC5, UC6, complete, delete, E47, E58 -->
+- **R207** (derived) The complete command marks the checkpoint it is given without looking for leftovers.
+  <!-- ail sdd.from: UC5, complete -->
 
 ### UC6
 
@@ -137,7 +139,7 @@ flowchart TD
   <!-- ail sdd.from: UC6, prune, prune-ref, E55, E57 -->
 - **R48** (derived) Pruning deletes a checkpoint's copies in the store, the older places and this checkout.
   <!-- ail sdd.from: UC6, prune, delete, E57 -->
-- **R49** (derived) A checkpoint never marked whose branch is found merged, by a merge, by its content, or by a merged pull request, is reported.
+- **R49** (derived) A prune reports a checkpoint never marked whose branch is found merged, by a merge, by its content, or by a merged pull request.
   <!-- ail sdd.from: UC6, prune, merged, E52 -->
 - **R50** (derived) When GitHub cannot be asked about pull requests, the developer is told that a merged branch may be missing.
   <!-- ail sdd.from: UC6, prune, merged -->
@@ -147,11 +149,11 @@ flowchart TD
   <!-- ail sdd.from: UC6, delete, cli, E58; sdd.decided-by: Council 2026-12-24 -->
 - **R59** (derived) The skill deletes only the checkpoints the developer agreed to by name.
   <!-- ail sdd.from: UC6, prune-ref, E74, E57 -->
-- **R72** (derived) With nothing completed, the developer is told so.
+- **R72** (derived) When a prune finds nothing completed, the developer is told so.
   <!-- ail sdd.from: UC6, prune, prune-ref, E51 -->
 - **R73** (derived) When the developer asks only to look, a prune deletes nothing.
   <!-- ail sdd.from: UC6, prune-ref, E73 -->
-- **R79** (derived) A prune not asked only to look checks a merged, unmarked checkpoint for leftovers before anything is deleted.
+- **R79** (derived) The skill's prune, not asked only to look, checks a merged, unmarked checkpoint for leftovers before anything is deleted.
   <!-- ail sdd.from: UC6, prune-ref, E52 -->
 - **R142** (derived) The prune command deletes nothing unless told to.
   <!-- ail sdd.from: UC6, prune, prune-ref, E56 -->
@@ -163,16 +165,20 @@ flowchart TD
   <!-- ail sdd.from: UC6, delete, cli, E58 -->
 - **R146** (derived) With no one to ask, the skill deletes nothing.
   <!-- ail sdd.from: UC6, prune-ref, E56 -->
-- **R147** (derived) A prune not asked only to look marks a merged checkpoint with nothing left over as completed, waiting for the developer to agree when another session resumed it.
+- **R147** (derived) The skill's prune, not asked only to look, marks a merged checkpoint with nothing left over as completed, waiting for the developer to agree when another session resumed it.
   <!-- ail sdd.from: UC6, prune-ref, E53 -->
-- **R148** (derived) During a prune, a merged checkpoint with something left over is kept.
+- **R148** (derived) The skill's prune keeps a merged checkpoint with something left over.
   <!-- ail sdd.from: UC6, prune-ref, E54 -->
-- **R155** (derived) A merged checkpoint a prune has just marked completed is offered for deletion with the completed ones.
+- **R155** (derived) A merged checkpoint the skill's prune has just marked completed is offered for deletion with the completed ones.
   <!-- ail sdd.from: UC6, prune-ref, E53 -->
 - **R159** (derived) When the developer asks only to look, a prune marks nothing completed.
   <!-- ail sdd.from: UC6, prune-ref, E73 -->
 - **R203** (derived) Deleting a name is refused when no checkpoint has it, one that only a plan file has included.
   <!-- ail sdd.from: UC6, delete, E122 -->
+- **R205** (derived) A prune covers the checkpoints of the repository the session is in, or of the one a given path is in, and outside every repository those that belong to none.
+  <!-- ail sdd.from: UC6, prune -->
+- **R206** (derived) Pruning a path in no repository is refused, and nothing is deleted.
+  <!-- ail sdd.from: UC6, prune -->
 
 ## Open questions
 

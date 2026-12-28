@@ -87,7 +87,7 @@ flowchart TD
 
 ### UC3
 
-- **R36** (derived) The list of a repository shows the checkpoints of its folder in the store and of the older places that name it.
+- **R36** (derived) The list of a repository shows the checkpoints of its folder in the store, of its common git folder and checkout, and of the store's top level where they name it.
   <!-- ail sdd.from: UC3, list, E43 -->
 - **R37** (derived) A checkpoint with copies in more than one place of a repository is shown once, from its most recently saved copy.
   <!-- ail sdd.from: UC3, list -->
@@ -95,7 +95,7 @@ flowchart TD
   <!-- ail sdd.from: UC3, list, E43 -->
 - **R39** (decided) A listed checkpoint says when it is completed, in the listing of nearby repositories too.
   <!-- ail sdd.from: UC3, list, E41; sdd.decided-by: Council 2026-12-25 -->
-- **R40** (derived) With every repository asked for, each other repository's checkpoints in the store are shown.
+- **R40** (derived) With every repository asked for, each other repository's checkpoints in the store and those of no repository are shown.
   <!-- ail sdd.from: UC3, list -->
 - **R41** (derived) Listing changes no file.
   <!-- ail sdd.from: UC3, list, list-ref -->
@@ -119,16 +119,18 @@ flowchart TD
   <!-- ail sdd.from: UC3, list -->
 - **R135** (derived) A checkpoint shown from another repository says whose it is.
   <!-- ail sdd.from: UC3, list -->
-- **R136** (derived) Outside every repository, the list names the repositories a bounded depth below the current folder that have checkpoints, unless every repository is asked for.
+- **R136** (derived) Outside every repository, the list names the repositories up to three folders below the current one that have checkpoints, unless every repository is asked for.
   <!-- ail sdd.from: UC3, list, E41 -->
 - **R201** (derived) An unfinished plan file and a checkpoint of one name are listed as two rows.
+  <!-- ail sdd.from: UC3, list -->
+- **R202** (derived) A listed checkpoint whose file is damaged or names no next action is shown with what can be read.
   <!-- ail sdd.from: UC3, list -->
 
 ### UC4
 
 - **R42** (decided) A name that no unfinished plan file shares with an unfinished checkpoint is read as the copy a resume of that name would open.
   <!-- ail sdd.from: UC4, show, E45; sdd.decided-by: Council 2026-12-25 -->
-- **R43** (derived) Reading a file by path returns it only when it is a checkpoint or a plan file.
+- **R43** (derived) Reading a file by path returns it when it is a checkpoint or is named as a plan file, and is refused otherwise.
   <!-- ail sdd.from: UC4, show -->
 - **R69** (derived) Reading a name that no checkpoint or unfinished plan file has is refused.
   <!-- ail sdd.from: UC4, show, E44 -->

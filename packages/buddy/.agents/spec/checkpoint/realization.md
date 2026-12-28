@@ -222,3 +222,10 @@ which calls one module.
   <!-- ail sdd.from: bare -->
 - **R233.3** (derived) caller -> bare: integration test `src/checkpoint/bare.spec.ts` `lists the unfinished ones, its own first, for two of its own or strayed work`.
   <!-- ail sdd.from: bare -->
+
+## R234
+
+- **R234.1** (derived) caller -> skill: [skill intent](../../../skills/checkpoint/checkpoint.spec.md#intent).
+  <!-- ail sdd.from: skill -->
+- **R234.2** (derived) caller -> bare: [bare intent](../../../src/checkpoint/bare.spec.md#intent).
+  <!-- ail sdd.from: bare -->

@@ -24,6 +24,8 @@ Induced 2026-12-24 from resume-ref at 4383ce92. Read out of what is on main; the
 
 Cyberlegion thread repobuddy-checkpoint-spec, message 1798238471447-211f73, 2026-12-25. q38. Updated through the command: state induced to directed; text; added sdd.decided-by Council 2026-12-25.
 
+q38 asked: "`resume` with no name, several unfinished checkpoints, and nobody to ask" and recommended: "Open none and list them".
+
 ## UC2.3
 
 Induced 2026-12-24 from resume-ref, resume at 4383ce92. Read out of what is on main; the Council has not stated or approved it.
@@ -31,6 +33,8 @@ Induced 2026-12-24 from resume-ref, resume at 4383ce92. Read out of what is on m
 Cyberlegion thread repobuddy-checkpoint-spec, message 1798236087564-eeceae, q22: a repository not on this machine is resumed where the session is. Updated through the command: state induced to directed; text; added sdd.decided-by Council 2026-12-25.
 
 Approved by the owner in the session, relayed by d4f9f8 2026-12-25: "q27: ok", "Will do this regardless".
+
+The Council's "q27: ok" answers Q27, recommended as O19: "`resume` moves into the worktree after one approval, plus an extension point Cyberlegion can use later". A harness that cannot move gets one command to paste.
 
 ## UC2.4
 
@@ -41,6 +45,8 @@ Induced 2026-12-24 from resume-ref, resume at 4383ce92. Read out of what is on m
 Induced 2026-12-24 from resume-ref at 4383ce92. Read out of what is on main; the Council has not stated or approved it.
 
 Split 2026-12-24 so each criterion passes or fails on one rule. Updated through the command: text; added sdd.from E25; added sdd.from E28.
+
+Cold judge round of 2026-12-27, checked against the skill text and code at d4581e14. Updated through the command: text.
 
 ## R22
 
@@ -84,6 +90,8 @@ Cold judge findings of 2026-12-24, fixed 2026-12-25: F6: follows the redrawn gra
 
 Cyberlegion thread repobuddy-checkpoint-spec, message 1798241404083-ae4d9c, 2026-12-25. Fixed after the last judge round, which did not pass, and not judged. F2: the rule is of a resume; mark-resumed writes the mark without it. Updated through the command: text.
 
+Cold judge round of 2026-12-27, checked against the skill text and code at d4581e14. Updated through the command: text.
+
 ## R27
 
 Induced 2026-12-24 from resume at 4383ce92. Read out of what is on main; the Council has not stated or approved it.
@@ -116,11 +124,15 @@ Induced 2026-12-24 from resume-ref at 4383ce92. Read out of what is on main; the
 
 Split 2026-12-24 so each criterion passes or fails on one rule. Updated through the command: text; added sdd.from E38.
 
+Cold judge round of 2026-12-27, checked against the skill text and code at d4581e14. Updated through the command: text.
+
 ## R32
 
 Induced 2026-12-24 from resume-ref at 4383ce92. Read out of what is on main; the Council has not stated or approved it.
 
 Split 2026-12-24 so each criterion passes or fails on one rule. Updated through the command: text.
+
+Cold judge round of 2026-12-27, checked against the skill text and code at d4581e14. Updated through the command: text.
 
 ## R33
 
@@ -374,6 +386,8 @@ Cyberlegion thread repobuddy-checkpoint-spec, message 1798183611711-604af3, rela
 
 Split 2026-12-24 so each criterion passes or fails on one rule. Taken from R21.
 
+Cold judge round of 2026-12-27, checked against the skill text and code at d4581e14. Updated through the command: text.
+
 ## R113
 
 Split 2026-12-24 so each criterion passes or fails on one rule. Taken from R21.
@@ -388,6 +402,8 @@ Split 2026-12-24 so each criterion passes or fails on one rule. Taken from R22.
 
 Split 2026-12-24 so each criterion passes or fails on one rule. Taken from R25.
 
+Cold judge round of 2026-12-27, checked against the skill text and code at d4581e14. Updated through the command: text.
+
 ## R116
 
 Split 2026-12-24 so each criterion passes or fails on one rule. Taken from R25.
@@ -400,6 +416,8 @@ Cold judge findings of 2026-12-24, fixed 2026-12-25: F6: cites the branch the gr
 
 Cyberlegion thread repobuddy-checkpoint-spec, message 1798241404083-ae4d9c, 2026-12-25. Fixed after the last judge round, which did not pass, and not judged. F2: the rule is of a resume; mark-resumed writes the mark without it. Updated through the command: text.
 
+Cold judge round of 2026-12-27, checked against the skill text and code at d4581e14. Updated through the command: text.
+
 ## R118
 
 Split 2026-12-24 so each criterion passes or fails on one rule. Taken from R26.
@@ -407,6 +425,8 @@ Split 2026-12-24 so each criterion passes or fails on one rule. Taken from R26.
 Cold judge finding N4, 2026-12-25: cites the branch a reopened checkpoint takes to the same question. Updated through the command: added sdd.from E86.
 
 Cyberlegion thread repobuddy-checkpoint-spec, message 1798241404083-ae4d9c, 2026-12-25. Fixed after the last judge round, which did not pass, and not judged. F2: the rule is of a resume; mark-resumed writes the mark without it. Updated through the command: text.
+
+Cold judge round of 2026-12-27, checked against the skill text and code at d4581e14. Updated through the command: text.
 
 ## R119
 
@@ -416,6 +436,8 @@ Cold judge finding N4, 2026-12-25: cites the branch a reopened checkpoint takes 
 
 Cyberlegion thread repobuddy-checkpoint-spec, message 1798241404083-ae4d9c, 2026-12-25. Fixed after the last judge round, which did not pass, and not judged. F2: the rule is of a resume; mark-resumed writes the mark without it. Updated through the command: text.
 
+Cold judge round of 2026-12-27, checked against the skill text and code at d4581e14. Updated through the command: text.
+
 ## R120
 
 Split 2026-12-24 so each criterion passes or fails on one rule. Taken from R26.
@@ -423,6 +445,8 @@ Split 2026-12-24 so each criterion passes or fails on one rule. Taken from R26.
 Cold judge finding N4, 2026-12-25: cites the branch a reopened checkpoint takes to the same question. Updated through the command: added sdd.from E86.
 
 Cyberlegion thread repobuddy-checkpoint-spec, message 1798241404083-ae4d9c, 2026-12-25. Fixed after the last judge round, which did not pass, and not judged. F2: the rule is of a resume; mark-resumed writes the mark without it. Updated through the command: text.
+
+Cold judge round of 2026-12-27, checked against the skill text and code at d4581e14. Updated through the command: text.
 
 ## R121
 
@@ -439,6 +463,8 @@ Split 2026-12-24 so each criterion passes or fails on one rule. Taken from R31.
 ## R124
 
 Split 2026-12-24 so each criterion passes or fails on one rule. Taken from R32.
+
+Cold judge round of 2026-12-27, checked against the skill text and code at d4581e14. Updated through the command: text.
 
 ## R125
 
@@ -700,9 +726,13 @@ Induced 2026-12-24 from skill at 4383ce92: how the code is split.
 
 Cyberlegion thread repobuddy-checkpoint-spec, message 1798238471447-211f73, relaying the words typed in the session on 2026-12-25: "q39 applies to dirty/on-going session? new/newly-cleared session should trigger `resume`" and then "copilot updated. agree to the rest". Its q32 recommended: cannot tell whether the repository is on this machine: ask where it is; with nobody to answer, resume right there with the note. main does not meet this.
 
+q32 asked: "What if `resume` can't tell whether the checkpoint's repository is on this machine?" and recommended: "Ask you where it is. If nobody is there to answer, resume right there, with a note naming the repository".
+
 ## R190
 
 Cyberlegion thread repobuddy-checkpoint-spec, message 1798238471447-211f73, relaying the words typed in the session on 2026-12-25: "q39 applies to dirty/on-going session? new/newly-cleared session should trigger `resume`" and then "copilot updated. agree to the rest". Its q32 recommended: cannot tell whether the repository is on this machine: ask where it is; with nobody to answer, resume right there with the note. main does not meet this.
+
+q32 asked: "What if `resume` can't tell whether the checkpoint's repository is on this machine?" and recommended: "Ask you where it is. If nobody is there to answer, resume right there, with a note naming the repository".
 
 ## R191
 
@@ -716,6 +746,8 @@ Cyberlegion thread repobuddy-checkpoint-spec, message 1798238471447-211f73, rela
 
 Cyberlegion thread repobuddy-checkpoint-spec, message 1798238471447-211f73, 2026-12-25. q32.
 
+q32 asked: "What if `resume` can't tell whether the checkpoint's repository is on this machine?" and recommended: "Ask you where it is. If nobody is there to answer, resume right there, with a note naming the repository".
+
 ## R192.1
 
 Induced 2026-12-24 from skill at 4383ce92: how the code is split.
@@ -727,6 +759,8 @@ Cyberlegion thread repobuddy-checkpoint-spec, message 1798239327336-7889f0, 2026
 ## R207
 
 Cyberlegion thread repobuddy-checkpoint-spec, message 1798241404083-ae4d9c, 2026-12-25. Fixed after the last judge round, which did not pass, and not judged. F2: main, the mark-resumed command.
+
+Cold judge round of 2026-12-27, checked against the skill text and code at d4581e14. Updated through the command: text.
 
 ## R208
 
@@ -744,17 +778,25 @@ Induced 2026-12-24 from skill at 4383ce92: how the code is split.
 
 Approved by the owner in the session, relayed by d4f9f8 2026-12-25: "q27: ok", "Will do this regardless".
 
+The Council's "q27: ok" answers Q27, recommended as O19: "`resume` moves into the worktree after one approval, plus an extension point Cyberlegion can use later". A harness that cannot move gets one command to paste.
+
 ## R210
 
 Approved by the owner in the session, relayed by d4f9f8 2026-12-25: "q27: ok", "Will do this regardless".
+
+The Council's "q27: ok" answers Q27, recommended as O19: "`resume` moves into the worktree after one approval, plus an extension point Cyberlegion can use later". A harness that cannot move gets one command to paste.
 
 ## R211
 
 Approved by the owner in the session, relayed by d4f9f8 2026-12-25: "q27: ok", "Will do this regardless".
 
+The Council's "q27: ok" answers Q27, recommended as O19: "`resume` moves into the worktree after one approval, plus an extension point Cyberlegion can use later". A harness that cannot move gets one command to paste.
+
 ## R212
 
 Approved by the owner in the session, relayed by d4f9f8 2026-12-25: "q27: ok", "Will do this regardless".
+
+The Council's "q27: ok" answers Q27, recommended as O19: "`resume` moves into the worktree after one approval, plus an extension point Cyberlegion can use later". A harness that cannot move gets one command to paste.
 
 ## R213
 
@@ -1147,3 +1189,27 @@ Derived 2026-12-25 from handoff.
 ## R214.3
 
 Derived 2026-12-25 from handoff.
+
+## R215
+
+Cold judge and independent reader round of 2026-12-27. What the skill and the code at d4581e14 do.
+
+## R216
+
+Cold judge and independent reader round of 2026-12-27. What the skill and the code at d4581e14 do.
+
+## R217
+
+Cold judge and independent reader round of 2026-12-27. What the skill and the code at d4581e14 do.
+
+## R215.1
+
+Derived from resume at d4581e14.
+
+## R216.1
+
+Derived from resume at d4581e14.
+
+## R217.1
+
+Derived from write at d4581e14.

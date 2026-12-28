@@ -18,6 +18,8 @@ Cold judge F27. Updated through the command: added sdd.serves G5; added sdd.serv
 
 Induced 2026-12-24 from save at 4383ce92. Read out of what is on main; the Council has not stated or approved it. Replaced the line of UC1: "- Extensions (induced) none yet".
 
+Cold judge round of 2026-12-27, checked against the skill text and code at d4581e14. Updated through the command: text.
+
 ## UC1.2
 
 Induced 2026-12-24 from save at 4383ce92. Read out of what is on main; the Council has not stated or approved it.
@@ -39,6 +41,8 @@ Cold judge F11, 2026-12-24. Updated through the command: text.
 Induced 2026-12-24 from save at 4383ce92. Read out of what is on main; the Council has not stated or approved it.
 
 Cold judge F20, 2026-12-24. Updated through the command: text.
+
+Cold judge round of 2026-12-27, checked against the skill text and code at d4581e14. Updated through the command: text.
 
 ## R2
 
@@ -114,6 +118,8 @@ Induced 2026-12-24 from write at 4383ce92. Read out of what is on main; the Coun
 
 Split 2026-12-24 so each criterion passes or fails on one rule. Updated through the command: text.
 
+Cold judge round of 2026-12-27, checked against the skill text and code at d4581e14. Updated through the command: text.
+
 ## R11
 
 Induced 2026-12-24 from save at 4383ce92. Read out of what is on main; the Council has not stated or approved it.
@@ -138,6 +144,8 @@ Induced 2026-12-24 from write, store at 4383ce92. Read out of what is on main; t
 
 Cites its decision graph edges, 2026-12-24. Updated through the command: added sdd.from E14.
 
+Cold judge round of 2026-12-27, checked against the skill text and code at d4581e14. Updated through the command: text.
+
 ## R20
 
 Induced 2026-12-24 from write, save at 4383ce92. Read out of what is on main; the Council has not stated or approved it.
@@ -145,6 +153,8 @@ Induced 2026-12-24 from write, save at 4383ce92. Read out of what is on main; th
 Cold judge F23, 2026-12-24. Updated through the command: text.
 
 Split 2026-12-24 so each criterion passes or fails on one rule. Updated through the command: text.
+
+Cold judge round of 2026-12-27, checked against the skill text and code at d4581e14. Updated through the command: text.
 
 ## R57
 
@@ -168,6 +178,8 @@ Cold judge N5, 2026-12-24. Updated through the command: text.
 
 Split 2026-12-24 so each criterion passes or fails on one rule. Updated through the command: text; added sdd.from E11; added sdd.from E13.
 
+Cold judge round of 2026-12-27, checked against the skill text and code at d4581e14. Updated through the command: text.
+
 ## R62
 
 Induced 2026-12-24 from save at 4383ce92; added on cold judge F1.
@@ -177,6 +189,8 @@ Cold judge N8, 2026-12-24. Updated through the command: text.
 Split 2026-12-24 so each criterion passes or fails on one rule. Updated through the command: text; added sdd.from E14.
 
 Cold judge round four, N1: asking belongs to the not-on-disk edges. Updated through the command: added sdd.from E66; added sdd.from E67; removed sdd.from E14.
+
+Cold judge round of 2026-12-27, checked against the skill text and code at d4581e14. Updated through the command: text.
 
 ## R63
 
@@ -384,6 +398,8 @@ Cyberlegion thread repobuddy-checkpoint-spec, message 1798240296323-26f5f1, 2026
 
 Cyberlegion thread repobuddy-checkpoint-spec, message 1798240296323-26f5f1, 2026-12-25: W4: q7. Updated through the command: added sdd.decided-by Council 2026-12-24; removed sdd.decided-by Council 2026-12-25.
 
+q7, answered yes on 2026-12-24: "a bare `/checkpoint` saves whenever the session has work to save, and updates the existing checkpoint if it's the same topic".
+
 ## R90
 
 Split 2026-12-24 so each criterion passes or fails on one rule. Taken from R7.
@@ -408,9 +424,13 @@ Cyberlegion thread repobuddy-checkpoint-spec, message 1798238471447-211f73, rela
 
 Split 2026-12-24 so each criterion passes or fails on one rule. Taken from R10.
 
+Cold judge round of 2026-12-27, checked against the skill text and code at d4581e14. Updated through the command: text.
+
 ## R95
 
 Split 2026-12-24 so each criterion passes or fails on one rule. Taken from R12.
+
+Cold judge round of 2026-12-27, checked against the skill text and code at d4581e14. Updated through the command: text.
 
 ## R96
 
@@ -424,9 +444,13 @@ Split 2026-12-24 so each criterion passes or fails on one rule. Taken from R13.
 
 Split 2026-12-24 so each criterion passes or fails on one rule. Taken from R20.
 
+Cold judge round of 2026-12-27, checked against the skill text and code at d4581e14. Updated through the command: text.
+
 ## R102
 
 Split 2026-12-24 so each criterion passes or fails on one rule. Taken from R20.
+
+Cold judge round of 2026-12-27, checked against the skill text and code at d4581e14. Updated through the command: text.
 
 ## R103
 
@@ -650,6 +674,8 @@ Induced 2026-12-24 from skill at 4383ce92: how the code is split.
 
 Follows https://github.com/repobuddy/repobuddy/pull/1098, merged into main, read 2026-12-24.
 
+Cold judge round of 2026-12-27, checked against the skill text and code at d4581e14. Updated through the command: text.
+
 ## R172
 
 Follows https://github.com/repobuddy/repobuddy/pull/1098, merged into main, read 2026-12-24.
@@ -729,3 +755,19 @@ Derived 2026-12-25 from handoff.
 ## R97.2
 
 Derived 2026-12-25 from handoff.
+
+## R207
+
+Cold judge and independent reader round of 2026-12-27. What the skill and the code at d4581e14 do.
+
+## R208
+
+Cold judge and independent reader round of 2026-12-27. What the skill and the code at d4581e14 do.
+
+## R207.1
+
+Derived from write at d4581e14.
+
+## R208.1
+
+Derived from write at d4581e14.

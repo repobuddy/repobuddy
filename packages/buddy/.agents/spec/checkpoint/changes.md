@@ -122,6 +122,8 @@ Cyberlegion thread repobuddy-checkpoint-spec, message 1798184240931-c4082f, rela
 
 Revised for the move into the worktree that has the branch. Approved by the owner in the session, relayed by d4f9f8 2026-12-25: "q27: ok", "Will do this regardless".
 
+The Council's "q27: ok" answers Q27, recommended as O19: "`resume` moves into the worktree after one approval, plus an extension point Cyberlegion can use later". A harness that cannot move gets one command to paste.
+
 ## N3
 
 Induced 2026-12-24 from save at 4383ce92. Read out of what is on main; the Council has not stated or approved it.
@@ -175,6 +177,8 @@ Split 2026-12-24 so each criterion passes or fails on one rule. Updated through 
 ## R16
 
 Induced 2026-12-24 from store at 4383ce92. Read out of what is on main; the Council has not stated or approved it.
+
+Cold judge round of 2026-12-27, checked against the skill text and code at d4581e14. Updated through the command: text.
 
 ## R17
 
@@ -609,5 +613,21 @@ Derived from skill at d4581e14.
 Derived from bare at d4581e14.
 
 ## R233.3
+
+Derived from bare at d4581e14.
+
+## UC9
+
+Cold judge round of 2026-12-27: the criteria of a call with nothing asked had no use case of their own.
+
+## R234
+
+Cold judge and independent reader round of 2026-12-27. What the skill and the code at d4581e14 do.
+
+## R234.1
+
+Derived from skill at d4581e14.
+
+## R234.2
 
 Derived from bare at d4581e14.
