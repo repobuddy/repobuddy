@@ -48,6 +48,8 @@ Induced 2026-12-24 from prune-ref at 4383ce92. Read out of what is on main; the 
 
 Judged 2026-12-27, checked against the skill and code: R79, R147 and R159.
 
+Judged 2026-12-27, checked against the skill and code: the prune command only reports such a checkpoint (R49), as R79, R147 and R148 have it.
+
 ## R44
 
 Induced 2026-12-24 from complete-ref at 4383ce92. Read out of what is on main; the Council has not stated or approved it.

@@ -65,7 +65,7 @@ The terms of the parent project spec, [checkpoint: a developer stops unfinished 
     <!-- ail sdd.from: prune-ref, prune -->
   - **UC6.2** (derived) On a prune, the developer only wants to look, or there is no one to ask: nothing is deleted.
     <!-- ail sdd.from: prune-ref -->
-  - **UC6.3** (derived) On a prune that is not only looking, a branch is merged but its checkpoint is not marked: the checkpoint is finished first, and kept when something is left over.
+  - **UC6.3** (derived) On the skill's prune, not asked only to look, a branch is merged but its checkpoint is not marked: the checkpoint is finished first, and kept when something is left over.
     <!-- ail sdd.from: prune-ref -->
 
 ## Decision graph
