@@ -38,6 +38,8 @@ Reworded 2026-12-27 for the second judge round: read against the statements on t
 
 Judged 2026-12-27: `~` is not a home folder spelled out.
 
+2026-12-28, #1116. A drive path can use forward slashes as well as backslashes.
+
 ## R55
 
 Induced 2026-12-24 from save, commit at 4383ce92. Read out of what is on main; the Council has not stated or approved it.

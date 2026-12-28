@@ -52,7 +52,7 @@ export function redactionHits(
 	identity: { home: string; user: string; host: string },
 	allow: string[] = [],
 ): string[] {
-	const patterns = [/\/(home|Users)\//, /\b[A-Za-z]:\\/]
+	const patterns = [/\/(home|Users)\//, /\b[A-Za-z]:[\\/]/]
 	if (identity.home) patterns.push(new RegExp(escapeRegExp(identity.home)))
 	for (const word of [identity.user, identity.host]) {
 		if (word && !allow.includes(word)) patterns.push(new RegExp(`\\b${escapeRegExp(word)}\\b`))
