@@ -1,6 +1,6 @@
 ---
 metadata:
-  ail: "1.0"
+  ail: "0.1"
   ail.imports.skill: ../../../../skills/checkpoint/SKILL.md
   ail.imports.wrap-up-ref: ../../../../skills/checkpoint/references/wrap-up.md
   ail.imports.complete-ref: ../../../../skills/checkpoint/references/complete.md

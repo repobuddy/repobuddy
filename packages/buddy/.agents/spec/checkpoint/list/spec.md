@@ -1,6 +1,6 @@
 ---
 metadata:
-  ail: "1.0"
+  ail: "0.1"
   ail.imports.list-ref: ../../../../skills/checkpoint/references/list.md
   ail.imports.readme: ../../../../skills/checkpoint/README.md
   ail.imports.cli: ../../../../src/skills/checkpoint.ts

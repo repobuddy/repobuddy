@@ -2,7 +2,7 @@
 tests:
   - store.spec.ts
 metadata:
-  ail: "1.0"
+  ail: "0.1"
   ail.implements.checkpoint: ../../.agents/spec/checkpoint/spec.md
   ail.imports.store: ./store.ts
 ---

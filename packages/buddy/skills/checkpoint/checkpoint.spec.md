@@ -1,6 +1,6 @@
 ---
 metadata:
-  ail: "1.0"
+  ail: "0.1"
   ail.implements.checkpoint: ../../.agents/spec/checkpoint/spec.md
   ail.imports.skill: ./SKILL.md
   ail.imports.save: ./references/save.md

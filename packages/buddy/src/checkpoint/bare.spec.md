@@ -2,7 +2,7 @@
 tests:
   - bare.spec.ts
 metadata:
-  ail: "1.0"
+  ail: "0.1"
   ail.implements.checkpoint: ../../.agents/spec/checkpoint/bare/spec.md
   ail.imports.bare: ./bare.ts
 ---
