@@ -277,10 +277,12 @@ flowchart TD
   <!-- ail sdd.from: UC2, resume-ref, E121 -->
 - **R223** (derived) A resumed plan file whose work is finished with nothing left over has its to-dos marked completed; it is not marked completed as a checkpoint is, and the developer is not asked whether to delete it.
   <!-- ail sdd.from: UC2, resume-ref, E137 -->
-- **R224** (derived) A checkpoint the developer picks from the listing of another repository gets the lines to continue it there.
+- **R224** (derived) A checkpoint the developer picks from the listing of another repository gets the lines to continue it there; when nothing is picked, the listing is all that is given.
   <!-- ail sdd.from: UC2, resume-ref, E24 -->
 - **R225** (derived) When the developer consolidates and does not agree to delete the checkpoint, it is kept as it was and the work goes on in the plan file.
   <!-- ail sdd.from: UC2, resume, E97, E109 -->
+- **R226** (derived) When a resumed plan file has something left over, the developer is told what and asked what to do.
+  <!-- ail sdd.from: UC2, resume-ref, E71 -->
 
 ## Open questions
 

@@ -78,7 +78,7 @@ Reading one checkpoint:
 ```mermaid
 flowchart TD
   showAsk{A name of a checkpoint or unfinished plan file, or a path of a checkpoint or plan file?}
-  showAsk -->|E44: no| showRefused[refused]
+  showAsk -->|E44: no, or the path to look the name up in is in no repository| showRefused[refused]
   showAsk -->|E45: yes| shown[whole text returned]
   showAsk -->|E94: an unfinished plan file and an unfinished checkpoint of one name| bothShown[both returned with their paths]
 ```

@@ -6594,6 +6594,15 @@
 							"resolved": []
 						}
 					]
+				},
+				"R226.1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "skill",
+							"resolved": []
+						}
+					]
 				}
 			},
 			"retired": []
@@ -8844,6 +8853,29 @@
 							"item": "E109",
 							"resolved": [
 								".agents/spec/checkpoint/resume/spec.md#E109"
+							]
+						}
+					]
+				},
+				"R226": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "UC2",
+							"resolved": [
+								".agents/spec/checkpoint/resume/spec.md#UC2"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "resume-ref",
+							"resolved": []
+						},
+						{
+							"list": "sdd.from",
+							"item": "E71",
+							"resolved": [
+								".agents/spec/checkpoint/resume/spec.md#E71"
 							]
 						}
 					]

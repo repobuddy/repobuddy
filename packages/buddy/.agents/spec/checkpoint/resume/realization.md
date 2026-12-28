@@ -677,3 +677,8 @@ which calls one module.
 
 - **R225.1** (derived) caller -> consolidate: [consolidate intent](../../../../src/checkpoint/consolidate.spec.md#intent). Tests: see the code spec.
   <!-- ail sdd.from: consolidate -->
+
+## R226
+
+- **R226.1** (derived) caller -> skill: [skill intent](../../../../skills/checkpoint/checkpoint.spec.md#intent). Tests: none.
+  <!-- ail sdd.from: skill -->

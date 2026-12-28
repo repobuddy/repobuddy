@@ -1222,6 +1222,8 @@ Judged 2026-12-27, checked against the skill and code: R65 is about a checkpoint
 
 Judged 2026-12-27, checked against the skill and code: step 1 of resume.md; R65 holds for the one picked.
 
+Judged 2026-12-27, checked against the skill and code: step 1 of resume.md: list, have the user pick, then the lines.
+
 ## R225
 
 Judged 2026-12-27, checked against the skill and code: consolidate writes the plan file only.
@@ -1237,3 +1239,11 @@ Derived 2026-12-27 from the skill and code as they are.
 ## R225.1
 
 Derived 2026-12-27 from the skill and code as they are.
+
+## R226
+
+Judged 2026-12-27, checked against the skill and code: the leftovers pass of complete.md, which resume.md step 7 follows.
+
+## R226.1
+
+Derived 2026-12-27 from the skill as it is.

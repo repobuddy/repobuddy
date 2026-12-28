@@ -46,6 +46,8 @@ Judged 2026-12-27, checked against the skill and code: wrap-up.md lists what ano
 
 Judged 2026-12-27, checked against the skill and code: a finding the session turned up counts, as the leftovers list of complete.md says.
 
+Judged 2026-12-27, checked against the skill and code: wrap-up.md step 1 lists what the user asked for.
+
 ## R218
 
 Written 2026-12-26 from [repobuddy#1104](https://github.com/repobuddy/repobuddy/issues/1104). The Council named the command, "how about `checkpoint wrap|wrap-up` or something on that line.", and, on the proposal that followed (list what the session started from the transcript, or from git and GitHub; check each live state, a release on the registry too; clean up only what the session made and that has landed; save what lives only in the conversation; answer yes or no first, then what is left and who acts; do not close the session; "wrap up for now" stays save), said "yes, build wrap-up and merge it once clean". The approved proposal in full: "wrap up for now", "pause" and "let's stop here" run `save`; "wrap up", "are we done?" and "can we close this session?" run `wrap-up`. It lists what the session started, from the transcript on disk, or from git and GitHub where there is none; checks the live state of each item, including whether a release reached the registry; cleans up only what the session made and that has provably landed; saves any decision or finding that exists only in the conversation; answers yes or no first, then lists what is left and who has to act; if the answer is no, it offers to finish the item or save a checkpoint. It would not close the session itself. The Council's "agree", 2026-12-27, answers Q69, recommended as yes: make the wording of decided statements exact without changing what the capability does.
@@ -239,6 +241,8 @@ Derived 2026-12-27 from the skill as this change writes it.
 Judged 2026-12-27, checked against the skill and code: the success of UC9 says it is cleared away.
 
 Judged 2026-12-27, checked against the skill and code: wrap-up.md step 3 names these; a merged remote branch and a tag stay.
+
+Judged 2026-12-27, checked against the skill and code: R221 and wrap-up.md step 3: only what landed.
 
 ## R238
 
