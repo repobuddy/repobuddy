@@ -230,7 +230,11 @@ flowchart TD
 
 ## Open questions
 
-None. The Council closed Q25 on 2026-12-27 in [repobuddy#1099](https://github.com/repobuddy/repobuddy/issues/1099): R231, R232 and R233 hold the decision.
+The Council closed Q25 on 2026-12-27 in [repobuddy#1099](https://github.com/repobuddy/repobuddy/issues/1099): R231, R232 and R233 hold the decision.
+
+- Q69: May the wording of decided statements be made exact without changing what the capability does (R231 and the graph say unfinished checkpoints and plan files, R232 says to clear the session without naming `/clear`, R156 drops "first", UC8.1 gets the conditions of R157, resume R84 and R165 apply to a call without and with a name, resume R113 and R192 count plan files, list R39 says that it is completed, wrap-up R216 says yes when and only when, R217 promises only what the transcript records, R218 also uses the conversation, save R161 keeps to the words of Q8)? Recommend: yes, each says what main does. Unsure: they are settled, and only the Council changes a settled statement.
+- Q71: Do the parts of decided statements that go beyond the quoted words stand (R231 own checkpoints first and plan files, R156 its condition, R82 finished plan files, resume R65, R163 and R165 the limits added from main, save R6 a topic done but not marked, finish R52 the places deleted from, wrap-up R219, R222 and R223)? Recommend: accept them, main does each. Unsure: an agent added them under a decided state.
+- Q72: What happens to a save or a resume when a step another plugin adds fails? Recommend: the save or resume goes on without it and the developer is told. Unsure: neither the skill nor the code says, and a failed blocking check could be read the other way.
 
 ## References
 

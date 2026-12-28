@@ -101,4 +101,4 @@ flowchart TD
 
 ## Open questions
 
-None yet.
+- Q70: May wrap-up also remove temporary files this session wrote and stop processes it started that nothing needs, which R221 does not allow since neither can land? Recommend: yes, the skill does so today. Unsure: R221 is settled and says only what has provably landed.
