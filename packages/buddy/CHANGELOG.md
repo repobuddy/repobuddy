@@ -1,5 +1,35 @@
 # repobuddy
 
+## 6.3.0
+
+### Minor Changes
+
+- e828f1c: The `checkpoint` command now decides what the facts can decide and prints the question to ask. New `bare`, `consolidate` and `handoff` subcommands; `resume` needs no name, finds a checkpoint of another repository, moves to the worktree that has the branch, and asks about shared names and completed checkpoints. For another repository it gives the command for a fresh session first, then the in-session move.
+- d4581e1: A bare `/checkpoint` now takes the one action that fits the session. A new session resumes, and is offered the checkpoints elsewhere when there is none here. A session with work saves what is not saved yet, lists its unfinished checkpoints and asks you to `/clear` before resuming one, or, with nothing unfinished, runs `wrap-up`. It never shows the help or asks about deleting checkpoints. `checkpoint bare` answers `resume`, `save`, `reply` or `wrap-up`.
+- 4383ce9: The checkpoint script has a `complete` command that marks a checkpoint `status: completed` and keeps the file. `list` shows the mark, `resume` asks before reopening a completed checkpoint, and a completed one no longer blocks its dependents.
+- 4383ce9: `checkpoint write --continues <slug>` merges the named checkpoint's settled decisions and dead ends into the one being written.
+- 149c631: The focus given to `checkpoint save <focus>` says what the next session works on: a topic of this session, a new direction for one, or other work, which goes into the unfinished checkpoint that already holds it, if any. The other unfinished topics are named as left out.
+- a0bbfdb: `checkpoint` now keeps every checkpoint in your home folder, under `~/.agents/repobuddy/checkpoints/<repo key>/`, so it survives deleting or re-cloning the repository. The key is the `origin` remote's host and path, or `local/<folder>-<hash>` without one. `checkpoint list --all` lists every repository's checkpoints. Checkpoints in `<common git dir>/repobuddy/checkpoints/` are still read, and `save` moves them.
+- 149c631: Add `--keep-branch` to `buddy checkpoint write`: it keeps the branch and commit of the checkpoint it replaces. `checkpoint save` passes it when it updates a checkpoint whose branch the session did not work on, so a later resume continues on the right branch.
+- 4383ce9: The checkpoint skill marks a finished checkpoint completed instead of asking to delete it: it first looks once for leftovers, and keeps the checkpoint unmarked when it finds any. A new `prune [--dry-run]` subcommand deletes completed checkpoints after one confirmation.
+- 4383ce9: The checkpoint script has a `prune` command. It lists completed checkpoints, and unmarked ones whose branch is merged, and deletes only the completed ones, only with `--yes`. `--dry-run` deletes nothing.
+- 4383ce9: The checkpoint script has a `show <slug|path>` command that prints a whole checkpoint. The skill's `save`, `resume` and `prune` read checkpoints with it, so they work where the harness's file-read tool cannot reach the home store.
+- e828f1c: The checkpoint skill follows what the command decides: a bare call, which checkpoint to resume, and what to ask. Resume moves into the worktree that has the branch, with a new `elsewhere` extension point; save no longer hands SDD mission plans to another command.
+- f84ed13: `buddy checkpoint started` lists what a Claude Code session started (pull requests, pushes, worktrees, background jobs, temporary files), read from its transcript, which keeps what a summarized conversation dropped.
+- f84ed13: The checkpoint skill gains `wrap-up` (alias `wrap`): ask "can we close this session?" or "are we done?" and it checks everything the session started against its live state, cleans up what the session made and landed, and answers yes or no with what is left and who has to act.
+- c2d6e98: Add the `decisions` skill. It keeps project decisions on living pages that hold only what is current: record a decision, change or withdraw one in place, and migrate numbered ADRs.
+
+### Patch Changes
+
+- a133036: Fix `checkpoint list` saying a running session has ended after the system clock moved, as on WSL2, which let another session resume the same checkpoint without warning. On Linux, a `resumed:` marker now records a `start-id` that does not depend on the clock; markers written earlier are still read.
+- e828f1c: The checkpoint harness notes are current, with a page for Grok Build.
+- 16d95ea: Fix `checkpoint write` crashing with `EAGAIN`, and saving nothing, when its piped input arrived after the command started. `check-format.mjs` and the `gh-api-guard.mjs` hook no longer fail on a non-blocking pipe either.
+- e828f1c: `checkpoint list` takes `--others`, for the checkpoints outside the current repository, and its list of nearby repositories says which checkpoints are completed.
+- e828f1c: The checkpoint skill's README describes the new resume, bare-call and worktree behavior.
+- 149c631: When a step another plugin adds to the checkpoint skill fails, `save` and `resume` go on without it and say so.
+- 149c631: `checkpoint wrap-up` keeps the worktree the session is in and gives the command that removes it later. An agent the session started counts as its own: its session is closed and its worktree removed once the work has landed.
+- 024ec82: `buddy checkpoint` no longer takes a checkpoint for one of a same-named repository on another host. `repo:` now records the host, such as `github.com/acme/app`, and a checkpoint with a host matches only that host. An older one that records only `owner/name` still matches by name, and gains the host when it is next written.
+
 ## 6.2.0
 
 ### Minor Changes
