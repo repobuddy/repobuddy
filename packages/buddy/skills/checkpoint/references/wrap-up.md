@@ -33,8 +33,9 @@ nothing uncommitted or unpushed, a temporary file or folder the session wrote, a
 still needs. A squash or rebase merge counts when the pull request is merged and its head is the branch's tip.
 
 An agent this session started counts as its own: once its work landed, close that agent's session, then remove its worktree.
-Keep the worktree this session is in: git would remove it, and every later command here would fail. Give the command that
-removes it later. When its work landed, it does not make the answer no. A merged branch checked out here goes once you switch off it.
+Keep a worktree this session made and is in: git would remove it, and every later command here would fail. When its work
+landed, give the command that removes it later; it does not make the answer no. A merged branch this session made and
+has checked out goes too: switch to the default branch first.
 
 Leave everything else and report it, including what another session made and what you cannot tell apart from it.
 
