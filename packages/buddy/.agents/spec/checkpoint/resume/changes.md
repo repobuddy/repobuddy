@@ -20,7 +20,7 @@ Induced 2026-12-24 from resume-ref at 4383ce92. Read out of what is on main; the
 
 ## UC2.2
 
-Induced 2026-12-24 from resume-ref at 4383ce92. Read out of what is on main; the Council has not stated or approved it. Cyberlegion thread repobuddy-checkpoint-spec, message 1798238471447-211f73, 2026-12-25. q38. Updated through the command: state induced to directed; text; added sdd.decided-by Council 2026-12-25. q38 asked: "`resume` with no name, several unfinished checkpoints, and nobody to ask" and recommended: "Open none and list them".
+Induced 2026-12-24 from resume-ref at 4383ce92. Read out of what is on main; the Council has not stated or approved it. Cyberlegion thread repobuddy-checkpoint-spec, message 1798238471447-211f73, 2026-12-25. q38. Updated through the command: state induced to directed; text; added sdd.decided-by Council 2026-12-25. q38 asked: "`resume` with no name, several unfinished checkpoints, and nobody to ask" and recommended: "Open none and list them". The Council answered these recommendations with "copilot updated. agree to the rest", relayed in the same message.
 
 ## UC2.3
 
@@ -37,6 +37,8 @@ Induced 2026-12-24 from resume-ref at 4383ce92. Read out of what is on main; the
 Split 2026-12-24 so each criterion passes or fails on one rule. Updated through the command: text; added sdd.from E25; added sdd.from E28.
 
 Cold judge round of 2026-12-27, checked against the skill text and code at d4581e14. Updated through the command: text.
+
+Reworded 2026-12-27 for the second judge round: read against the statements on the same case and the code on main.
 
 ## R22
 
@@ -81,6 +83,8 @@ Cold judge findings of 2026-12-24, fixed 2026-12-25: F6: follows the redrawn gra
 Cyberlegion thread repobuddy-checkpoint-spec, message 1798241404083-ae4d9c, 2026-12-25. Fixed after the last judge round, which did not pass, and not judged. F2: the rule is of a resume; mark-resumed writes the mark without it. Updated through the command: text.
 
 Cold judge round of 2026-12-27, checked against the skill text and code at d4581e14. Updated through the command: text.
+
+Reworded 2026-12-27 for the second judge round: read against the statements on the same case and the code on main.
 
 ## R27
 
@@ -398,6 +402,8 @@ Cyberlegion thread repobuddy-checkpoint-spec, message 1798241404083-ae4d9c, 2026
 
 Cold judge round of 2026-12-27, checked against the skill text and code at d4581e14. Updated through the command: text.
 
+Reworded 2026-12-27 for the second judge round: read against the statements on the same case and the code on main.
+
 ## R118
 
 Split 2026-12-24 so each criterion passes or fails on one rule. Taken from R26.
@@ -407,6 +413,8 @@ Cold judge finding N4, 2026-12-25: cites the branch a reopened checkpoint takes 
 Cyberlegion thread repobuddy-checkpoint-spec, message 1798241404083-ae4d9c, 2026-12-25. Fixed after the last judge round, which did not pass, and not judged. F2: the rule is of a resume; mark-resumed writes the mark without it. Updated through the command: text.
 
 Cold judge round of 2026-12-27, checked against the skill text and code at d4581e14. Updated through the command: text.
+
+Reworded 2026-12-27 for the second judge round: read against the statements on the same case and the code on main.
 
 ## R119
 
@@ -418,6 +426,8 @@ Cyberlegion thread repobuddy-checkpoint-spec, message 1798241404083-ae4d9c, 2026
 
 Cold judge round of 2026-12-27, checked against the skill text and code at d4581e14. Updated through the command: text.
 
+Reworded 2026-12-27 for the second judge round: read against the statements on the same case and the code on main.
+
 ## R120
 
 Split 2026-12-24 so each criterion passes or fails on one rule. Taken from R26.
@@ -427,6 +437,8 @@ Cold judge finding N4, 2026-12-25: cites the branch a reopened checkpoint takes 
 Cyberlegion thread repobuddy-checkpoint-spec, message 1798241404083-ae4d9c, 2026-12-25. Fixed after the last judge round, which did not pass, and not judged. F2: the rule is of a resume; mark-resumed writes the mark without it. Updated through the command: text.
 
 Cold judge round of 2026-12-27, checked against the skill text and code at d4581e14. Updated through the command: text.
+
+Reworded 2026-12-27 for the second judge round: read against the statements on the same case and the code on main.
 
 ## R121
 
@@ -714,7 +726,7 @@ Cyberlegion thread repobuddy-checkpoint-spec, message 1798238471447-211f73, rela
 
 ## UC2.6
 
-Cyberlegion thread repobuddy-checkpoint-spec, message 1798238471447-211f73, 2026-12-25. q32. q32 asked: "What if `resume` can't tell whether the checkpoint's repository is on this machine?" and recommended: "Ask you where it is. If nobody is there to answer, resume right there, with a note naming the repository".
+Cyberlegion thread repobuddy-checkpoint-spec, message 1798238471447-211f73, 2026-12-25. q32. q32 asked: "What if `resume` can't tell whether the checkpoint's repository is on this machine?" and recommended: "Ask you where it is. If nobody is there to answer, resume right there, with a note naming the repository". The Council answered these recommendations with "copilot updated. agree to the rest", relayed in the same message.
 
 ## R192.1
 

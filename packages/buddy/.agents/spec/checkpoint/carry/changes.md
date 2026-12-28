@@ -34,6 +34,8 @@ Cold judge F14, 2026-12-24. Updated through the command: text.
 
 Cold judge round of 2026-12-27, checked against the skill text and code at d4581e14. Updated through the command: text.
 
+Reworded 2026-12-27 for the second judge round: read against the statements on the same case and the code on main.
+
 ## R55
 
 Induced 2026-12-24 from save, commit at 4383ce92. Read out of what is on main; the Council has not stated or approved it.
@@ -53,6 +55,8 @@ Induced 2026-12-24 from save at 4383ce92; added on cold judge F1.
 Split 2026-12-24 so each criterion passes or fails on one rule. Updated through the command: text; added sdd.from E60.
 
 Cold judge round of 2026-12-27, checked against the skill text and code at d4581e14. Updated through the command: text.
+
+Reworded 2026-12-27 for the second judge round: read against the statements on the same case and the code on main.
 
 ## R76
 
@@ -189,6 +193,8 @@ Induced 2026-12-24 from skill at 4383ce92: how the code is split.
 ## R206
 
 Cold judge and independent reader round of 2026-12-27. What the skill and the code at d4581e14 do.
+
+Reworded 2026-12-27 for the second judge round: read against the statements on the same case and the code on main.
 
 ## R206.1
 

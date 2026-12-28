@@ -58,6 +58,8 @@ Checked against a table of situations, 2026-12-25: a topic whose only plan file 
 
 Cyberlegion thread repobuddy-checkpoint-spec, message 1798240296323-26f5f1, 2026-12-25: the sweep it asked for, run on main in a throwaway home: a declined overwrite or an unanswered unclear match leaves a topic elsewhere. Updated through the command: text.
 
+Reworded 2026-12-27 for the second judge round: read against the statements on the same case and the code on main.
+
 ## R3
 
 Induced 2026-12-24 from save, write at 4383ce92. Read out of what is on main; the Council has not stated or approved it.
@@ -151,6 +153,8 @@ Cold judge F23, 2026-12-24. Updated through the command: text.
 Split 2026-12-24 so each criterion passes or fails on one rule. Updated through the command: text.
 
 Cold judge round of 2026-12-27, checked against the skill text and code at d4581e14. Updated through the command: text.
+
+Reworded 2026-12-27 for the second judge round: read against the statements on the same case and the code on main.
 
 ## R57
 
@@ -751,6 +755,8 @@ Cold judge and independent reader round of 2026-12-27. What the skill and the co
 ## R208
 
 Cold judge and independent reader round of 2026-12-27. What the skill and the code at d4581e14 do.
+
+Reworded 2026-12-27 for the second judge round: read against the statements on the same case and the code on main.
 
 ## R207.1
 

@@ -578,6 +578,8 @@ Induced 2026-12-24 from skill at 4383ce92: how the code is split.
 
 Cold judge and independent reader round of 2026-12-27. What the skill and the code at d4581e14 do.
 
+Reworded 2026-12-27 for the second judge round: read against the statements on the same case and the code on main.
+
 ## R206
 
 Cold judge and independent reader round of 2026-12-27. What the skill and the code at d4581e14 do.

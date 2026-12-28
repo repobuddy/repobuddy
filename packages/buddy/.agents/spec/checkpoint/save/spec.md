@@ -82,7 +82,7 @@ flowchart TD
 
 - **R1** (derived) Every request the developer made in the session, one not yet started included, belongs to a topic that the reply to a save names as saved, skipped as finished, left out, or not saved and why.
   <!-- ail sdd.from: UC1, save -->
-- **R2** (derived) After a save, each unfinished topic of this repo that is being saved and has no unfinished plan file is held in exactly one checkpoint in the store, alone or with the topics kept together with it, unless the developer declines to overwrite a checkpoint another session resumed.
+- **R2** (derived) After a save, each unfinished topic of this repo that is being saved and has no unfinished plan file is held in exactly one checkpoint in the store, alone or with the topics kept together with it, unless the save cannot be written or the developer declines to overwrite a checkpoint another session resumed.
   <!-- ail sdd.from: UC1, save, E12, E13, E23 -->
 - **R3** (derived) A written checkpoint states a concrete next action.
   <!-- ail sdd.from: UC1, save, write, E23 -->
@@ -108,7 +108,7 @@ flowchart TD
   <!-- ail sdd.from: UC1, save -->
 - **R19** (derived) A checkpoint of a topic with no repository belongs to none and is kept apart from every repository's.
   <!-- ail sdd.from: UC1, write, store, E14 -->
-- **R20** (derived) Saving a repository's checkpoint that sits in the common git folder or the store's top level moves it into the repository's folder.
+- **R20** (derived) Saving a checkpoint of a repository on disk that sits in the common git folder or the store's top level moves it into the repository's folder.
   <!-- ail sdd.from: UC1, write, save -->
 - **R57** (derived) A step another plugin adds to saving runs only for a topic it owns.
   <!-- ail sdd.from: UC1, extensions, save -->
@@ -188,11 +188,11 @@ flowchart TD
   <!-- ail sdd.from: UC1, write, E124 -->
 - **R207** (derived) A save that cannot be written ends in an error and is not reported as saved.
   <!-- ail sdd.from: UC1, write -->
-- **R208** (derived) The whole text given to a save is saved, however late it arrives.
+- **R208** (derived) A save reads all the text it is given before it writes, however late the text arrives.
   <!-- ail sdd.from: UC1, write -->
 - **R209** (accepted) When a step another plugin adds to a save fails, the save goes on without it and the developer is told.
   <!-- ail sdd.from: UC1, extensions; sdd.decided-by: Council 2026-12-27 -->
 
 ## Open questions
 
-None yet.
+- Q76: What does a save do with a focus that matches nothing in the session? Recommend: say so with the topics found and ask which, and with no one to ask save every live topic. Unsure: neither the skill nor the code says.

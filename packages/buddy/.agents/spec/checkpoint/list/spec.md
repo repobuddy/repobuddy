@@ -119,7 +119,7 @@ flowchart TD
   <!-- ail sdd.from: UC3, list -->
 - **R135** (derived) A checkpoint shown from another repository says whose it is.
   <!-- ail sdd.from: UC3, list -->
-- **R136** (derived) Outside every repository, the list names the repositories up to three folders below the current one that have checkpoints, unless every repository is asked for.
+- **R136** (derived) Outside every repository, the list names the repositories up to three folders below the current one that have checkpoints, unless every repository is asked for; it does not look in hidden folders, `node_modules` or a repository, nor past the first 5,000 folders.
   <!-- ail sdd.from: UC3, list, E41 -->
 - **R201** (derived) An unfinished plan file and a checkpoint of one name are listed as two rows.
   <!-- ail sdd.from: UC3, list -->
@@ -139,4 +139,4 @@ flowchart TD
 
 ## Open questions
 
-None yet.
+- Q74: May R39 read "A listed checkpoint that is completed says so, in the listing of nearby repositories too"? Recommend: yes, the wording agreed under Q69 lost its condition. Unsure: it is settled.

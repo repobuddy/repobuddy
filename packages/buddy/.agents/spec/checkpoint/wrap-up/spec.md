@@ -100,9 +100,9 @@ flowchart TD
   <!-- ail sdd.from: UC9, repobuddy#1104, wrap-up-ref, E133; sdd.decided-by: Council 2026-12-26 -->
 - **R231** (derived) When the transcript can be read only in part, the developer is told the answer is partial.
   <!-- ail sdd.from: UC9, started, wrap-up-ref -->
-- **R232** (derived) A checkpoint this session resumed or wrote, whose goal is met with nothing left over, is marked completed.
+- **R232** (derived) A checkpoint this session resumed or wrote, whose goal is met with nothing left over, is marked completed, unless another session resumed it.
   <!-- ail sdd.from: UC9, wrap-up-ref -->
 
 ## Open questions
 
-None yet.
+- Q73: May UC9 Success, UC9.1, E130, E131 and E132 say what R218 and R221 already say, and R217 promise only the kinds of action the transcript reader looks for (pull requests, issues, releases, workflow runs, pushes, worktrees, branches, stashes, tags, background processes and temporary files)? Recommend: yes, main does this. Unsure: they are settled, and the earlier wording went further than what was agreed.

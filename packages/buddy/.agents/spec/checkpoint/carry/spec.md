@@ -61,13 +61,13 @@ flowchart TD
 
 - **R53** (derived) A commit of checkpoints holds only the copies it adds and removes in the checkout, and no other staged or unstaged change.
   <!-- ail sdd.from: UC7, commit, E61, E63 -->
-- **R54** (derived) No committed copy holds a path that spells out a home folder, a drive letter followed by a backslash, the user name or the machine name, unless the developer said a matching word is harmless.
+- **R54** (derived) No committed copy holds a home folder path, a drive letter followed by a backslash, or the user name or the machine name as a word, unless the developer said a matching word is harmless.
   <!-- ail sdd.from: UC7, commit -->
 - **R55** (derived) The message of a commit the skill makes follows the repository's convention when it has one.
   <!-- ail sdd.from: UC7, save, commit -->
 - **R74** (derived) When a copy would leak, nothing is committed.
   <!-- ail sdd.from: UC7, commit, E62 -->
-- **R75** (derived) The skill leaves a checkpoint written to another repository, or outside any, uncommitted, and commits the others.
+- **R75** (derived) When asked to commit, the skill leaves a checkpoint written to another repository, or outside any, uncommitted, and commits the others when none would leak.
   <!-- ail sdd.from: UC7, save, E60 -->
 - **R76** (derived) A tool can remove committed copies in the same commit as copies being added.
   <!-- ail sdd.from: UC7, commit, E64, E78 -->
@@ -81,7 +81,7 @@ flowchart TD
   <!-- ail sdd.from: UC7, commit, E79 -->
 - **R205** (derived) A commit that names a checkpoint this repository does not have, alone or with others, is refused, and nothing is committed.
   <!-- ail sdd.from: UC7, commit, E123 -->
-- **R206** (derived) When git refuses the commit, one that would change nothing included, git's reason is shown and nothing is committed.
+- **R206** (derived) When git refuses the commit, one that would change nothing included, git's reason is shown, nothing is committed, and the copies stay staged.
   <!-- ail sdd.from: UC7, commit -->
 
 ## Open questions

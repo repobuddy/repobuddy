@@ -17,7 +17,7 @@ metadata:
 
 # finish: finish saved work and clear it away
 
-(derived) The checkpoint is marked completed and kept.
+(derived) Finished work is marked completed and kept, and deleted only when the developer agrees.
 <!-- ail sdd.from: e856b89a -->
 
 The terms of the parent project spec, [checkpoint: a developer stops unfinished work and a later session continues it](../spec.md), hold here.
@@ -70,7 +70,7 @@ The terms of the parent project spec, [checkpoint: a developer stops unfinished 
 
 ## Decision graph
 
-Finishing:
+Finishing with the skill; the complete command marks without this look (R207):
 
 ```mermaid
 flowchart TD
@@ -175,7 +175,7 @@ flowchart TD
   <!-- ail sdd.from: UC6, prune-ref, E73 -->
 - **R203** (derived) Deleting a name is refused when no checkpoint has it, one that only a plan file has included.
   <!-- ail sdd.from: UC6, delete, E122 -->
-- **R205** (derived) A prune covers the checkpoints of the repository the session is in, or of the one a given path is in, and outside every repository those that belong to none.
+- **R205** (derived) A prune covers the checkpoints of the repository the session is in, or of the one a given path is in, and outside every repository those saved outside every repository's folder.
   <!-- ail sdd.from: UC6, prune -->
 - **R206** (derived) Pruning a path in no repository is refused, and nothing is deleted.
   <!-- ail sdd.from: UC6, prune -->
