@@ -39,13 +39,13 @@ while `origin` still has the old URL. Once the URL changes, the commands use the
 ## Usage
 
 ```sh
-buddy checkpoint bare [--fresh] [--unsaved] [--mine <slug>]... [--strayed]
+buddy checkpoint bare [--fresh] [--unsaved] [--mine <slug>]...
 buddy checkpoint started [--session <id>]
 buddy checkpoint list [<repo path>] [--all] [--others] [--json]
 buddy checkpoint resume [<slug|path>] --harness <name> --session <id> [--pid <pid>] [--repo-at <path>|none] [--confirmed] [--json]
 buddy checkpoint consolidate <slug>
 buddy checkpoint handoff <slug> <repo root> --harness <name>
-buddy checkpoint write <slug> [<repo path>] [--home] [--resumed-at <at> [--keep-resumed]] [--continues <slug>]... [--force] < checkpoint.md
+buddy checkpoint write <slug> [<repo path>] [--home] [--resumed-at <at> [--keep-resumed]] [--keep-branch] [--continues <slug>]... [--force] < checkpoint.md
 buddy checkpoint show <slug|path> [<repo path>]
 buddy checkpoint complete <slug> [<repo path>] [--resumed-at <at>] [--force] [--ask-delete]
 buddy checkpoint prune [<repo path>] [--dry-run] [--yes] [--only <slug>]... [--json]
@@ -57,30 +57,25 @@ buddy checkpoint commit [<slug>...] [--drop <slug>...] [--allow <word>...] [--me
 ## `bare`
 
 The flags are the agent's judgment of its session; the command reads the rest from the checkpoint files. It writes
-nothing. It prints `do:` (`resume`, `save [<slug>]`, `reply`, `help`, or `nothing to save`), with `ask:` and `no one to ask:`
-lines when there is a question, then any command to run on a yes. With `reply`, the lines after it are the answer to
+nothing. It prints `do:` (`resume`, `save`, `reply` or `wrap-up`). With `reply`, the lines after it are the answer to
 hand back: clear the session with `/clear`, then the line that resumes each unfinished checkpoint, the session's own
-first.
+first, and the line that wraps the session up.
 
 | Argument | Type | Default | Effect |
 | --- | --- | --- | --- |
 | `--fresh` | boolean | off | No earlier request and no tool use in this session. |
-| `--unsaved` | boolean | off | The session has work to save. |
+| `--unsaved` | boolean | off | The session has work no checkpoint holds, or that moved on since its checkpoint was saved. |
 | `--mine <slug>` | kebab-case name, repeatable | none | A checkpoint this session resumed or wrote. |
-| `--strayed` | boolean | off | Some work fell outside that checkpoint's goal. |
 
 The first that applies wins:
 
-| Session and checkpoints | `do:` | Asks |
-| --- | --- | --- |
-| `--fresh` | `resume` | |
-| `--unsaved` | `save` | |
-| one unfinished `--mine`, not `--strayed` | `save <slug>` | |
-| other unfinished `--mine` | `reply` | |
-| unfinished checkpoints or plan files in the repository | `reply` | |
-| outside a repository | `help` | which action, and whether to show checkpoints elsewhere |
-| only completed checkpoints | `nothing to save` | whether to delete them, all or some |
-| none | `nothing to save` | whether to see checkpoints outside the repository |
+| Session and checkpoints | `do:` |
+| --- | --- |
+| `--fresh` | `resume` |
+| `--unsaved` | `save` |
+| an unfinished `--mine`, in any repository | `reply` |
+| unfinished checkpoints or plan files in the repository | `reply` |
+| nothing unfinished, or outside a repository | `wrap-up` |
 
 ## `started`
 
@@ -267,6 +262,7 @@ text's `repo`, `branch` and `commit`, with `none` for a missing branch or commit
 | `<repo path>` | path | the current directory | A path in the repository to write to. |
 | `--home` | boolean | off | Writes directly to `~/.agents/repobuddy/checkpoints/`, under no repository. Outside a repository, without a repo path, that folder is used anyway. |
 | `--resumed-at <at>` | timestamp | none | The `at` this session's `resume` printed. |
+| `--keep-branch` | boolean | off | Keeps the `branch` and `commit` of the file it replaces, for a session that did not work on that branch. |
 | `--keep-resumed` | boolean | off | Keeps this session's `resumed:` block, for a rewrite while the session keeps working. Needs `--resumed-at`. |
 | `--continues <slug>` | kebab-case name, repeatable | none | A checkpoint this one carries on from: its `## Settled decisions` and `## Dead ends` entries the text lacks are merged in. |
 | `--force` | boolean | off | Writes even when another session resumed the file since. |

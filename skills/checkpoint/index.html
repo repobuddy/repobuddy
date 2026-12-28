@@ -115,15 +115,13 @@ CLI install in Copilot CLI and the Cursor editor:</p>
 <p>“Ask in words” means a request such as “use the checkpoint skill to resume flaky-login-test”. The resume lines the
 skill hands back use the same form.</p>
 <p>Natural phrasing routes too: “let’s stop here” saves a checkpoint, “pick up the auth refactor” resumes, “what checkpoints do I have” lists them, “clean up finished checkpoints” prunes them, “can we close this session?” wraps up.</p>
-<p>A bare <code dir="auto">/checkpoint</code> runs <code dir="auto">resume</code> in a new or just-cleared session. Otherwise it runs <code dir="auto">save</code> when the session has work
-left, and a session that stayed on the one checkpoint it resumed or wrote updates or finishes that one with no prompt.
-With nothing to save, it lists the unfinished checkpoints, the session’s own first, and asks you to <code dir="auto">/clear</code> the
-session before you resume one with the line shown; it opens none in the current session. With only completed ones left
-it asks whether to delete them, with none it offers to list checkpoints elsewhere, and outside a repo, with none of the
-session’s own, it shows the help.</p>
+<p>A bare <code dir="auto">/checkpoint</code> runs <code dir="auto">resume</code> in a new or just-cleared session, and offers the checkpoints elsewhere when there is
+none here. In a session with work it saves what is not saved yet. With everything saved, it lists the unfinished
+checkpoints, the session’s own first, and asks you to <code dir="auto">/clear</code> the session before you resume one with the line shown; it
+opens none in the current session. With nothing unfinished it runs <code dir="auto">wrap-up</code>.</p>
 <div class="sl-heading-wrapper level-h3"><h3 id="keep-a-checkpoint-current">Keep a checkpoint current</h3><a class="sl-anchor-link" href="#keep-a-checkpoint-current"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Keep a checkpoint current”</span></a></div>
-<p>The skill cannot wake itself, but Claude Code can run the bare invocation on a schedule. In a session on one
-checkpoint, <code dir="auto">/loop 20m /repobuddy:checkpoint</code> updates it every 20 minutes while the session is idle. A <code dir="auto">Stop</code> hook can
+<p>The skill cannot wake itself, but Claude Code can run <code dir="auto">save</code> on a schedule. In a session on one
+checkpoint, <code dir="auto">/loop 20m /repobuddy:checkpoint save</code> updates it every 20 minutes while the session is idle. A <code dir="auto">Stop</code> hook can
 ask for an update after every turn, but it costs a model turn per reply. The hook recipe is in the
 <a href="https://github.com/repobuddy/repobuddy/blob/main/packages/buddy/skills/checkpoint/README.md#keep-a-checkpoint-current-automatically">skill README</a>.
 With several live topics, <code dir="auto">save</code> asks whether to split them, which can stall an unattended run.</p>
@@ -132,7 +130,7 @@ With several live topics, <code dir="auto">save</code> asks whether to split the
 <li>Lists what the session started or promised. It reads Claude Code’s transcript on disk, so a summarized conversation
 drops nothing. On another harness it uses git and the git host, and says the answer is partial.</li>
 <li>Reads each item’s live state: a release is done when the registry has the version.</li>
-<li>Removes only what the session made and whose work has landed.</li>
+<li>Removes only what the session made and whose work has landed. The worktree the session is in stays, with the command that removes it later.</li>
 <li>Saves a decision or finding that only the conversation holds, asking first where others would see it.</li>
 <li>Answers yes or no, then what is left and who has to act. A merged remote branch does not make the answer no. It never closes the session.</li>
 </ul>
@@ -148,7 +146,7 @@ into it, keeping its settled decisions and dead ends.</li>
 <li>Saves a topic that matches an unfinished plan file (<code dir="auto">.cursor/plans/</code> or <code dir="auto">.agents/plans/</code>) into that plan instead
 of a checkpoint: it updates the todos’ status and the <code dir="auto">## NEXT</code> section, and changes nothing else in the plan.</li>
 <li>With several live topics, asks whether to write one checkpoint per topic or one for all, and recommends one. With a
-focus argument it checkpoints only that topic. With no one to ask, it splits topics that can be resumed separately
+focus argument it checkpoints only what the next session should work on: a topic, a new direction for one, or new work. With no one to ask, it splits topics that can be resumed separately
 and keeps a chain as one.</li>
 <li>Writes <code dir="auto">~/.agents/repobuddy/checkpoints/&lt;repo key&gt;/&lt;slug&gt;.md</code> for the topic’s home repo, with the next action
 first, then the goal and what is done so far. Every clone and worktree of the repo sees it, and it survives
@@ -230,7 +228,8 @@ and “update the checkpoint” routes to <code dir="auto">save</code>.</p>
 competes with this one on triggering. It extends the reference <code dir="auto">checkpoint.extensions</code> (<code dir="auto">extends: checkpoint.extensions</code>
 in its own reference) and repeats the heading of each extension point it fills. Its own command then redirects: <code dir="auto">/sdd save</code>
 runs <code dir="auto">/repobuddy:checkpoint save</code>.</p>
-<p>An extension adds to a subcommand and never replaces it. A point takes effect only for a topic the extension owns, and
+<p>An extension adds to a subcommand and never replaces it. When one fails, the save or resume goes on without it and
+says so. A point takes effect only for a topic the extension owns, and
 an empty point does nothing. The default is <a href="https://github.com/repobuddy/repobuddy/blob/main/packages/buddy/skills/checkpoint/references/checkpoint.extensions.default.md"><code dir="auto">checkpoint.extensions.default.md</code></a>.</p>
 <table>
 <thead>
