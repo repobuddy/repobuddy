@@ -28,11 +28,11 @@ updated: 2026-11-20
 
 ## NEXT — resume here
 
-Add a test to test/parse.test.js that parse(null) throws a TypeError.
+Add the pnpm command to the install section of README.md.
 
 ## Goal
 
-parse() throws a TypeError for null.
+The install section of README.md lists the npm, pnpm and yarn commands.
 
 ## Not in git
 
