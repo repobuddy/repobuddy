@@ -31,8 +31,8 @@ The terms of the parent project spec, [checkpoint: a developer stops unfinished 
   <!-- ail sdd.from: skill; sdd.decided-by: Council 2026-12-26 -->
 - Inputs (decided) none: the session itself.
   <!-- ail sdd.from: wrap-up-ref; sdd.decided-by: Council 2026-12-26 -->
-- Success (decided) the developer is told yes or no, what is left, and who has to act.
-  <!-- ail sdd.from: repobuddy#1104, wrap-up-ref; sdd.decided-by: Council 2026-12-26 -->
+- Success (decided) the developer is told yes or no, what is left, and who has to act, and what the session made and nothing needs is cleared away.
+  <!-- ail sdd.from: repobuddy#1104, wrap-up-ref; sdd.decided-by: Council 2026-12-26, Council 2026-12-27 -->
 - Extensions:
   - **UC9.1** (decided) The harness keeps no readable transcript: the answer is given from git and the git host, and called partial.
     <!-- ail sdd.from: wrap-up-ref, started; sdd.decided-by: Council 2026-12-26 -->
@@ -68,26 +68,26 @@ flowchart TD
 
 - **R215** (decided) The first line of the answer says whether the session can be closed, yes or no.
   <!-- ail sdd.from: UC9, repobuddy#1104, wrap-up-ref, E127; sdd.decided-by: Council 2026-12-26 -->
-- **R216** (decided) The answer is yes only when nothing is left: no unfinished work, unanswered question, or decision or finding held only in the conversation.
-  <!-- ail sdd.from: UC9, repobuddy#1104, wrap-up-ref, E127, E128; sdd.decided-by: Council 2026-12-26 -->
+- **R216** (decided) The answer is yes when, and only when, nothing is left: no unfinished work, unanswered question, or decision or finding held only in the conversation.
+  <!-- ail sdd.from: UC9, repobuddy#1104, wrap-up-ref, E127, E128; sdd.decided-by: Council 2026-12-26, Council 2026-12-27 -->
 - **R229** (derived) A remote branch whose work has merged is not left over: it may be mentioned, and does not turn a yes into a no.
   <!-- ail sdd.from: UC9, E127, wrap-up-ref -->
-- **R217** (decided) What the session started or promised is listed from the harness's transcript on disk, so a summarized conversation drops none of it, and from the conversation.
-  <!-- ail sdd.from: UC9, repobuddy#1104, wrap-up-ref, E129, started; sdd.decided-by: Council 2026-12-26 -->
-- **R218** (decided) Where no transcript can be read, the list is built from git and the git host, and the developer is told the answer is partial and why.
-  <!-- ail sdd.from: UC9, repobuddy#1104, wrap-up-ref, E130; sdd.decided-by: Council 2026-12-26 -->
+- **R217** (decided) What the session started is listed from the harness's transcript on disk, so that no action recorded there is lost when the conversation is summarized, and what it promised is added from the conversation.
+  <!-- ail sdd.from: UC9, repobuddy#1104, wrap-up-ref, E129, started; sdd.decided-by: Council 2026-12-26, Council 2026-12-27 -->
+- **R218** (decided) Where no transcript can be read, the list is built from the conversation, git and the git host, and the developer is told the answer is partial and why.
+  <!-- ail sdd.from: UC9, repobuddy#1104, wrap-up-ref, E130; sdd.decided-by: Council 2026-12-26, Council 2026-12-27 -->
 - **R219** (decided) Each item's state is read from the system that holds it, and an item that cannot be checked counts as left.
-  <!-- ail sdd.from: UC9, repobuddy#1104, wrap-up-ref, E127, E128; sdd.decided-by: Council 2026-12-26 -->
+  <!-- ail sdd.from: UC9, repobuddy#1104, wrap-up-ref, E127, E128; sdd.decided-by: Council 2026-12-26, Council 2026-12-27 -->
 - **R230** (derived) A merged pull request, one that replaced the session's included, is followed to the runs it set off on the base branch, and a run that failed or has not finished counts as left.
   <!-- ail sdd.from: UC9, E128, wrap-up-ref -->
 - **R220** (decided) A release counts as done only when the registry has the version.
   <!-- ail sdd.from: UC9, repobuddy#1104, wrap-up-ref, E128; sdd.decided-by: Council 2026-12-26 -->
-- **R221** (decided) Only what the session made and has provably landed is removed.
-  <!-- ail sdd.from: UC9, repobuddy#1104, wrap-up-ref, E131; sdd.decided-by: Council 2026-12-26 -->
+- **R221** (decided) Only what the session made is removed: work once it has provably landed, and a temporary file it wrote or a process it started once nothing needs it.
+  <!-- ail sdd.from: UC9, repobuddy#1104, wrap-up-ref, E131; sdd.decided-by: Council 2026-12-26, Council 2026-12-27 -->
 - **R222** (decided) What the session did not make is left in place and reported.
-  <!-- ail sdd.from: UC9, repobuddy#1104, wrap-up-ref, E132; sdd.decided-by: Council 2026-12-26 -->
+  <!-- ail sdd.from: UC9, repobuddy#1104, wrap-up-ref, E132; sdd.decided-by: Council 2026-12-26, Council 2026-12-27 -->
 - **R223** (decided) A decision or finding held only in the conversation is saved somewhere durable, asking first where others would see it, or is listed as left.
-  <!-- ail sdd.from: UC9, repobuddy#1104, wrap-up-ref, E128; sdd.decided-by: Council 2026-12-26 -->
+  <!-- ail sdd.from: UC9, repobuddy#1104, wrap-up-ref, E128; sdd.decided-by: Council 2026-12-26, Council 2026-12-27 -->
 - **R224** (decided) Everything left is listed with who has to act.
   <!-- ail sdd.from: UC9, repobuddy#1104, wrap-up-ref, E128; sdd.decided-by: Council 2026-12-26 -->
 - **R225** (decided) A no ends with an offer to finish an item or to save a checkpoint.
@@ -105,4 +105,4 @@ flowchart TD
 
 ## Open questions
 
-- Q70: May wrap-up also remove temporary files this session wrote and stop processes it started that nothing needs, which R221 does not allow since neither can land? Recommend: yes, the skill does so today. Unsure: R221 is settled and says only what has provably landed.
+None yet.

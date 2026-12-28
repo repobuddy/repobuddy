@@ -383,6 +383,11 @@ which calls one module.
 - **R208.1** (derived) caller -> write: [write intent](../../../../src/checkpoint/write.spec.md#intent).
   <!-- ail sdd.from: write -->
 
+## R209
+
+- **R209.1** (derived) caller -> skill: [skill intent](../../../../skills/checkpoint/checkpoint.spec.md#intent).
+  <!-- ail sdd.from: skill -->
+
 ## Untraced
 
 - R161

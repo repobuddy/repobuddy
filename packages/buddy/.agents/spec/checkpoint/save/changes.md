@@ -86,11 +86,7 @@ Cyberlegion thread repobuddy-checkpoint-spec, message 1798239295808-d614c4, 2026
 
 ## R6
 
-Induced 2026-12-24 from save, write at 4383ce92. Read out of what is on main; the Council has not stated or approved it.
-
-Cyberlegion thread repobuddy-checkpoint-spec, message 1798238471447-211f73, relaying the words typed in the session on 2026-12-25: "q39 applies to dirty/on-going session? new/newly-cleared session should trigger `resume`" and then "copilot updated. agree to the rest". Its q37 recommended: new work that continues a completed checkpoint starts a new one. main meets this. Updated through the command: state induced to directed; added sdd.decided-by Council 2026-12-25.
-
-Cyberlegion thread repobuddy-checkpoint-spec, message 1798239295808-d614c4, 2026-12-25: W6: q37 settles only the new checkpoint. Updated through the command: text.
+Induced 2026-12-24 from save, write at 4383ce92. Read out of what is on main; the Council has not stated or approved it. Cyberlegion thread repobuddy-checkpoint-spec, message 1798238471447-211f73, relaying the words typed in the session on 2026-12-25: "q39 applies to dirty/on-going session? new/newly-cleared session should trigger `resume`" and then "copilot updated. agree to the rest". Its q37 recommended: new work that continues a completed checkpoint starts a new one. main meets this. Updated through the command: state induced to directed; added sdd.decided-by Council 2026-12-25. Cyberlegion thread repobuddy-checkpoint-spec, message 1798239295808-d614c4, 2026-12-25: W6: q37 settles only the new checkpoint. Updated through the command: text. The Council's "agree", 2026-12-27, answers Q71, recommended as yes: the parts that go beyond the words quoted before stand, since the skill already works this way.
 
 ## R7
 
@@ -390,15 +386,7 @@ Cold judge round three, 2026-12-24, checked against the skill text and code. P5.
 
 ## R89
 
-Split 2026-12-24 so each criterion passes or fails on one rule. Taken from R5.
-
-Cyberlegion thread repobuddy-checkpoint-spec, message 1798238471447-211f73, relaying the words typed in the session on 2026-12-25: "q39 applies to dirty/on-going session? new/newly-cleared session should trigger `resume`" and then "copilot updated. agree to the rest". Its q37 recommended: new work that continues a completed checkpoint starts a new one. main meets this. Updated through the command: state induced to directed; text; added sdd.decided-by Council 2026-12-25.
-
-Cyberlegion thread repobuddy-checkpoint-spec, message 1798240296323-26f5f1, 2026-12-25: N3, and W4: the source is q7. Updated through the command: text.
-
-Cyberlegion thread repobuddy-checkpoint-spec, message 1798240296323-26f5f1, 2026-12-25: W4: q7. Updated through the command: added sdd.decided-by Council 2026-12-24; removed sdd.decided-by Council 2026-12-25.
-
-q7, answered yes on 2026-12-24: "a bare `/checkpoint` saves whenever the session has work to save, and updates the existing checkpoint if it's the same topic".
+Split 2026-12-24 so each criterion passes or fails on one rule. Taken from R5. Cyberlegion thread repobuddy-checkpoint-spec, message 1798238471447-211f73, relaying the words typed in the session on 2026-12-25: "q39 applies to dirty/on-going session? new/newly-cleared session should trigger `resume`" and then "copilot updated. agree to the rest". Its q37 recommended: new work that continues a completed checkpoint starts a new one. main meets this. Updated through the command: state induced to directed; text; added sdd.decided-by Council 2026-12-25. Cyberlegion thread repobuddy-checkpoint-spec, message 1798240296323-26f5f1, 2026-12-25: N3, and W4: the source is q7. Updated through the command: text. Cyberlegion thread repobuddy-checkpoint-spec, message 1798240296323-26f5f1, 2026-12-25: W4: q7. Updated through the command: added sdd.decided-by Council 2026-12-24; removed sdd.decided-by Council 2026-12-25. q7, answered yes on 2026-12-24: "a bare `/checkpoint` saves whenever the session has work to save, and updates the existing checkpoint if it's the same topic".
 
 ## R90
 
@@ -664,7 +652,7 @@ Cold judge round three, 2026-12-24, checked against the skill text and code. P6,
 
 ## R161
 
-Cyberlegion thread repobuddy-checkpoint-spec, message 1798184240931-c4082f, relaying the words typed in the session on 2026-12-24: "ok with q6 8 9". Its q8 asked: "have checkpoint handle SDD mission plans itself, and drop the hand-off to commands SDD 2 no longer has." Resuming a plan itself already holds (R34). main does not meet this: the save step hands an SDD mission to pause-mission when it is available.
+Cyberlegion thread repobuddy-checkpoint-spec, message 1798184240931-c4082f, relaying the words typed in the session on 2026-12-24: "ok with q6 8 9". Its q8 asked: "have checkpoint handle SDD mission plans itself, and drop the hand-off to commands SDD 2 no longer has." Resuming a plan itself already holds (R34). main does not meet this: the save step hands an SDD mission to pause-mission when it is available. The Council's "agree", 2026-12-27, answers Q69, recommended as yes: make the wording of decided statements exact without changing what the capability does.
 
 ## R154.1
 
@@ -771,3 +759,11 @@ Derived from write at d4581e14.
 ## R208.1
 
 Derived from write at d4581e14.
+
+## R209
+
+The Council's "agree", 2026-12-27, answers Q72, recommended as yes: the save goes on without the failed step and the developer is told.
+
+## R209.1
+
+Derived from skill, 2026-12-27, for Q72.

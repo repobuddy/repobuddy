@@ -116,13 +116,7 @@ Cyberlegion thread repobuddy-checkpoint-spec, message 1798184240931-c4082f, rela
 
 ## N2
 
-Induced 2026-12-24 from resume-ref at 4383ce92. Read out of what is on main; the Council has not stated or approved it.
-
-Cyberlegion thread repobuddy-checkpoint-spec, message 1798184240931-c4082f, relaying the words typed in the session on 2026-12-24: "ok with q6 8 9". Its q6 asked: "approve the spec's purpose, goals, non-goals and user as written." Updated through the command: state induced to approved; added sdd.decided-by Council 2026-12-24.
-
-Revised for the move into the worktree that has the branch. Approved by the owner in the session, relayed by d4f9f8 2026-12-25: "q27: ok", "Will do this regardless".
-
-The Council's "q27: ok" answers Q27, recommended as O19: "`resume` moves into the worktree after one approval, plus an extension point Cyberlegion can use later". A harness that cannot move gets one command to paste.
+Induced 2026-12-24 from resume-ref at 4383ce92. Read out of what is on main; the Council has not stated or approved it. Cyberlegion thread repobuddy-checkpoint-spec, message 1798184240931-c4082f, relaying the words typed in the session on 2026-12-24: "ok with q6 8 9". Its q6 asked: "approve the spec's purpose, goals, non-goals and user as written." Updated through the command: state induced to approved; added sdd.decided-by Council 2026-12-24. Revised for the move into the worktree that has the branch. Approved by the owner in the session, relayed by d4f9f8 2026-12-25: "q27: ok", "Will do this regardless". The Council's "q27: ok" answers Q27, recommended as O19: "`resume` moves into the worktree after one approval, plus an extension point Cyberlegion can use later". A harness that cannot move gets one command to paste.
 
 ## N3
 
@@ -266,27 +260,7 @@ Cyberlegion thread repobuddy-checkpoint-spec, message 1798238471447-211f73, rela
 
 ## R82
 
-Taken from R14, what main does; whether it stays is Q6.
-
-Follows the redrawn decision graph, cold judge round three, 2026-12-24. Updated through the command: added sdd.from E77.
-
-Cold judge round three, 2026-12-24, checked against the skill text and code. P4, P1. Updated through the command: text.
-
-Cyberlegion thread repobuddy-checkpoint-spec, message 1798185149323-cc4264, relaying the words typed in the session on 2026-12-24: "q13 yes, and I assume you are referring to dirty session. q15 allow both. most likely user would like to delete all completed checkpoints. yse to others". Its q13 asked: "Keep today's help; if only completed checkpoints are left, ask to delete them." Narrowed: the only-completed case is its own directed criterion. Updated through the command: text.
-
-Cold judge findings of 2026-12-24, fixed 2026-12-25: F1: follows the redrawn graph. Updated through the command: added sdd.from E84.
-
-Cyberlegion thread repobuddy-checkpoint-spec, message 1798234655729-9f41ea, relaying the words typed in the session on 2026-12-25: "q22 in what case this could happen? q23 and if no completed checkpoints to delete, ask if user want to see checkpoints outside the repo/folder. q24 yes. q25 ask and offer to consolidate. q26 o13". Its q23 asked whether the session's own checkpoint counts when already completed, on a bare call with nothing to save; recommended: no, outside a repository show help, inside one ask to delete if only completed are left. The answer adds to that. The relayer reads it as applying when there is also no completed checkpoint to delete. main does not meet this: it only reports there is nothing to save. Updated through the command: state induced to directed; text; added sdd.from E87; added sdd.from E88; added sdd.decided-by Council 2026-12-25.
-
-Cyberlegion thread repobuddy-checkpoint-spec, message 1798236087564-eeceae, relaying the words typed in the session on 2026-12-25: "q22, q28..q31: ok". Its q31 accepts: "Every other repository's checkpoints, plus those that belong to none. It's offered both inside and outside a repository, but not when nobody is there to answer." Outside a repository the help is shown and the offer comes with it, fitting q19 and q23. Updated through the command: text; added sdd.from E98.
-
-Cyberlegion thread repobuddy-checkpoint-spec, message 1798236861350-0ada6e, 2026-12-25: P1: follows from the answers to q13 and q23, the relayer's reading and not the Council's words: finished plan files leave nothing to do. Updated through the command: text; added sdd.from E100; removed sdd.from E98.
-
-Cyberlegion thread repobuddy-checkpoint-spec, message 1798238471447-211f73, relaying the words typed in the session on 2026-12-25: "q39 applies to dirty/on-going session? new/newly-cleared session should trigger `resume`" and then "copilot updated. agree to the rest". Its q36 recommended: the session's own unfinished checkpoint is saved first, even if it is filed elsewhere. Updated through the command: text.
-
-Cyberlegion thread repobuddy-checkpoint-spec, message 1798239295808-d614c4, 2026-12-25: W7. Updated through the command: text.
-
-Cyberlegion thread repobuddy-checkpoint-spec, message 1798240296323-26f5f1, 2026-12-25: N2: sessions that hold some are R156 and R196. Updated through the command: text.
+Taken from R14, what main does; whether it stays is Q6. Follows the redrawn decision graph, cold judge round three, 2026-12-24. Updated through the command: added sdd.from E77. Cold judge round three, 2026-12-24, checked against the skill text and code. P4, P1. Updated through the command: text. Cyberlegion thread repobuddy-checkpoint-spec, message 1798185149323-cc4264, relaying the words typed in the session on 2026-12-24: "q13 yes, and I assume you are referring to dirty session. q15 allow both. most likely user would like to delete all completed checkpoints. yse to others". Its q13 asked: "Keep today's help; if only completed checkpoints are left, ask to delete them." Narrowed: the only-completed case is its own directed criterion. Updated through the command: text. Cold judge findings of 2026-12-24, fixed 2026-12-25: F1: follows the redrawn graph. Updated through the command: added sdd.from E84. Cyberlegion thread repobuddy-checkpoint-spec, message 1798234655729-9f41ea, relaying the words typed in the session on 2026-12-25: "q22 in what case this could happen? q23 and if no completed checkpoints to delete, ask if user want to see checkpoints outside the repo/folder. q24 yes. q25 ask and offer to consolidate. q26 o13". Its q23 asked whether the session's own checkpoint counts when already completed, on a bare call with nothing to save; recommended: no, outside a repository show help, inside one ask to delete if only completed are left. The answer adds to that. The relayer reads it as applying when there is also no completed checkpoint to delete. main does not meet this: it only reports there is nothing to save. Updated through the command: state induced to directed; text; added sdd.from E87; added sdd.from E88; added sdd.decided-by Council 2026-12-25. Cyberlegion thread repobuddy-checkpoint-spec, message 1798236087564-eeceae, relaying the words typed in the session on 2026-12-25: "q22, q28..q31: ok". Its q31 accepts: "Every other repository's checkpoints, plus those that belong to none. It's offered both inside and outside a repository, but not when nobody is there to answer." Outside a repository the help is shown and the offer comes with it, fitting q19 and q23. Updated through the command: text; added sdd.from E98. Cyberlegion thread repobuddy-checkpoint-spec, message 1798236861350-0ada6e, 2026-12-25: P1: follows from the answers to q13 and q23, the relayer's reading and not the Council's words: finished plan files leave nothing to do. Updated through the command: text; added sdd.from E100; removed sdd.from E98. Cyberlegion thread repobuddy-checkpoint-spec, message 1798238471447-211f73, relaying the words typed in the session on 2026-12-25: "q39 applies to dirty/on-going session? new/newly-cleared session should trigger `resume`" and then "copilot updated. agree to the rest". Its q36 recommended: the session's own unfinished checkpoint is saved first, even if it is filed elsewhere. Updated through the command: text. Cyberlegion thread repobuddy-checkpoint-spec, message 1798239295808-d614c4, 2026-12-25: W7. Updated through the command: text. Cyberlegion thread repobuddy-checkpoint-spec, message 1798240296323-26f5f1, 2026-12-25: N2: sessions that hold some are R156 and R196. Updated through the command: text. The Council's "agree", 2026-12-27, answers Q71, recommended as yes: the parts that go beyond the words quoted before stand, since the skill already works this way.
 
 ## R98
 
@@ -340,13 +314,7 @@ Cyberlegion thread repobuddy-checkpoint-spec, message 1798238471447-211f73, rela
 
 ## R156
 
-Cold judge round three, 2026-12-24, checked against the skill text and code. P1.
-
-Cold judge findings of 2026-12-24, fixed 2026-12-25: F1: the only-completed case in a repository is R162. Updated through the command: text; added sdd.from E84.
-
-Cyberlegion thread repobuddy-checkpoint-spec, message 1798234655729-9f41ea, relaying the words typed in the session on 2026-12-25: "q22 in what case this could happen? q23 and if no completed checkpoints to delete, ask if user want to see checkpoints outside the repo/folder. q24 yes. q25 ask and offer to consolidate. q26 o13". Its q23 asked whether the session's own checkpoint counts when already completed, on a bare call with nothing to save; recommended: no, outside a repository show help, inside one ask to delete if only completed are left. The answer adds to that. main meets this only for an unfinished one. Updated through the command: state induced to directed; text; removed sdd.from E84; added sdd.decided-by Council 2026-12-25.
-
-Cyberlegion thread repobuddy-checkpoint-spec, message 1798238471447-211f73, relaying the words typed in the session on 2026-12-25: "q39 applies to dirty/on-going session? new/newly-cleared session should trigger `resume`" and then "copilot updated. agree to the rest". Its q36 recommended: the session's own unfinished checkpoint is saved first, even if it is filed elsewhere. main meets this. Updated through the command: text.
+Cold judge round three, 2026-12-24, checked against the skill text and code. P1. Cold judge findings of 2026-12-24, fixed 2026-12-25: F1: the only-completed case in a repository is R162. Updated through the command: text; added sdd.from E84. Cyberlegion thread repobuddy-checkpoint-spec, message 1798234655729-9f41ea, relaying the words typed in the session on 2026-12-25: "q22 in what case this could happen? q23 and if no completed checkpoints to delete, ask if user want to see checkpoints outside the repo/folder. q24 yes. q25 ask and offer to consolidate. q26 o13". Its q23 asked whether the session's own checkpoint counts when already completed, on a bare call with nothing to save; recommended: no, outside a repository show help, inside one ask to delete if only completed are left. The answer adds to that. main meets this only for an unfinished one. Updated through the command: state induced to directed; text; removed sdd.from E84; added sdd.decided-by Council 2026-12-25. Cyberlegion thread repobuddy-checkpoint-spec, message 1798238471447-211f73, relaying the words typed in the session on 2026-12-25: "q39 applies to dirty/on-going session? new/newly-cleared session should trigger `resume`" and then "copilot updated. agree to the rest". Its q36 recommended: the session's own unfinished checkpoint is saved first, even if it is filed elsewhere. main meets this. Updated through the command: text. The Council's "agree", 2026-12-27, answers Q69, recommended as yes: make the wording of decided statements exact without changing what the capability does. The Council's "agree", 2026-12-27, answers Q71, recommended as yes: the parts that go beyond the words quoted before stand, since the skill already works this way.
 
 ## R157
 
@@ -438,7 +406,7 @@ Induced 2026-12-24 from skill at 4383ce92: how the code is split.
 
 ## UC8.1
 
-Cyberlegion thread repobuddy-checkpoint-spec, message 1798236861350-0ada6e, 2026-12-25: W5, from q31 of message 1798236087564-eeceae.
+Cyberlegion thread repobuddy-checkpoint-spec, message 1798236861350-0ada6e, 2026-12-25: W5, from q31 of message 1798236087564-eeceae. The Council's "agree", 2026-12-27, answers Q69, recommended as yes: make the wording of decided statements exact without changing what the capability does.
 
 ## R193
 
@@ -566,11 +534,11 @@ Derived 2026-12-25 from bare.
 
 ## R231
 
-Decision comment on https://github.com/repobuddy/repobuddy/issues/1099, 2026-12-27: "in a session that is not fresh, a bare `/checkpoint` with nothing left to save lists the unfinished checkpoints and asks the user to clear the session first, before resuming one. It does not resume in the current session." Replaces R81, R196 and R198, and closes Q25.
+Decision comment on https://github.com/repobuddy/repobuddy/issues/1099, 2026-12-27: "in a session that is not fresh, a bare `/checkpoint` with nothing left to save lists the unfinished checkpoints and asks the user to clear the session first, before resuming one. It does not resume in the current session." Replaces R81, R196 and R198, and closes Q25. The Council's "agree", 2026-12-27, answers Q69, recommended as yes: make the wording of decided statements exact without changing what the capability does. The Council's "agree", 2026-12-27, answers Q71, recommended as yes: the parts that go beyond the words quoted before stand, since the skill already works this way.
 
 ## R232
 
-Decision comment on https://github.com/repobuddy/repobuddy/issues/1099, 2026-12-27: "in a session that is not fresh, a bare `/checkpoint` with nothing left to save lists the unfinished checkpoints and asks the user to clear the session first, before resuming one. It does not resume in the current session." The clear command is `/clear`, which every harness of the skill takes.
+Decision comment on https://github.com/repobuddy/repobuddy/issues/1099, 2026-12-27: "in a session that is not fresh, a bare `/checkpoint` with nothing left to save lists the unfinished checkpoints and asks the user to clear the session first, before resuming one. It does not resume in the current session." The clear command is `/clear`, which every harness of the skill takes. The Council's "agree", 2026-12-27, answers Q69, recommended as yes: make the wording of decided statements exact without changing what the capability does.
 
 ## R233
 

@@ -93,8 +93,8 @@ flowchart TD
   <!-- ail sdd.from: UC3, list -->
 - **R38** (derived) Each checkpoint is listed with its name, title and next action.
   <!-- ail sdd.from: UC3, list, E43 -->
-- **R39** (decided) A listed checkpoint says when it is completed, in the listing of nearby repositories too.
-  <!-- ail sdd.from: UC3, list, E41; sdd.decided-by: Council 2026-12-25 -->
+- **R39** (decided) A listed checkpoint says that it is completed, in the listing of nearby repositories too.
+  <!-- ail sdd.from: UC3, list, E41; sdd.decided-by: Council 2026-12-25, Council 2026-12-27 -->
 - **R40** (derived) With every repository asked for, each other repository's checkpoints in the store and those of no repository are shown.
   <!-- ail sdd.from: UC3, list -->
 - **R41** (derived) Listing changes no file.

@@ -130,8 +130,8 @@ The criteria describe what `main` does.
 - Success (derived) the actions are listed and the developer is asked which one.
   <!-- ail sdd.from: skill -->
 - Extensions:
-  - **UC8.1** (decided) The session is outside every repository with nothing to save: the help comes with an offer to show the checkpoints elsewhere, when someone can answer.
-    <!-- ail sdd.from: skill; sdd.decided-by: Council 2026-12-25 -->
+  - **UC8.1** (decided) The session is outside every repository, has done work, and has nothing to save and no unfinished checkpoint it resumed or wrote: the help comes with an offer to show the checkpoints elsewhere, when someone can answer.
+    <!-- ail sdd.from: skill; sdd.decided-by: Council 2026-12-25, Council 2026-12-27 -->
   - **UC8.2** (decided) The help is shown in a session that has done work and no one can answer: nothing is asked.
     <!-- ail sdd.from: skill; sdd.decided-by: Council 2026-12-25 -->
 
@@ -213,18 +213,18 @@ flowchart TD
   <!-- ail sdd.from: skill, E2, E4, E5, UC9; sdd.decided-by: Council 2026-12-24 -->
 - **R80** (decided) With the skill named and nothing else asked, a session that is new or just cleared, with no earlier request and no tool use, resumes.
   <!-- ail sdd.from: skill, E3, UC9; sdd.decided-by: Council 2026-12-25 -->
-- **R231** (decided) With the skill named and nothing else asked, a session that has done work, with no work left to save, that did not stay on the goal of the one unfinished checkpoint it resumed or wrote, lists the unfinished checkpoints when there is any: its own first, wherever they are filed, then every other checkpoint and plan file of this repository.
+- **R231** (decided) With the skill named and nothing else asked, a session that has done work, with no work left to save, that did not stay on the goal of the one unfinished checkpoint it resumed or wrote, lists the unfinished checkpoints when there is any: its own first, wherever they are filed, then every other unfinished checkpoint and plan file of this repository.
   <!-- ail sdd.from: skill, repobuddy#1099, E6, E134, E135, UC9; sdd.decided-by: Council 2026-12-27 -->
-- **R232** (decided) That list tells the developer to clear the session first with `/clear`, and gives for each checkpoint the line that resumes it.
+- **R232** (decided) That list tells the developer to clear the session first, and gives for each checkpoint the line that resumes it.
   <!-- ail sdd.from: skill, repobuddy#1099, E135, UC9; sdd.decided-by: Council 2026-12-27 -->
 - **R233** (decided) That call opens no checkpoint in the current session, whether or not someone can answer.
   <!-- ail sdd.from: skill, repobuddy#1099, E135, UC9; sdd.decided-by: Council 2026-12-27 -->
 - **R82** (decided) With the skill named and nothing else asked, a session in a repository that has done work, with no work left to save, no unfinished checkpoint that it resumed or wrote, and no checkpoint and no unfinished plan file of this repository, is told there is nothing to save and, when there is someone to answer, asked whether to see the checkpoints outside this repository.
-  <!-- ail sdd.from: skill, save, E6, E8, E134, E136, E84, E87, E88, E100, UC9; sdd.decided-by: Council 2026-12-25 -->
+  <!-- ail sdd.from: skill, save, E6, E8, E134, E136, E84, E87, E88, E100, UC9; sdd.decided-by: Council 2026-12-25, Council 2026-12-27 -->
 - **R153** (decided) When a bare invocation saves a topic that an unfinished checkpoint holds, that checkpoint is updated.
   <!-- ail sdd.from: E5, UC9; sdd.decided-by: Council 2026-12-24, Council 2026-12-25 -->
-- **R156** (decided) With the skill named and nothing else asked, a session with no work left to save that stayed on the goal of the one unfinished checkpoint it resumed or wrote saves that checkpoint first, one filed for another repository too, which finishes it when nothing is left.
-  <!-- ail sdd.from: skill, E76, UC9; sdd.decided-by: Council 2026-12-25 -->
+- **R156** (decided) With the skill named and nothing else asked, a session with no work left to save that stayed on the goal of the one unfinished checkpoint it resumed or wrote saves that checkpoint, one filed for another repository too, which finishes it when nothing is left.
+  <!-- ail sdd.from: skill, E76, UC9; sdd.decided-by: Council 2026-12-25, Council 2026-12-27 -->
 - **R157** (decided) With the skill named and nothing else asked, a session outside every repository that has done work, with no work to save and no unfinished checkpoint that it resumed or wrote, is shown the help.
   <!-- ail sdd.from: skill, E69, E134, E136, E84, E98, E99, E102, UC9; sdd.decided-by: Council 2026-12-24, Council 2026-12-25 -->
 - **R162** (decided) With the skill named and nothing else asked, a session in a repository that has done work, with no work left to save, no unfinished checkpoint that it resumed or wrote, and only completed checkpoints and no unfinished plan file of this repository left, asks the developer whether to delete them.
@@ -255,11 +255,7 @@ flowchart TD
 
 ## Open questions
 
-The Council closed Q25 on 2026-12-27 in [repobuddy#1099](https://github.com/repobuddy/repobuddy/issues/1099): R231, R232 and R233 hold the decision.
-
-- Q69: May the wording of decided statements be made exact without changing what the capability does (R231 and the graph say unfinished checkpoints and plan files, R232 says to clear the session without naming `/clear`, R156 drops "first", UC8.1 gets the conditions of R157, resume R84 and R165 apply to a call without and with a name, resume R113 and R192 count plan files, list R39 says that it is completed, wrap-up R216 says yes when and only when, R217 promises only what the transcript records, R218 also uses the conversation, save R161 keeps to the words of Q8)? Recommend: yes, each says what main does. Unsure: they are settled, and only the Council changes a settled statement.
-- Q71: Do the parts of decided statements that go beyond the quoted words stand (R231 own checkpoints first and plan files, R156 its condition, R82 finished plan files, resume R65, R163 and R165 the limits added from main, save R6 a topic done but not marked, finish R52 the places deleted from, wrap-up R219, R222 and R223)? Recommend: accept them, main does each. Unsure: an agent added them under a decided state.
-- Q72: What happens to a save or a resume when a step another plugin adds fails? Recommend: the save or resume goes on without it and the developer is told. Unsure: neither the skill nor the code says, and a failed blocking check could be read the other way.
+None. The Council closed Q25 on 2026-12-27 in [repobuddy#1099](https://github.com/repobuddy/repobuddy/issues/1099): R231, R232 and R233 hold the decision.
 
 ## References
 

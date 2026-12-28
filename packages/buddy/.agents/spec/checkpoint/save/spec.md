@@ -91,7 +91,7 @@ flowchart TD
 - **R5** (derived) A topic that already has an unfinished checkpoint keeps its settled decisions and dead ends when it is saved again.
   <!-- ail sdd.from: UC1, save -->
 - **R6** (decided) A topic that carries on from a finished checkpoint gets a new one.
-  <!-- ail sdd.from: UC1, save, write; sdd.decided-by: Council 2026-12-25 -->
+  <!-- ail sdd.from: UC1, save, write; sdd.decided-by: Council 2026-12-25, Council 2026-12-27 -->
 - **R7** (derived) A topic held in an unfinished plan file is saved into that plan and gets no checkpoint.
   <!-- ail sdd.from: UC1, save, E16 -->
 - **R8** (derived) With a focus given, only that topic is saved.
@@ -170,8 +170,8 @@ flowchart TD
   <!-- ail sdd.from: UC1, save, write, E21 -->
 - **R154** (derived) With no one to ask which grouping, topics that form one chain are kept in one checkpoint.
   <!-- ail sdd.from: UC1, save, E13 -->
-- **R161** (decided) An SDD mission's plan is saved by checkpoint itself and handed to no other command.
-  <!-- ail sdd.from: UC1, E16; sdd.decided-by: Council 2026-12-24 -->
+- **R161** (decided) Checkpoint saves an SDD mission's plan itself, and hands it to no command SDD 2 no longer has.
+  <!-- ail sdd.from: UC1, E16; sdd.decided-by: Council 2026-12-24, Council 2026-12-27 -->
 - **R169** (derived) A checkpoint saved for a repository on disk whose origin is on a server records the repository by the origin's host and path.
   <!-- ail sdd.from: UC1, write -->
 - **R172** (derived) Saving a checkpoint that records only owner and name adds the host of the repository it is saved in.
@@ -190,6 +190,8 @@ flowchart TD
   <!-- ail sdd.from: UC1, write -->
 - **R208** (derived) The whole text given to a save is saved, however late it arrives.
   <!-- ail sdd.from: UC1, write -->
+- **R209** (accepted) When a step another plugin adds to a save fails, the save goes on without it and the developer is told.
+  <!-- ail sdd.from: UC1, extensions; sdd.decided-by: Council 2026-12-27 -->
 
 ## Open questions
 

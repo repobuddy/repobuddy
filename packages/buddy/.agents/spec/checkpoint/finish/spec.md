@@ -146,7 +146,7 @@ flowchart TD
 - **R51** (derived) A plan file is never pruned.
   <!-- ail sdd.from: UC6, prune -->
 - **R52** (decided) A tool can delete one named checkpoint, completed or not, from the store, the older places and this checkout.
-  <!-- ail sdd.from: UC6, delete, cli, E58; sdd.decided-by: Council 2026-12-24 -->
+  <!-- ail sdd.from: UC6, delete, cli, E58; sdd.decided-by: Council 2026-12-24, Council 2026-12-27 -->
 - **R59** (derived) The skill deletes only the checkpoints the developer agreed to by name.
   <!-- ail sdd.from: UC6, prune-ref, E74, E57 -->
 - **R72** (derived) When a prune finds nothing completed, the developer is told so.

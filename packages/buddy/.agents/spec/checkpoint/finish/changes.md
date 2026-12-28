@@ -90,13 +90,7 @@ Induced 2026-12-24 from prune at 4383ce92. Read out of what is on main; the Coun
 
 ## R52
 
-Induced 2026-12-24 from delete, cli at 4383ce92. Read out of what is on main; the Council has not stated or approved it.
-
-Cold judge F18, 2026-12-24. Updated through the command: text.
-
-Split 2026-12-24 so each criterion passes or fails on one rule. Updated through the command: text; added sdd.from E58.
-
-Cyberlegion thread repobuddy-checkpoint-spec, message 1798184240931-c4082f, relaying the words typed in the session on 2026-12-24: "ok with q6 8 9". Its q9 asked: "keep `delete` as a command for tools, and say so in goal G4." main meets this. Updated through the command: state induced to directed; added sdd.decided-by Council 2026-12-24.
+Induced 2026-12-24 from delete, cli at 4383ce92. Read out of what is on main; the Council has not stated or approved it. Cold judge F18, 2026-12-24. Updated through the command: text. Split 2026-12-24 so each criterion passes or fails on one rule. Updated through the command: text; added sdd.from E58. Cyberlegion thread repobuddy-checkpoint-spec, message 1798184240931-c4082f, relaying the words typed in the session on 2026-12-24: "ok with q6 8 9". Its q9 asked: "keep `delete` as a command for tools, and say so in goal G4." main meets this. Updated through the command: state induced to directed; added sdd.decided-by Council 2026-12-24. The Council's "agree", 2026-12-27, answers Q71, recommended as yes: the parts that go beyond the words quoted before stand, since the skill already works this way.
 
 ## R59
 

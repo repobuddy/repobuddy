@@ -20,21 +20,11 @@ Induced 2026-12-24 from resume-ref at 4383ce92. Read out of what is on main; the
 
 ## UC2.2
 
-Induced 2026-12-24 from resume-ref at 4383ce92. Read out of what is on main; the Council has not stated or approved it.
-
-Cyberlegion thread repobuddy-checkpoint-spec, message 1798238471447-211f73, 2026-12-25. q38. Updated through the command: state induced to directed; text; added sdd.decided-by Council 2026-12-25.
-
-q38 asked: "`resume` with no name, several unfinished checkpoints, and nobody to ask" and recommended: "Open none and list them".
+Induced 2026-12-24 from resume-ref at 4383ce92. Read out of what is on main; the Council has not stated or approved it. Cyberlegion thread repobuddy-checkpoint-spec, message 1798238471447-211f73, 2026-12-25. q38. Updated through the command: state induced to directed; text; added sdd.decided-by Council 2026-12-25. q38 asked: "`resume` with no name, several unfinished checkpoints, and nobody to ask" and recommended: "Open none and list them".
 
 ## UC2.3
 
-Induced 2026-12-24 from resume-ref, resume at 4383ce92. Read out of what is on main; the Council has not stated or approved it.
-
-Cyberlegion thread repobuddy-checkpoint-spec, message 1798236087564-eeceae, q22: a repository not on this machine is resumed where the session is. Updated through the command: state induced to directed; text; added sdd.decided-by Council 2026-12-25.
-
-Approved by the owner in the session, relayed by d4f9f8 2026-12-25: "q27: ok", "Will do this regardless".
-
-The Council's "q27: ok" answers Q27, recommended as O19: "`resume` moves into the worktree after one approval, plus an extension point Cyberlegion can use later". A harness that cannot move gets one command to paste.
+Induced 2026-12-24 from resume-ref, resume at 4383ce92. Read out of what is on main; the Council has not stated or approved it. Cyberlegion thread repobuddy-checkpoint-spec, message 1798236087564-eeceae, q22: a repository not on this machine is resumed where the session is. Updated through the command: state induced to directed; text; added sdd.decided-by Council 2026-12-25. Approved by the owner in the session, relayed by d4f9f8 2026-12-25: "q27: ok", "Will do this regardless". The Council's "q27: ok" answers Q27, recommended as O19: "`resume` moves into the worktree after one approval, plus an extension point Cyberlegion can use later". A harness that cannot move gets one command to paste.
 
 ## UC2.4
 
@@ -172,13 +162,7 @@ Cites its decision graph edges, 2026-12-24. Updated through the command: added s
 
 ## R65
 
-Induced 2026-12-24 from resume-ref at 4383ce92; added on cold judge F1.
-
-Cold judge N11, 2026-12-24. Updated through the command: text.
-
-Split 2026-12-24 so each criterion passes or fails on one rule. Updated through the command: text; added sdd.from E29.
-
-Cyberlegion thread repobuddy-checkpoint-spec, message 1798236087564-eeceae, relaying the words typed in the session on 2026-12-25: "q22, q28..q31: ok". Its q22 accepts: "Yes, right where you are, with a note saying which repository it belongs to." Asked: can a checkpoint whose repository is not on this machine be resumed? Updated through the command: state induced to directed; text; added sdd.decided-by Council 2026-12-25.
+Induced 2026-12-24 from resume-ref at 4383ce92; added on cold judge F1. Cold judge N11, 2026-12-24. Updated through the command: text. Split 2026-12-24 so each criterion passes or fails on one rule. Updated through the command: text; added sdd.from E29. Cyberlegion thread repobuddy-checkpoint-spec, message 1798236087564-eeceae, relaying the words typed in the session on 2026-12-25: "q22, q28..q31: ok". Its q22 accepts: "Yes, right where you are, with a note saying which repository it belongs to." Asked: can a checkpoint whose repository is not on this machine be resumed? Updated through the command: state induced to directed; text; added sdd.decided-by Council 2026-12-25. The Council's "agree", 2026-12-27, answers Q71, recommended as yes: the parts that go beyond the words quoted before stand, since the skill already works this way.
 
 ## R78
 
@@ -374,9 +358,7 @@ Cyberlegion thread repobuddy-checkpoint-spec, message 1798185149323-cc4264, rela
 
 ## R84
 
-Cyberlegion thread repobuddy-checkpoint-spec, message 1798183611711-604af3, relaying the words typed in the session on 2026-12-24: "q10: if it found checkpoint is finished or no uncompleted, ask delete." It answered whether the README is wrong that resume asks to delete finished work, so it is placed on resume. main does not meet this: resume marks the work completed and keeps it, and never asks to delete.
-
-Checked against a table of situations, 2026-12-25: an unfinished plan file is resumed like a checkpoint (R34), so it is not the only-completed case, as R162 already says. Updated through the command: text.
+Cyberlegion thread repobuddy-checkpoint-spec, message 1798183611711-604af3, relaying the words typed in the session on 2026-12-24: "q10: if it found checkpoint is finished or no uncompleted, ask delete." It answered whether the README is wrong that resume asks to delete finished work, so it is placed on resume. main does not meet this: resume marks the work completed and keeps it, and never asks to delete. Checked against a table of situations, 2026-12-25: an unfinished plan file is resumed like a checkpoint (R34), so it is not the only-completed case, as R162 already says. Updated through the command: text. The Council's "agree", 2026-12-27, answers Q69, recommended as yes: make the wording of decided statements exact without changing what the capability does.
 
 ## UC2.5
 
@@ -390,9 +372,7 @@ Cold judge round of 2026-12-27, checked against the skill text and code at d4581
 
 ## R113
 
-Split 2026-12-24 so each criterion passes or fails on one rule. Taken from R21.
-
-Cyberlegion thread repobuddy-checkpoint-spec, message 1798238471447-211f73, relaying the words typed in the session on 2026-12-25: "q39 applies to dirty/on-going session? new/newly-cleared session should trigger `resume`" and then "copilot updated. agree to the rest". Its q38 recommended: resume with no name, several unfinished checkpoints and nobody to ask: open none and list them. Updated through the command: state induced to directed; text; added sdd.decided-by Council 2026-12-25.
+Split 2026-12-24 so each criterion passes or fails on one rule. Taken from R21. Cyberlegion thread repobuddy-checkpoint-spec, message 1798238471447-211f73, relaying the words typed in the session on 2026-12-25: "q39 applies to dirty/on-going session? new/newly-cleared session should trigger `resume`" and then "copilot updated. agree to the rest". Its q38 recommended: resume with no name, several unfinished checkpoints and nobody to ask: open none and list them. Updated through the command: state induced to directed; text; added sdd.decided-by Council 2026-12-25. The Council's "agree", 2026-12-27, answers Q69, recommended as yes: make the wording of decided statements exact without changing what the capability does.
 
 ## R114
 
@@ -616,9 +596,7 @@ Induced 2026-12-24 from skill at 4383ce92: how the code is split.
 
 ## R163
 
-Cyberlegion thread repobuddy-checkpoint-spec, message 1798185149323-cc4264, relaying the words typed in the session on 2026-12-24: "q13 yes, and I assume you are referring to dirty session. q15 allow both. most likely user would like to delete all completed checkpoints. yse to others". Its q14 asked: "Only when nothing is left over, after marking completed. For a completed one opened by name, offer to reopen it first." main does not meet this: it marks, and never asks.
-
-Cyberlegion thread repobuddy-checkpoint-spec, message 1798240296323-26f5f1, 2026-12-25: W5. Updated through the command: text.
+Cyberlegion thread repobuddy-checkpoint-spec, message 1798185149323-cc4264, relaying the words typed in the session on 2026-12-24: "q13 yes, and I assume you are referring to dirty session. q15 allow both. most likely user would like to delete all completed checkpoints. yse to others". Its q14 asked: "Only when nothing is left over, after marking completed. For a completed one opened by name, offer to reopen it first." main does not meet this: it marks, and never asks. Cyberlegion thread repobuddy-checkpoint-spec, message 1798240296323-26f5f1, 2026-12-25: W5. Updated through the command: text. The Council's "agree", 2026-12-27, answers Q71, recommended as yes: the parts that go beyond the words quoted before stand, since the skill already works this way.
 
 ## R164
 
@@ -626,11 +604,7 @@ Cyberlegion thread repobuddy-checkpoint-spec, message 1798185149323-cc4264, rela
 
 ## R165
 
-Cyberlegion thread repobuddy-checkpoint-spec, message 1798185149323-cc4264, relaying the words typed in the session on 2026-12-24: "q13 yes, and I assume you are referring to dirty session. q15 allow both. most likely user would like to delete all completed checkpoints. yse to others". Its q14 asked: "Only when nothing is left over, after marking completed. For a completed one opened by name, offer to reopen it first." main does not meet this: it offers to reopen and stops on a no.
-
-Cyberlegion thread repobuddy-checkpoint-spec, message 1798239327336-7889f0, 2026-12-25: q40, the Council's words "q40 ok", to "No: a completed checkpoint doesn't count, just like a finished plan, so the plan opens." Updated through the command: text; added sdd.decided-by Council 2026-12-25.
-
-Cyberlegion thread repobuddy-checkpoint-spec, message 1798241404083-ae4d9c, 2026-12-25. Fixed after the last judge round, which did not pass, and not judged. F3: main's order, the branch stop comes first. The limit is induced from main; the rest keeps its state. Updated through the command: text.
+Cyberlegion thread repobuddy-checkpoint-spec, message 1798185149323-cc4264, relaying the words typed in the session on 2026-12-24: "q13 yes, and I assume you are referring to dirty session. q15 allow both. most likely user would like to delete all completed checkpoints. yse to others". Its q14 asked: "Only when nothing is left over, after marking completed. For a completed one opened by name, offer to reopen it first." main does not meet this: it offers to reopen and stops on a no. Cyberlegion thread repobuddy-checkpoint-spec, message 1798239327336-7889f0, 2026-12-25: q40, the Council's words "q40 ok", to "No: a completed checkpoint doesn't count, just like a finished plan, so the plan opens." Updated through the command: text; added sdd.decided-by Council 2026-12-25. Cyberlegion thread repobuddy-checkpoint-spec, message 1798241404083-ae4d9c, 2026-12-25. Fixed after the last judge round, which did not pass, and not judged. F3: main's order, the branch stop comes first. The limit is induced from main; the rest keeps its state. Updated through the command: text. The Council's "agree", 2026-12-27, answers Q71, recommended as yes: the parts that go beyond the words quoted before stand, since the skill already works this way.
 
 ## R166
 
@@ -724,15 +698,11 @@ Induced 2026-12-24 from skill at 4383ce92: how the code is split.
 
 ## R189
 
-Cyberlegion thread repobuddy-checkpoint-spec, message 1798238471447-211f73, relaying the words typed in the session on 2026-12-25: "q39 applies to dirty/on-going session? new/newly-cleared session should trigger `resume`" and then "copilot updated. agree to the rest". Its q32 recommended: cannot tell whether the repository is on this machine: ask where it is; with nobody to answer, resume right there with the note. main does not meet this.
-
-q32 asked: "What if `resume` can't tell whether the checkpoint's repository is on this machine?" and recommended: "Ask you where it is. If nobody is there to answer, resume right there, with a note naming the repository".
+Cyberlegion thread repobuddy-checkpoint-spec, message 1798238471447-211f73, relaying the words typed in the session on 2026-12-25: "q39 applies to dirty/on-going session? new/newly-cleared session should trigger `resume`" and then "copilot updated. agree to the rest". Its q32 recommended: cannot tell whether the repository is on this machine: ask where it is; with nobody to answer, resume right there with the note. main does not meet this. q32 asked: "What if `resume` can't tell whether the checkpoint's repository is on this machine?" and recommended: "Ask you where it is. If nobody is there to answer, resume right there, with a note naming the repository".
 
 ## R190
 
-Cyberlegion thread repobuddy-checkpoint-spec, message 1798238471447-211f73, relaying the words typed in the session on 2026-12-25: "q39 applies to dirty/on-going session? new/newly-cleared session should trigger `resume`" and then "copilot updated. agree to the rest". Its q32 recommended: cannot tell whether the repository is on this machine: ask where it is; with nobody to answer, resume right there with the note. main does not meet this.
-
-q32 asked: "What if `resume` can't tell whether the checkpoint's repository is on this machine?" and recommended: "Ask you where it is. If nobody is there to answer, resume right there, with a note naming the repository".
+Cyberlegion thread repobuddy-checkpoint-spec, message 1798238471447-211f73, relaying the words typed in the session on 2026-12-25: "q39 applies to dirty/on-going session? new/newly-cleared session should trigger `resume`" and then "copilot updated. agree to the rest". Its q32 recommended: cannot tell whether the repository is on this machine: ask where it is; with nobody to answer, resume right there with the note. main does not meet this. q32 asked: "What if `resume` can't tell whether the checkpoint's repository is on this machine?" and recommended: "Ask you where it is. If nobody is there to answer, resume right there, with a note naming the repository".
 
 ## R191
 
@@ -740,13 +710,11 @@ Cyberlegion thread repobuddy-checkpoint-spec, message 1798238471447-211f73, rela
 
 ## R192
 
-Cyberlegion thread repobuddy-checkpoint-spec, message 1798238471447-211f73, relaying the words typed in the session on 2026-12-25: "q39 applies to dirty/on-going session? new/newly-cleared session should trigger `resume`" and then "copilot updated. agree to the rest". Its q38 recommended: resume with no name, several unfinished checkpoints and nobody to ask: open none and list them. Read as met on main: asking which shows the list and opens nothing.
+Cyberlegion thread repobuddy-checkpoint-spec, message 1798238471447-211f73, relaying the words typed in the session on 2026-12-25: "q39 applies to dirty/on-going session? new/newly-cleared session should trigger `resume`" and then "copilot updated. agree to the rest". Its q38 recommended: resume with no name, several unfinished checkpoints and nobody to ask: open none and list them. Read as met on main: asking which shows the list and opens nothing. The Council's "agree", 2026-12-27, answers Q69, recommended as yes: make the wording of decided statements exact without changing what the capability does.
 
 ## UC2.6
 
-Cyberlegion thread repobuddy-checkpoint-spec, message 1798238471447-211f73, 2026-12-25. q32.
-
-q32 asked: "What if `resume` can't tell whether the checkpoint's repository is on this machine?" and recommended: "Ask you where it is. If nobody is there to answer, resume right there, with a note naming the repository".
+Cyberlegion thread repobuddy-checkpoint-spec, message 1798238471447-211f73, 2026-12-25. q32. q32 asked: "What if `resume` can't tell whether the checkpoint's repository is on this machine?" and recommended: "Ask you where it is. If nobody is there to answer, resume right there, with a note naming the repository".
 
 ## R192.1
 
@@ -776,27 +744,19 @@ Induced 2026-12-24 from skill at 4383ce92: how the code is split.
 
 ## R209
 
-Approved by the owner in the session, relayed by d4f9f8 2026-12-25: "q27: ok", "Will do this regardless".
-
-The Council's "q27: ok" answers Q27, recommended as O19: "`resume` moves into the worktree after one approval, plus an extension point Cyberlegion can use later". A harness that cannot move gets one command to paste.
+Approved by the owner in the session, relayed by d4f9f8 2026-12-25: "q27: ok", "Will do this regardless". The Council's "q27: ok" answers Q27, recommended as O19: "`resume` moves into the worktree after one approval, plus an extension point Cyberlegion can use later". A harness that cannot move gets one command to paste.
 
 ## R210
 
-Approved by the owner in the session, relayed by d4f9f8 2026-12-25: "q27: ok", "Will do this regardless".
-
-The Council's "q27: ok" answers Q27, recommended as O19: "`resume` moves into the worktree after one approval, plus an extension point Cyberlegion can use later". A harness that cannot move gets one command to paste.
+Approved by the owner in the session, relayed by d4f9f8 2026-12-25: "q27: ok", "Will do this regardless". The Council's "q27: ok" answers Q27, recommended as O19: "`resume` moves into the worktree after one approval, plus an extension point Cyberlegion can use later". A harness that cannot move gets one command to paste.
 
 ## R211
 
-Approved by the owner in the session, relayed by d4f9f8 2026-12-25: "q27: ok", "Will do this regardless".
-
-The Council's "q27: ok" answers Q27, recommended as O19: "`resume` moves into the worktree after one approval, plus an extension point Cyberlegion can use later". A harness that cannot move gets one command to paste.
+Approved by the owner in the session, relayed by d4f9f8 2026-12-25: "q27: ok", "Will do this regardless". The Council's "q27: ok" answers Q27, recommended as O19: "`resume` moves into the worktree after one approval, plus an extension point Cyberlegion can use later". A harness that cannot move gets one command to paste.
 
 ## R212
 
-Approved by the owner in the session, relayed by d4f9f8 2026-12-25: "q27: ok", "Will do this regardless".
-
-The Council's "q27: ok" answers Q27, recommended as O19: "`resume` moves into the worktree after one approval, plus an extension point Cyberlegion can use later". A harness that cannot move gets one command to paste.
+Approved by the owner in the session, relayed by d4f9f8 2026-12-25: "q27: ok", "Will do this regardless". The Council's "q27: ok" answers Q27, recommended as O19: "`resume` moves into the worktree after one approval, plus an extension point Cyberlegion can use later". A harness that cannot move gets one command to paste.
 
 ## R213
 
@@ -1213,3 +1173,11 @@ Derived from resume at d4581e14.
 ## R217.1
 
 Derived from write at d4581e14.
+
+## R218
+
+The Council's "agree", 2026-12-27, answers Q72, recommended as yes: the resume goes on without the failed step and the developer is told.
+
+## R218.1
+
+Derived from skill, 2026-12-27, for Q72.
