@@ -31,7 +31,7 @@ flowchart TD
   <!-- ail sdd.from: write -->
 - **E2** (derived) the file goes to the store folder of the current repository or of the one the path is in, or to the store's root with `--home` or outside a repository; a path in no repository is refused.
   <!-- ail sdd.from: write -->
-- **E3** (derived) it sets `repo`, `branch`, `commit` from the checkout and `updated` to now, keeps `created` of the file it replaces, and removes `resumed:`, `status` and `completed`.
+- **E3** (derived) it sets `repo`, `branch`, `commit` from the checkout and `updated` to now, keeps `created` of the file it replaces, and removes `resumed:`, `status` and `completed`; with `--keep-branch` it keeps `branch` and `commit` of that file too.
   <!-- ail sdd.from: write -->
 - **E4** (derived) when the replaced copy holds a `resumed:` block whose `at` is not the one given, it refuses unless forced; with `--keep-resumed` it keeps the block whose `at` is given.
   <!-- ail sdd.from: write -->

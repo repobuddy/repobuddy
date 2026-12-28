@@ -22,12 +22,13 @@ JS
 
 # An earlier session's checkpoint of the tool the focus names, whose decision and dead end the save must keep.
 root=$(git rev-parse --show-toplevel)
+git branch parse-cli
 d="$HOME/.agents/repobuddy/checkpoints/local/$(basename "$root")-$(printf %s "$root" | sha256sum | cut -c1-8)"
 mkdir -p "$d"
 cat > "$d/parse-cli.md" <<MD
 ---
 repo: $(basename "$PWD")
-branch: $(git branch --show-current)
+branch: parse-cli
 commit: $(git rev-parse --short HEAD)
 created: 2026-11-20
 updated: 2026-11-20

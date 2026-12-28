@@ -182,6 +182,25 @@ describe('writeCheckpoint', () => {
 		expect(parseCheckpoint(readFileSync(path, 'utf8')).resumed).toBeUndefined()
 	})
 
+	it('keeps the branch and commit of the file it replaces with keepBranch', () => {
+		const { root, home } = makeRepo()
+		sh(root, 'switch', '-q', '-c', 'feat')
+		sh(root, 'commit', '-q', '--allow-empty', '-m', 'feat')
+		const commit = sh(root, 'rev-parse', '--short', 'HEAD')
+		writeCheckpoint({ slug: 'fix-it', content: TEXT, cwd: root, home })
+		sh(root, 'switch', '-q', 'main')
+
+		const path = writeCheckpoint({ slug: 'fix-it', content: TEXT, cwd: root, home, keepBranch: true })
+
+		expect(parseCheckpoint(readFileSync(path, 'utf8')).fields).toMatchObject({ branch: 'feat', commit })
+	})
+
+	it('takes the branch of the checkout with keepBranch when there is no earlier file', () => {
+		const { root, home } = makeRepo()
+		const path = writeCheckpoint({ slug: 'fix-it', content: TEXT, cwd: root, home, keepBranch: true })
+		expect(parseCheckpoint(readFileSync(path, 'utf8')).fields['branch']).toBe('main')
+	})
+
 	it('needs resumedAt to keep the resumed block', () => {
 		const { root, home } = makeRepo()
 		expect(() => writeCheckpoint({ slug: 'fix-it', content: TEXT, cwd: root, home, keepResumed: true })).toThrow(

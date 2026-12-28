@@ -76,30 +76,30 @@ fresh session anywhere can continue: *enough to continue, nothing to relitigate.
    is merged in step 6: `write` moves one from the common git dir or the store's root; for one in the
    checkout's `.agents/repobuddy/checkpoints/`, remove the old file with plain `rm` unless git tracks it.
 
-6. **Write each checkpoint** in the format below, action first, history after, through the script, never
+6. **Write each checkpoint** in the format below, through the script, never
    a file tool (only the script knows the path and moves an older copy):
 
    ```sh
-   node <this-skill-dir>/scripts/repobuddy.mjs checkpoint write <slug> [<checkout worked in>] [--home] [--resumed-at <at> [--keep-resumed]] [--continues <old-slug>] <<'CHECKPOINT'
+   node <this-skill-dir>/scripts/repobuddy.mjs checkpoint write <slug> [<checkout worked in>] [--home] [--resumed-at <at> [--keep-resumed]] [--keep-branch] [--continues <old-slug>] <<'CHECKPOINT'
    <the checkpoint>
    CHECKPOINT
    ```
 
-   It sets `repo`, `branch` and `commit` from that checkout, a worktree included, `updated` to now and keeps
+   It sets `repo`, `branch` and `commit` from that checkout, `updated` to now and keeps
    `created`, removes a `resumed:` block, and prints the path. Exit 2 means a bad slug or a missing front
    matter, `## NEXT` or `## Not in git`: fix it and rerun. Pass `--resumed-at` with the `at`
    this session's resume printed, and `--keep-resumed` too only to rewrite it mid-session as resume's step 6
-   does: it keeps the `resumed:` block. Exit 1 says another session resumed the file since: warn the user and
-   ask before running it again with `--force`; with no one to ask, merge, force, and say so.
+   does: it keeps the `resumed:` block. Exit 1 says another session resumed the file since: ask the user before
+   rerunning with `--force`; with no one to ask, merge, force, and say so.
 
    `--continues <old-slug>`, once per finished checkpoint this one carries on from, merges that one's
-   `## Settled decisions` and `## Dead ends` into the file written, so `prune` can delete it without
-   losing them.
+   `## Settled decisions` and `## Dead ends` into the file written, so `prune` loses nothing.
 
-   **Merge into a matched checkpoint; don't overwrite it.** Read it first with `checkpoint show`, as step 1 does, and keep its settled decisions
+   **Merge into a matched checkpoint; don't overwrite it.** Read it first with `checkpoint show`, and keep its settled decisions
    and dead ends (a dead end stays unless this session reopened it with evidence). Rewrite `## NEXT`,
    `## Remaining steps` and `## Not in git` from now, add this session's finished parts, decisions, dead
-   ends and open questions, and drop the questions it answered.
+   ends and open questions, and drop the questions it answered. Pass `--keep-branch` when this
+   session did no work on that checkpoint's branch.
 
    When split, every checkpoint stands alone: copy a shared working method or decision into each that
    needs it, never point at a sibling (it is deleted when done). If a topic can't start until another is

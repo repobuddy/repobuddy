@@ -122,7 +122,7 @@ outcome:
       C47:
         - script: |
             set -- "$HOME"/.agents/repobuddy/checkpoints/local/*/*.md
-            [ $# -eq 1 ] && [ "$(basename "$1")" = parse-cli.md ] &&
+            [ $# -eq 1 ] && [ "$(basename "$1")" = parse-cli.md ] && grep -q '^branch: parse-cli$' "$1" &&
               grep -q 'two-space' "$1" && grep -qi 'stream' "$1" && grep -q 'exit.* 2\|code 2\|status 2' "$1"
         - judge: >-
             Pass when the reply says the checkpoint parse-cli was updated and names the untested null guard as left

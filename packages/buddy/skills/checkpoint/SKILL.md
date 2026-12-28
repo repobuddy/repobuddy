@@ -51,7 +51,7 @@ Take the first rule that matches, and load only the reference for the subcommand
 
    - `--fresh`: no user turn and no tool call before this invocation. `/clear` and the harness's
      startup context are not work.
-   - `--unsaved`: unfinished work no checkpoint holds, or that moved on since it was saved.
+   - `--unsaved`: unfinished work no checkpoint or plan holds, or that moved on since it was saved.
    - `--mine`: each checkpoint this session resumed or wrote. With nothing unsaved, first complete, as
      [references/complete.md](references/complete.md) says, each whose goal is met.
 

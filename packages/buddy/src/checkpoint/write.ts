@@ -44,6 +44,8 @@ export interface WriteOptions {
 	 * keeps working. Needs `resumedAt`, the `at` of that block.
 	 */
 	keepResumed?: boolean | undefined
+	/** Keep the earlier file's `branch` and `commit`, for a session that did no work on that branch. */
+	keepBranch?: boolean | undefined
 	/** Slugs of the checkpoints this one continues: their settled decisions and dead ends are merged into it. */
 	continues?: string[] | undefined
 }
@@ -114,6 +116,7 @@ function stampCheckpoint(
 	now: Date,
 	previous?: string,
 	keep: string[] = [],
+	keepBranch = false,
 ): string {
 	const lines = content.replace(/^\uFEFF/, '').split(/\r?\n/)
 	const end = lines.findIndex((l, i) => i > 0 && l.trim() === '---')
@@ -126,6 +129,10 @@ function stampCheckpoint(
 				commit: gitOut(repo.root, ['rev-parse', '--short', 'HEAD']) || 'none',
 			}
 		: { branch: given['branch'] || 'none', commit: given['commit'] || 'none' }
+	if (keepBranch && previous) {
+		const { branch, commit } = parseCheckpoint(previous).fields
+		if (branch) Object.assign(derived, { branch, commit: commit || 'none' })
+	}
 	derived['created'] = (previous && parseCheckpoint(previous).fields['created']) || given['created'] || stamp
 	derived['updated'] = stamp
 	const front: string[] = []
@@ -153,7 +160,8 @@ function stampCheckpoint(
  * `resumedAt`, another session resumed it since: it throws `ResumedElsewhereError` unless `force`.
  * The file it replaces is the newest copy of the slug: the store's, or one in an old place (the common
  * git dir, the store's root), which the write then removes, so the checkpoint moves to the repo's folder.
- * With `keepResumed`, the file keeps the `resumed:` block whose `at` is `resumedAt`.
+ * With `keepResumed`, the file keeps the `resumed:` block whose `at` is `resumedAt`. With `keepBranch`, it
+ * keeps the `branch` and `commit` of the file it replaces.
  */
 export function writeCheckpoint(options: WriteOptions): string {
 	if (options.keepResumed && options.resumedAt === undefined) {
@@ -182,7 +190,7 @@ export function writeCheckpoint(options: WriteOptions): string {
 		return carryOver(text, continued(slug, options))
 	}, options.content)
 	mkdirSync(folder, { recursive: true })
-	writeFileSync(path, stampCheckpoint(content, repo, options.now ?? new Date(), previous, keep))
+	writeFileSync(path, stampCheckpoint(content, repo, options.now ?? new Date(), previous, keep, options.keepBranch))
 	for (const old of copies) if (old !== path) rmSync(old)
 	return path
 }
