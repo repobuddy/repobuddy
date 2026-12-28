@@ -263,4 +263,4 @@ flowchart TD
 
 ## Open questions
 
-- Q75: With several unfinished checkpoints or plan files, resume given nothing asks which one when someone can answer (R113). Does that stand? Recommend: yes, main does this. Unsure: the words quoted cover only the case with nobody to ask.
+None yet.

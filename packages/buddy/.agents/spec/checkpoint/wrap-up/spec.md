@@ -31,11 +31,11 @@ The terms of the parent project spec, [checkpoint: a developer stops unfinished 
   <!-- ail sdd.from: skill; sdd.decided-by: Council 2026-12-26 -->
 - Inputs (decided) none: the session itself.
   <!-- ail sdd.from: wrap-up-ref; sdd.decided-by: Council 2026-12-26 -->
-- Success (decided) the developer is told yes or no, what is left, and who has to act, and what the session made and nothing needs is cleared away.
+- Success (decided) the developer is told yes or no, what is left, and who has to act, and what R221 lets it remove is cleared away.
   <!-- ail sdd.from: repobuddy#1104, wrap-up-ref; sdd.decided-by: Council 2026-12-26, Council 2026-12-27 -->
 - Extensions:
-  - **UC9.1** (decided) The harness keeps no readable transcript: the answer is given from git and the git host, and called partial.
-    <!-- ail sdd.from: wrap-up-ref, started; sdd.decided-by: Council 2026-12-26 -->
+  - **UC9.1** (decided) The harness keeps no readable transcript: the answer is given from the conversation, git and the git host, and called partial.
+    <!-- ail sdd.from: wrap-up-ref, started; sdd.decided-by: Council 2026-12-26, Council 2026-12-27 -->
   - **UC9.2** (decided) Something is left: the developer is offered to have it finished or a checkpoint saved.
     <!-- ail sdd.from: wrap-up-ref; sdd.decided-by: Council 2026-12-26 -->
 
@@ -54,8 +54,8 @@ Building the list and tidying:
 flowchart TD
   listed{Can the transcript be read?}
   listed -->|E129: yes| fromTranscript[listed from it and the conversation]
-  listed -->|E130: no| partial[listed from git and the git host, called partial]
-  made{Made by this session and landed?}
+  listed -->|E130: no| partial[listed from the conversation, git and the git host, called partial]
+  made{Made by this session, and work that landed or a file or process nothing needs?}
   made -->|E131: yes| removed[removed]
   made -->|E132: no, or it cannot be told| kept[kept and reported]
   asked{What was said?}
@@ -72,7 +72,7 @@ flowchart TD
   <!-- ail sdd.from: UC9, repobuddy#1104, wrap-up-ref, E127, E128; sdd.decided-by: Council 2026-12-26, Council 2026-12-27 -->
 - **R229** (derived) A remote branch whose work has merged is not left over: it may be mentioned, and does not turn a yes into a no.
   <!-- ail sdd.from: UC9, E127, wrap-up-ref -->
-- **R217** (decided) What the session started is listed from the harness's transcript on disk, so that no action recorded there is lost when the conversation is summarized, and what it promised is added from the conversation.
+- **R217** (decided) What the session started is listed from the harness's transcript on disk, so that no pull request, issue, release, workflow run, push, worktree, branch, stash, tag, background process or temporary file recorded there in a form the reader knows is lost when the conversation is summarized, and what it promised is added from the conversation.
   <!-- ail sdd.from: UC9, repobuddy#1104, wrap-up-ref, E129, started; sdd.decided-by: Council 2026-12-26, Council 2026-12-27 -->
 - **R218** (decided) Where no transcript can be read, the list is built from the conversation, git and the git host, and the developer is told the answer is partial and why.
   <!-- ail sdd.from: UC9, repobuddy#1104, wrap-up-ref, E130; sdd.decided-by: Council 2026-12-26, Council 2026-12-27 -->
@@ -105,4 +105,4 @@ flowchart TD
 
 ## Open questions
 
-- Q73: May UC9 Success, UC9.1, E130, E131 and E132 say what R218 and R221 already say, and R217 promise only the kinds of action the transcript reader looks for (pull requests, issues, releases, workflow runs, pushes, worktrees, branches, stashes, tags, background processes and temporary files)? Recommend: yes, main does this. Unsure: they are settled, and the earlier wording went further than what was agreed.
+None yet.

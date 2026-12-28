@@ -93,7 +93,7 @@ flowchart TD
   <!-- ail sdd.from: UC3, list -->
 - **R38** (derived) Each checkpoint is listed with its name, title and next action.
   <!-- ail sdd.from: UC3, list, E43 -->
-- **R39** (decided) A listed checkpoint says that it is completed, in the listing of nearby repositories too.
+- **R39** (decided) A listed checkpoint that is completed says so, in the listing of nearby repositories too.
   <!-- ail sdd.from: UC3, list, E41; sdd.decided-by: Council 2026-12-25, Council 2026-12-27 -->
 - **R40** (derived) With every repository asked for, each other repository's checkpoints in the store and those of no repository are shown.
   <!-- ail sdd.from: UC3, list -->
@@ -139,4 +139,4 @@ flowchart TD
 
 ## Open questions
 
-- Q74: May R39 read "A listed checkpoint that is completed says so, in the listing of nearby repositories too"? Recommend: yes, the wording agreed under Q69 lost its condition. Unsure: it is settled.
+None yet.
