@@ -29,7 +29,7 @@ The terms of the parent project spec, [checkpoint: a developer stops unfinished 
 <!-- ail sdd.from: complete-ref, complete; sdd.serves: checkpoint#G4 -->
 (derived)
 
-- Trigger (derived) a topic with a checkpoint is found finished while saving, resuming, or pruning.
+- Trigger (derived) a topic with a checkpoint is found finished while saving, resuming, pruning, wrapping up, or on a bare call.
   <!-- ail sdd.from: complete-ref, complete -->
 - Entry node (derived) `finishAsk`
   <!-- ail sdd.from: complete-ref -->
@@ -50,15 +50,15 @@ The terms of the parent project spec, [checkpoint: a developer stops unfinished 
 <!-- ail sdd.from: prune-ref, prune; sdd.serves: checkpoint#G4 -->
 (derived)
 
-- Trigger (derived) the developer asks to prune or clean up checkpoints.
+- Trigger (derived) the developer asks to prune or clean up checkpoints, or a tool deletes one it names.
   <!-- ail sdd.from: prune-ref, prune -->
 - Entry node (derived) `pruneAsk`
   <!-- ail sdd.from: prune-ref -->
 - Entry points (derived) the checkpoint skill's `prune` (primary); the `buddy checkpoint prune` and `delete` commands.
   <!-- ail sdd.from: prune-ref, prune -->
-- Inputs (derived) optionally a repository's path, and whether only to look.
+- Inputs (derived) optionally a repository's path, and whether only to look; for a tool, the checkpoint's name.
   <!-- ail sdd.from: prune-ref, prune -->
-- Success (derived) the completed checkpoints the developer agreed to are deleted.
+- Success (derived) the completed checkpoints the developer agreed to, or the one a tool named, are deleted.
   <!-- ail sdd.from: prune-ref, prune -->
 - Extensions:
   - **UC6.1** (derived) Nothing is completed: the developer is told, and nothing is deleted.
@@ -114,7 +114,7 @@ flowchart TD
   <!-- ail sdd.from: UC5, complete-ref, E46 -->
 - **R71** (derived) A checkpoint another session resumed is not marked completed until the developer agrees.
   <!-- ail sdd.from: UC5, complete, complete-ref, E49, E50 -->
-- **R137** (derived) The skill marks a checkpoint completed only after one pass for leftovers finds none.
+- **R137** (derived) The skill marks a checkpoint completed only after one pass for leftovers finds none; with something left over it stays unmarked.
   <!-- ail sdd.from: UC5, complete-ref, E46, E48 -->
 - **R138** (derived) Marking a checkpoint completed removes its resumed mark.
   <!-- ail sdd.from: UC5, complete, E48 -->
@@ -122,8 +122,6 @@ flowchart TD
   <!-- ail sdd.from: UC5, resume-ref, list, write -->
 - **R140** (derived) Resuming a completed checkpoint reopens it, once the developer agrees.
   <!-- ail sdd.from: UC5, resume-ref, list, write -->
-- **R141** (derived) The skill does not mark a checkpoint with something left over completed.
-  <!-- ail sdd.from: UC5, complete-ref, E46 -->
 - **R195** (derived) A save that finds a checkpoint's topic finished, with nothing left over, marks the checkpoint completed, waiting for the developer to agree when another session resumed it.
   <!-- ail sdd.from: UC5, save, E47, E48 -->
 - **R202** (derived) Marking a name completed is refused when no checkpoint has it, one that only a plan file has included.
@@ -133,7 +131,7 @@ flowchart TD
 - **R207** (derived) The complete command marks the checkpoint it is given without looking for leftovers.
   <!-- ail sdd.from: UC5, complete -->
 - **R208** (derived) A completed mark that cannot be written ends in an error, and the checkpoint is not reported as completed.
-  <!-- ail sdd.from: complete -->
+  <!-- ail sdd.from: complete, UC5 -->
 
 ### UC6
 
@@ -181,6 +179,10 @@ flowchart TD
   <!-- ail sdd.from: UC6, prune -->
 - **R206** (derived) Pruning a path in no repository is refused, and nothing is deleted.
   <!-- ail sdd.from: UC6, prune -->
+- **R209** (derived) A delete that fails ends in an error, and the checkpoint is not reported as deleted.
+  <!-- ail sdd.from: UC6, delete, prune -->
+- **R210** (derived) Deleting a name in a path that is in no repository is refused.
+  <!-- ail sdd.from: UC6, delete -->
 
 ## Open questions
 

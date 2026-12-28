@@ -50,7 +50,7 @@ The criteria describe what `main` does.
   <!-- ail sdd.from: store -->
 - **K6** (derived) **older places**: where earlier versions kept checkpoints, and where a committed copy sits: the repository's common git folder, the store's top level, and a folder inside the checkout.
   <!-- ail sdd.from: list, store -->
-- **K7** (derived) **plan file**: a plan of the checkout written by another tool (Cursor's plan mode, an SDD mission), with a list of to-dos.
+- **K7** (derived) **plan file**: a plan of the checkout written by another tool (Cursor's plan mode, an SDD mission), with a list of to-dos. It is unfinished while a to-do is neither completed nor cancelled and its status does not say the plan is over: completed, done, landed, cancelled or abandoned.
   <!-- ail sdd.from: list -->
 - **K8** (derived) **resumed mark**: what a resume writes into a checkpoint to say which session holds it and since when.
   <!-- ail sdd.from: write -->

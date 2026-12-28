@@ -36,6 +36,8 @@ Induced 2026-12-24 from list, store at 4383ce92. Read out of what is on main; th
 
 Induced 2026-12-24 from list at 4383ce92. Read out of what is on main; the Council has not stated or approved it.
 
+Judged 2026-12-27, checked against the skill and code: planUnfinished in list.ts.
+
 ## K8
 
 Induced 2026-12-24 from write at 4383ce92. Read out of what is on main; the Council has not stated or approved it.

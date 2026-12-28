@@ -210,3 +210,18 @@ which calls one module.
 - R39
 - R178
 - R42
+
+## R203
+
+- **R203.1** (derived) caller -> list: [list intent](../../../../src/checkpoint/list.spec.md#intent). Tests: none.
+  <!-- ail sdd.from: list -->
+
+## R204
+
+- **R204.1** (derived) caller -> show: [show intent](../../../../src/checkpoint/show.spec.md#intent). Tests: see the code spec.
+  <!-- ail sdd.from: show -->
+
+## R205
+
+- **R205.1** (derived) caller -> show: [show intent](../../../../src/checkpoint/show.spec.md#intent). Tests: see the code spec.
+  <!-- ail sdd.from: show -->

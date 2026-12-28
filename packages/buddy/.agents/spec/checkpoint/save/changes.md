@@ -86,6 +86,8 @@ Cyberlegion thread repobuddy-checkpoint-spec, message 1798238471447-211f73, rela
 
 Cyberlegion thread repobuddy-checkpoint-spec, message 1798239295808-d614c4, 2026-12-25: W6: q37 does not say this. Updated through the command: state directed to induced; removed sdd.decided-by Council 2026-12-25.
 
+Judged 2026-12-27, checked against the skill and code: save.md step 6 and resume R122 and R123.
+
 ## R6
 
 Induced 2026-12-24 from save, write at 4383ce92. Read out of what is on main; the Council has not stated or approved it. Cyberlegion thread repobuddy-checkpoint-spec, message 1798238471447-211f73, relaying the words typed in the session on 2026-12-25: "q39 applies to dirty/on-going session? new/newly-cleared session should trigger `resume`" and then "copilot updated. agree to the rest". Its q37 recommended: new work that continues a completed checkpoint starts a new one. main meets this. Updated through the command: state induced to directed; added sdd.decided-by Council 2026-12-25. Cyberlegion thread repobuddy-checkpoint-spec, message 1798239295808-d614c4, 2026-12-25: W6: q37 settles only the new checkpoint. Updated through the command: text. The Council's "agree", 2026-12-27, answers Q71, recommended as yes: the parts that go beyond the words quoted before stand, since the skill already works this way.
@@ -115,6 +117,8 @@ Induced 2026-12-24 from write at 4383ce92. Read out of what is on main; the Coun
 Split 2026-12-24 so each criterion passes or fails on one rule. Updated through the command: text.
 
 Cold judge round of 2026-12-27, checked against the skill text and code at d4581e14. Updated through the command: text.
+
+Judged 2026-12-27, checked against the skill and code: a resume goes on in the branch recorded, so an update from another branch must not replace it. This change adds --keep-branch.
 
 ## R11
 
@@ -804,6 +808,16 @@ Derived 2026-12-27 from the skill and command as this change writes them.
 
 The user's "q80 q81 agree. o76. q82 yes", 2026-12-27, answers Q82: a focus that names work an earlier checkpoint already holds updates that checkpoint, like any other save.
 
+Judged 2026-12-27: "like any other save" in Q82 as asked; what is kept and rewritten is R5 and R10.
+
 ## R214.1
 
 Derived 2026-12-27 from the skill as this change writes it.
+
+## R215
+
+Judged 2026-12-27, checked against the skill and code: step 3 of save.md does not check the resumed mark, and only a checkpoint is protected.
+
+## R215.1
+
+Derived 2026-12-27 from the skill and code as they are.

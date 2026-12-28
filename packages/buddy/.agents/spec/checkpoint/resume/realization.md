@@ -662,3 +662,18 @@ which calls one module.
 
 - **R221.1** (derived) caller -> skill: [skill intent](../../../../skills/checkpoint/checkpoint.spec.md#intent). Tests: answer.spec.ts.
   <!-- ail sdd.from: skill -->
+
+## R223
+
+- **R223.1** (derived) caller -> skill: [skill intent](../../../../skills/checkpoint/checkpoint.spec.md#intent). Tests: none.
+  <!-- ail sdd.from: skill -->
+
+## R224
+
+- **R224.1** (derived) caller -> skill: [skill intent](../../../../skills/checkpoint/checkpoint.spec.md#intent). Tests: none.
+  <!-- ail sdd.from: skill -->
+
+## R225
+
+- **R225.1** (derived) caller -> consolidate: [consolidate intent](../../../../src/checkpoint/consolidate.spec.md#intent). Tests: see the code spec.
+  <!-- ail sdd.from: consolidate -->

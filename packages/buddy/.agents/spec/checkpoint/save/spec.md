@@ -94,7 +94,7 @@ flowchart TD
   <!-- ail sdd.from: UC1, save, write, E23 -->
 - **R4** (derived) A checkpoint holds, for a reader who never saw the session, the goal and the developer's latest instruction for the topic in their own words, what is done, what is left, what was settled, approaches that failed, and open questions.
   <!-- ail sdd.from: UC1, save -->
-- **R5** (derived) A topic that already has an unfinished checkpoint keeps its settled decisions and dead ends when it is saved again.
+- **R5** (derived) A topic that already has an unfinished checkpoint keeps its settled decisions and dead ends when it is saved again, except one the session reopened on new evidence.
   <!-- ail sdd.from: UC1, save -->
 - **R6** (decided) A topic that carries on from a finished checkpoint gets a new one.
   <!-- ail sdd.from: UC1, save, write; sdd.decided-by: Council 2026-12-25, Council 2026-12-27 -->
@@ -104,7 +104,7 @@ flowchart TD
   <!-- ail sdd.from: UC1, save, E10, E127; sdd.decided-by: Council 2026-12-27 -->
 - **R9** (derived) A topic whose work changes another repository on disk is saved under that repository.
   <!-- ail sdd.from: UC1, save, write, E15 -->
-- **R10** (derived) A checkpoint saved for a repository on disk records the repository, branch and commit of that repository, whatever the text given says.
+- **R10** (derived) A checkpoint saved for a repository on disk records the repository, branch and commit of that repository, whatever the text given says; one the session updates without having worked on its branch keeps its branch and commit.
   <!-- ail sdd.from: UC1, write -->
 - **R11** (derived) A checkpoint holds no secret or personal data.
   <!-- ail sdd.from: UC1, save -->
@@ -206,8 +206,10 @@ flowchart TD
   <!-- ail sdd.from: UC1, save, E10; sdd.decided-by: Council 2026-12-27 -->
 - **R213** (accepted) With no one to ask what a focus means, the likelier reading is saved, and the reply says which was taken.
   <!-- ail sdd.from: UC1.2, save, E10; sdd.decided-by: Council 2026-12-27 -->
-- **R214** (accepted) A focus on work that the session does not hold and an unfinished checkpoint or plan file does is saved into that one, which keeps what it already holds.
+- **R214** (accepted) A focus on work that the session does not hold and an unfinished checkpoint or plan file does is saved into that one, as any save of its topic is.
   <!-- ail sdd.from: UC1, save, E135; sdd.decided-by: Council 2026-12-27 -->
+- **R215** (derived) A save into a plan file that another session resumed does not ask first.
+  <!-- ail sdd.from: UC1, save, E16 -->
 
 ## Open questions
 

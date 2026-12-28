@@ -70,7 +70,7 @@ flowchart TD
 
 - **R215** (decided) The first line of the answer says whether the session can be closed, yes or no.
   <!-- ail sdd.from: UC9, repobuddy#1104, wrap-up-ref, E127; sdd.decided-by: Council 2026-12-26 -->
-- **R216** (decided) The answer is yes when, and only when, nothing is left: no unfinished work, unanswered question, or decision or finding held only in the conversation.
+- **R216** (decided) The answer is yes when, and only when, nothing of the session's is left: no unfinished work, unanswered question, or decision or finding held only in the conversation; what the session did not make, was not asked for and did not promise does not count.
   <!-- ail sdd.from: UC9, repobuddy#1104, wrap-up-ref, E127, E128; sdd.decided-by: Council 2026-12-26, Council 2026-12-27 -->
 - **R229** (derived) A remote branch whose work has merged is not left over: it may be mentioned, and does not turn a yes into a no.
   <!-- ail sdd.from: UC9, E127, wrap-up-ref -->
@@ -100,9 +100,9 @@ flowchart TD
   <!-- ail sdd.from: UC9, repobuddy#1104, wrap-up-ref, E133, skill; sdd.decided-by: Council 2026-12-26 -->
 - **R228** (decided) `wrap` names the same action as `wrap-up`.
   <!-- ail sdd.from: UC9, repobuddy#1104, wrap-up-ref, E133; sdd.decided-by: Council 2026-12-26 -->
-- **R231** (derived) When the transcript can be read only in part, the developer is told the answer is partial.
+- **R231** (derived) When the transcript can be read only in part, git and the git host are looked in too, and the developer is told the answer is partial and why.
   <!-- ail sdd.from: UC9, started, wrap-up-ref -->
-- **R232** (derived) A checkpoint this session resumed or wrote, whose goal is met with nothing left over, is marked completed, unless another session resumed it since.
+- **R232** (derived) A checkpoint this session resumed or wrote, whose goal is met with nothing left over, is marked completed, waiting for the developer to agree when another session resumed it since.
   <!-- ail sdd.from: UC9, wrap-up-ref -->
 - **R233** (decided) The worktree the session is in is not removed while the session is in it.
   <!-- ail sdd.from: UC9, wrap-up-ref, E134; sdd.decided-by: Council 2026-12-27 -->
@@ -110,8 +110,12 @@ flowchart TD
   <!-- ail sdd.from: UC9, wrap-up-ref, E131; sdd.decided-by: Council 2026-12-27 -->
 - **R235** (derived) The worktree the session is in, when it is this session's own and its work has landed, is kept, is reported with the command that removes it later, and does not turn a yes into a no.
   <!-- ail sdd.from: UC9, wrap-up-ref, E134, E127 -->
-- **R236** (decided) A merged branch the session made and has checked out is removed once the checkout is on the default branch, or on no branch when another worktree has the default one.
+- **R236** (decided) A wrap-up switches off a merged branch the session made and has checked out, to the default branch, or to no branch when another worktree has that one, and removes it.
   <!-- ail sdd.from: UC9, wrap-up-ref, E136; sdd.decided-by: Council 2026-12-27 -->
+- **R237** (derived) What R221 lets a wrap-up remove is removed, except the worktree the session is in.
+  <!-- ail sdd.from: UC9, wrap-up-ref, E131, E134 -->
+- **R238** (derived) What the session scheduled, left running in the background or set to watch, and the subagents it started, are listed from the transcript too.
+  <!-- ail sdd.from: UC9, started, E129 -->
 
 ## Open questions
 

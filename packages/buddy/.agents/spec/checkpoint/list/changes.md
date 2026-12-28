@@ -14,6 +14,8 @@ Induced 2026-12-24 from list-ref, list at 4383ce92.
 
 Induced 2026-12-24 from list-ref at 4383ce92. Read out of what is on main; the Council has not stated or approved it. Replaced the line of UC3: "- Extensions (induced) none yet".
 
+Judged 2026-12-27, checked against the skill and code: the listing shows plan files too.
+
 ## UC3.2
 
 Induced 2026-12-24 from list, cli at 4383ce92. Read out of what is on main; the Council has not stated or approved it.
@@ -25,6 +27,8 @@ Induced 2026-12-24 from list at 4383ce92. Read out of what is on main; the Counc
 ## UC4
 
 Induced 2026-12-24 from show, readme at 4383ce92.
+
+Judged 2026-12-27, checked against the skill and code: the command takes a path after the name.
 
 ## UC4.1
 
@@ -96,11 +100,15 @@ Induced 2026-12-24 from show at 4383ce92. Read out of what is on main; the Counc
 
 Cold judge round of 2026-12-27, checked against the skill text and code at d4581e14. Updated through the command: text.
 
+Judged 2026-12-27, checked against the skill and code: show validates a file given by path.
+
 ## R66
 
 Induced 2026-12-24 from list-ref, list at 4383ce92; added on cold judge F1.
 
 Cites its decision graph edges, 2026-12-24. Updated through the command: added sdd.from E42.
+
+Judged 2026-12-27, checked against the skill and code: the listing shows plan files too.
 
 ## R67
 
@@ -286,6 +294,8 @@ Judged 2026-12-27: the listing does not tell that it stopped.
 
 Judged 2026-12-27: worded to read one way, from list.ts.
 
+Judged 2026-12-27, checked against the skill and code: nearbyRepos reads the store and the common git folder only.
+
 ## R129.1
 
 Induced 2026-12-24 from list at 4383ce92: how the code is split.
@@ -415,3 +425,27 @@ Cold judge and independent reader round of 2026-12-27. What the skill and the co
 ## R202.1
 
 Derived from list at d4581e14.
+
+## R203
+
+Judged 2026-12-27, checked against the skill and code: formatNearby prints these and no more.
+
+## R204
+
+Judged 2026-12-27, checked against the skill and code: the success of UC4 had no criterion.
+
+## R205
+
+Judged 2026-12-27, checked against the skill and code: the command takes a path after the name.
+
+## R203.1
+
+Derived 2026-12-27 from the skill and code as they are.
+
+## R204.1
+
+Derived 2026-12-27 from the skill and code as they are.
+
+## R205.1
+
+Derived 2026-12-27 from the skill and code as they are.

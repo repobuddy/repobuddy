@@ -42,6 +42,8 @@ Written 2026-12-26 from [repobuddy#1104](https://github.com/repobuddy/repobuddy/
 
 Written 2026-12-26 from [repobuddy#1104](https://github.com/repobuddy/repobuddy/issues/1104). The Council named the command, "how about `checkpoint wrap|wrap-up` or something on that line.", and, on the proposal that followed (list what the session started from the transcript, or from git and GitHub; check each live state, a release on the registry too; clean up only what the session made and that has landed; save what lives only in the conversation; answer yes or no first, then what is left and who acts; do not close the session; "wrap up for now" stays save), said "yes, build wrap-up and merge it once clean". The approved proposal in full: "wrap up for now", "pause" and "let's stop here" run `save`; "wrap up", "are we done?" and "can we close this session?" run `wrap-up`. It lists what the session started, from the transcript on disk, or from git and GitHub where there is none; checks the live state of each item, including whether a release reached the registry; cleans up only what the session made and that has provably landed; saves any decision or finding that exists only in the conversation; answers yes or no first, then lists what is left and who has to act; if the answer is no, it offers to finish the item or save a checkpoint. It would not close the session itself. The Council's "agree", 2026-12-27, answers Q69, recommended as yes: make the wording of decided statements exact without changing what the capability does. The issue the Council had built, repobuddy#1104, asks to "List what the session started or promised", names "questions the user has not answered" among it, and lists "is anything left?" as a request that triggers it.
 
+Judged 2026-12-27, checked against the skill and code: wrap-up.md lists what another session made as not counting as left.
+
 ## R218
 
 Written 2026-12-26 from [repobuddy#1104](https://github.com/repobuddy/repobuddy/issues/1104). The Council named the command, "how about `checkpoint wrap|wrap-up` or something on that line.", and, on the proposal that followed (list what the session started from the transcript, or from git and GitHub; check each live state, a release on the registry too; clean up only what the session made and that has landed; save what lives only in the conversation; answer yes or no first, then what is left and who acts; do not close the session; "wrap up for now" stays save), said "yes, build wrap-up and merge it once clean". The approved proposal in full: "wrap up for now", "pause" and "let's stop here" run `save`; "wrap up", "are we done?" and "can we close this session?" run `wrap-up`. It lists what the session started, from the transcript on disk, or from git and GitHub where there is none; checks the live state of each item, including whether a release reached the registry; cleans up only what the session made and that has provably landed; saves any decision or finding that exists only in the conversation; answers yes or no first, then lists what is left and who has to act; if the answer is no, it offers to finish the item or save a checkpoint. It would not close the session itself. The Council's "agree", 2026-12-27, answers Q69, recommended as yes: make the wording of decided statements exact without changing what the capability does.
@@ -166,6 +168,8 @@ Written 2026-12-26 from [repobuddy#1104](https://github.com/repobuddy/repobuddy/
 
 Cold judge and independent reader round of 2026-12-27. What the skill and the code at d4581e14 do.
 
+Judged 2026-12-27, checked against the skill and code: the text started.ts prints says so.
+
 ## R232
 
 Cold judge and independent reader round of 2026-12-27. What the skill and the code at d4581e14 do.
@@ -173,6 +177,8 @@ Cold judge and independent reader round of 2026-12-27. What the skill and the co
 Reworded 2026-12-27 for the second judge round: read against the statements on the same case and the code on main.
 
 Judged 2026-12-27: the same condition as bare R8.
+
+Judged 2026-12-27, checked against the skill and code: complete.md asks first, as finish R71 says.
 
 ## R231.1
 
@@ -218,6 +224,24 @@ Derived 2026-12-27 from the skill and command as this change writes them.
 
 The user, 2026-12-27: "Branches will be okay, just take itself off it". Checked with git 2026-12-27: a worktree cannot switch to a branch another one has, and can detach.
 
+Judged 2026-12-27, checked against the skill and code: says who makes the switch, as the user's "just take itself off it" does.
+
 ## R236.1
 
 Derived 2026-12-27 from the skill as this change writes it.
+
+## R237
+
+Judged 2026-12-27, checked against the skill and code: the success of UC9 says it is cleared away.
+
+## R238
+
+Judged 2026-12-27, checked against the skill and code: started.spec.md E1.
+
+## R237.1
+
+Derived 2026-12-27 from the skill and code as they are.
+
+## R238.1
+
+Derived 2026-12-27 from the skill and code as they are.

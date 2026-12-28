@@ -34,7 +34,7 @@ The terms of the parent project spec, [checkpoint: a developer stops unfinished 
 - Success (derived) every checkpoint in scope is shown with its next action, and nothing changes.
   <!-- ail sdd.from: list-ref, list -->
 - Extensions:
-  - **UC3.1** (derived) There is none: the developer is told so.
+  - **UC3.1** (derived) There is no checkpoint and no unfinished plan file: the developer is told so.
     <!-- ail sdd.from: list-ref -->
   - **UC3.2** (derived) The path given is in no repository: it is refused.
     <!-- ail sdd.from: list, cli -->
@@ -52,7 +52,7 @@ The terms of the parent project spec, [checkpoint: a developer stops unfinished 
   <!-- ail sdd.from: show -->
 - Entry points (derived) the `buddy checkpoint show` command (primary), which the skill uses to read.
   <!-- ail sdd.from: show, readme -->
-- Inputs (derived) a checkpoint's name or file.
+- Inputs (derived) a checkpoint's name or file, and optionally a path in the repository to look the name up in.
   <!-- ail sdd.from: show, readme -->
 - Success (derived) the whole text is returned with where it was read from, and nothing changes.
   <!-- ail sdd.from: show, readme -->
@@ -99,7 +99,7 @@ flowchart TD
   <!-- ail sdd.from: UC3, list -->
 - **R41** (derived) Listing changes no file.
   <!-- ail sdd.from: UC3, list, list-ref -->
-- **R66** (derived) With no checkpoint in scope, the developer is told so.
+- **R66** (derived) With no checkpoint and no unfinished plan file in scope, the developer is told so.
   <!-- ail sdd.from: UC3, list-ref, list, E42 -->
 - **R67** (derived) Listing a path that is in no repository is refused.
   <!-- ail sdd.from: UC3, list, cli, E40 -->
@@ -119,23 +119,29 @@ flowchart TD
   <!-- ail sdd.from: UC3, list -->
 - **R135** (derived) A checkpoint shown from another repository says whose it is.
   <!-- ail sdd.from: UC3, list -->
-- **R136** (derived) Outside every repository, the list names the repositories up to three folders below the current one that have checkpoints, unless every repository is asked for; it skips hidden folders, `node_modules`, the insides of a repository and everything past the first 5,000 folders, and does not say that it did.
+- **R136** (derived) Outside every repository, the list names the repositories up to three folders below the current one that have checkpoints in the store or their common git folder, unless every repository is asked for; it skips hidden folders, `node_modules`, the insides of a repository, a repository with only committed copies, and everything past the first 5,000 folders, and does not say that it did.
   <!-- ail sdd.from: UC3, list, E41 -->
 - **R201** (derived) An unfinished plan file and a checkpoint of one name are listed as two rows.
   <!-- ail sdd.from: UC3, list -->
 - **R202** (derived) A listed checkpoint whose file is damaged or names no next action is shown with what can be read.
   <!-- ail sdd.from: UC3, list -->
+- **R203** (derived) For a checkpoint of a nearby repository the list gives its name, title, branch, when it was saved, its next action and whether it is completed; its other copies, where its branch is checked out, what it waits on and who resumed it are left to a listing of that repository.
+  <!-- ail sdd.from: UC3, list, E41 -->
 
 ### UC4
 
 - **R42** (decided) A name that no unfinished plan file shares with an unfinished checkpoint is read as the copy a resume of that name would open.
   <!-- ail sdd.from: UC4, show, E45; sdd.decided-by: Council 2026-12-25 -->
-- **R43** (derived) Reading a file by path returns it when it is a checkpoint or is named as a plan file, and is refused otherwise.
+- **R43** (derived) Reading a file by path returns it when it has front matter, a next action and a section on what is not in git, or is named as a plan file, and is refused otherwise.
   <!-- ail sdd.from: UC4, show -->
 - **R69** (derived) Reading a name that no checkpoint or unfinished plan file has is refused.
   <!-- ail sdd.from: UC4, show, E44 -->
 - **R178** (decided) Reading a name that both an unfinished plan file and an unfinished checkpoint have returns both, each with its path.
   <!-- ail sdd.from: UC4, show, E94; sdd.decided-by: Council 2026-12-25 -->
+- **R204** (derived) A read returns the whole text with the path it was read from, and changes no file.
+  <!-- ail sdd.from: UC4, show, E45 -->
+- **R205** (derived) A name is read in the repository of the path given with it, and without one in the repository the session is in.
+  <!-- ail sdd.from: UC4, show, E45 -->
 
 ## Open questions
 

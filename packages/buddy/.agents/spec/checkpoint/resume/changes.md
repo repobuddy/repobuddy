@@ -114,6 +114,8 @@ Split 2026-12-24 so each criterion passes or fails on one rule. Updated through 
 
 Cold judge round of 2026-12-27, checked against the skill text and code at d4581e14. Updated through the command: text.
 
+Judged 2026-12-27, checked against the skill and code: R158 finishes without the next action.
+
 ## R32
 
 Induced 2026-12-24 from resume-ref at 4383ce92. Read out of what is on main; the Council has not stated or approved it.
@@ -433,6 +435,8 @@ Split 2026-12-24 so each criterion passes or fails on one rule. Taken from R30.
 ## R122
 
 Split 2026-12-24 so each criterion passes or fails on one rule. Taken from R31.
+
+Judged 2026-12-27, checked against the skill and code: resume.md step 3.
 
 ## R123
 
@@ -1203,3 +1207,27 @@ Judged 2026-12-27: carries the condition of R221.
 ## R221.1
 
 Derived 2026-12-27 from the skill and command as this change writes them.
+
+## R223
+
+Judged 2026-12-27, checked against the skill and code: resume.md step 6 and save.md step 3; finish R51 never prunes a plan file.
+
+## R224
+
+Judged 2026-12-27, checked against the skill and code: R65 is about a checkpoint, and a listing opens none.
+
+## R225
+
+Judged 2026-12-27, checked against the skill and code: consolidate writes the plan file only.
+
+## R223.1
+
+Derived 2026-12-27 from the skill and code as they are.
+
+## R224.1
+
+Derived 2026-12-27 from the skill and code as they are.
+
+## R225.1
+
+Derived 2026-12-27 from the skill and code as they are.

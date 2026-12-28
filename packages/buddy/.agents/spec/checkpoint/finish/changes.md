@@ -10,6 +10,8 @@ Created through the command (derived), from e856b89a.
 
 Induced 2026-12-24 from complete-ref, complete at 4383ce92.
 
+Judged 2026-12-27, checked against the skill and code: wrap-up R232 and bare R8 finish checkpoints too.
+
 ## UC5.1
 
 Induced 2026-12-24 from complete-ref at 4383ce92. Read out of what is on main; the Council has not stated or approved it. Replaced the line of UC5: "- Extensions (induced) none yet".
@@ -21,6 +23,12 @@ Induced 2026-12-24 from complete, complete-ref at 4383ce92. Read out of what is 
 ## UC6
 
 Induced 2026-12-24 from prune-ref, prune at 4383ce92.
+
+Judged 2026-12-27, checked against the skill and code: R52.
+
+Judged 2026-12-27, checked against the skill and code: R52.
+
+Judged 2026-12-27, checked against the skill and code: R52.
 
 ## UC6.1
 
@@ -314,6 +322,10 @@ Split 2026-12-24 so each criterion passes or fails on one rule. Taken from R44.
 
 Cold judge round of 2026-12-27, checked against the skill text and code at d4581e14. Updated through the command: text.
 
+Judged 2026-12-27, checked against the skill and code: takes in R141, which said the same.
+
+Judged 2026-12-27: R137 says the same. Removing R141 (.agents/spec/checkpoint/finish/spec.md#R141), replaced by this statement, dropped the realization key R141 in .agents/spec/checkpoint/finish/realization.md.
+
 ## R138
 
 Split 2026-12-24 so each criterion passes or fails on one rule. Taken from R45.
@@ -327,16 +339,6 @@ Split 2026-12-24 so each criterion passes or fails on one rule. Taken from R46.
 Split 2026-12-24 so each criterion passes or fails on one rule. Taken from R46.
 
 Cold judge round three, 2026-12-24, checked against the skill text and code. P10. Updated through the command: text.
-
-Cold judge round of 2026-12-27, checked against the skill text and code at d4581e14. Updated through the command: text.
-
-## R141
-
-Split 2026-12-24 so each criterion passes or fails on one rule. Taken from R70.
-
-Follows the redrawn decision graph, cold judge round three, 2026-12-24. Updated through the command: added sdd.from E71.
-
-Split by capability, 2026-12-25: the citation of edge E71 left this criterion's sources, since SDD resolves an edge only in the spec whose graph holds it. That graph is in another spec of this capability.
 
 Cold judge round of 2026-12-27, checked against the skill text and code at d4581e14. Updated through the command: text.
 
@@ -429,10 +431,6 @@ Induced 2026-12-24 from write at 4383ce92: how the code is split.
 ## R140.5
 
 Induced 2026-12-24 from complete at 4383ce92: how the code is split.
-
-## R141.1
-
-Induced 2026-12-24 from skill at 4383ce92: how the code is split.
 
 ## R142.1
 
@@ -604,6 +602,24 @@ Derived from complete at d4581e14.
 
 Independent reader 2026-12-27. The write throws in complete.ts, and the command exits with the error.
 
+Judged 2026-12-27, checked against the skill and code: names its use case.
+
 ## R208.1
 
 Derived 2026-12-27 from complete.ts, which lets the write error through.
+
+## R209
+
+Judged 2026-12-27, checked against the skill and code: the remove throws in delete.ts and the command exits with the error.
+
+## R210
+
+Judged 2026-12-27, checked against the skill and code: delete.spec.md E2.
+
+## R209.1
+
+Derived 2026-12-27 from the skill and code as they are.
+
+## R210.1
+
+Derived 2026-12-27 from the skill and code as they are.
