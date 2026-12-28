@@ -58,6 +58,9 @@ flowchart TD
   made{Made by this session, and work that landed or a file or process nothing needs?}
   made -->|E131: yes| removed[removed]
   made -->|E132: no, or it cannot be told| kept[kept and reported]
+  made -->|E134: the worktree this session is in| ownTree{Can the harness leave it first?}
+  ownTree -->|E135: yes| removed
+  ownTree -->|E136: no| treeKept[kept, with the command that removes it later]
   asked{What was said?}
   asked -->|E133: done, close, left, or wrap up| toWrap[wrap up]
 ```
@@ -102,6 +105,12 @@ flowchart TD
   <!-- ail sdd.from: UC9, started, wrap-up-ref -->
 - **R232** (derived) A checkpoint this session resumed or wrote, whose goal is met with nothing left over, is marked completed, unless another session resumed it.
   <!-- ail sdd.from: UC9, wrap-up-ref -->
+- **R233** (decided) The worktree the session is in is not removed while the session is in it.
+  <!-- ail sdd.from: UC9, wrap-up-ref, E134, E135, E136; sdd.decided-by: Council 2026-12-27 -->
+- **R234** (decided) The worktree of an agent this session started counts as this session's own: once its work has landed, that agent's session is closed and the worktree removed.
+  <!-- ail sdd.from: UC9, wrap-up-ref, E131; sdd.decided-by: Council 2026-12-27 -->
+- **R235** (derived) The worktree the session is in, kept when its work has landed, is reported with the command that removes it, and does not turn a yes into a no.
+  <!-- ail sdd.from: UC9, wrap-up-ref, E136, E127 -->
 
 ## Open questions
 

@@ -148,6 +148,8 @@ Cyberlegion thread repobuddy-checkpoint-spec, message 1798184240931-c4082f, rela
 
 Induced 2026-12-24 from skill at 4383ce92.
 
+Reworded 2026-12-27: the call with nothing else asked is the bare spec's, and never shows the help, as agreed under Q77.
+
 ## R15
 
 Induced 2026-12-24 from store at 4383ce92. Read out of what is on main; the Council has not stated or approved it.
@@ -314,34 +316,6 @@ Induced 2026-12-24 from list at 4383ce92: how the code is split.
 
 Induced 2026-12-24 from list at 4383ce92: how the code is split.
 
-## R185
-
-Cyberlegion thread repobuddy-checkpoint-spec, message 1798236087564-eeceae, relaying the words typed in the session on 2026-12-25: "q22, q28..q31: ok". Its q31 accepts: "Every other repository's checkpoints, plus those that belong to none. It's offered both inside and outside a repository, but not when nobody is there to answer." Outside a repository the help is shown and the offer comes with it, fitting q19 and q23. main does not meet this.
-
-Cyberlegion thread repobuddy-checkpoint-spec, message 1798236861350-0ada6e, 2026-12-25: W3, and the situation table: R187 says no offer with no one to answer. Updated through the command: text; removed sdd.from E69.
-
-Cyberlegion thread repobuddy-checkpoint-spec, message 1798240296323-26f5f1, 2026-12-25: N2: sessions that hold some are R156 and R196. Updated through the command: text.
-
-## R186
-
-Cyberlegion thread repobuddy-checkpoint-spec, message 1798236087564-eeceae, relaying the words typed in the session on 2026-12-25: "q22, q28..q31: ok". Its q31 accepts: "Every other repository's checkpoints, plus those that belong to none. It's offered both inside and outside a repository, but not when nobody is there to answer." Outside a repository the help is shown and the offer comes with it, fitting q19 and q23. main does not meet this.
-
-Cyberlegion thread repobuddy-checkpoint-spec, message 1798236861350-0ada6e, 2026-12-25: W5. Updated through the command: added sdd.from UC1; added sdd.from E101.
-
-## R187
-
-Cyberlegion thread repobuddy-checkpoint-spec, message 1798236087564-eeceae, relaying the words typed in the session on 2026-12-25: "q22, q28..q31: ok". Its q31 accepts: "Every other repository's checkpoints, plus those that belong to none. It's offered both inside and outside a repository, but not when nobody is there to answer." Outside a repository the help is shown and the offer comes with it, fitting q19 and q23. main meets this, since it never offers them.
-
-Cyberlegion thread repobuddy-checkpoint-spec, message 1798236861350-0ada6e, 2026-12-25: W5. Updated through the command: added sdd.from UC1.
-
-## R187.1
-
-Induced 2026-12-24 from skill at 4383ce92: how the code is split.
-
-## UC8.1
-
-Cyberlegion thread repobuddy-checkpoint-spec, message 1798236861350-0ada6e, 2026-12-25: W5, from q31 of message 1798236087564-eeceae. The Council's "agree", 2026-12-27, answers Q69, recommended as yes: make the wording of decided statements exact without changing what the capability does.
-
 ## R193
 
 Cyberlegion thread repobuddy-checkpoint-spec, message 1798238471447-211f73, relaying the words typed in the session on 2026-12-25: "q39 applies to dirty/on-going session? new/newly-cleared session should trigger `resume`" and then "copilot updated. agree to the rest". Its q39 recommended: after the help with nobody to answer: show it and ask nothing. Only for a session that has done work. Read as met on main.
@@ -357,34 +331,6 @@ Cyberlegion thread repobuddy-checkpoint-spec, message 1798238471447-211f73, 2026
 Cyberlegion thread repobuddy-checkpoint-spec, message 1798239295808-d614c4, 2026-12-25: F2. Updated through the command: text.
 
 Cyberlegion thread repobuddy-checkpoint-spec, message 1798240296323-26f5f1, 2026-12-25: W1. Updated through the command: text.
-
-## R185.1
-
-Derived 2026-12-25 from skill.
-
-## R185.2
-
-Derived 2026-12-25 from bare.
-
-## R185.3
-
-Derived 2026-12-25 from bare.
-
-## R186.1
-
-Derived 2026-12-25 from skill.
-
-## R186.2
-
-Derived 2026-12-25 from bare.
-
-## R186.3
-
-Derived 2026-12-25 from list.
-
-## R186.4
-
-Derived 2026-12-25 from list.
 
 ## R193.2
 

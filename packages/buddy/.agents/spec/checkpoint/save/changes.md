@@ -104,6 +104,8 @@ Induced 2026-12-24 from save at 4383ce92. Read out of what is on main; the Counc
 
 Split 2026-12-24 so each criterion passes or fails on one rule. Updated through the command: text; added sdd.from E10.
 
+The Council's "Yes, completely agree.", 2026-12-27, answers Q79: a focus says what the next session works on, and the agent judges whether it is a topic of this session, a new direction for one, or something new; the others are named as left out, and it asks only when two readings would save different things.
+
 ## R9
 
 Induced 2026-12-24 from save, write at 4383ce92. Read out of what is on main; the Council has not stated or approved it.
@@ -773,3 +775,15 @@ The Council's "agree", 2026-12-27, answers Q72, recommended as yes: the save goe
 ## R209.1
 
 Derived from skill, 2026-12-27, for Q72.
+
+## R210
+
+The Council's "Yes, completely agree.", 2026-12-27, answers Q79: a focus says what the next session works on, and the agent judges whether it is a topic of this session, a new direction for one, or something new; the others are named as left out, and it asks only when two readings would save different things.
+
+## R211
+
+The Council's "Yes, completely agree.", 2026-12-27, answers Q79: a focus says what the next session works on, and the agent judges whether it is a topic of this session, a new direction for one, or something new; the others are named as left out, and it asks only when two readings would save different things.
+
+## R212
+
+The Council's "Yes, completely agree.", 2026-12-27, answers Q79: a focus says what the next session works on, and the agent judges whether it is a topic of this session, a new direction for one, or something new; the others are named as left out, and it asks only when two readings would save different things.

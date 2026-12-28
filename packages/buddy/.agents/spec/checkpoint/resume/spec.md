@@ -10,6 +10,8 @@ metadata:
   ail.imports.resume: ../../../../src/checkpoint/resume.ts
   ail.imports.checkpoint: ../spec.md
   ail.imports.finish-spec: ../finish/spec.md
+  ail.imports.skill: ../../../../skills/checkpoint/SKILL.md
+  ail.imports.save: ../save/spec.md
 ---
 
 # resume: continue saved work
@@ -60,6 +62,10 @@ flowchart TD
   resumeAsk -->|E24: yes| listThere[its checkpoints listed, none opened]
   resumeAsk -->|E25: no| found{What can be opened?}
   found -->|E26: nothing| noneToOpen[said so, nothing reconstructed]
+  noneToOpen -->|E121: no name was given, and someone can answer| lookOutside{See the checkpoints outside this repository?}
+  lookOutside -->|E122: yes| outsideShown[those checkpoints shown]
+  lookOutside -->|E123: no| nothingMore[nothing more]
+  noneToOpen -->|E124: a name was given, or no one can answer| nothingMore
   found -->|E27: several| pick[developer picks one]
   found -->|E28: one| whose{Of this repository?}
   found -->|E113: an unfinished plan file and a completed checkpoint of one name| whose
@@ -260,6 +266,12 @@ flowchart TD
   <!-- ail sdd.from: UC2, cli -->
 - **R218** (accepted) When a step another plugin adds to a resume fails, the resume goes on without it and the developer is told.
   <!-- ail sdd.from: UC2, resume-ref; sdd.decided-by: Council 2026-12-27 -->
+- **R219** (decided) The checkpoints offered as outside this repository or folder are every other repository's and those that belong to none.
+  <!-- ail sdd.from: skill, save#UC1, UC2, E122; sdd.decided-by: Council 2026-12-25 -->
+- **R220** (decided) With no one to answer, the checkpoints outside are not offered.
+  <!-- ail sdd.from: skill, save#UC1, UC2, E124; sdd.decided-by: Council 2026-12-25 -->
+- **R221** (accepted) When resume given nothing finds no checkpoint and no unfinished plan file, the developer is asked whether to see the checkpoints outside this repository, or outside this folder when there is none, when someone can answer.
+  <!-- ail sdd.from: UC2, resume-ref, E121; sdd.decided-by: Council 2026-12-27 -->
 
 ## Open questions
 

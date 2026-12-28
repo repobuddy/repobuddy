@@ -50,7 +50,12 @@ Saving:
 flowchart TD
   saveAsk{Any topic with work left?}
   saveAsk -->|E9: none| nothingSaved[said so, no new checkpoint written]
-  saveAsk -->|E10: a focus given, the others named| place
+  saveAsk -->|E10: a focus given, the others named| focus{What does the focus name?}
+  focus -->|E127: a topic of the session| place
+  focus -->|E128: a new direction for one| redirected[that direction is its next action]
+  redirected -->|E129: then| place
+  focus -->|E130: work not started| fresh[a new topic, with what the session knows of it]
+  fresh -->|E131: then| place
   saveAsk -->|E11: several, no focus| grouping{One checkpoint each or one for all}
   saveAsk -->|E12: one| place{Home repository on disk?}
   grouping -->|E13: chosen| place
@@ -94,8 +99,8 @@ flowchart TD
   <!-- ail sdd.from: UC1, save, write; sdd.decided-by: Council 2026-12-25, Council 2026-12-27 -->
 - **R7** (derived) A topic held in an unfinished plan file is saved into that plan and gets no checkpoint.
   <!-- ail sdd.from: UC1, save, E16 -->
-- **R8** (derived) With a focus given, only that topic is saved.
-  <!-- ail sdd.from: UC1, save, E10 -->
+- **R8** (accepted) With a focus given, only the work it names is saved.
+  <!-- ail sdd.from: UC1, save, E10, E127; sdd.decided-by: Council 2026-12-27 -->
 - **R9** (derived) A topic whose work changes another repository on disk is saved under that repository.
   <!-- ail sdd.from: UC1, save, write, E15 -->
 - **R10** (derived) A checkpoint saved for a repository on disk records the repository, branch and commit of that repository, whatever the text given says.
@@ -192,7 +197,13 @@ flowchart TD
   <!-- ail sdd.from: UC1, write -->
 - **R209** (accepted) When a step another plugin adds to a save fails, the save goes on without it and the developer is told.
   <!-- ail sdd.from: UC1, extensions; sdd.decided-by: Council 2026-12-27 -->
+- **R210** (accepted) A focus that gives a topic of the session a new direction saves that topic with the new direction as its next action.
+  <!-- ail sdd.from: UC1, save, E128, E129; sdd.decided-by: Council 2026-12-27 -->
+- **R211** (accepted) A focus on work the session has not started saves a new checkpoint for that work, holding what the session knows that helps it.
+  <!-- ail sdd.from: UC1, save, E130, E131; sdd.decided-by: Council 2026-12-27 -->
+- **R212** (accepted) The developer is asked what a focus means only when two readings of it would save different checkpoints.
+  <!-- ail sdd.from: UC1, save, E10; sdd.decided-by: Council 2026-12-27 -->
 
 ## Open questions
 
-- Q76: What does a save do with a focus that matches nothing in the session? Recommend: say so with the topics found and ask which, and with no one to ask save every live topic. Unsure: neither the skill nor the code says.
+None yet.

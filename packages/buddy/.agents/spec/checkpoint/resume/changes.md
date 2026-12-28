@@ -1193,3 +1193,39 @@ The Council's "agree", 2026-12-27, answers Q72, recommended as yes: the resume g
 ## R218.1
 
 Derived from skill, 2026-12-27, for Q72.
+
+## R219.1
+
+Derived 2026-12-25 from skill.
+
+## R219.2
+
+Derived 2026-12-25 from bare.
+
+## R219.3
+
+Derived 2026-12-25 from list.
+
+## R219.4
+
+Derived 2026-12-25 from list.
+
+## R219
+
+Cyberlegion thread repobuddy-checkpoint-spec, message 1798236087564-eeceae, relaying the words typed in the session on 2026-12-25: "q22, q28..q31: ok". Its q31 accepts: "Every other repository's checkpoints, plus those that belong to none. It's offered both inside and outside a repository, but not when nobody is there to answer." Outside a repository the help is shown and the offer comes with it, fitting q19 and q23. main does not meet this.
+
+Cyberlegion thread repobuddy-checkpoint-spec, message 1798236861350-0ada6e, 2026-12-25: W5. Updated through the command: added sdd.from UC1; added sdd.from E101.
+
+## R220.1
+
+Induced 2026-12-24 from skill at 4383ce92: how the code is split.
+
+## R220
+
+Cyberlegion thread repobuddy-checkpoint-spec, message 1798236087564-eeceae, relaying the words typed in the session on 2026-12-25: "q22, q28..q31: ok". Its q31 accepts: "Every other repository's checkpoints, plus those that belong to none. It's offered both inside and outside a repository, but not when nobody is there to answer." Outside a repository the help is shown and the offer comes with it, fitting q19 and q23. main meets this, since it never offers them.
+
+Cyberlegion thread repobuddy-checkpoint-spec, message 1798236861350-0ada6e, 2026-12-25: W5. Updated through the command: added sdd.from UC1.
+
+## R221
+
+The Council's "Yes, completely agree.", 2026-12-27, answers Q77: a fresh session with nothing to resume here says so and offers the checkpoints elsewhere.

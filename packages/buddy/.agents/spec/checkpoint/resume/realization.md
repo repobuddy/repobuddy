@@ -17,6 +17,7 @@ metadata:
   ail.imports.handoff: ../../../../src/checkpoint/handoff.ts
   ail.imports.consolidate: ../../../../src/checkpoint/consolidate.ts
   ail.imports.extensions: ../../../../skills/checkpoint/references/checkpoint.extensions.default.md
+  ail.imports.bare: ../../../../src/checkpoint/bare.ts
 ---
 
 # Realization: resume
@@ -558,6 +559,22 @@ which calls one module.
 ## R218
 
 - **R218.1** (derived) caller -> skill: [skill intent](../../../../skills/checkpoint/checkpoint.spec.md#intent).
+  <!-- ail sdd.from: skill -->
+
+## R219
+
+- **R219.1** (derived) caller -> skill: [skill intent](../../../skills/checkpoint/checkpoint.spec.md#intent).
+  <!-- ail sdd.from: skill -->
+- **R219.2** (derived) caller -> bare: [bare intent](../../../src/checkpoint/bare.spec.md#intent).
+  <!-- ail sdd.from: bare -->
+- **R219.3** (derived) caller -> list: [list intent](../../../src/checkpoint/list.spec.md#intent).
+  <!-- ail sdd.from: list -->
+- **R219.4** (derived) caller -> list: integration test `src/checkpoint/answer.spec.ts` `leaves out this repository, and says which nearby ones are completed`.
+  <!-- ail sdd.from: list -->
+
+## R220
+
+- **R220.1** (derived) caller -> skill: [skill intent](../../../skills/checkpoint/checkpoint.spec.md#intent).
   <!-- ail sdd.from: skill -->
 
 ## Untraced

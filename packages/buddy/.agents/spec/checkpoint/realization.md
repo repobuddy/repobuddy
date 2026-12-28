@@ -105,31 +105,6 @@ which calls one module.
 - **R171.1** (derived) caller -> list: [list intent](../../../src/checkpoint/list.spec.md#intent).
   <!-- ail sdd.from: list -->
 
-## R185
-
-- **R185.1** (derived) caller -> skill: [skill intent](../../../skills/checkpoint/checkpoint.spec.md#intent).
-  <!-- ail sdd.from: skill -->
-- **R185.2** (derived) caller -> bare: [bare intent](../../../src/checkpoint/bare.spec.md#intent).
-  <!-- ail sdd.from: bare -->
-- **R185.3** (derived) caller -> bare: integration test `src/checkpoint/bare.spec.ts` `shows the help outside a repository, offering the checkpoints outside the folder`.
-  <!-- ail sdd.from: bare -->
-
-## R186
-
-- **R186.1** (derived) caller -> skill: [skill intent](../../../skills/checkpoint/checkpoint.spec.md#intent).
-  <!-- ail sdd.from: skill -->
-- **R186.2** (derived) caller -> bare: [bare intent](../../../src/checkpoint/bare.spec.md#intent).
-  <!-- ail sdd.from: bare -->
-- **R186.3** (derived) caller -> list: [list intent](../../../src/checkpoint/list.spec.md#intent).
-  <!-- ail sdd.from: list -->
-- **R186.4** (derived) caller -> list: integration test `src/checkpoint/answer.spec.ts` `leaves out this repository, and says which nearby ones are completed`.
-  <!-- ail sdd.from: list -->
-
-## R187
-
-- **R187.1** (derived) caller -> skill: [skill intent](../../../skills/checkpoint/checkpoint.spec.md#intent).
-  <!-- ail sdd.from: skill -->
-
 ## R193
 
 - **R193.2** (derived) caller -> skill: [skill intent](../../../skills/checkpoint/checkpoint.spec.md#intent). 

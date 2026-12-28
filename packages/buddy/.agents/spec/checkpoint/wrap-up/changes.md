@@ -179,3 +179,15 @@ Derived from started at d4581e14.
 ## R232.1
 
 Derived from skill at d4581e14.
+
+## R233
+
+The Council, 2026-12-27: "can the session remove the worktree it is on? Branches will be okay, just take itself off it, but worktree may not, correct? It definitely can clean up the worktree for a subagent or the agent that this session spawns and close the pod, for example."
+
+## R234
+
+The Council, 2026-12-27: "can the session remove the worktree it is on? Branches will be okay, just take itself off it, but worktree may not, correct? It definitely can clean up the worktree for a subagent or the agent that this session spawns and close the pod, for example."
+
+## R235
+
+Derived 2026-12-27 from the skill as this change writes it. Git removes a worktree from inside it and leaves the session in a folder that is gone.
