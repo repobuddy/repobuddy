@@ -130,7 +130,7 @@ The Council's "Yes, completely agree.", 2026-12-27, answers Q77: the map of the 
 
 ## R13
 
-The Council's "Yes, completely agree.", 2026-12-27, answers Q77: with the one checkpoint of the session saved and nothing changed since, the list is shown, not a second save. Judged 2026-12-27: finished work is not left to save, as the map agreed under Q77 has a session with nothing unfinished wrap up.
+The Council's "Yes, completely agree.", 2026-12-27, answers Q77: with the one checkpoint of the session saved and nothing changed since, the list is shown, not a second save. Judged 2026-12-27: finished work is not left to save, as the map agreed under Q77 has a session with nothing unfinished wrap up. Judged 2026-12-27: finished work is never left to save.
 
 ## R12.1
 

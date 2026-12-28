@@ -297,3 +297,8 @@ which calls one module.
 
 - **R207.1** (derived) caller -> complete: [complete intent](../../../../src/checkpoint/complete.spec.md#intent).
   <!-- ail sdd.from: complete -->
+
+## R208
+
+- **R208.1** (derived) caller -> complete: [complete intent](../../../../src/checkpoint/complete.spec.md#intent). Tests: none.
+  <!-- ail sdd.from: complete -->

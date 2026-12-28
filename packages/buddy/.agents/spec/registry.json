@@ -1919,6 +1919,15 @@
 							"resolved": []
 						}
 					]
+				},
+				"R208.1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "complete",
+							"resolved": []
+						}
+					]
 				}
 			},
 			"retired": []
@@ -2820,6 +2829,15 @@
 								".agents/spec/checkpoint/finish/spec.md#UC5"
 							]
 						},
+						{
+							"list": "sdd.from",
+							"item": "complete",
+							"resolved": []
+						}
+					]
+				},
+				"R208": {
+					"references": [
 						{
 							"list": "sdd.from",
 							"item": "complete",

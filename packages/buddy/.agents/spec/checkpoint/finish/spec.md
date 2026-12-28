@@ -132,6 +132,8 @@ flowchart TD
   <!-- ail sdd.from: UC5, UC6, complete, delete, E47, E58 -->
 - **R207** (derived) The complete command marks the checkpoint it is given without looking for leftovers.
   <!-- ail sdd.from: UC5, complete -->
+- **R208** (derived) A completed mark that cannot be written ends in an error, and the checkpoint is not reported as completed.
+  <!-- ail sdd.from: complete -->
 
 ### UC6
 

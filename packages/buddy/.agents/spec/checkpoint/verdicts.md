@@ -7,7 +7,7 @@
 
 | Spec | Findings | Left | Judge | Assumption | Showed | Found | Sorted | Council | Graded | Date | Commit |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| spec.md | 1 | record H1: UC8.2 quotes no words of the Council | claude-sonnet-5-6 |  |  | record H1: UC8.2 quotes no words of the Council |  | this session, 2026-12-27: "Agree to most. The only exception is Q76.", answering O73, keep going | ca31d910cae3 | 2026-12-27 | ba18e443 |
+| spec.md | 1, 1 | C6/C7 J1: N2 excepts a wrap-up leaving a merged branch, and no wrap-up criterion says it does | claude-sonnet-5-6 | An edit to the one sentence a finding names settles that finding. | It is false for a condition added to one half of a sentence, or to a non-goal with no criterion behind it. Each reworded statement is now read half by half, and against the spec that carries it out, before the next round. | record H1: UC8.2 quotes no words of the Council; C6/C7 J1: N2 excepts a wrap-up leaving a merged branch, and no wrap-up criterion says it does | outcome, outcome | this session, 2026-12-27: "Agree to most. The only exception is Q76.", answering O73, keep going | d9c38ab373b7 | 2026-12-27 | 5098ad13 |
 
 ## Reader runs
 

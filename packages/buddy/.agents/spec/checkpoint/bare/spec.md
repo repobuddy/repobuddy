@@ -73,7 +73,7 @@ flowchart TD
   <!-- ail sdd.from: skill, UC1, E5, E6; sdd.decided-by: Council 2026-12-25, Council 2026-12-27 -->
 - **R12** (accepted) That list ends with how to have the session wrapped up.
   <!-- ail sdd.from: UC1, skill, E8; sdd.decided-by: Council 2026-12-27 -->
-- **R13** (accepted) Work is left to save when it is unfinished and no checkpoint or plan file holds it, or when it moved on since its checkpoint or plan file was saved.
+- **R13** (accepted) Work is left to save when it is unfinished, and either no checkpoint or plan file holds it or it moved on since the one that holds it was saved.
   <!-- ail sdd.from: UC1, skill, E3, E4; sdd.decided-by: Council 2026-12-27 -->
 
 ## Open questions

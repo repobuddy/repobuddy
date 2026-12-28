@@ -599,3 +599,11 @@ Derived from prune at d4581e14.
 ## R207.1
 
 Derived from complete at d4581e14.
+
+## R208
+
+Independent reader 2026-12-27. The write throws in complete.ts, and the command exits with the error.
+
+## R208.1
+
+Derived 2026-12-27 from complete.ts, which lets the write error through.
