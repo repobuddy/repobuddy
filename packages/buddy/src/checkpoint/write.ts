@@ -114,9 +114,9 @@ function stampCheckpoint(
 	content: string,
 	repo: RepoInfo | null,
 	now: Date,
-	previous?: string,
-	keep: string[] = [],
-	keepBranch = false,
+	previous: string | undefined,
+	keep: string[],
+	keepBranch: boolean | undefined,
 ): string {
 	const lines = content.replace(/^\uFEFF/, '').split(/\r?\n/)
 	const end = lines.findIndex((l, i) => i > 0 && l.trim() === '---')
