@@ -42,7 +42,7 @@ flowchart TD
   <!-- ail sdd.from: resume -->
 - **E5** (derived) it marks the file and answers `continue` when there is no finding, or when confirmed and no finding stops.
   <!-- ail sdd.from: resume -->
-- **E6** (derived) given nothing, it opens the only unfinished slug; several answer `pick`, each with its next action; only completed ones `only-completed`, asking whether to delete them; none `not-found`; outside a repository `pick` and `not-found` also name the unfinished checkpoints of the repositories below.
+- **E6** (derived) given nothing, it opens the only unfinished slug; several answer `pick`, each with its next action; only completed ones `only-completed`, asking whether to delete them; none `not-found`, asking whether to see the checkpoints outside this repository or folder; outside a repository `pick` and `not-found` also name the unfinished checkpoints of the repositories below.
   <!-- ail sdd.from: resume, pick -->
 - **E7** (derived) a slug the listing lacks is looked for in every repository's store folder and among the files in the store's root that record a repository, and in a repository several of those answer `pick`; an unfinished plan file and an unfinished checkpoint of one name answer `shared-name`, offering either or `consolidate`.
   <!-- ail sdd.from: resume, pick -->

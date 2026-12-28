@@ -373,7 +373,47 @@ which calls one module.
 - **R206.1** (derived) caller -> skill: [skill intent](../../../../skills/checkpoint/checkpoint.spec.md#intent).
   <!-- ail sdd.from: skill -->
 
+## R207
+
+- **R207.1** (derived) caller -> write: [write intent](../../../../src/checkpoint/write.spec.md#intent).
+  <!-- ail sdd.from: write -->
+
+## R208
+
+- **R208.1** (derived) caller -> write: [write intent](../../../../src/checkpoint/write.spec.md#intent).
+  <!-- ail sdd.from: write -->
+
+## R209
+
+- **R209.1** (derived) caller -> skill: [skill intent](../../../../skills/checkpoint/checkpoint.spec.md#intent).
+  <!-- ail sdd.from: skill -->
+
 ## Untraced
 
 - R161
 - R106
+
+## R210
+
+- **R210.1** (derived) caller -> skill: [skill intent](../../../../skills/checkpoint/checkpoint.spec.md#intent). Tests: checkpoint case `save-new-direction`.
+  <!-- ail sdd.from: skill -->
+
+## R211
+
+- **R211.1** (derived) caller -> skill: [skill intent](../../../../skills/checkpoint/checkpoint.spec.md#intent). Tests: checkpoint case `save-new-work`.
+  <!-- ail sdd.from: skill -->
+
+## R212
+
+- **R212.1** (derived) caller -> skill: [skill intent](../../../../skills/checkpoint/checkpoint.spec.md#intent). Tests: none, no case makes two readings.
+  <!-- ail sdd.from: skill -->
+
+## R214
+
+- **R214.1** (derived) caller -> skill: [skill intent](../../../../skills/checkpoint/checkpoint.spec.md#intent). Tests: checkpoint case `save-held-work`.
+  <!-- ail sdd.from: skill -->
+
+## R215
+
+- **R215.1** (derived) caller -> skill: [skill intent](../../../../skills/checkpoint/checkpoint.spec.md#intent). Tests: none.
+  <!-- ail sdd.from: skill -->

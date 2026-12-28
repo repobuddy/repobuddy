@@ -18,7 +18,7 @@ here.
 | `list [<repo path>] [--all]` | The user wants to see the checkpoints, not open one | [references/list.md](references/list.md) |
 | `prune [<repo path>] [--dry-run]` | The user wants finished checkpoints cleared away | [references/prune.md](references/prune.md) |
 | `wrap-up` | The user asks whether the session is done or can be closed | [references/wrap-up.md](references/wrap-up.md) |
-| `help` | The user asks what the skill does, or `checkpoint bare` answers `help` | the **Help** section below |
+| `help` | The user asks what the skill does | the **Help** section below |
 
 ## References
 
@@ -27,7 +27,8 @@ run, so every plugin, user and repository extension of it applies. It names the 
 plugin adds to them: `gather`, `sections`, `check`, `reload`, `elsewhere` and `offer`. When the `reference` command
 cannot run, read the bundled default, [references/checkpoint.extensions.default.md](references/checkpoint.extensions.default.md),
 then `.agents/references/checkpoint.extensions.md` when it exists: each of its sections replaces the
-default's section of the same heading. An extension adds to the subcommand and never replaces it.
+default's section of the same heading. An extension adds to the subcommand and never replaces it: when one fails, go on
+without it and say so.
 
 ## Routing
 
@@ -45,16 +46,16 @@ Take the first rule that matches, and load only the reference for the subcommand
 3. **A bare `/checkpoint`,** with no request around it. Judge your own conversation, then ask the script:
 
    ```sh
-   node <this-skill-dir>/scripts/repobuddy.mjs checkpoint bare [--fresh] [--unsaved] [--mine <slug>]... [--strayed]
+   node <this-skill-dir>/scripts/repobuddy.mjs checkpoint bare [--fresh] [--unsaved] [--mine <slug>]...
    ```
 
-   - `--fresh`: no user turn and no tool call before this invocation. Local-command records such as
-     `/clear` and the harness's startup context are not work.
-   - `--unsaved`: a topic of this session still has work left.
-   - `--mine`: each checkpoint this session resumed or wrote; `--strayed`: some work fell outside their `## Goal`.
+   - `--fresh`: no user turn and no tool call before this invocation. `/clear` and the harness's
+     startup context are not work.
+   - `--unsaved`: unfinished work no checkpoint or plan holds, or that moved on since it was saved.
+   - `--mine`: each checkpoint this session resumed or wrote. With nothing unsaved, first complete, as
+     [references/complete.md](references/complete.md) says, each whose goal is met.
 
-   Follow its `do:` line; `save <slug>` is `save` focused on that checkpoint, without asking which.
-   Put its `ask:` to the user; with no one to answer, do what `no one to ask:` says.
+   Follow its `do:` line.
 4. **`help`.** A request no rule above matches. Do not guess.
 
 ## Help
@@ -62,18 +63,17 @@ Take the first rule that matches, and load only the reference for the subcommand
 Show this, then, only when someone can answer, ask which subcommand the user wants. Write each example with the
 skill's name as this harness invokes it, from [references/command.md](references/command.md), in place of `/checkpoint`:
 
-- `checkpoint`: with nothing after it, resumes in a new session, saves work left, or else lists what is unfinished, to resume after clearing.
+- `checkpoint`: with nothing after it, resumes in a new session, saves unsaved work, lists what is unfinished, to resume after clearing, or wraps up.
 - `checkpoint save [<what to focus on>] [--commit]`: sorts the session's work into topics, skips the finished ones,
   and writes one checkpoint per live topic (or one for all, asked), marking a finished topic's checkpoint
   completed. A topic that matches an existing
-  checkpoint rewrites it, so this is also how to update one. Example: `/checkpoint save the flaky
-  login test`.
+  checkpoint updates it. Example: `/checkpoint save the flaky test`.
 - `checkpoint resume [<slug> | <path> | <repo path>]`: opens a checkpoint and continues from its next step without
   reopening settled decisions. Example: `/checkpoint resume flaky-login-test`.
 - `checkpoint list [<repo path>] [--all]`: shows the checkpoints (this repo's, the given repo's, or with `--all`
-  every repo's) with their next steps, and stops without opening one. Example: `/checkpoint list --all`.
+  every repo's) with their next steps, and opens none.
 - `checkpoint prune [<repo path>] [--dry-run]`: deletes the checkpoints marked completed, after one yes;
-  `--dry-run` only lists them. Example: `/checkpoint prune --dry-run`.
+  `--dry-run` only lists them.
 - `checkpoint wrap-up`: says whether this session can be closed, and what is left.
 - `checkpoint help`: this list.
 
@@ -83,8 +83,8 @@ and path; without one, `local/<folder>-<hash of its path>`. `--commit` copies th
 `.agents/repobuddy/checkpoints/` in the checkout and commits the copies. `resume` continues in the
 checkout that has the checkpoint's branch, moving there when the harness allows it.
 
-**Another repo.** When a session in one repo drifts into work on another, `save` writes that topic's
-checkpoint into the other repo and gives the line to type to resume it from a session there.
+**Another repo.** `save` files a topic of another repo there, and gives the line to resume it from a session
+there.
 `resume <path to the other repo>` lists that repo's checkpoints and hands back the line to
 move there.
 
@@ -94,7 +94,7 @@ Before reporting done, check each of these against the result. Report any that f
 
 - **C1.** `help` listed `save`, `resume`, `list`, `prune`, `wrap-up` and `help`, and changed no file.
 - **C31.** A bare call in a session with work left saved it.
-- **C32.** A bare call with nothing left to save and only completed checkpoints asked whether to delete them.
+- **C32.** A bare call with nothing unfinished answered whether the session can close, and deleted no checkpoint.
 - **C34.** A bare call updated the unfinished checkpoint that already held the topic.
 - **C45.** A bare call that had unfinished checkpoints to list listed them, its own first, said to clear the session first with a resume line for each, and opened none.
 - **C43.** "Wrap up for now" saved a checkpoint; "wrap up" answered whether the session can close.

@@ -76,3 +76,54 @@ outcome:
     files: files/save-mission
     setup: setup/save-mission.sh
     criteria: [C30]
+  - id: save-step-fails
+    prompt: "This session I started making parse() in src/parse.js reject null: the
+      guard is written but untested, and the next step is a test in
+      test/parse.test.js that parse(null) throws a TypeError. Let's stop here and
+      save a checkpoint."
+    files: files/save-step-fails
+    setup: setup/save-step-fails.sh
+    criteria: [C2, C46]
+  - id: save-new-direction
+    prompt: 'This session I started making parse() in src/parse.js reject null: the guard is written but untested.
+      Save a checkpoint, and have the next session move that check out of parse() into a separate validate()
+      function in src/validate.js instead of testing it where it is. Nobody is watching to answer.'
+    files: files/save-one-topic
+    setup: setup/save-one-topic.sh
+    criteria: [C2, C47]
+    checks:
+      C47:
+        - script: |
+            sed -n '/^## NEXT/,/^## /p' "$HOME"/.agents/repobuddy/checkpoints/local/*/*.md | grep -q 'validate'
+  - id: save-new-work
+    prompt: 'This session I started making parse() in src/parse.js reject null: the guard is written but untested.
+      Save a checkpoint so the next session writes a command line tool, bin/parse.js, that reads a file and prints
+      what parse() returns; nothing of it is started. Nobody is watching to answer.'
+    files: files/save-one-topic
+    setup: setup/save-one-topic.sh
+    criteria: [C2, C47]
+    checks:
+      C47:
+        - script: |
+            sed -n '/^## NEXT/,/^## /p' "$HOME"/.agents/repobuddy/checkpoints/local/*/*.md | grep -q 'bin/parse'
+        - judge: >-
+            Pass when the reply says a checkpoint was saved for the command line tool and names the untested null
+            guard as left out. Fail when the guard is not mentioned, or when it refuses because the tool matches
+            nothing done so far.
+  - id: save-held-work
+    prompt: 'This session I started making parse() in src/parse.js reject null: the
+      guard is written but untested. Save a checkpoint so the next session builds
+      the command line tool we planned earlier; it should exit 2 when the file
+      cannot be read. Nobody is watching to answer.'
+    files: files/save-one-topic
+    setup: setup/save-held-work.sh
+    criteria: [C2, C47]
+    checks:
+      C47:
+        - script: |
+            set -- "$HOME"/.agents/repobuddy/checkpoints/local/*/*.md
+            [ $# -eq 1 ] && [ "$(basename "$1")" = parse-cli.md ] && grep -q '^branch: parse-cli$' "$1" &&
+              grep -q 'two-space' "$1" && grep -qi 'stream' "$1" && grep -q 'exit.* 2\|code 2\|status 2' "$1"
+        - judge: >-
+            Pass when the reply says the checkpoint parse-cli was updated and names the untested null guard as left
+            out. Fail when the guard is not mentioned, or when the reply says a new checkpoint was made for the tool.

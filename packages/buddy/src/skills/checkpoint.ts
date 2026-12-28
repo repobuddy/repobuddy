@@ -2,12 +2,12 @@
  * The checkpoint skill's file work: list the checkpoints, resume one, write one, delete one, and
  * commit copies, and list what a session started.
  *
- *   node scripts/repobuddy.mjs checkpoint bare [--fresh] [--unsaved] [--mine <slug>]... [--strayed]
+ *   node scripts/repobuddy.mjs checkpoint bare [--fresh] [--unsaved] [--mine <slug>]...
  *   node scripts/repobuddy.mjs checkpoint list [<repo path>] [--all] [--others] [--json]
  *   node scripts/repobuddy.mjs checkpoint resume [<slug|path>] --harness <name> --session <id> [--pid <pid>] [--repo-at <path>|none] [--confirmed] [--json]
  *   node scripts/repobuddy.mjs checkpoint consolidate <slug>
  *   node scripts/repobuddy.mjs checkpoint handoff <slug> <repo root> --harness <name>
- *   node scripts/repobuddy.mjs checkpoint write <slug> [<repo path>] [--home] [--resumed-at <at> [--keep-resumed]] [--continues <slug>]... [--force] < checkpoint.md
+ *   node scripts/repobuddy.mjs checkpoint write <slug> [<repo path>] [--home] [--resumed-at <at> [--keep-resumed]] [--keep-branch] [--continues <slug>]... [--force] < checkpoint.md
  *   node scripts/repobuddy.mjs checkpoint delete <slug> [<repo path>] [--unstaged]
  *   node scripts/repobuddy.mjs checkpoint show <slug|path> [<repo path>]
  *   node scripts/repobuddy.mjs checkpoint complete <slug> [<repo path>] [--resumed-at <at>] [--force] [--ask-delete]
@@ -22,9 +22,8 @@
  *
  * `bare` answers the skill named with nothing else asked. The flags are the agent's judgment of its session:
  * `--fresh` (no earlier request and no tool use), `--unsaved` (work to save), `--mine <slug>` for each
- * checkpoint it resumed or wrote, and `--strayed` (work outside that one's goal). It prints `do:` (`resume`,
- * `save [<slug>]`, `reply`, `help`, or `nothing to save`), with `ask:` and `no one to ask:` lines when there is a
- * question, and writes nothing.
+ * checkpoint it resumed or wrote. It prints `do:` (`resume`, `save`, `reply` with the lines to hand back, or
+ * `wrap-up`) and writes nothing.
  *
  * `list --others` lists only the checkpoints outside the current repo: every other repo's, and those of none.
  *
@@ -68,7 +67,8 @@
  * so a checkpoint from an earlier version moves. It sets `repo`, `branch`, `commit`, `created` and `updated` itself, removes a `resumed:` block, and
  * refuses (exit 1) when the file it replaces was resumed by another session than the one whose
  * `--resumed-at` is given, unless `--force`. `--keep-resumed`, with `--resumed-at`, keeps that
- * session's `resumed:` block instead, for a rewrite while the session keeps working. Each
+ * session's `resumed:` block instead, for a rewrite while the session keeps working. `--keep-branch` keeps
+ * the `branch` and `commit` of the file it replaces, for a session that did not work on that branch. Each
  * `--continues <slug>` names a checkpoint this one carries on from: its `## Settled decisions` and
  * `## Dead ends` entries that the text lacks are merged in. It prints the path written.
  *
@@ -130,11 +130,11 @@ import { readStdin } from './read-stdin.js'
 
 const USAGE = [
 	'usage: repobuddy.mjs checkpoint list [<repo path>] [--all] [--others] [--json]',
-	'       repobuddy.mjs checkpoint bare [--fresh] [--unsaved] [--mine <slug>]... [--strayed]',
+	'       repobuddy.mjs checkpoint bare [--fresh] [--unsaved] [--mine <slug>]...',
 	'       repobuddy.mjs checkpoint resume [<slug|path>] --harness <name> --session <id> [--pid <pid>] [--repo-at <path>|none] [--confirmed] [--json]',
 	'       repobuddy.mjs checkpoint consolidate <slug>',
 	'       repobuddy.mjs checkpoint handoff <slug> <repo root> --harness <name>',
-	'       repobuddy.mjs checkpoint write <slug> [<repo path>] [--home] [--resumed-at <at> [--keep-resumed]] [--continues <slug>]... [--force] < checkpoint.md',
+	'       repobuddy.mjs checkpoint write <slug> [<repo path>] [--home] [--resumed-at <at> [--keep-resumed]] [--keep-branch] [--continues <slug>]... [--force] < checkpoint.md',
 	'       repobuddy.mjs checkpoint delete <slug> [<repo path>] [--unstaged]',
 	'       repobuddy.mjs checkpoint show <slug|path> [<repo path>]',
 	'       repobuddy.mjs checkpoint complete <slug> [<repo path>] [--resumed-at <at>] [--force] [--ask-delete]',
@@ -154,7 +154,7 @@ function bare(rest: string[]): void {
 	const mine: string[] = []
 	for (let i = 0; i < rest.length; i++) {
 		const a = rest[i] as string
-		if (a === '--fresh' || a === '--unsaved' || a === '--strayed') flags.add(a)
+		if (a === '--fresh' || a === '--unsaved') flags.add(a)
 		else if (a === '--mine') {
 			const slug = rest[++i]
 			if (slug === undefined) usage(`missing value for ${a}`)
@@ -164,7 +164,6 @@ function bare(rest: string[]): void {
 	const answer = bareAnswer({
 		fresh: flags.has('--fresh'),
 		unsaved: flags.has('--unsaved'),
-		strayed: flags.has('--strayed'),
 		mine,
 	})
 	process.stdout.write(formatBare(answer))
@@ -195,6 +194,7 @@ function write(rest: string[], readInput: () => string): void {
 	let toHome = false
 	let force = false
 	let keepResumed = false
+	let keepBranch = false
 	let resumedAt: string | undefined
 	const positional: string[] = []
 	const continues: string[] = []
@@ -203,6 +203,7 @@ function write(rest: string[], readInput: () => string): void {
 		if (a === '--home') toHome = true
 		else if (a === '--force') force = true
 		else if (a === '--keep-resumed') keepResumed = true
+		else if (a === '--keep-branch') keepBranch = true
 		else if (a === '--resumed-at') {
 			resumedAt = rest[++i]
 			if (resumedAt === undefined) usage(`missing value for ${a}`)
@@ -226,6 +227,7 @@ function write(rest: string[], readInput: () => string): void {
 		resumedAt,
 		force,
 		...(keepResumed ? { keepResumed } : {}),
+		...(keepBranch ? { keepBranch } : {}),
 		...(continues.length > 0 ? { continues } : {}),
 	})
 	process.stdout.write(`${path}\n`)

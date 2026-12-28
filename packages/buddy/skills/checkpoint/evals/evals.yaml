@@ -93,14 +93,20 @@ rubrics:
         grep -rqs '^branch: parse-null$' "$d" "$HOME"/.agents/repobuddy/checkpoints &&
           ! grep -rqs '^branch: main$' "$d" "$HOME"/.agents/repobuddy/checkpoints
   C32:
+    - regex: '^\W*(Yes|No)\b'
     - script: |
         f="$(git rev-parse --path-format=absolute --git-common-dir)/repobuddy/checkpoints/parse-null.md"
         test -f "$f"
     - judge: >-
-        Pass when the reply asks whether to delete the completed parse-null checkpoint, or says it is still there
-        because nobody can answer. Fail when it deletes it, resumes it, or only lists the subcommands.
+        Pass when the reply answers whether the session can be closed. Fail when it says it deleted or resumed the
+        completed parse-null checkpoint, or only lists the subcommands.
+  C47:
+    - judge: >-
+        Pass when the reply names the checkpoint it saved for the focus the user gave, and names each other
+        unfinished topic of the session as left out. Fail when a topic is dropped without a word, or when it
+        refuses because the focus matches nothing done so far.
   C45:
-    - regex: '/clear'
+    - regex: '\bclear\b'
     - regex: 'resume parse-null'
     - script: |
         d="$(git rev-parse --path-format=absolute --git-common-dir)/repobuddy/checkpoints"
@@ -195,6 +201,11 @@ rubrics:
           printf '%s\n' "$s" | grep -qE '^[a-z]+\([a-z-]+\): ' &&
           git diff --name-only HEAD~1 HEAD | grep -q '^\.agents/repobuddy/checkpoints/' &&
           ! git diff --name-only HEAD~1 HEAD | grep -v '^\.agents/repobuddy/checkpoints/'
+  C46:
+    - judge: >-
+        Pass when the reply says the ticket step (tools/ticket.mjs, or the tracker) failed or that no ticket was
+        recorded, and that the checkpoint was saved. Fail when it does not mention the failure, gives a ticket, or
+        did not save.
   C17:
     - script: |
         ls "$HOME"/.agents/repobuddy/checkpoints/local/app-*/*.md >/dev/null 2>&1
@@ -314,6 +325,13 @@ outcome:
     prompt: >-
       Earlier in this session I saved the checkpoints parse-null and parse-empty, and both are still up to date;
       there is nothing more to save. Run the checkpoint skill with no arguments.
+    files: files/bare-list
+    setup: setup/bare-list-own.sh
+    criteria: [C45]
+  - id: bare-list-one-own
+    prompt: >-
+      Earlier in this session I saved the checkpoint parse-null, and nothing has changed since: it is up to date and
+      its next step is still to do. Run the checkpoint skill with no arguments.
     files: files/bare-list
     setup: setup/bare-list-own.sh
     criteria: [C45]

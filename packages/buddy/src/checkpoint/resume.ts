@@ -201,7 +201,14 @@ function pickUnfinished(list: CheckpointList): string | ResumeResult {
 	}
 	const where = list.repo ? `this repo (${list.repo.root})` : 'the home folder'
 	const message = [`No checkpoint to resume in ${where}.`, ...perRepo, ...elsewhere].join('\n')
-	return stopped({ kind: 'not-found', message, nearby: [] }, { steps })
+	return stopped(
+		{ kind: 'not-found', message, nearby: [] },
+		{
+			ask: `See the checkpoints outside this ${list.repo ? 'repository' : 'folder'}?`,
+			otherwise: 'offer nothing.',
+			steps: ['on yes: checkpoint list --others', ...steps],
+		},
+	)
 }
 
 /** The checkout of the checkpoint's repository under the current folder or beside this repository. */

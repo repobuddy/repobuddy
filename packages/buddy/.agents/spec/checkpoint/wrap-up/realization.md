@@ -97,3 +97,45 @@ the three `wrap-up-*` cases and `route-wrap-up-for-now` passed 3 of 3, and `rout
 
 - **R228.1** (derived) caller -> skill: [skill intent](../../../../skills/checkpoint/checkpoint.spec.md#intent). Tests: checkpoint cases none.
   <!-- ail sdd.from: skill -->
+
+## R231
+
+- **R231.1** (derived) caller -> skill: [skill intent](../../../../skills/checkpoint/checkpoint.spec.md#intent).
+  <!-- ail sdd.from: skill -->
+- **R231.2** (derived) caller -> started: [started intent](../../../../src/checkpoint/started.spec.md#intent).
+  <!-- ail sdd.from: started -->
+
+## R232
+
+- **R232.1** (derived) caller -> skill: [skill intent](../../../../skills/checkpoint/checkpoint.spec.md#intent).
+  <!-- ail sdd.from: skill -->
+
+## R233
+
+- **R233.1** (derived) caller -> skill: [skill intent](../../../../skills/checkpoint/checkpoint.spec.md#intent). Tests: none, a run cannot start in a linked worktree.
+  <!-- ail sdd.from: skill -->
+
+## R234
+
+- **R234.1** (derived) caller -> skill: [skill intent](../../../../skills/checkpoint/checkpoint.spec.md#intent). Tests: checkpoint case `wrap-up-believed-done`, for a worktree the session made.
+  <!-- ail sdd.from: skill -->
+
+## R235
+
+- **R235.1** (derived) caller -> skill: [skill intent](../../../../skills/checkpoint/checkpoint.spec.md#intent). Tests: none, a run cannot start in a linked worktree.
+  <!-- ail sdd.from: skill -->
+
+## R236
+
+- **R236.1** (derived) caller -> skill: [skill intent](../../../../skills/checkpoint/checkpoint.spec.md#intent). Tests: none, no case leaves the session on a merged branch.
+  <!-- ail sdd.from: skill -->
+
+## R237
+
+- **R237.1** (derived) caller -> skill: [skill intent](../../../../skills/checkpoint/checkpoint.spec.md#intent). Tests: checkpoint case `wrap-up-believed-done`.
+  <!-- ail sdd.from: skill -->
+
+## R238
+
+- **R238.1** (derived) caller -> started: [started intent](../../../../src/checkpoint/started.spec.md#intent). Tests: see the code spec.
+  <!-- ail sdd.from: started -->

@@ -378,8 +378,8 @@ test.each([[['show']], [['show', 'a', 'b', 'c']], [['show', '--x']]])('%j is bad
 
 test('bare passes the judgments of the session and prints the answer', async () => {
 	bareMock.mockReturnValue({ do: 'save' })
-	await main(['bare', '--fresh', '--unsaved', '--strayed', '--mine', 'a', '--mine', 'b'])
-	expect(bareMock).toHaveBeenCalledWith({ fresh: true, unsaved: true, strayed: true, mine: ['a', 'b'] })
+	await main(['bare', '--fresh', '--unsaved', '--mine', 'a', '--mine', 'b'])
+	expect(bareMock).toHaveBeenCalledWith({ fresh: true, unsaved: true, mine: ['a', 'b'] })
 	expect(stdout.join('')).toBe('do: save\n')
 })
 
@@ -421,6 +421,7 @@ test('complete --ask-delete prints the question whether to delete', async () => 
 test.each([
 	[['bare', '--mine']],
 	[['bare', '--nope']],
+	[['bare', '--strayed']],
 	[['consolidate']],
 	[['consolidate', 'a', 'b']],
 	[['handoff', 'a', '--harness', 'h']],

@@ -14,6 +14,8 @@ Induced 2026-12-24 from list-ref, list at 4383ce92.
 
 Induced 2026-12-24 from list-ref at 4383ce92. Read out of what is on main; the Council has not stated or approved it. Replaced the line of UC3: "- Extensions (induced) none yet".
 
+Judged 2026-12-27, checked against the skill and code: the listing shows plan files too.
+
 ## UC3.2
 
 Induced 2026-12-24 from list, cli at 4383ce92. Read out of what is on main; the Council has not stated or approved it.
@@ -26,6 +28,8 @@ Induced 2026-12-24 from list at 4383ce92. Read out of what is on main; the Counc
 
 Induced 2026-12-24 from show, readme at 4383ce92.
 
+Judged 2026-12-27, checked against the skill and code: the command takes a path after the name.
+
 ## UC4.1
 
 Induced 2026-12-24 from show at 4383ce92. Read out of what is on main; the Council has not stated or approved it. Replaced the line of UC4: "- Extensions (induced) none yet".
@@ -36,11 +40,15 @@ Cyberlegion thread repobuddy-checkpoint-spec, message 1798239295808-d614c4, 2026
 
 Cyberlegion thread repobuddy-checkpoint-spec, message 1798241404083-ae4d9c, 2026-12-25. Fixed after the last judge round, which did not pass, and not judged. F7. Updated through the command: text.
 
+Judged 2026-12-27, checked against the skill and code: listCheckpoints throws NotARepoError.
+
 ## R36
 
 Induced 2026-12-24 from list at 4383ce92. Read out of what is on main; the Council has not stated or approved it.
 
 Split 2026-12-24 so each criterion passes or fails on one rule. Updated through the command: text; added sdd.from E43.
+
+Cold judge round of 2026-12-27, checked against the skill text and code at d4581e14. Updated through the command: text.
 
 ## R37
 
@@ -58,19 +66,15 @@ Split 2026-12-24 so each criterion passes or fails on one rule. Updated through 
 
 ## R39
 
-Induced 2026-12-24 from list at 4383ce92. Read out of what is on main; the Council has not stated or approved it.
-
-Cold judge F10, 2026-12-24. Updated through the command: text.
-
-Split 2026-12-24 so each criterion passes or fails on one rule. Updated through the command: text.
-
-Cyberlegion thread repobuddy-checkpoint-spec, message 1798187207667-478900, relaying the words typed in the session on 2026-12-25: "yes all, fix findings and run one last round". Its q20 asked whether the three faults the judge reproduced should be fixed in the coming skill pull request, the spec stating correct behavior now and marking it not met. Its F19: outside a repository, the nearby listing shows completed checkpoints without saying so. main does not meet this. Updated through the command: state induced to directed; text; added sdd.from E41; added sdd.decided-by Council 2026-12-25.
+Induced 2026-12-24 from list at 4383ce92. Read out of what is on main; the Council has not stated or approved it. Cold judge F10, 2026-12-24. Updated through the command: text. Split 2026-12-24 so each criterion passes or fails on one rule. Updated through the command: text. Cyberlegion thread repobuddy-checkpoint-spec, message 1798187207667-478900, relaying the words typed in the session on 2026-12-25: "yes all, fix findings and run one last round". Its q20 asked whether the three faults the judge reproduced should be fixed in the coming skill pull request, the spec stating correct behavior now and marking it not met. Its F19: outside a repository, the nearby listing shows completed checkpoints without saying so. main does not meet this. Updated through the command: state induced to directed; text; added sdd.from E41; added sdd.decided-by Council 2026-12-25. The Council's "agree", 2026-12-27, answers Q69, recommended as yes: make the wording of decided statements exact without changing what the capability does. The Council's "Agree to most. The only exception is Q76.", 2026-12-27, answers Q74: the wording keeps its condition.
 
 ## R40
 
 Induced 2026-12-24 from list at 4383ce92. Read out of what is on main; the Council has not stated or approved it.
 
 Split 2026-12-24 so each criterion passes or fails on one rule. Updated through the command: text.
+
+Cold judge round of 2026-12-27, checked against the skill text and code at d4581e14. Updated through the command: text.
 
 ## R41
 
@@ -96,11 +100,19 @@ Cyberlegion thread repobuddy-checkpoint-spec, message 1798240296323-26f5f1, 2026
 
 Induced 2026-12-24 from show at 4383ce92. Read out of what is on main; the Council has not stated or approved it.
 
+Cold judge round of 2026-12-27, checked against the skill text and code at d4581e14. Updated through the command: text.
+
+Judged 2026-12-27, checked against the skill and code: show validates a file given by path.
+
+Judged 2026-12-27, checked against the skill and code: validateCheckpoint looks for the headings only.
+
 ## R66
 
 Induced 2026-12-24 from list-ref, list at 4383ce92; added on cold judge F1.
 
 Cites its decision graph edges, 2026-12-24. Updated through the command: added sdd.from E42.
+
+Judged 2026-12-27, checked against the skill and code: the listing shows plan files too.
 
 ## R67
 
@@ -254,6 +266,8 @@ Split 2026-12-24 so each criterion passes or fails on one rule. Taken from R37.
 
 Cyberlegion thread repobuddy-checkpoint-spec, message 1798240296323-26f5f1, 2026-12-25: N4. Updated through the command: text.
 
+Judged 2026-12-27, checked against the skill and code: R203 leaves these out for a nearby repository.
+
 ## R131
 
 Split 2026-12-24 so each criterion passes or fails on one rule. Taken from R38.
@@ -262,13 +276,19 @@ Split 2026-12-24 so each criterion passes or fails on one rule. Taken from R38.
 
 Split 2026-12-24 so each criterion passes or fails on one rule. Taken from R38.
 
+Judged 2026-12-27, checked against the skill and code: R203 leaves these out for a nearby repository.
+
 ## R133
 
 Split 2026-12-24 so each criterion passes or fails on one rule. Taken from R39.
 
+Judged 2026-12-27, checked against the skill and code: R203 leaves these out for a nearby repository.
+
 ## R134
 
 Split 2026-12-24 so each criterion passes or fails on one rule. Taken from R39.
+
+Judged 2026-12-27, checked against the skill and code: R203 leaves these out for a nearby repository.
 
 ## R135
 
@@ -277,6 +297,16 @@ Split 2026-12-24 so each criterion passes or fails on one rule. Taken from R40.
 ## R136
 
 Split 2026-12-24 so each criterion passes or fails on one rule. Taken from R68.
+
+Cold judge round of 2026-12-27, checked against the skill text and code at d4581e14. Updated through the command: text.
+
+Reworded 2026-12-27 for the second judge round: read against the statements on the same case and the code on main.
+
+Judged 2026-12-27: the listing does not tell that it stopped.
+
+Judged 2026-12-27: worded to read one way, from list.ts.
+
+Judged 2026-12-27, checked against the skill and code: nearbyRepos reads the store and the common git folder only.
 
 ## R129.1
 
@@ -399,3 +429,45 @@ Derived 2026-12-25 from pick.
 ## R178.4
 
 Derived 2026-12-25 from show.
+
+## R202
+
+Cold judge and independent reader round of 2026-12-27. What the skill and the code at d4581e14 do.
+
+## R202.1
+
+Derived from list at d4581e14.
+
+## R203
+
+Judged 2026-12-27, checked against the skill and code: formatNearby prints these and no more.
+
+## R204
+
+Judged 2026-12-27, checked against the skill and code: the success of UC4 had no criterion.
+
+## R205
+
+Judged 2026-12-27, checked against the skill and code: the command takes a path after the name.
+
+Judged 2026-12-27, checked against the skill and code: listCheckpoints outside a repository.
+
+## R203.1
+
+Derived 2026-12-27 from the skill and code as they are.
+
+## R204.1
+
+Derived 2026-12-27 from the skill and code as they are.
+
+## R205.1
+
+Derived 2026-12-27 from the skill and code as they are.
+
+## R206
+
+Judged 2026-12-27, checked against the skill and code: listCheckpoints throws NotARepoError.
+
+## R206.1
+
+Derived 2026-12-27 from the code as it is.

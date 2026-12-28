@@ -10,6 +10,8 @@ metadata:
   ail.imports.resume: ../../../../src/checkpoint/resume.ts
   ail.imports.checkpoint: ../spec.md
   ail.imports.finish-spec: ../finish/spec.md
+  ail.imports.skill: ../../../../skills/checkpoint/SKILL.md
+  ail.imports.save: ../save/spec.md
 ---
 
 # resume: continue saved work
@@ -21,9 +23,10 @@ The terms of the parent project spec, [checkpoint: a developer stops unfinished 
 
 ## Use cases
 
-### **UC2** (derived) — Continue saved work (A1, A2, A3)
+### **UC2** — Continue saved work (A1, A2, A3)
 
 <!-- ail sdd.from: resume-ref, resume; sdd.serves: checkpoint#{G1, G7, G5} -->
+(derived)
 
 - Trigger (derived) the developer asks to pick up saved work.
   <!-- ail sdd.from: resume-ref, resume -->
@@ -59,6 +62,10 @@ flowchart TD
   resumeAsk -->|E24: yes| listThere[its checkpoints listed, none opened]
   resumeAsk -->|E25: no| found{What can be opened?}
   found -->|E26: nothing| noneToOpen[said so, nothing reconstructed]
+  noneToOpen -->|E121: no name was given, and someone can answer| lookOutside{See the checkpoints outside this repository?}
+  lookOutside -->|E122: yes| outsideShown[those checkpoints shown]
+  lookOutside -->|E123: no| nothingMore[nothing more]
+  noneToOpen -->|E124: a name was given, or no one can answer| nothingMore
   found -->|E27: several| pick[developer picks one]
   found -->|E28: one| whose{Of this repository?}
   found -->|E113: an unfinished plan file and a completed checkpoint of one name| whose
@@ -101,7 +108,8 @@ flowchart TD
   reopen -->|E83: no| askDelete
   agrees -->|E35: no| notResumed[not marked resumed]
   agrees -->|E36: yes| done
-  done -->|E37: yes, with nothing left over| markDone[marked completed]
+  done -->|E37: yes, a checkpoint with nothing left over| markDone[marked completed]
+  done -->|E137: yes, a plan file with nothing left over| planDone[its to-dos marked completed, nothing deleted]
   markDone -->|E81: then| askDelete
   done -->|E71: yes, with something left over| owed[told what is left over and asked]
   done -->|E38: no| goOn[marked resumed and continued]
@@ -111,7 +119,7 @@ flowchart TD
 
 ### UC2
 
-- **R21** (derived) Resume given a name or a file opens that checkpoint.
+- **R21** (derived) Resume given a name or a file opens that checkpoint, when nothing stops it, it is not of another repository on this machine, and, for a name, no unfinished plan file shares it.
   <!-- ail sdd.from: UC2, resume-ref, E25, E28 -->
 - **R22** (derived) Given another repository's path, resume lists its checkpoints.
   <!-- ail sdd.from: UC2, resume-ref, E24 -->
@@ -121,7 +129,7 @@ flowchart TD
   <!-- ail sdd.from: UC2, resume, E29; sdd.decided-by: Council 2026-12-25 -->
 - **R25** (derived) When the branch of a checkpoint of this repository is checked out in another worktree, or in no checkout, the resume stops and names the branch, and the path that has it when one does.
   <!-- ail sdd.from: UC2, resume, readme, E31 -->
-- **R26** (derived) A resume does not mark a checkpoint whose resumed mark may belong to a live session resumed until the developer agrees.
+- **R26** (derived) A resume neither marks resumed nor works on a checkpoint whose resumed mark may belong to a live session until the developer agrees.
   <!-- ail sdd.from: UC2, resume, E34, E35, E36, E86 -->
 - **R27** (derived) A recorded item the capability cannot check, such as a running process, is named for the session to check.
   <!-- ail sdd.from: UC2, resume -->
@@ -131,9 +139,9 @@ flowchart TD
   <!-- ail sdd.from: UC2, resume, write, E33, E36, E38, E85 -->
 - **R30** (derived) A resume that opens a checkpoint replies first with a summary of at most six lines.
   <!-- ail sdd.from: UC2, resume-ref -->
-- **R31** (derived) A resumed session takes the recorded next action.
+- **R31** (derived) The resumed session takes the recorded next action, once each open question that blocks it is answered, unless commits already met the goal.
   <!-- ail sdd.from: UC2, resume-ref, E38 -->
-- **R32** (derived) A command in a checkpoint that reaches outside the repository is shown to the developer before it runs.
+- **R32** (derived) A command in a checkpoint that reaches outside the repository runs only after it was shown to the developer and the developer agreed.
   <!-- ail sdd.from: UC2, resume-ref -->
 - **R33** (derived) No command a resume runs moves into another repository to continue there.
   <!-- ail sdd.from: UC2, resume-ref -->
@@ -146,38 +154,38 @@ flowchart TD
 - **R64** (derived) With no checkpoint to open, the developer is told so and no work is reconstructed.
   <!-- ail sdd.from: UC2, resume-ref, E26 -->
 - **R65** (decided) For a checkpoint of another repository that is on this machine, however it was found, the reply gives the lines to continue it there.
-  <!-- ail sdd.from: UC2, resume-ref, E29; sdd.decided-by: Council 2026-12-25 -->
+  <!-- ail sdd.from: UC2, resume-ref, E29; sdd.decided-by: Council 2026-12-25, Council 2026-12-27 -->
 - **R78** (derived) A resume loads what an extension for the topic returns as context.
   <!-- ail sdd.from: UC2, extensions -->
 - **R83** (decided) When resume finds a checkpoint whose work is finished with nothing left over, the developer is asked whether to delete it.
   <!-- ail sdd.from: UC2, E37, E81; sdd.decided-by: Council 2026-12-24 -->
-- **R84** (decided) When resume finds only completed checkpoints and no unfinished plan file, the developer is asked whether to delete them.
-  <!-- ail sdd.from: UC2, E39; sdd.decided-by: Council 2026-12-24 -->
-- **R112** (derived) Resume given nothing opens the only unfinished checkpoint.
+- **R84** (decided) When resume given no name finds only completed checkpoints and no unfinished plan file, the developer is asked whether to delete them.
+  <!-- ail sdd.from: UC2, E39; sdd.decided-by: Council 2026-12-24, Council 2026-12-27 -->
+- **R112** (derived) Resume given nothing opens the only unfinished checkpoint or plan file.
   <!-- ail sdd.from: UC2, resume-ref, E28 -->
-- **R113** (decided) Resume given nothing asks which one when several are unfinished and someone can answer.
-  <!-- ail sdd.from: UC2, resume-ref, E27, E65; sdd.decided-by: Council 2026-12-25 -->
+- **R113** (decided) Resume given nothing asks which one when several checkpoints or plan files are unfinished and someone can answer.
+  <!-- ail sdd.from: UC2, resume-ref, E27, E65; sdd.decided-by: Council 2026-12-25, Council 2026-12-27 -->
 - **R114** (derived) Given another repository's path, resume opens none of its checkpoints.
   <!-- ail sdd.from: UC2, resume-ref, E24 -->
-- **R115** (derived) The reply that stops on a branch is worded distinctly for another worktree and for no checkout, and stably enough for a tool to read.
+- **R115** (derived) The reply that stops on the branch is worded one way for another worktree and another way for no checkout, the same in every run, so a tool can tell them apart.
   <!-- ail sdd.from: UC2, resume, readme, E31 -->
 - **R116** (derived) A stop on a branch cannot be overridden.
   <!-- ail sdd.from: UC2, resume, readme, E31 -->
-- **R117** (derived) A resume does not mark a completed checkpoint resumed until the developer agrees.
+- **R117** (derived) A resume neither marks resumed nor works on a completed checkpoint until the developer agrees.
   <!-- ail sdd.from: UC2, resume, E70, E82, E83 -->
-- **R118** (derived) A resume does not mark a checkpoint that depends on an unfinished one resumed until the developer agrees.
+- **R118** (derived) A resume neither marks resumed nor works on a checkpoint that depends on an unfinished one until the developer agrees.
   <!-- ail sdd.from: UC2, resume, E34, E35, E86 -->
-- **R119** (derived) A resume does not mark a checkpoint whose branch has new or rewritten history resumed until the developer agrees.
+- **R119** (derived) A resume neither marks resumed nor works on a checkpoint whose branch has new or rewritten history until the developer agrees, unless the commits already met its goal.
   <!-- ail sdd.from: UC2, resume, E34, E35, E86 -->
-- **R120** (derived) A resume does not mark a checkpoint missing a recorded uncommitted change resumed until the developer agrees.
+- **R120** (derived) A resume neither marks resumed nor works on a checkpoint missing a recorded uncommitted change until the developer agrees.
   <!-- ail sdd.from: UC2, resume, E34, E35, E86 -->
 - **R121** (derived) The opening summary of a resume gives the work and its goal, what is done, what is left, and the next step with any open question that blocks it.
   <!-- ail sdd.from: UC2, resume-ref -->
-- **R122** (derived) A resumed session does not reopen a settled decision without new evidence.
+- **R122** (derived) A resumed session reopens a settled decision only on new evidence, and one the developer made only after asking the developer.
   <!-- ail sdd.from: UC2, resume-ref -->
 - **R123** (derived) A resumed session does not retry a dead end without the condition it names.
   <!-- ail sdd.from: UC2, resume-ref -->
-- **R124** (derived) A command in a checkpoint that came from git is shown to the developer before it runs.
+- **R124** (derived) A command in a checkpoint read from a copy committed to git runs only after it was shown to the developer and the developer agreed.
   <!-- ail sdd.from: UC2, resume-ref -->
 - **R125** (derived) A resumed plan file stays the only record of its work.
   <!-- ail sdd.from: UC2, resume-ref, resume -->
@@ -190,11 +198,11 @@ flowchart TD
 - **R158** (derived) A resume that finds commits already met the goal goes on to finishing without taking the next action.
   <!-- ail sdd.from: UC2, resume-ref, E72 -->
 - **R163** (decided) Resume marks a finished checkpoint completed before asking whether to delete it, waiting for the developer to agree when another session resumed it.
-  <!-- ail sdd.from: UC2, resume-ref, E37, E81; sdd.decided-by: Council 2026-12-24 -->
+  <!-- ail sdd.from: UC2, resume-ref, E37, E81; sdd.decided-by: Council 2026-12-24, Council 2026-12-27 -->
 - **R164** (decided) With something left over, resume does not ask whether to delete the checkpoint.
   <!-- ail sdd.from: UC2, resume-ref, E71; sdd.decided-by: Council 2026-12-24 -->
 - **R165** (decided) A completed checkpoint opened by name, one that no unfinished plan file shares and no stop applies to, is offered for reopening before its deletion is asked about.
-  <!-- ail sdd.from: UC2, resume-ref, E70, E82, E83; sdd.decided-by: Council 2026-12-24, Council 2026-12-25 -->
+  <!-- ail sdd.from: UC2, resume-ref, E70, E82, E83; sdd.decided-by: Council 2026-12-24, Council 2026-12-25, Council 2026-12-27 -->
 - **R166** (decided) The question whether to delete completed checkpoints offers to delete all of them at once.
   <!-- ail sdd.from: UC2, resume-ref, E39; sdd.decided-by: Council 2026-12-24 -->
 - **R167** (decided) The question whether to delete completed checkpoints names each one and lets the developer delete only those picked.
@@ -229,11 +237,11 @@ flowchart TD
   <!-- ail sdd.from: UC2, resume-ref, E104, E107; sdd.decided-by: Council 2026-12-25 -->
 - **R191** (decided) After a plan file and a checkpoint are consolidated, resume goes on with the plan.
   <!-- ail sdd.from: UC2, resume-ref, E108, E109; sdd.decided-by: Council 2026-12-25 -->
-- **R192** (decided) With no one to ask, resume given nothing with several unfinished checkpoints opens none and lists them.
-  <!-- ail sdd.from: UC2, resume-ref, E110; sdd.decided-by: Council 2026-12-25 -->
+- **R192** (decided) With no one to ask, resume given nothing with several unfinished checkpoints or plan files opens none and lists them.
+  <!-- ail sdd.from: UC2, resume-ref, E110; sdd.decided-by: Council 2026-12-25, Council 2026-12-27 -->
 - **R194** (decided) Resuming a name that an unfinished plan file and a completed checkpoint share opens the plan.
   <!-- ail sdd.from: UC2, resume-ref, E113; sdd.decided-by: Council 2026-12-25 -->
-- **R207** (derived) A tool can mark a named checkpoint or plan file resumed without the checks a resume runs.
+- **R207** (derived) A tool can mark a checkpoint or plan file resumed, given its path, without the checks resume runs.
   <!-- ail sdd.from: UC2, cli -->
 - **R208** (derived) Resuming a finished plan file by its path opens it.
   <!-- ail sdd.from: UC2, resume, E25 -->
@@ -251,6 +259,30 @@ flowchart TD
   <!-- ail sdd.from: UC2, resume-ref, E29; sdd.decided-by: Council 2026-12-25 -->
 - **R214** (decided) Where the harness can move a session to another repository, the lines that move this session there and resume come after that command, as the way that keeps the current conversation.
   <!-- ail sdd.from: UC2, resume-ref, E29; sdd.decided-by: Council 2026-12-25 -->
+- **R215** (derived) Given a name that several other repositories have and this one does not, resume run in a repository asks which one, and with no one to answer opens none and lists them.
+  <!-- ail sdd.from: UC2, resume -->
+- **R216** (derived) Resuming a checkpoint file without the block of facts the capability reads is refused, and the file stays as it was.
+  <!-- ail sdd.from: UC2, resume -->
+- **R217** (derived) Marking a path resumed where there is no checkpoint or plan file is refused.
+  <!-- ail sdd.from: UC2, cli -->
+- **R218** (accepted) When a step another plugin adds to a resume fails, the resume goes on without it and the developer is told.
+  <!-- ail sdd.from: UC2, resume-ref; sdd.decided-by: Council 2026-12-27 -->
+- **R219** (decided) The checkpoints offered as outside this repository or folder are every other repository's and those that belong to none.
+  <!-- ail sdd.from: skill, save#UC1, UC2, E122; sdd.decided-by: Council 2026-12-25 -->
+- **R220** (decided) With no one to answer, the checkpoints outside are not offered.
+  <!-- ail sdd.from: skill, save#UC1, UC2, E124; sdd.decided-by: Council 2026-12-25 -->
+- **R221** (accepted) When a fresh session's resume given nothing finds no checkpoint and no unfinished plan file, the developer is asked whether to see the checkpoints outside this repository, or outside this folder when there is none, when someone can answer.
+  <!-- ail sdd.from: UC2, resume-ref, E121; sdd.decided-by: Council 2026-12-27 -->
+- **R222** (derived) When a session that has done work resumes given nothing and finds no checkpoint and no unfinished plan file, the same offer is made, when someone can answer.
+  <!-- ail sdd.from: UC2, resume-ref, E121 -->
+- **R223** (derived) A resumed plan file whose work is finished with nothing left over has its to-dos marked completed; it is not marked completed as a checkpoint is, and the developer is not asked whether to delete it.
+  <!-- ail sdd.from: UC2, resume-ref, E137 -->
+- **R224** (derived) A checkpoint the developer picks from the listing of another repository gets the lines to continue it there; when nothing is picked, the listing is all that is given.
+  <!-- ail sdd.from: UC2, resume-ref, E24 -->
+- **R225** (derived) When the developer consolidates and does not agree to delete the checkpoint, it is kept as it was and the work goes on in the plan file.
+  <!-- ail sdd.from: UC2, resume, E97, E109 -->
+- **R226** (derived) When a resumed plan file has something left over, the developer is told what and asked what to do.
+  <!-- ail sdd.from: UC2, resume-ref, E71 -->
 
 ## Open questions
 

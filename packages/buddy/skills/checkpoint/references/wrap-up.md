@@ -32,6 +32,11 @@ Remove only what this session made, and only once its work is proven landed: a m
 nothing uncommitted or unpushed, a temporary file or folder the session wrote, a process it started that nothing
 still needs. A squash or rebase merge counts when the pull request is merged and its head is the branch's tip.
 
+An agent this session started counts as its own: once its work landed, close that agent's session, then remove its worktree.
+Keep a worktree this session made and is in: git would remove it, and every later command here would fail. When its work
+landed, give the command that removes it later; it does not make the answer no. A merged branch this session made and
+has checked out goes too: switch to the default branch first, or detach when another worktree has it.
+
 Leave everything else and report it, including what another session made and what you cannot tell apart from it.
 
 ## 4. Keep what closing would lose
@@ -63,5 +68,5 @@ Before reporting done, check each of these against the result. Report any that f
   base branch, and a run that failed or has not finished is listed as left.
 - **C39.** A release is reported done only when the registry has the version.
 - **C40.** Everything left, an unchecked item included, names who has to act, and a no ends with an offer to finish it or to save a checkpoint.
-- **C41.** Nothing was removed that the session did not make or that was not proven landed, and the session is open.
+- **C41.** Nothing was removed that the session did not make, no work that was not proven landed, and no file or process still needed; the session is open.
 - **C42.** Every decision or finding only the conversation held was saved somewhere durable, or listed as left.

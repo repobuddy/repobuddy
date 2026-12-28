@@ -30,7 +30,7 @@ fresh session anywhere can continue: *enough to continue, nothing to relitigate.
    [complete.md](complete.md) for it: it is marked completed, or its leftovers are put to the user. Never
    delete it here. An abandoned topic's to-dos are not leftovers. Where a live topic builds on a finished
    one, cite it in one line under `## Touched`. Drop tangents that left nothing to do. If no topic has
-   work left, write nothing: report and stop.
+   work left and no focus gives any, write nothing: report and stop.
 
    **Extension point `gather`.** Load `checkpoint.extensions` (see the skill's **References**) and, for a
    topic an extension owns, run its `gather` section now. Contract: [checkpoint.extensions.default.md](checkpoint.extensions.default.md).
@@ -50,12 +50,15 @@ fresh session anywhere can continue: *enough to continue, nothing to relitigate.
    does not commit the plan: report it as changed in the working tree.
 
 4. **Decide how many checkpoints to write.** Take the first rule that matches:
-   1. **The user gave a focus:** checkpoint only that topic, and report the others, by slug and `## NEXT`,
-      as left out.
-   2. **One live topic:** write one. Don't ask.
+   1. **The user gave a focus:** it is what the next session works on: a topic here, a new direction for one
+      (its `## NEXT`), or new work (save what this session knows, into the unfinished checkpoint that matches,
+      if any). Save only that, and report the others, by
+      slug and `## NEXT`, as left out. Ask only when two readings would save different
+      ones; with no one to ask, take the likelier and say so.
+   2. **One live topic:** write one, unasked.
    3. **Several:** ask whether to split them or keep them as one, showing each topic's slug, `## NEXT`
-      and dependencies, with a recommendation: **split** when they can be resumed separately (the usual
-      case); **keep as one** when each has a step or two one sitting clears, or they form one chain.
+      and dependencies, with a recommendation: **split** when they can be resumed separately (usual);
+      **keep as one** when each has a step or two one sitting clears, or they form one chain.
    4. **No one to ask:** split topics that can be resumed separately, however short, keep a chain as one, and
       report which and why. Kept as one, `## NEXT`
       holds the first topic's action and `## Remaining topics` the others', in order.
@@ -73,30 +76,30 @@ fresh session anywhere can continue: *enough to continue, nothing to relitigate.
    is merged in step 6: `write` moves one from the common git dir or the store's root; for one in the
    checkout's `.agents/repobuddy/checkpoints/`, remove the old file with plain `rm` unless git tracks it.
 
-6. **Write each checkpoint** in the format below, action first, history after, through the script, never
+6. **Write each checkpoint** in the format below, through the script, never
    a file tool (only the script knows the path and moves an older copy):
 
    ```sh
-   node <this-skill-dir>/scripts/repobuddy.mjs checkpoint write <slug> [<checkout worked in>] [--home] [--resumed-at <at> [--keep-resumed]] [--continues <old-slug>] <<'CHECKPOINT'
+   node <this-skill-dir>/scripts/repobuddy.mjs checkpoint write <slug> [<checkout worked in>] [--home] [--resumed-at <at> [--keep-resumed]] [--keep-branch] [--continues <old-slug>] <<'CHECKPOINT'
    <the checkpoint>
    CHECKPOINT
    ```
 
-   It sets `repo`, `branch` and `commit` from that checkout, a worktree included, `updated` to now and keeps
+   It sets `repo`, `branch` and `commit` from that checkout, `updated` to now and keeps
    `created`, removes a `resumed:` block, and prints the path. Exit 2 means a bad slug or a missing front
-   matter, `## NEXT` or `## Not in git`: fix the text and run it again. Pass `--resumed-at` with the `at`
+   matter, `## NEXT` or `## Not in git`: fix it and rerun. Pass `--resumed-at` with the `at`
    this session's resume printed, and `--keep-resumed` too only to rewrite it mid-session as resume's step 6
-   does: it keeps the `resumed:` block. Exit 1 says another session resumed the file since: warn the user and
-   ask before running it again with `--force`; with no one to ask, merge, force, and say so.
+   does: it keeps the `resumed:` block. Exit 1 says another session resumed the file since: ask the user before
+   rerunning with `--force`; with no one to ask, merge, force, and say so.
 
    `--continues <old-slug>`, once per finished checkpoint this one carries on from, merges that one's
-   `## Settled decisions` and `## Dead ends` into the file written, so `prune` can delete it without
-   losing them.
+   `## Settled decisions` and `## Dead ends` into the file written, so `prune` loses nothing.
 
-   **Merge into a matched checkpoint; don't overwrite it.** Read it first with `checkpoint show`, as step 1 does, and keep its settled decisions
+   **Merge into a matched checkpoint; don't overwrite it.** Read it first with `checkpoint show`, and keep its settled decisions
    and dead ends (a dead end stays unless this session reopened it with evidence). Rewrite `## NEXT`,
    `## Remaining steps` and `## Not in git` from now, add this session's finished parts, decisions, dead
-   ends and open questions, and drop the questions it answered.
+   ends and open questions, and drop the questions it answered. Pass `--keep-branch` when this
+   session did no work on that checkpoint's branch.
 
    When split, every checkpoint stands alone: copy a shared working method or decision into each that
    needs it, never point at a sibling (it is deleted when done). If a topic can't start until another is
@@ -127,7 +130,7 @@ fresh session anywhere can continue: *enough to continue, nothing to relitigate.
    `git log`; leave out `--message` only when it has none. It copies each checkpoint to
    `.agents/repobuddy/checkpoints/` and commits only those paths, leaving the user's work out. On a leaked
    absolute path, home folder, user or host name it prints each line, commits nothing, and exits 1:
-   rewrite the checkpoint and run again, or pass `--allow <word>` for a common word that only matches the
+   rewrite and rerun, or pass `--allow <word>` for a common word that only matches the
    user or host name. A checkpoint written to another repo or the home folder stays uncommitted; say so.
 
    **Extension point `offer`.** Run each loaded `offer` section for `save`, and put what it returns in the
@@ -195,6 +198,8 @@ self-referential (never explain how to resume), and not final-sounding (keep the
 - **C13.** With `--commit`, the commit's subject follows the repo's commit convention.
 - **C19.** When an extension owns the topic, its `sections` appear in the checkpoint between `## Working method` and
   `## Touched`, and its offers are in the report, not taken.
+- **C46.** When a step an extension added failed, the checkpoint was still saved and the reply names the failure.
+- **C47.** A focus on a new direction or new work became the `## NEXT`, and topics left out were named.
 - **C29.** With no one to ask, two topics that can be resumed separately got one checkpoint each.
 - **C30.** A mission plan was saved by this skill, not handed to another command.
 - **C26.** A checkpoint that carries on from a finished one has a new slug and holds that one's settled

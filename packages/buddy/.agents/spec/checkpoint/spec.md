@@ -18,6 +18,7 @@ metadata:
   ail.imports.commit: ../../../src/checkpoint/commit.ts
   ail.imports.repobuddy: https://github.com/repobuddy/repobuddy
   ail.imports.save-spec: ./save/spec.md
+  ail.imports.bare: ./bare/spec.md
 ---
 
 # checkpoint: a developer stops unfinished work and a later session continues it
@@ -49,7 +50,7 @@ The criteria describe what `main` does.
   <!-- ail sdd.from: store -->
 - **K6** (derived) **older places**: where earlier versions kept checkpoints, and where a committed copy sits: the repository's common git folder, the store's top level, and a folder inside the checkout.
   <!-- ail sdd.from: list, store -->
-- **K7** (derived) **plan file**: a plan of the checkout written by another tool (Cursor's plan mode, an SDD mission), with a list of to-dos.
+- **K7** (derived) **plan file**: a plan of the checkout written by another tool (Cursor's plan mode, an SDD mission), with a list of to-dos. It is unfinished while a to-do is neither completed nor cancelled and its status does not say the plan is over: completed, done, landed, cancelled or abandoned.
   <!-- ail sdd.from: list -->
 - **K8** (derived) **resumed mark**: what a resume writes into a checkpoint to say which session holds it and since when.
   <!-- ail sdd.from: write -->
@@ -81,8 +82,8 @@ The criteria describe what `main` does.
 
 - **N1** (approved) Restoring a harness's conversation transcript: a checkpoint records the state of the work, not the conversation.
   <!-- ail sdd.from: readme; sdd.decided-by: Council 2026-12-24 -->
-- **N2** (decided) Switching a branch, making a worktree, or moving the session into any folder but a worktree of its own repository that has the checkpoint's branch checked out.
-  <!-- ail sdd.from: resume-ref; sdd.decided-by: Council 2026-12-24, Council 2026-12-25 -->
+- **N2** (decided) Switching a branch, making a worktree, or moving the session into any folder but a worktree of its own repository that has the checkpoint's branch checked out; the one switch made is a wrap-up's, off a merged branch the session made, to remove it.
+  <!-- ail sdd.from: resume-ref; sdd.decided-by: Council 2026-12-24, Council 2026-12-25, Council 2026-12-27 -->
 - **N3** (approved) Carrying uncommitted changes with a checkpoint.
   <!-- ail sdd.from: save; sdd.decided-by: Council 2026-12-24 -->
 - **N4** (approved) Deleting a checkpoint because of its age or because its branch was merged.
@@ -111,14 +112,16 @@ The criteria describe what `main` does.
 | [carry](carry/spec.md) |  | One commit holds copies of them and nothing else. |
 | [resume](resume/spec.md) |  | The session sums up the work, takes the recorded next action, and keeps what was settled. |
 | [list](list/spec.md) |  | Every checkpoint in scope is shown with its next action, and nothing changes. |
-| [finish](finish/spec.md) |  | The checkpoint is marked completed and kept. |
+| [finish](finish/spec.md) |  | Finished work is marked completed and kept, and deleted only when the developer agrees or a tool deletes it by name. |
 | [wrap-up](wrap-up/spec.md) |  | The developer is told whether the session can be closed. |
+| [bare](bare/spec.md) |  | A developer who names the skill and nothing else gets the action that fits the session. |
 
-### **UC8** (derived) — Ask what checkpoint does (A1)
+### **UC8** — Ask what checkpoint does (A1)
 
 <!-- ail sdd.from: skill; sdd.serves: G1 -->
+(derived)
 
-- Trigger (derived) the developer asks for help, or invokes the skill with nothing to tell which action is meant.
+- Trigger (derived) the developer asks for help, or asks the skill for something no action fits.
   <!-- ail sdd.from: skill -->
 - Entry node (derived) `named`
   <!-- ail sdd.from: skill -->
@@ -129,88 +132,39 @@ The criteria describe what `main` does.
 - Success (derived) the actions are listed and the developer is asked which one.
   <!-- ail sdd.from: skill -->
 - Extensions:
-  - **UC8.1** (decided) The session is outside every repository with nothing to save: the help comes with an offer to show the checkpoints elsewhere, when someone can answer.
-    <!-- ail sdd.from: skill; sdd.decided-by: Council 2026-12-25 -->
   - **UC8.2** (decided) The help is shown in a session that has done work and no one can answer: nothing is asked.
     <!-- ail sdd.from: skill; sdd.decided-by: Council 2026-12-25 -->
 
 ## Decision graph
 
-A bare or help invocation of the skill:
+A help invocation of the skill; [bare](bare/spec.md) holds the call with nothing else asked:
 
 ```mermaid
 flowchart TD
   named{What was asked?}
-  named -->|E1: help| helpOut{Actions listed. Someone to answer?}
+  named -->|E1: help, or something no action fits| helpOut{Actions listed. Someone to answer?}
   helpOut -->|E111: yes| asked1[developer asked which]
   helpOut -->|E112: no| shownOnly[nothing asked]
-  named -->|E2: nothing else| worked{Any earlier request or tool use in this session?}
-  worked -->|E3: none| toResume[resume]
-  worked -->|E4: some| tosave{Work to save?}
-  tosave -->|E5: yes| toSave[saved, the same topic's checkpoint updated]
-  tosave -->|E6: no| own{Stayed on the goal of its one unfinished checkpoint?}
-  onlyDone{In a repository with only completed checkpoints and no unfinished plan file?}
-  onlyDone -->|E80: yes| bareDelete[developer asked which to delete]
-  onlyDone -->|E84: no| left{In a repository?}
-  own -->|E76: yes| toFinish[that checkpoint saved, and finished when nothing is left]
-  own -->|E117: no| anyList{Any checkpoint of its own unfinished, or any checkpoint or plan file of this repository?}
-  anyList -->|E118: yes| listed[listed, its own first, told to clear first, none opened]
-  anyList -->|E119: no| onlyDone
-  left -->|E8: yes, finished plan files aside| outsideAsk{Told nothing to save: see checkpoints outside this repository?}
-  outsideAsk -->|E87: yes| outsideShown[those checkpoints shown]
-  outsideAsk -->|E88: no| toEmptySave[nothing more]
-  outsideAsk -->|E100: no one to answer| toEmptySave
-  left -->|E69: not in a repository| helpOutside{Someone to answer?}
-  helpOutside -->|E98: yes| helpOffer{Help shown: see the checkpoints outside this folder?}
-  helpOffer -->|E101: yes| outsideShown
-  helpOffer -->|E102: no| helpOut
-  helpOutside -->|E99: no| shownOnly
 ```
 
 ## Criteria
 
 ### UC8
 
-- **R14** (decided) With the skill named and nothing else asked, in a session with work to save, that work is saved.
-  <!-- ail sdd.from: save-spec#UC1, skill, E2, E4, E5; sdd.decided-by: Council 2026-12-24 -->
-- **R80** (decided) With the skill named and nothing else asked, a session that is new or just cleared, with no earlier request and no tool use, resumes.
-  <!-- ail sdd.from: save-spec#UC1, skill, E3; sdd.decided-by: Council 2026-12-25 -->
-- **R231** (decided) With the skill named and nothing else asked, a session that has done work, with no work left to save, that did not stay on the goal of the one unfinished checkpoint it resumed or wrote, lists the unfinished checkpoints when there is any: its own first, wherever they are filed, then every other checkpoint and plan file of this repository.
-  <!-- ail sdd.from: save-spec#UC1, skill, repobuddy#1099, E6, E117, E118; sdd.decided-by: Council 2026-12-27 -->
-- **R232** (decided) That list tells the developer to clear the session first with `/clear`, and gives for each checkpoint the line that resumes it.
-  <!-- ail sdd.from: save-spec#UC1, skill, repobuddy#1099, E118; sdd.decided-by: Council 2026-12-27 -->
-- **R233** (decided) That call opens no checkpoint in the current session, whether or not someone can answer.
-  <!-- ail sdd.from: save-spec#UC1, skill, repobuddy#1099, E118; sdd.decided-by: Council 2026-12-27 -->
-- **R82** (decided) With the skill named and nothing else asked, a session in a repository that has done work, with no work left to save, no unfinished checkpoint that it resumed or wrote, and no checkpoint and no unfinished plan file of this repository, is told there is nothing to save and, when there is someone to answer, asked whether to see the checkpoints outside this repository.
-  <!-- ail sdd.from: save-spec#UC1, skill, save, E6, E8, E117, E119, E84, E87, E88, E100; sdd.decided-by: Council 2026-12-25 -->
-- **R153** (decided) When a bare invocation saves a topic that an unfinished checkpoint holds, that checkpoint is updated.
-  <!-- ail sdd.from: save-spec#UC1, E5; sdd.decided-by: Council 2026-12-24, Council 2026-12-25 -->
-- **R156** (decided) With the skill named and nothing else asked, a session with no work left to save that stayed on the goal of the one unfinished checkpoint it resumed or wrote saves that checkpoint first, one filed for another repository too, which finishes it when nothing is left.
-  <!-- ail sdd.from: save-spec#UC1, skill, E76; sdd.decided-by: Council 2026-12-25 -->
-- **R157** (decided) With the skill named and nothing else asked, a session outside every repository that has done work, with no work to save and no unfinished checkpoint that it resumed or wrote, is shown the help.
-  <!-- ail sdd.from: save-spec#UC1, skill, E69, E117, E119, E84, E98, E99, E102; sdd.decided-by: Council 2026-12-24, Council 2026-12-25 -->
-- **R162** (decided) With the skill named and nothing else asked, a session in a repository that has done work, with no work left to save, no unfinished checkpoint that it resumed or wrote, and only completed checkpoints and no unfinished plan file of this repository left, asks the developer whether to delete them.
-  <!-- ail sdd.from: save-spec#UC1, skill, E80, E117, E119; sdd.decided-by: Council 2026-12-24, Council 2026-12-25 -->
 - **R56** (derived) Help names each action: save, resume, list, prune, wrap-up and help.
   <!-- ail sdd.from: UC8, skill, E1 -->
 - **R77** (decided) After the help, the developer is asked which action to take, when someone can answer.
   <!-- ail sdd.from: UC8, skill, E1, E111; sdd.decided-by: Council 2026-12-25 -->
 - **R152** (derived) Help changes no file.
   <!-- ail sdd.from: UC8, skill, E1 -->
-- **R185** (decided) With the skill named and nothing else asked, a session outside every repository that has done work, with no work to save and no unfinished checkpoint that it resumed or wrote, is offered the checkpoints outside the folder along with the help, when there is someone to answer.
-  <!-- ail sdd.from: UC8, skill, E98; sdd.decided-by: Council 2026-12-25 -->
-- **R186** (decided) The checkpoints offered as outside this repository or folder are every other repository's and those that belong to none.
-  <!-- ail sdd.from: UC8, skill, E87, save-spec#UC1, E101; sdd.decided-by: Council 2026-12-25 -->
-- **R187** (decided) With no one to answer, the checkpoints outside are not offered.
-  <!-- ail sdd.from: UC8, skill, E99, E100, save-spec#UC1; sdd.decided-by: Council 2026-12-25 -->
 - **R193** (decided) When the help is shown in a session that has done work and no one can answer, nothing is asked.
-  <!-- ail sdd.from: UC8, skill, E112, E99; sdd.decided-by: Council 2026-12-25 -->
+  <!-- ail sdd.from: UC8, skill, E112; sdd.decided-by: Council 2026-12-25 -->
 
 ### Store
 
 - **R15** (derived) Every clone and worktree of a repository whose origin is on a server reads and writes the same folder of the store.
   <!-- ail sdd.from: save-spec#UC1, store -->
-- **R16** (derived) Repositories whose origins differ in host or path, such as a fork and its upstream or the same owner and name on two hosts, keep separate folders.
+- **R16** (derived) Repositories whose origins differ in host or path, other than in letter case or port, such as a fork and its upstream or the same owner and name on two hosts, keep separate folders.
   <!-- ail sdd.from: save-spec#UC1, store -->
 - **R17** (derived) A repository with no origin on a server has a folder of its own, shared by its worktrees.
   <!-- ail sdd.from: save-spec#UC1, store -->
@@ -229,11 +183,11 @@ flowchart TD
 
 ## Open questions
 
-None. The Council closed Q25 on 2026-12-27 in [repobuddy#1099](https://github.com/repobuddy/repobuddy/issues/1099): R231, R232 and R233 hold the decision.
+None. The Council closed Q25 on 2026-12-27 in [repobuddy#1099](https://github.com/repobuddy/repobuddy/issues/1099): [bare](bare/spec.md) holds the decision.
 
 ## References
 
-Research: skipped, this spec starts an existing feature from its code and changes neither what it is nor who it is for.
+Research: skipped, this spec starts an existing feature from its code and changes neither what it is nor who it is for. [wrap-up](wrap-up/spec.md) was added from [repobuddy#1104](https://github.com/repobuddy/repobuddy/issues/1104), a need its owner met; what it needs of a harness transcript was checked against the ones Claude Code keeps on disk.
 
 - [Checkpoint skill](../../../skills/checkpoint/README.md) and its [eval cases](../../../skills/checkpoint/evals/evals.yaml).
 - [Skill page](../../../../../website/src/content/docs/skills/checkpoint.md) and [command page](../../../../../website/src/content/docs/cli/skill-scripts/checkpoint.md).

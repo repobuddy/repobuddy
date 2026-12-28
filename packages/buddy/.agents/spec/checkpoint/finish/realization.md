@@ -183,11 +183,6 @@ which calls one module.
 - **R140.5** (derived) caller -> complete: integration test `src/checkpoint/complete.spec.ts` `is reopened by a rewrite`.
   <!-- ail sdd.from: complete -->
 
-## R141
-
-- **R141.1** (derived) caller -> skill: [skill intent](../../../../skills/checkpoint/checkpoint.spec.md#intent). Tests: checkpoint cases `resume-goal-leftovers`.
-  <!-- ail sdd.from: skill -->
-
 ## R142
 
 - **R142.1** (derived) caller -> skill: [skill intent](../../../../skills/checkpoint/checkpoint.spec.md#intent). Tests: checkpoint cases `prune-dry-run`, `prune-confirm`.
@@ -282,3 +277,38 @@ which calls one module.
 
 - **R204.1** (derived) caller -> skill: [skill intent](../../../../skills/checkpoint/checkpoint.spec.md#intent).
   <!-- ail sdd.from: skill -->
+
+## R205
+
+- **R205.1** (derived) caller -> prune: [prune intent](../../../../src/checkpoint/prune.spec.md#intent).
+  <!-- ail sdd.from: prune -->
+
+## R206
+
+- **R206.1** (derived) caller -> prune: [prune intent](../../../../src/checkpoint/prune.spec.md#intent).
+  <!-- ail sdd.from: prune -->
+
+## R207
+
+- **R207.1** (derived) caller -> complete: [complete intent](../../../../src/checkpoint/complete.spec.md#intent).
+  <!-- ail sdd.from: complete -->
+
+## R208
+
+- **R208.1** (derived) caller -> complete: [complete intent](../../../../src/checkpoint/complete.spec.md#intent). Tests: none.
+  <!-- ail sdd.from: complete -->
+
+## R209
+
+- **R209.1** (derived) caller -> delete: [delete intent](../../../../src/checkpoint/delete.spec.md#intent). Tests: none.
+  <!-- ail sdd.from: delete -->
+
+## R210
+
+- **R210.1** (derived) caller -> delete: [delete intent](../../../../src/checkpoint/delete.spec.md#intent). Tests: see the code spec.
+  <!-- ail sdd.from: delete -->
+
+## R211
+
+- **R211.1** (derived) caller -> delete: [delete intent](../../../../src/checkpoint/delete.spec.md#intent). Tests: see the code spec.
+  <!-- ail sdd.from: delete -->

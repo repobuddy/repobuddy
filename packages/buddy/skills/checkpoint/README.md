@@ -47,27 +47,25 @@ The skill hands back lines in the same form. Sources are in [`references/command
 
 Natural phrasing routes too: "let's stop here" saves a checkpoint, "pick up the auth refactor" resumes, "what checkpoints do I have" lists them, "clean up finished checkpoints" prunes them, "can we close this session?" wraps up.
 
-A bare `/checkpoint` runs `resume` in a new or just-cleared session. Otherwise it runs `save` when the session has
-work left. A session that resumed or wrote exactly one unfinished checkpoint and stayed on its goal updates or
-finishes that one, with no prompt and no new file. With nothing to save:
+A bare `/checkpoint` does the one thing that fits the session. In a new or just-cleared session it runs `resume`; with
+nothing to resume here, it offers to list the checkpoints elsewhere. In a session with work, it takes the first that applies:
 
-- it lists the unfinished checkpoints, the session's own first, and asks you to `/clear` the session and then
-  resume one with the line shown. It opens none in the current session;
-- outside a repo, with none of the session's own, it shows the help and offers to list the checkpoints elsewhere;
-- with only completed checkpoints, it asks whether to delete them, all or some;
-- with none, it offers to list the checkpoints outside the repo.
+- work not saved yet, or changed since it was saved, is saved;
+- unfinished checkpoints are listed, the session's own first, after any whose goal is met are marked completed. It asks
+  you to `/clear` the session and then resume one with the line shown, and opens none in the current session;
+- with nothing unfinished, it runs `wrap-up`, which says whether the session can be closed.
 
-With no one to ask, it deletes and lists nothing. The name differs from the `/resume` built into Claude Code, Codex,
+The name differs from the `/resume` built into Claude Code, Codex,
 Copilot CLI and Gemini CLI. In Claude Code the bare `/checkpoint` is still taken by `/rewind`, hence the table.
 
 ## Keep a checkpoint current automatically
 
-The skill can't wake itself, but Claude Code can run it on a schedule, and a bare invocation in a
-one-checkpoint session needs no answer, so it runs unattended.
+The skill can't wake itself, but Claude Code can run it on a schedule. `save` in a session with one topic needs no
+answer, so it runs unattended.
 
 - **On an interval or when idle: `/loop`.** In a session on one checkpoint, type
-  `/loop 20m /repobuddy:checkpoint`. The prompt fires every 20 minutes while the session is idle, and each
-  firing updates the checkpoint. Without an interval, `/loop /repobuddy:checkpoint` lets the model pace
+  `/loop 20m `/repobuddy:checkpoint` (pnpm install: `pnpm-repobuddy-checkpoint`) save`. The prompt fires every 20 minutes while the session is idle, and each
+  firing updates the checkpoint. Without an interval, `/loop `/repobuddy:checkpoint` (pnpm install: `pnpm-repobuddy-checkpoint`) save` lets the model pace
   itself with a scheduled wakeup. The loop lives only as long as the session.
 - **After each turn: a `Stop` hook.** A hook runs a shell command, not a skill, so it can only ask the
   model to run the skill. Add this to `.claude/settings.local.json`; the command prints the block
@@ -81,7 +79,7 @@ one-checkpoint session needs no answer, so it runs unattended.
           "hooks": [
             {
               "type": "command",
-              "command": "jq -e '.stop_hook_active' >/dev/null && exit 0; echo '{\"decision\":\"block\",\"reason\":\"Run /repobuddy:checkpoint to update this session checkpoint.\"}'"
+              "command": "jq -e '.stop_hook_active' >/dev/null && exit 0; echo '{\"decision\":\"block\",\"reason\":\"Run /repobuddy:checkpoint save to update this session checkpoint.\"}'"
             }
           ]
         }
@@ -92,7 +90,7 @@ one-checkpoint session needs no answer, so it runs unattended.
 
   This costs a model turn after every reply, so prefer `/loop` unless you want an update each turn.
   A `PreCompact` hook the same way saves state just before auto-compact.
-- Other harnesses: use their own scheduler or hook to submit the same bare prompt, where they have one.
+- Other harnesses: use their own scheduler or hook to submit the same prompt, where they have one.
 
 Both suit a session on one topic. With several live topics, `save` asks whether to split them, which can stall an
 unattended run.
@@ -104,7 +102,8 @@ competes with this one on triggering. It extends the reference `checkpoint.exten
 in its own reference) and repeats the heading of each extension point it fills. Its own command then redirects: `/sdd save`
 runs `/repobuddy:checkpoint save`.
 
-An extension adds to a subcommand and never replaces it. A point takes effect only for a topic the extension owns, and
+An extension adds to a subcommand and never replaces it. When one fails, the save or resume goes on without it and
+says so. A point takes effect only for a topic the extension owns, and
 an empty point does nothing. The default is [`checkpoint.extensions.default.md`](references/checkpoint.extensions.default.md).
 
 | Point | Runs | Receives | Returns |
@@ -131,7 +130,8 @@ an empty point does nothing. The default is [`checkpoint.extensions.default.md`]
    and that one's settled decisions and dead ends are merged into it.
 3. When more than one topic has work left, shows each one with its slug and next step and asks
    whether to write one checkpoint per topic or keep them in one, with a recommendation. With one live
-   topic it doesn't ask. With a focus argument it checkpoints only that topic and names the others it
+   topic it doesn't ask. A focus says what the next session works on: one of
+   the topics, a new direction for one, or new work. It checkpoints only that, and names the others it
    left out. In a run with no one to ask, it splits the topics that can be resumed separately, keeps a chain
    as one, and says why.
    A topic that matches an unfinished plan file (`.cursor/plans/`, or an SDD mission's `.agents/plans/`) is
@@ -179,7 +179,9 @@ close this session?" and "is anything left?" route to it; "wrap up for now", "pa
    partial.
 2. Reads each item's live state, following it to where it takes effect: a release is done when the registry has the
    version, not when its pull request merged.
-3. Removes what the session made and whose work has landed. It never touches what another session made.
+3. Removes what the session made and whose work has landed. It never touches what another session made. It keeps the worktree the session is in
+   and gives the command that removes it later. An agent the session started counts
+   as its own.
 4. Saves a decision or finding that only the conversation holds, asking first where others would see it.
 5. Answers yes or no, then lists what is left and who has to act. A remote branch whose work has merged is mentioned,
    but does not make the answer no. On a no, it offers to finish an item or save a
@@ -187,7 +189,7 @@ close this session?" and "is anything left?" route to it; "wrap up for now", "pa
 
 ## No `update`
 
-`save` is the update; a bare invocation in a one-checkpoint session runs it for you. A topic that matches an existing checkpoint is merged into it, and `resume` keeps
+`save` is the update, and a bare invocation runs it when work moved on since it was saved. A topic that matches an existing checkpoint is merged into it, and `resume` keeps
 the checkpoint current as it works. "Update the checkpoint" routes to `save`.
 
 ## `list`

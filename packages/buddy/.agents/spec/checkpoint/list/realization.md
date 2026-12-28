@@ -200,8 +200,33 @@ which calls one module.
 - **R201.1** (derived) caller -> skill: [skill intent](../../../../skills/checkpoint/checkpoint.spec.md#intent).
   <!-- ail sdd.from: skill -->
 
+## R202
+
+- **R202.1** (derived) caller -> list: [list intent](../../../../src/checkpoint/list.spec.md#intent).
+  <!-- ail sdd.from: list -->
+
 ## Untraced
 
 - R39
 - R178
 - R42
+
+## R203
+
+- **R203.1** (derived) caller -> list: [list intent](../../../../src/checkpoint/list.spec.md#intent). Tests: none.
+  <!-- ail sdd.from: list -->
+
+## R204
+
+- **R204.1** (derived) caller -> show: [show intent](../../../../src/checkpoint/show.spec.md#intent). Tests: see the code spec.
+  <!-- ail sdd.from: show -->
+
+## R205
+
+- **R205.1** (derived) caller -> show: [show intent](../../../../src/checkpoint/show.spec.md#intent). Tests: see the code spec.
+  <!-- ail sdd.from: show -->
+
+## R206
+
+- **R206.1** (derived) caller -> show: [show intent](../../../../src/checkpoint/show.spec.md#intent). Tests: none.
+  <!-- ail sdd.from: show -->

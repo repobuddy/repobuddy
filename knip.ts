@@ -127,6 +127,9 @@ const config: KnipConfig = {
 		// Skill scaffold templates: an agent copies them into a consumer's repo,
 		// so nothing here imports them.
 		'packages/buddy/skills/*/assets/**',
+		// Eval case files: copied into a throwaway repository for each run, never
+		// imported here.
+		'packages/buddy/skills/*/evals/**/files/**',
 		// Recorded bench pilots: another repo's task-set checks, kept as a record and
 		// run only in that repo.
 		'.agents/aced/bench/*/pilots/**',
