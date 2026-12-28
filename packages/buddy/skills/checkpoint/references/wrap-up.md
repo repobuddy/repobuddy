@@ -35,7 +35,7 @@ still needs. A squash or rebase merge counts when the pull request is merged and
 An agent this session started counts as its own: once its work landed, close that agent's session, then remove its worktree.
 Keep a worktree this session made and is in: git would remove it, and every later command here would fail. When its work
 landed, give the command that removes it later; it does not make the answer no. A merged branch this session made and
-has checked out goes too: switch to the default branch first.
+has checked out goes too: switch to the default branch first, or detach when another worktree has it.
 
 Leave everything else and report it, including what another session made and what you cannot tell apart from it.
 
