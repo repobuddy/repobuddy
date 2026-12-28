@@ -201,6 +201,20 @@ describe('writeCheckpoint', () => {
 		expect(parseCheckpoint(readFileSync(path, 'utf8')).fields['branch']).toBe('main')
 	})
 
+	it.each([
+		['no commit', 'branch: feat\n', { branch: 'feat', commit: 'none' }],
+		['no branch', '', { branch: 'main' }],
+	])('with keepBranch, handles an earlier file with %s', (_name, fields, expected) => {
+		const { root, home } = makeRepo()
+		const folder = repoStore(root, home)
+		mkdirSync(folder, { recursive: true })
+		writeFileSync(join(folder, 'fix-it.md'), TEXT.replace('branch: main\n', fields))
+
+		const path = writeCheckpoint({ slug: 'fix-it', content: TEXT, cwd: root, home, keepBranch: true })
+
+		expect(parseCheckpoint(readFileSync(path, 'utf8')).fields).toMatchObject(expected)
+	})
+
 	it('needs resumedAt to keep the resumed block', () => {
 		const { root, home } = makeRepo()
 		expect(() => writeCheckpoint({ slug: 'fix-it', content: TEXT, cwd: root, home, keepResumed: true })).toThrow(
