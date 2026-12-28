@@ -109,7 +109,7 @@ flowchart TD
   agrees -->|E35: no| notResumed[not marked resumed]
   agrees -->|E36: yes| done
   done -->|E37: yes, a checkpoint with nothing left over| markDone[marked completed]
-  done -->|E137: yes, a plan file| planDone[its to-dos marked completed, nothing deleted]
+  done -->|E137: yes, a plan file with nothing left over| planDone[its to-dos marked completed, nothing deleted]
   markDone -->|E81: then| askDelete
   done -->|E71: yes, with something left over| owed[told what is left over and asked]
   done -->|E38: no| goOn[marked resumed and continued]
@@ -181,7 +181,7 @@ flowchart TD
   <!-- ail sdd.from: UC2, resume, E34, E35, E86 -->
 - **R121** (derived) The opening summary of a resume gives the work and its goal, what is done, what is left, and the next step with any open question that blocks it.
   <!-- ail sdd.from: UC2, resume-ref -->
-- **R122** (derived) A resumed session does not reopen a settled decision without new evidence, nor one the developer made without asking.
+- **R122** (derived) A resumed session reopens a settled decision only on new evidence, and one the developer made only after asking the developer.
   <!-- ail sdd.from: UC2, resume-ref -->
 - **R123** (derived) A resumed session does not retry a dead end without the condition it names.
   <!-- ail sdd.from: UC2, resume-ref -->
@@ -275,9 +275,9 @@ flowchart TD
   <!-- ail sdd.from: UC2, resume-ref, E121; sdd.decided-by: Council 2026-12-27 -->
 - **R222** (derived) When a session that has done work resumes given nothing and finds no checkpoint and no unfinished plan file, the same offer is made, when someone can answer.
   <!-- ail sdd.from: UC2, resume-ref, E121 -->
-- **R223** (derived) A resumed plan file whose work is finished has its to-dos marked completed; it is not marked completed as a checkpoint is, and the developer is not asked whether to delete it.
+- **R223** (derived) A resumed plan file whose work is finished with nothing left over has its to-dos marked completed; it is not marked completed as a checkpoint is, and the developer is not asked whether to delete it.
   <!-- ail sdd.from: UC2, resume-ref, E137 -->
-- **R224** (derived) The listing of another repository's checkpoints gives the lines to continue one only once the developer picks it.
+- **R224** (derived) A checkpoint the developer picks from the listing of another repository gets the lines to continue it there.
   <!-- ail sdd.from: UC2, resume-ref, E24 -->
 - **R225** (derived) When the developer consolidates and does not agree to delete the checkpoint, it is kept as it was and the work goes on in the plan file.
   <!-- ail sdd.from: UC2, resume, E97, E109 -->

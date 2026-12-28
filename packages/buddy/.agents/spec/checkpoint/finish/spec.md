@@ -61,9 +61,9 @@ The terms of the parent project spec, [checkpoint: a developer stops unfinished 
 - Success (derived) the completed checkpoints the developer agreed to, or the one a tool named, are deleted.
   <!-- ail sdd.from: prune-ref, prune -->
 - Extensions:
-  - **UC6.1** (derived) Nothing is completed: the developer is told, and nothing is deleted.
+  - **UC6.1** (derived) A prune finds nothing completed: the developer is told, and nothing is deleted.
     <!-- ail sdd.from: prune-ref, prune -->
-  - **UC6.2** (derived) The developer only wants to look, or there is no one to ask: nothing is deleted.
+  - **UC6.2** (derived) On a prune, the developer only wants to look, or there is no one to ask: nothing is deleted.
     <!-- ail sdd.from: prune-ref -->
   - **UC6.3** (derived) A branch is merged but its checkpoint is not marked: the checkpoint is finished first, and kept when something is left over.
     <!-- ail sdd.from: prune-ref -->

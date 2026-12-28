@@ -34,9 +34,13 @@ Judged 2026-12-27, checked against the skill and code: R52.
 
 Induced 2026-12-24 from prune-ref, prune at 4383ce92. Read out of what is on main; the Council has not stated or approved it. Replaced the line of UC6: "- Extensions (induced) none yet".
 
+Judged 2026-12-27, checked against the skill and code: R52 lets a tool delete one not completed.
+
 ## UC6.2
 
 Induced 2026-12-24 from prune-ref at 4383ce92. Read out of what is on main; the Council has not stated or approved it.
+
+Judged 2026-12-27, checked against the skill and code: R52 lets a tool delete with no one to ask.
 
 ## UC6.3
 

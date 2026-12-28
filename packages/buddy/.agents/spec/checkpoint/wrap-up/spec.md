@@ -70,7 +70,7 @@ flowchart TD
 
 - **R215** (decided) The first line of the answer says whether the session can be closed, yes or no.
   <!-- ail sdd.from: UC9, repobuddy#1104, wrap-up-ref, E127; sdd.decided-by: Council 2026-12-26 -->
-- **R216** (decided) The answer is yes when, and only when, nothing of the session's is left: no unfinished work, unanswered question, or decision or finding held only in the conversation; what the session did not make, was not asked for and did not promise does not count.
+- **R216** (decided) The answer is yes when, and only when, nothing of the session's is left: no unfinished work, unanswered question, or decision or finding held only in the conversation; what another session or person made does not count.
   <!-- ail sdd.from: UC9, repobuddy#1104, wrap-up-ref, E127, E128; sdd.decided-by: Council 2026-12-26, Council 2026-12-27 -->
 - **R229** (derived) A remote branch whose work has merged is not left over: it may be mentioned, and does not turn a yes into a no.
   <!-- ail sdd.from: UC9, E127, wrap-up-ref -->
@@ -110,9 +110,9 @@ flowchart TD
   <!-- ail sdd.from: UC9, wrap-up-ref, E131; sdd.decided-by: Council 2026-12-27 -->
 - **R235** (derived) The worktree the session is in, when it is this session's own and its work has landed, is kept, is reported with the command that removes it later, and does not turn a yes into a no.
   <!-- ail sdd.from: UC9, wrap-up-ref, E134, E127 -->
-- **R236** (decided) A wrap-up switches off a merged branch the session made and has checked out, to the default branch, or to no branch when another worktree has that one, and removes it.
+- **R236** (decided) A wrap-up switches off a merged branch the session made and has checked out, once nothing there is uncommitted or unpushed, to the default branch, or to no branch when another worktree has that one, and removes it.
   <!-- ail sdd.from: UC9, wrap-up-ref, E136; sdd.decided-by: Council 2026-12-27 -->
-- **R237** (derived) What R221 lets a wrap-up remove is removed, except the worktree the session is in.
+- **R237** (derived) A merged branch in this clone, or a worktree, that the session made and that holds nothing uncommitted or unpushed is removed, except the worktree the session is in; so are a temporary file it wrote and a process it started once nothing needs them.
   <!-- ail sdd.from: UC9, wrap-up-ref, E131, E134 -->
 - **R238** (derived) What the session scheduled, left running in the background or set to watch, and the subagents it started, are listed from the transcript too.
   <!-- ail sdd.from: UC9, started, E129 -->

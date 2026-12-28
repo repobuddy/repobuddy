@@ -57,7 +57,7 @@ The terms of the parent project spec, [checkpoint: a developer stops unfinished 
 - Success (derived) the whole text is returned with where it was read from, and nothing changes.
   <!-- ail sdd.from: show, readme -->
 - Extensions:
-  - **UC4.1** (derived) No checkpoint or unfinished plan file has the name, or the file given is neither a checkpoint nor a plan file: it is refused.
+  - **UC4.1** (derived) No checkpoint or unfinished plan file has the name, the file given is neither a checkpoint nor a plan file, or the path to look the name up in is in no repository: it is refused.
     <!-- ail sdd.from: show -->
 
 ## Decision graph
@@ -107,15 +107,15 @@ flowchart TD
   <!-- ail sdd.from: UC3, list, E41 -->
 - **R129** (derived) The list of a repository shows the unfinished plan files of the checkout.
   <!-- ail sdd.from: UC3, list, E43 -->
-- **R130** (derived) A row shown for a checkpoint found in several places names its other copies.
+- **R130** (derived) A row shown for a checkpoint found in several places names its other copies, except for a nearby repository.
   <!-- ail sdd.from: UC3, list -->
 - **R131** (derived) Checkpoints are listed newest first.
   <!-- ail sdd.from: UC3, list, E43 -->
-- **R132** (derived) A listed checkpoint shows, where known, its branch and where that is checked out.
+- **R132** (derived) A listed checkpoint, other than one of a nearby repository, shows, where known, its branch and where that is checked out.
   <!-- ail sdd.from: UC3, list -->
-- **R133** (derived) A listed checkpoint says which unfinished topic it waits on.
+- **R133** (derived) A listed checkpoint, other than one of a nearby repository, says which unfinished topic it waits on.
   <!-- ail sdd.from: UC3, list -->
-- **R134** (derived) A listed checkpoint that is resumed says whether its session is running, has ended, or cannot be told.
+- **R134** (derived) A listed checkpoint, other than one of a nearby repository, that is resumed says whether its session is running, has ended, or cannot be told.
   <!-- ail sdd.from: UC3, list -->
 - **R135** (derived) A checkpoint shown from another repository says whose it is.
   <!-- ail sdd.from: UC3, list -->
@@ -132,7 +132,7 @@ flowchart TD
 
 - **R42** (decided) A name that no unfinished plan file shares with an unfinished checkpoint is read as the copy a resume of that name would open.
   <!-- ail sdd.from: UC4, show, E45; sdd.decided-by: Council 2026-12-25 -->
-- **R43** (derived) Reading a file by path returns it when it has front matter, a next action and a section on what is not in git, or is named as a plan file, and is refused otherwise.
+- **R43** (derived) Reading a file by path returns it when it has front matter, a section for the next action and one for what is not in git, or is named as a plan file, and is refused otherwise.
   <!-- ail sdd.from: UC4, show -->
 - **R69** (derived) Reading a name that no checkpoint or unfinished plan file has is refused.
   <!-- ail sdd.from: UC4, show, E44 -->
@@ -140,8 +140,10 @@ flowchart TD
   <!-- ail sdd.from: UC4, show, E94; sdd.decided-by: Council 2026-12-25 -->
 - **R204** (derived) A read returns the whole text with the path it was read from, and changes no file.
   <!-- ail sdd.from: UC4, show, E45 -->
-- **R205** (derived) A name is read in the repository of the path given with it, and without one in the repository the session is in.
+- **R205** (derived) A name is read in the repository of the path given with it, and without one in the repository the session is in, or, outside every repository, among the checkpoints saved outside every repository's folder.
   <!-- ail sdd.from: UC4, show, E45 -->
+- **R206** (derived) Reading a name in a path that is in no repository is refused.
+  <!-- ail sdd.from: UC4, show, E44 -->
 
 ## Open questions
 

@@ -225,3 +225,8 @@ which calls one module.
 
 - **R205.1** (derived) caller -> show: [show intent](../../../../src/checkpoint/show.spec.md#intent). Tests: see the code spec.
   <!-- ail sdd.from: show -->
+
+## R206
+
+- **R206.1** (derived) caller -> show: [show intent](../../../../src/checkpoint/show.spec.md#intent). Tests: none.
+  <!-- ail sdd.from: show -->

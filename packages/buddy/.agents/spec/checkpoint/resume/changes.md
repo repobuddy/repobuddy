@@ -438,6 +438,8 @@ Split 2026-12-24 so each criterion passes or fails on one rule. Taken from R31.
 
 Judged 2026-12-27, checked against the skill and code: resume.md step 3.
 
+Judged 2026-12-27, checked against the skill and code: resume.md step 3.
+
 ## R123
 
 Split 2026-12-24 so each criterion passes or fails on one rule. Taken from R31.
@@ -1212,9 +1214,13 @@ Derived 2026-12-27 from the skill and command as this change writes them.
 
 Judged 2026-12-27, checked against the skill and code: resume.md step 6 and save.md step 3; finish R51 never prunes a plan file.
 
+Judged 2026-12-27, checked against the skill and code: with something left over it is told and asked as any other.
+
 ## R224
 
 Judged 2026-12-27, checked against the skill and code: R65 is about a checkpoint, and a listing opens none.
+
+Judged 2026-12-27, checked against the skill and code: step 1 of resume.md; R65 holds for the one picked.
 
 ## R225
 
