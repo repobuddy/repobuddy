@@ -183,17 +183,27 @@
 						}
 					]
 				},
-				"R8.4": {
+				"R12.1": {
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "bare",
+							"item": "checkpoint",
+							"resolved": []
+						}
+					]
+				},
+				"R13.1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "checkpoint",
 							"resolved": []
 						}
 					]
 				}
 			},
 			"retired": [
+				"R8.4",
 				"R9.2",
 				"R9.3",
 				"R9.4",
@@ -561,6 +571,10 @@
 				"R10",
 				"R11"
 			]
+		},
+		".agents/spec/checkpoint/bare/verdicts.md": {
+			"statements": {},
+			"retired": []
 		},
 		".agents/spec/checkpoint/carry/realization.md": {
 			"statements": {
@@ -6364,6 +6378,15 @@
 							"resolved": []
 						}
 					]
+				},
+				"R221.1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "skill",
+							"resolved": []
+						}
+					]
 				}
 			},
 			"retired": []
@@ -8519,6 +8542,29 @@
 						}
 					]
 				},
+				"R222": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "UC2",
+							"resolved": [
+								".agents/spec/checkpoint/resume/spec.md#UC2"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "resume-ref",
+							"resolved": []
+						},
+						{
+							"list": "sdd.from",
+							"item": "E121",
+							"resolved": [
+								".agents/spec/checkpoint/resume/spec.md#E121"
+							]
+						}
+					]
+				},
 				"UC2": {
 					"references": [
 						{
@@ -9518,6 +9564,33 @@
 					]
 				},
 				"R209.1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "skill",
+							"resolved": []
+						}
+					]
+				},
+				"R210.1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "skill",
+							"resolved": []
+						}
+					]
+				},
+				"R211.1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "skill",
+							"resolved": []
+						}
+					]
+				},
+				"R212.1": {
 					"references": [
 						{
 							"list": "sdd.from",
@@ -10924,6 +10997,29 @@
 						}
 					]
 				},
+				"R213": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "UC1.2",
+							"resolved": [
+								".agents/spec/checkpoint/save/spec.md#UC1.2"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "save",
+							"resolved": []
+						},
+						{
+							"list": "sdd.from",
+							"item": "E10",
+							"resolved": [
+								".agents/spec/checkpoint/save/spec.md#E10"
+							]
+						}
+					]
+				},
 				"UC1": {
 					"references": [
 						{
@@ -11372,6 +11468,11 @@
 						{
 							"list": "sdd.decided-by",
 							"item": "Council 2026-12-25",
+							"resolved": []
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-27",
 							"resolved": []
 						}
 					]
@@ -12168,6 +12269,33 @@
 							"resolved": []
 						}
 					]
+				},
+				"R233.1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "skill",
+							"resolved": []
+						}
+					]
+				},
+				"R234.1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "skill",
+							"resolved": []
+						}
+					]
+				},
+				"R235.1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "skill",
+							"resolved": []
+						}
+					]
 				}
 			},
 			"retired": []
@@ -12807,20 +12935,6 @@
 							]
 						},
 						{
-							"list": "sdd.from",
-							"item": "E135",
-							"resolved": [
-								".agents/spec/checkpoint/wrap-up/spec.md#E135"
-							]
-						},
-						{
-							"list": "sdd.from",
-							"item": "E136",
-							"resolved": [
-								".agents/spec/checkpoint/wrap-up/spec.md#E136"
-							]
-						},
-						{
 							"list": "sdd.decided-by",
 							"item": "Council 2026-12-27",
 							"resolved": []
@@ -12871,9 +12985,9 @@
 						},
 						{
 							"list": "sdd.from",
-							"item": "E136",
+							"item": "E134",
 							"resolved": [
-								".agents/spec/checkpoint/wrap-up/spec.md#E136"
+								".agents/spec/checkpoint/wrap-up/spec.md#E134"
 							]
 						},
 						{
@@ -13128,34 +13242,7 @@
 						}
 					]
 				},
-				"E2": {
-					"references": [
-						{
-							"list": "sdd.from",
-							"item": "bare",
-							"resolved": []
-						}
-					]
-				},
 				"E3": {
-					"references": [
-						{
-							"list": "sdd.from",
-							"item": "bare",
-							"resolved": []
-						}
-					]
-				},
-				"E4": {
-					"references": [
-						{
-							"list": "sdd.from",
-							"item": "bare",
-							"resolved": []
-						}
-					]
-				},
-				"E6": {
 					"references": [
 						{
 							"list": "sdd.from",
@@ -13172,10 +13259,22 @@
 							"resolved": []
 						}
 					]
+				},
+				"E8": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "bare",
+							"resolved": []
+						}
+					]
 				}
 			},
 			"retired": [
-				"E5"
+				"E2",
+				"E4",
+				"E5",
+				"E6"
 			]
 		},
 		"src/checkpoint/commit.spec.md": {

@@ -657,3 +657,8 @@ which calls one module.
   <!-- ail sdd.from: handoff -->
 - **R214.3** (derived) caller -> handoff: integration test `src/checkpoint/handoff.spec.ts` `gives %s the fresh session first, then its in-session move`.
   <!-- ail sdd.from: handoff -->
+
+## R221
+
+- **R221.1** (derived) caller -> skill: [skill intent](../../../../skills/checkpoint/checkpoint.spec.md#intent). Tests: answer.spec.ts.
+  <!-- ail sdd.from: skill -->

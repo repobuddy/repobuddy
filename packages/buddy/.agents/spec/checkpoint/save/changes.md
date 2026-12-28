@@ -100,11 +100,7 @@ Split 2026-12-24 so each criterion passes or fails on one rule. Updated through 
 
 ## R8
 
-Induced 2026-12-24 from save at 4383ce92. Read out of what is on main; the Council has not stated or approved it.
-
-Split 2026-12-24 so each criterion passes or fails on one rule. Updated through the command: text; added sdd.from E10.
-
-The Council's "Yes, completely agree.", 2026-12-27, answers Q79: a focus says what the next session works on, and the agent judges whether it is a topic of this session, a new direction for one, or something new; the others are named as left out, and it asks only when two readings would save different things.
+Induced 2026-12-24 from save at 4383ce92. Read out of what is on main; the Council has not stated or approved it. Split 2026-12-24 so each criterion passes or fails on one rule. Updated through the command: text; added sdd.from E10. The Council's "Yes, completely agree.", 2026-12-27, answers Q79: a focus says what the next session works on, and the agent judges whether it is a topic of this session, a new direction for one, or something new; the others are named as left out, and it asks only when two readings would save different things.
 
 ## R9
 
@@ -460,11 +456,7 @@ Split 2026-12-24 so each criterion passes or fails on one rule. Taken from R60.
 
 ## R106
 
-Split 2026-12-24 so each criterion passes or fails on one rule. Taken from R61.
-
-Cold judge round three, 2026-12-24, checked against the skill text and code. P6. Updated through the command: text.
-
-Cyberlegion thread repobuddy-checkpoint-spec, message 1798185149323-cc4264, relaying the words typed in the session on 2026-12-24: "q13 yes, and I assume you are referring to dirty session. q15 allow both. most likely user would like to delete all completed checkpoints. yse to others". Its q17 asked: "One each." main does not meet this for certain: the save step also lets short topics be kept as one. Updated through the command: state induced to directed; text; added sdd.decided-by Council 2026-12-24.
+Split 2026-12-24 so each criterion passes or fails on one rule. Taken from R61. Cold judge round three, 2026-12-24, checked against the skill text and code. P6. Updated through the command: text. Cyberlegion thread repobuddy-checkpoint-spec, message 1798185149323-cc4264, relaying the words typed in the session on 2026-12-24: "q13 yes, and I assume you are referring to dirty session. q15 allow both. most likely user would like to delete all completed checkpoints. yse to others". Its q17 asked: "One each." main does not meet this for certain: the save step also lets short topics be kept as one. Updated through the command: state induced to directed; text; added sdd.decided-by Council 2026-12-24.
 
 ## R107
 
@@ -782,8 +774,24 @@ The Council's "Yes, completely agree.", 2026-12-27, answers Q79: a focus says wh
 
 ## R211
 
-The Council's "Yes, completely agree.", 2026-12-27, answers Q79: a focus says what the next session works on, and the agent judges whether it is a topic of this session, a new direction for one, or something new; the others are named as left out, and it asks only when two readings would save different things.
+The Council's "Yes, completely agree.", 2026-12-27, answers Q79: a focus says what the next session works on, and the agent judges whether it is a topic of this session, a new direction for one, or something new; the others are named as left out, and it asks only when two readings would save different things. Judged 2026-12-27: "something new" in the words agreed under Q79 is work nothing holds yet.
 
 ## R212
 
-The Council's "Yes, completely agree.", 2026-12-27, answers Q79: a focus says what the next session works on, and the agent judges whether it is a topic of this session, a new direction for one, or something new; the others are named as left out, and it asks only when two readings would save different things.
+The Council's "Yes, completely agree.", 2026-12-27, answers Q79: a focus says what the next session works on, and the agent judges whether it is a topic of this session, a new direction for one, or something new; the others are named as left out, and it asks only when two readings would save different things. Judged 2026-12-27: says when it is asked, not only when it is not.
+
+## R213
+
+Assumed 2026-12-27. Options: the likelier reading, both, or every live topic. The likelier one follows UC1.2, where the recommendation is taken and reported when no one can answer. Confident: a checkpoint can be saved again with another focus, so a wrong reading costs one more save.
+
+## R210.1
+
+Derived 2026-12-27 from the skill and command as this change writes them.
+
+## R211.1
+
+Derived 2026-12-27 from the skill and command as this change writes them.
+
+## R212.1
+
+Derived 2026-12-27 from the skill and command as this change writes them.

@@ -392,3 +392,18 @@ which calls one module.
 
 - R161
 - R106
+
+## R210
+
+- **R210.1** (derived) caller -> skill: [skill intent](../../../../skills/checkpoint/checkpoint.spec.md#intent). Tests: checkpoint case `save-new-direction`.
+  <!-- ail sdd.from: skill -->
+
+## R211
+
+- **R211.1** (derived) caller -> skill: [skill intent](../../../../skills/checkpoint/checkpoint.spec.md#intent). Tests: checkpoint case `save-new-work`.
+  <!-- ail sdd.from: skill -->
+
+## R212
+
+- **R212.1** (derived) caller -> skill: [skill intent](../../../../skills/checkpoint/checkpoint.spec.md#intent). Tests: none, no case makes two readings.
+  <!-- ail sdd.from: skill -->

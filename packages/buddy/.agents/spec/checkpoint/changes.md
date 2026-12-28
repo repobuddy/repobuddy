@@ -50,9 +50,7 @@ Induced 2026-12-24 from complete-ref at 4383ce92. Read out of what is on main; t
 
 ## A1
 
-Assumed in the backfill of 2026-12-24: nothing states it.
-
-Cyberlegion thread repobuddy-checkpoint-spec, message 1798184240931-c4082f, relaying the words typed in the session on 2026-12-24: "ok with q6 8 9". Its q6 asked: "approve the spec's purpose, goals, non-goals and user as written." Updated through the command: state assumed to approved; added sdd.decided-by Council 2026-12-24.
+Assumed in the backfill of 2026-12-24: nothing states it. Cyberlegion thread repobuddy-checkpoint-spec, message 1798184240931-c4082f, relaying the words typed in the session on 2026-12-24: "ok with q6 8 9". Its q6 asked: "approve the spec's purpose, goals, non-goals and user as written." Updated through the command: state assumed to approved; added sdd.decided-by Council 2026-12-24.
 
 ## A2
 
@@ -64,85 +62,55 @@ Induced 2026-12-24 from extensions, readme at 4383ce92. Read out of what is on m
 
 ## G1
 
-Induced 2026-12-24 from skill, save, resume-ref at 4383ce92. Read out of what is on main; the Council has not stated or approved it.
-
-Cyberlegion thread repobuddy-checkpoint-spec, message 1798184240931-c4082f, relaying the words typed in the session on 2026-12-24: "ok with q6 8 9". Its q6 asked: "approve the spec's purpose, goals, non-goals and user as written." Updated through the command: state induced to approved; added sdd.decided-by Council 2026-12-24.
+Induced 2026-12-24 from skill, save, resume-ref at 4383ce92. Read out of what is on main; the Council has not stated or approved it. Cyberlegion thread repobuddy-checkpoint-spec, message 1798184240931-c4082f, relaying the words typed in the session on 2026-12-24: "ok with q6 8 9". Its q6 asked: "approve the spec's purpose, goals, non-goals and user as written." Updated through the command: state induced to approved; added sdd.decided-by Council 2026-12-24.
 
 ## G2
 
-Induced 2026-12-24 from store, repobuddy#1092 at 4383ce92. Read out of what is on main; the Council has not stated or approved it.
-
-Cyberlegion thread repobuddy-checkpoint-spec, message 1798184240931-c4082f, relaying the words typed in the session on 2026-12-24: "ok with q6 8 9". Its q6 asked: "approve the spec's purpose, goals, non-goals and user as written." Updated through the command: state induced to approved; added sdd.decided-by Council 2026-12-24.
+Induced 2026-12-24 from store, repobuddy#1092 at 4383ce92. Read out of what is on main; the Council has not stated or approved it. Cyberlegion thread repobuddy-checkpoint-spec, message 1798184240931-c4082f, relaying the words typed in the session on 2026-12-24: "ok with q6 8 9". Its q6 asked: "approve the spec's purpose, goals, non-goals and user as written." Updated through the command: state induced to approved; added sdd.decided-by Council 2026-12-24.
 
 ## G3
 
-Induced 2026-12-24 from list-ref, list at 4383ce92. Read out of what is on main; the Council has not stated or approved it.
-
-Cyberlegion thread repobuddy-checkpoint-spec, message 1798184240931-c4082f, relaying the words typed in the session on 2026-12-24: "ok with q6 8 9". Its q6 asked: "approve the spec's purpose, goals, non-goals and user as written." Updated through the command: state induced to approved; added sdd.decided-by Council 2026-12-24.
+Induced 2026-12-24 from list-ref, list at 4383ce92. Read out of what is on main; the Council has not stated or approved it. Cyberlegion thread repobuddy-checkpoint-spec, message 1798184240931-c4082f, relaying the words typed in the session on 2026-12-24: "ok with q6 8 9". Its q6 asked: "approve the spec's purpose, goals, non-goals and user as written." Updated through the command: state induced to approved; added sdd.decided-by Council 2026-12-24.
 
 ## G4
 
-Induced 2026-12-24 from complete-ref, prune-ref, repobuddy#1091 at 4383ce92. Read out of what is on main; the Council has not stated or approved it.
-
-Cold judge F7, 2026-12-24. Updated through the command: text.
-
-Cyberlegion thread repobuddy-checkpoint-spec, message 1798184240931-c4082f, relaying the words typed in the session on 2026-12-24: "ok with q6 8 9". Its q6 asked: "approve the spec's purpose, goals, non-goals and user as written." Cyberlegion thread repobuddy-checkpoint-spec, message 1798184240931-c4082f, relaying the words typed in the session on 2026-12-24: "ok with q6 8 9". Its q9 asked: "keep `delete` as a command for tools, and say so in goal G4." Updated through the command: state induced to approved; text; added sdd.decided-by Council 2026-12-24.
+Induced 2026-12-24 from complete-ref, prune-ref, repobuddy#1091 at 4383ce92. Read out of what is on main; the Council has not stated or approved it. Cold judge F7, 2026-12-24. Updated through the command: text. Cyberlegion thread repobuddy-checkpoint-spec, message 1798184240931-c4082f, relaying the words typed in the session on 2026-12-24: "ok with q6 8 9". Its q6 asked: "approve the spec's purpose, goals, non-goals and user as written." Cyberlegion thread repobuddy-checkpoint-spec, message 1798184240931-c4082f, relaying the words typed in the session on 2026-12-24: "ok with q6 8 9". Its q9 asked: "keep `delete` as a command for tools, and say so in goal G4." Updated through the command: state induced to approved; text; added sdd.decided-by Council 2026-12-24.
 
 ## G5
 
-Induced 2026-12-24 from save, resume-ref at 4383ce92. Read out of what is on main; the Council has not stated or approved it.
-
-Cold judge F9, 2026-12-24. Updated through the command: text.
-
-Cyberlegion thread repobuddy-checkpoint-spec, message 1798184240931-c4082f, relaying the words typed in the session on 2026-12-24: "ok with q6 8 9". Its q6 asked: "approve the spec's purpose, goals, non-goals and user as written." Updated through the command: state induced to approved; added sdd.decided-by Council 2026-12-24.
+Induced 2026-12-24 from save, resume-ref at 4383ce92. Read out of what is on main; the Council has not stated or approved it. Cold judge F9, 2026-12-24. Updated through the command: text. Cyberlegion thread repobuddy-checkpoint-spec, message 1798184240931-c4082f, relaying the words typed in the session on 2026-12-24: "ok with q6 8 9". Its q6 asked: "approve the spec's purpose, goals, non-goals and user as written." Updated through the command: state induced to approved; added sdd.decided-by Council 2026-12-24.
 
 ## G6
 
-Induced 2026-12-24 from save, commit at 4383ce92. Read out of what is on main; the Council has not stated or approved it.
-
-Cyberlegion thread repobuddy-checkpoint-spec, message 1798184240931-c4082f, relaying the words typed in the session on 2026-12-24: "ok with q6 8 9". Its q6 asked: "approve the spec's purpose, goals, non-goals and user as written." Updated through the command: state induced to approved; added sdd.decided-by Council 2026-12-24.
+Induced 2026-12-24 from save, commit at 4383ce92. Read out of what is on main; the Council has not stated or approved it. Cyberlegion thread repobuddy-checkpoint-spec, message 1798184240931-c4082f, relaying the words typed in the session on 2026-12-24: "ok with q6 8 9". Its q6 asked: "approve the spec's purpose, goals, non-goals and user as written." Updated through the command: state induced to approved; added sdd.decided-by Council 2026-12-24.
 
 ## G7
 
-Induced 2026-12-24 from extensions, readme at 4383ce92. Read out of what is on main; the Council has not stated or approved it.
-
-Cyberlegion thread repobuddy-checkpoint-spec, message 1798184240931-c4082f, relaying the words typed in the session on 2026-12-24: "ok with q6 8 9". Its q6 asked: "approve the spec's purpose, goals, non-goals and user as written." Updated through the command: state induced to approved; added sdd.decided-by Council 2026-12-24.
+Induced 2026-12-24 from extensions, readme at 4383ce92. Read out of what is on main; the Council has not stated or approved it. Cyberlegion thread repobuddy-checkpoint-spec, message 1798184240931-c4082f, relaying the words typed in the session on 2026-12-24: "ok with q6 8 9". Its q6 asked: "approve the spec's purpose, goals, non-goals and user as written." Updated through the command: state induced to approved; added sdd.decided-by Council 2026-12-24.
 
 ## N1
 
-Induced 2026-12-24 from readme at 4383ce92. Read out of what is on main; the Council has not stated or approved it.
-
-Cyberlegion thread repobuddy-checkpoint-spec, message 1798184240931-c4082f, relaying the words typed in the session on 2026-12-24: "ok with q6 8 9". Its q6 asked: "approve the spec's purpose, goals, non-goals and user as written." Updated through the command: state induced to approved; added sdd.decided-by Council 2026-12-24.
+Induced 2026-12-24 from readme at 4383ce92. Read out of what is on main; the Council has not stated or approved it. Cyberlegion thread repobuddy-checkpoint-spec, message 1798184240931-c4082f, relaying the words typed in the session on 2026-12-24: "ok with q6 8 9". Its q6 asked: "approve the spec's purpose, goals, non-goals and user as written." Updated through the command: state induced to approved; added sdd.decided-by Council 2026-12-24.
 
 ## N2
 
-Induced 2026-12-24 from resume-ref at 4383ce92. Read out of what is on main; the Council has not stated or approved it. Cyberlegion thread repobuddy-checkpoint-spec, message 1798184240931-c4082f, relaying the words typed in the session on 2026-12-24: "ok with q6 8 9". Its q6 asked: "approve the spec's purpose, goals, non-goals and user as written." Updated through the command: state induced to approved; added sdd.decided-by Council 2026-12-24. Revised for the move into the worktree that has the branch. Approved by the owner in the session, relayed by d4f9f8 2026-12-25: "q27: ok", "Will do this regardless". The Council's "q27: ok" answers Q27, recommended as O19: "`resume` moves into the worktree after one approval, plus an extension point Cyberlegion can use later". A harness that cannot move gets one command to paste.
+Induced 2026-12-24 from resume-ref at 4383ce92. Read out of what is on main; the Council has not stated or approved it. Cyberlegion thread repobuddy-checkpoint-spec, message 1798184240931-c4082f, relaying the words typed in the session on 2026-12-24: "ok with q6 8 9". Its q6 asked: "approve the spec's purpose, goals, non-goals and user as written." Updated through the command: state induced to approved; added sdd.decided-by Council 2026-12-24. Revised for the move into the worktree that has the branch. Approved by the owner in the session, relayed by d4f9f8 2026-12-25: "q27: ok", "Will do this regardless". The Council's "q27: ok" answers Q27, recommended as O19: "`resume` moves into the worktree after one approval, plus an extension point Cyberlegion can use later". A harness that cannot move gets one command to paste. The Council, 2026-12-27, on wrap-up removing merged branches: "Branches will be okay, just take itself off it".
 
 ## N3
 
-Induced 2026-12-24 from save at 4383ce92. Read out of what is on main; the Council has not stated or approved it.
-
-Cyberlegion thread repobuddy-checkpoint-spec, message 1798184240931-c4082f, relaying the words typed in the session on 2026-12-24: "ok with q6 8 9". Its q6 asked: "approve the spec's purpose, goals, non-goals and user as written." Updated through the command: state induced to approved; added sdd.decided-by Council 2026-12-24.
+Induced 2026-12-24 from save at 4383ce92. Read out of what is on main; the Council has not stated or approved it. Cyberlegion thread repobuddy-checkpoint-spec, message 1798184240931-c4082f, relaying the words typed in the session on 2026-12-24: "ok with q6 8 9". Its q6 asked: "approve the spec's purpose, goals, non-goals and user as written." Updated through the command: state induced to approved; added sdd.decided-by Council 2026-12-24.
 
 ## N4
 
-Induced 2026-12-24 from prune, repobuddy#1091 at 4383ce92. Read out of what is on main; the Council has not stated or approved it.
-
-Cyberlegion thread repobuddy-checkpoint-spec, message 1798184240931-c4082f, relaying the words typed in the session on 2026-12-24: "ok with q6 8 9". Its q6 asked: "approve the spec's purpose, goals, non-goals and user as written." Updated through the command: state induced to approved; added sdd.decided-by Council 2026-12-24.
+Induced 2026-12-24 from prune, repobuddy#1091 at 4383ce92. Read out of what is on main; the Council has not stated or approved it. Cyberlegion thread repobuddy-checkpoint-spec, message 1798184240931-c4082f, relaying the words typed in the session on 2026-12-24: "ok with q6 8 9". Its q6 asked: "approve the spec's purpose, goals, non-goals and user as written." Updated through the command: state induced to approved; added sdd.decided-by Council 2026-12-24.
 
 ## N5
 
-Induced 2026-12-24 from store, readme at 4383ce92. Read out of what is on main; the Council has not stated or approved it.
-
-Cold judge F6, 2026-12-24. Updated through the command: text.
-
-Cyberlegion thread repobuddy-checkpoint-spec, message 1798184240931-c4082f, relaying the words typed in the session on 2026-12-24: "ok with q6 8 9". Its q6 asked: "approve the spec's purpose, goals, non-goals and user as written." Updated through the command: state induced to approved; added sdd.decided-by Council 2026-12-24.
+Induced 2026-12-24 from store, readme at 4383ce92. Read out of what is on main; the Council has not stated or approved it. Cold judge F6, 2026-12-24. Updated through the command: text. Cyberlegion thread repobuddy-checkpoint-spec, message 1798184240931-c4082f, relaying the words typed in the session on 2026-12-24: "ok with q6 8 9". Its q6 asked: "approve the spec's purpose, goals, non-goals and user as written." Updated through the command: state induced to approved; added sdd.decided-by Council 2026-12-24.
 
 ## N6
 
-Induced 2026-12-24 from readme at 4383ce92. Read out of what is on main; the Council has not stated or approved it.
-
-Cyberlegion thread repobuddy-checkpoint-spec, message 1798184240931-c4082f, relaying the words typed in the session on 2026-12-24: "ok with q6 8 9". Its q6 asked: "approve the spec's purpose, goals, non-goals and user as written." Updated through the command: state induced to approved; added sdd.decided-by Council 2026-12-24.
+Induced 2026-12-24 from readme at 4383ce92. Read out of what is on main; the Council has not stated or approved it. Cyberlegion thread repobuddy-checkpoint-spec, message 1798184240931-c4082f, relaying the words typed in the session on 2026-12-24: "ok with q6 8 9". Its q6 asked: "approve the spec's purpose, goals, non-goals and user as written." Updated through the command: state induced to approved; added sdd.decided-by Council 2026-12-24.
 
 ## UC8
 
@@ -182,19 +150,11 @@ Split 2026-12-24 so each criterion passes or fails on one rule. Updated through 
 
 ## R77
 
-Induced 2026-12-24 from skill at 4383ce92; added on cold judge F1.
-
-Cites its decision graph edges, 2026-12-24. Updated through the command: added sdd.from E1.
-
-Cyberlegion thread repobuddy-checkpoint-spec, message 1798238471447-211f73, relaying the words typed in the session on 2026-12-25: "q39 applies to dirty/on-going session? new/newly-cleared session should trigger `resume`" and then "copilot updated. agree to the rest". Its q39 recommended: after the help with nobody to answer: show it and ask nothing. Only for a session that has done work. Updated through the command: state induced to directed; text; added sdd.from E111; added sdd.decided-by Council 2026-12-25.
+Induced 2026-12-24 from skill at 4383ce92; added on cold judge F1. Cites its decision graph edges, 2026-12-24. Updated through the command: added sdd.from E1. Cyberlegion thread repobuddy-checkpoint-spec, message 1798238471447-211f73, relaying the words typed in the session on 2026-12-25: "q39 applies to dirty/on-going session? new/newly-cleared session should trigger `resume`" and then "copilot updated. agree to the rest". Its q39 recommended: after the help with nobody to answer: show it and ask nothing. Only for a session that has done work. Updated through the command: state induced to directed; text; added sdd.from E111; added sdd.decided-by Council 2026-12-25.
 
 ## N7
 
-Induced 2026-12-24 from the skill README; added on cold judge F16.
-
-Cold judge N1, 2026-12-24. Updated through the command: text.
-
-Cyberlegion thread repobuddy-checkpoint-spec, message 1798184240931-c4082f, relaying the words typed in the session on 2026-12-24: "ok with q6 8 9". Its q6 asked: "approve the spec's purpose, goals, non-goals and user as written." Updated through the command: state induced to approved; added sdd.decided-by Council 2026-12-24.
+Induced 2026-12-24 from the skill README; added on cold judge F16. Cold judge N1, 2026-12-24. Updated through the command: text. Cyberlegion thread repobuddy-checkpoint-spec, message 1798184240931-c4082f, relaying the words typed in the session on 2026-12-24: "ok with q6 8 9". Its q6 asked: "approve the spec's purpose, goals, non-goals and user as written." Updated through the command: state induced to approved; added sdd.decided-by Council 2026-12-24.
 
 ## R15.1
 
@@ -318,19 +278,11 @@ Induced 2026-12-24 from list at 4383ce92: how the code is split.
 
 ## R193
 
-Cyberlegion thread repobuddy-checkpoint-spec, message 1798238471447-211f73, relaying the words typed in the session on 2026-12-25: "q39 applies to dirty/on-going session? new/newly-cleared session should trigger `resume`" and then "copilot updated. agree to the rest". Its q39 recommended: after the help with nobody to answer: show it and ask nothing. Only for a session that has done work. Read as met on main.
-
-Cyberlegion thread repobuddy-checkpoint-spec, message 1798239295808-d614c4, 2026-12-25: F2, the recommendation; q39 covers only the help. Updated through the command: text; added sdd.from E99.
-
-Cyberlegion thread repobuddy-checkpoint-spec, message 1798240296323-26f5f1, 2026-12-25: W1: q39 is for a session that has done work; main always asks. Updated through the command: text.
+Cyberlegion thread repobuddy-checkpoint-spec, message 1798238471447-211f73, relaying the words typed in the session on 2026-12-25: "q39 applies to dirty/on-going session? new/newly-cleared session should trigger `resume`" and then "copilot updated. agree to the rest". Its q39 recommended: after the help with nobody to answer: show it and ask nothing. Only for a session that has done work. Read as met on main. Cyberlegion thread repobuddy-checkpoint-spec, message 1798239295808-d614c4, 2026-12-25: F2, the recommendation; q39 covers only the help. Updated through the command: text; added sdd.from E99. Cyberlegion thread repobuddy-checkpoint-spec, message 1798240296323-26f5f1, 2026-12-25: W1: q39 is for a session that has done work; main always asks. Updated through the command: text.
 
 ## UC8.2
 
-Cyberlegion thread repobuddy-checkpoint-spec, message 1798238471447-211f73, 2026-12-25. q39.
-
-Cyberlegion thread repobuddy-checkpoint-spec, message 1798239295808-d614c4, 2026-12-25: F2. Updated through the command: text.
-
-Cyberlegion thread repobuddy-checkpoint-spec, message 1798240296323-26f5f1, 2026-12-25: W1. Updated through the command: text.
+Cyberlegion thread repobuddy-checkpoint-spec, message 1798238471447-211f73, relaying the words typed in the session on 2026-12-25: "copilot updated. agree to the rest". Its q39 recommended: after the help with nobody to answer: show it and ask nothing. Only for a session that has done work. Messages 1798239295808-d614c4 (F2) and 1798240296323-26f5f1 (W1), 2026-12-25, changed the text to say so.
 
 ## R193.2
 

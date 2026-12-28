@@ -17,7 +17,7 @@ metadata:
 
 # finish: finish saved work and clear it away
 
-(derived) Finished work is marked completed and kept, and deleted only when the developer agrees.
+(derived) Finished work is marked completed and kept, and deleted only when the developer agrees or a tool deletes it by name.
 <!-- ail sdd.from: e856b89a -->
 
 The terms of the parent project spec, [checkpoint: a developer stops unfinished work and a later session continues it](../spec.md), hold here.

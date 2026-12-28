@@ -25,29 +25,29 @@ metadata:
 
 ## R3
 
-- **R3.1** (derived) caller -> skill: [skill intent](../../../skills/checkpoint/checkpoint.spec.md#intent). Tests: checkpoint cases `bare-list-unattended`, `bare-list-own`, `bare-list-strayed`.
+- **R3.1** (derived) caller -> skill: [skill intent](../../../skills/checkpoint/checkpoint.spec.md#intent). Tests: checkpoint cases `bare-list-unattended`, `bare-list-own`, `bare-list-one-own`, `bare-list-strayed`.
   <!-- ail sdd.from: checkpoint -->
 - **R3.2** (derived) caller -> bare: [bare intent](../../../src/checkpoint/bare.spec.md#intent).
   <!-- ail sdd.from: bare -->
-- **R3.3** (derived) caller -> bare: integration test `src/checkpoint/bare.spec.ts` `lists the unfinished ones, its own first, for two of its own or strayed work`.
+- **R3.3** (derived) caller -> bare: integration test `src/checkpoint/bare.spec.ts` `lists the unfinished ones, its own first, for one of its own or several`.
   <!-- ail sdd.from: bare -->
 
 ## R4
 
-- **R4.1** (derived) caller -> skill: [skill intent](../../../skills/checkpoint/checkpoint.spec.md#intent). Tests: checkpoint cases `bare-list-unattended`, `bare-list-own`, `bare-list-strayed`.
+- **R4.1** (derived) caller -> skill: [skill intent](../../../skills/checkpoint/checkpoint.spec.md#intent). Tests: checkpoint cases `bare-list-unattended`, `bare-list-own`, `bare-list-one-own`, `bare-list-strayed`.
   <!-- ail sdd.from: checkpoint -->
 - **R4.2** (derived) caller -> bare: [bare intent](../../../src/checkpoint/bare.spec.md#intent).
   <!-- ail sdd.from: bare -->
-- **R4.3** (derived) caller -> bare: integration test `src/checkpoint/bare.spec.ts` `lists the unfinished ones, its own first, for two of its own or strayed work`.
+- **R4.3** (derived) caller -> bare: integration test `src/checkpoint/bare.spec.ts` `lists the unfinished ones, its own first, for one of its own or several`.
   <!-- ail sdd.from: bare -->
 
 ## R5
 
-- **R5.1** (derived) caller -> skill: [skill intent](../../../skills/checkpoint/checkpoint.spec.md#intent). Tests: checkpoint cases `bare-list-unattended`, `bare-list-own`, `bare-list-strayed`.
+- **R5.1** (derived) caller -> skill: [skill intent](../../../skills/checkpoint/checkpoint.spec.md#intent). Tests: checkpoint cases `bare-list-unattended`, `bare-list-own`, `bare-list-one-own`, `bare-list-strayed`.
   <!-- ail sdd.from: checkpoint -->
 - **R5.2** (derived) caller -> bare: [bare intent](../../../src/checkpoint/bare.spec.md#intent).
   <!-- ail sdd.from: bare -->
-- **R5.3** (derived) caller -> bare: integration test `src/checkpoint/bare.spec.ts` `lists the unfinished ones, its own first, for two of its own or strayed work`.
+- **R5.3** (derived) caller -> bare: integration test `src/checkpoint/bare.spec.ts` `lists the unfinished ones, its own first, for one of its own or several`.
   <!-- ail sdd.from: bare -->
 
 ## R6
@@ -56,7 +56,7 @@ metadata:
   <!-- ail sdd.from: checkpoint -->
 - **R6.3** (derived) caller -> bare: [bare intent](../../../src/checkpoint/bare.spec.md#intent).
   <!-- ail sdd.from: bare -->
-- **R6.4** (derived) caller -> bare: integration test `src/checkpoint/bare.spec.ts` `offers the checkpoints outside an empty repository, and nothing when nobody answers`.
+- **R6.4** (derived) caller -> bare: integration test `src/checkpoint/bare.spec.ts` `wraps up when nothing is unfinished: only completed ones, none at all, or outside a repository`.
   <!-- ail sdd.from: bare -->
 
 ## R7
@@ -72,5 +72,13 @@ metadata:
   <!-- ail sdd.from: checkpoint -->
 - **R8.3** (derived) caller -> bare: [bare intent](../../../src/checkpoint/bare.spec.md#intent).
   <!-- ail sdd.from: bare -->
-- **R8.4** (derived) caller -> bare: integration test `src/checkpoint/bare.spec.ts` `saves the one unfinished checkpoint of a session that stayed on it, in another repository too`.
-  <!-- ail sdd.from: bare -->
+
+## R12
+
+- **R12.1** (derived) caller -> skill: [skill intent](../../../skills/checkpoint/checkpoint.spec.md#intent). Tests: `src/checkpoint/bare.spec.ts` `lists the unfinished ones, its own first, for one of its own or several`.
+  <!-- ail sdd.from: checkpoint -->
+
+## R13
+
+- **R13.1** (derived) caller -> skill: [skill intent](../../../skills/checkpoint/checkpoint.spec.md#intent). Tests: checkpoint case `bare-list-one-own`.
+  <!-- ail sdd.from: checkpoint -->

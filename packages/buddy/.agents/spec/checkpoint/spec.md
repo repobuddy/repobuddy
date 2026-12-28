@@ -82,8 +82,8 @@ The criteria describe what `main` does.
 
 - **N1** (approved) Restoring a harness's conversation transcript: a checkpoint records the state of the work, not the conversation.
   <!-- ail sdd.from: readme; sdd.decided-by: Council 2026-12-24 -->
-- **N2** (decided) Switching a branch, making a worktree, or moving the session into any folder but a worktree of its own repository that has the checkpoint's branch checked out.
-  <!-- ail sdd.from: resume-ref; sdd.decided-by: Council 2026-12-24, Council 2026-12-25 -->
+- **N2** (decided) Switching a branch, making a worktree, or moving the session into any folder but a worktree of its own repository that has the checkpoint's branch checked out; a wrap-up may leave a merged branch of its own to remove it.
+  <!-- ail sdd.from: resume-ref; sdd.decided-by: Council 2026-12-24, Council 2026-12-25, Council 2026-12-27 -->
 - **N3** (approved) Carrying uncommitted changes with a checkpoint.
   <!-- ail sdd.from: save; sdd.decided-by: Council 2026-12-24 -->
 - **N4** (approved) Deleting a checkpoint because of its age or because its branch was merged.
@@ -112,7 +112,7 @@ The criteria describe what `main` does.
 | [carry](carry/spec.md) |  | One commit holds copies of them and nothing else. |
 | [resume](resume/spec.md) |  | The session sums up the work, takes the recorded next action, and keeps what was settled. |
 | [list](list/spec.md) |  | Every checkpoint in scope is shown with its next action, and nothing changes. |
-| [finish](finish/spec.md) |  | Finished work is marked completed and kept, and deleted only when the developer agrees. |
+| [finish](finish/spec.md) |  | Finished work is marked completed and kept, and deleted only when the developer agrees or a tool deletes it by name. |
 | [wrap-up](wrap-up/spec.md) |  | The developer is told whether the session can be closed. |
 | [bare](bare/spec.md) |  | A developer who names the skill and nothing else gets the action that fits the session. |
 

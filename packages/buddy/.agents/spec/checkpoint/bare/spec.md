@@ -42,7 +42,7 @@ flowchart TD
   worked{Any earlier request or tool use in this session?}
   worked -->|E1: none| toResume[resume]
   worked -->|E2: some| tosave{Work to save?}
-  tosave -->|E3: yes| toSave[saved, the same topic's checkpoint updated]
+  tosave -->|E3: yes| toSave[saved, the same topic's checkpoint updated, a finished topic's marked completed as any save does; the call ends]
   tosave -->|E4: no| met{A checkpoint of its own whose goal is met with nothing left over?}
   met -->|E5: yes| completed[marked completed]
   completed -->|E6: then| anyList
@@ -73,7 +73,7 @@ flowchart TD
   <!-- ail sdd.from: skill, UC1, E5, E6; sdd.decided-by: Council 2026-12-25, Council 2026-12-27 -->
 - **R12** (accepted) That list ends with how to have the session wrapped up.
   <!-- ail sdd.from: UC1, skill, E8; sdd.decided-by: Council 2026-12-27 -->
-- **R13** (accepted) Work counts as left to save when no checkpoint or plan file holds it, or when it moved on since its checkpoint was saved.
+- **R13** (accepted) Work is left to save when it is unfinished and no checkpoint or plan file holds it, or when it moved on since its checkpoint or plan file was saved.
   <!-- ail sdd.from: UC1, skill, E3, E4; sdd.decided-by: Council 2026-12-27 -->
 
 ## Open questions

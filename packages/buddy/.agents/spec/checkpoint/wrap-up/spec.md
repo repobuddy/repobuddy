@@ -58,9 +58,7 @@ flowchart TD
   made{Made by this session, and work that landed or a file or process nothing needs?}
   made -->|E131: yes| removed[removed]
   made -->|E132: no, or it cannot be told| kept[kept and reported]
-  made -->|E134: the worktree this session is in| ownTree{Can the harness leave it first?}
-  ownTree -->|E135: yes| removed
-  ownTree -->|E136: no| treeKept[kept, with the command that removes it later]
+  removed -.->|E134: except the worktree this session is in| treeKept[kept, with the command that removes it later]
   asked{What was said?}
   asked -->|E133: done, close, left, or wrap up| toWrap[wrap up]
 ```
@@ -75,7 +73,7 @@ flowchart TD
   <!-- ail sdd.from: UC9, repobuddy#1104, wrap-up-ref, E127, E128; sdd.decided-by: Council 2026-12-26, Council 2026-12-27 -->
 - **R229** (derived) A remote branch whose work has merged is not left over: it may be mentioned, and does not turn a yes into a no.
   <!-- ail sdd.from: UC9, E127, wrap-up-ref -->
-- **R217** (decided) What the session started is listed from the harness's transcript on disk, so that no pull request, issue, release, workflow run, push, worktree, branch, stash, tag, background process or temporary file recorded there in a form the reader knows is lost when the conversation is summarized, and what it promised is added from the conversation.
+- **R217** (decided) What the session started is listed from the harness's transcript on disk, so that no pull request, issue, release, workflow run, push, worktree, branch, stash, tag, background process or temporary file recorded there as one of the commands or tool calls the [started code spec](../../../../src/checkpoint/started.spec.md) names is lost when the conversation is summarized, and what it promised is added from the conversation.
   <!-- ail sdd.from: UC9, repobuddy#1104, wrap-up-ref, E129, started; sdd.decided-by: Council 2026-12-26, Council 2026-12-27 -->
 - **R218** (decided) Where no transcript can be read, the list is built from the conversation, git and the git host, and the developer is told the answer is partial and why.
   <!-- ail sdd.from: UC9, repobuddy#1104, wrap-up-ref, E130; sdd.decided-by: Council 2026-12-26, Council 2026-12-27 -->
@@ -103,15 +101,15 @@ flowchart TD
   <!-- ail sdd.from: UC9, repobuddy#1104, wrap-up-ref, E133; sdd.decided-by: Council 2026-12-26 -->
 - **R231** (derived) When the transcript can be read only in part, the developer is told the answer is partial.
   <!-- ail sdd.from: UC9, started, wrap-up-ref -->
-- **R232** (derived) A checkpoint this session resumed or wrote, whose goal is met with nothing left over, is marked completed, unless another session resumed it.
+- **R232** (derived) A checkpoint this session resumed or wrote, whose goal is met with nothing left over, is marked completed, unless another session resumed it since.
   <!-- ail sdd.from: UC9, wrap-up-ref -->
 - **R233** (decided) The worktree the session is in is not removed while the session is in it.
-  <!-- ail sdd.from: UC9, wrap-up-ref, E134, E135, E136; sdd.decided-by: Council 2026-12-27 -->
+  <!-- ail sdd.from: UC9, wrap-up-ref, E134; sdd.decided-by: Council 2026-12-27 -->
 - **R234** (decided) The worktree of an agent this session started counts as this session's own: once its work has landed, that agent's session is closed and the worktree removed.
   <!-- ail sdd.from: UC9, wrap-up-ref, E131; sdd.decided-by: Council 2026-12-27 -->
-- **R235** (derived) The worktree the session is in, kept when its work has landed, is reported with the command that removes it, and does not turn a yes into a no.
-  <!-- ail sdd.from: UC9, wrap-up-ref, E136, E127 -->
+- **R235** (derived) The worktree the session is in is kept and reported with the command that removes it later, and does not turn a yes into a no when it is this session's own and its work has landed.
+  <!-- ail sdd.from: UC9, wrap-up-ref, E134, E127 -->
 
 ## Open questions
 
-None yet.
+- Q81: Is the answer called partial when the harness keeps no readable transcript (R218, UC9.1)? Recommend: yes, main does this and what the list may miss is then plain. Unsure: they are settled, and the words quoted do not say partial.

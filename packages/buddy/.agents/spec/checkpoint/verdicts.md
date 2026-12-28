@@ -7,7 +7,7 @@
 
 | Spec | Findings | Left | Judge | Assumption | Showed | Found | Sorted | Council | Graded | Date | Commit |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| spec.md |  |  |  |  |  |  |  | this session, 2026-12-27: "Agree to most. The only exception is Q76.", answering O73, keep going |  | 2026-12-27 | a8436872 |
+| spec.md | 1 | record H1: UC8.2 quotes no words of the Council | claude-sonnet-5-6 |  |  | record H1: UC8.2 quotes no words of the Council |  | this session, 2026-12-27: "Agree to most. The only exception is Q76.", answering O73, keep going | ca31d910cae3 | 2026-12-27 | ba18e443 |
 
 ## Reader runs
 

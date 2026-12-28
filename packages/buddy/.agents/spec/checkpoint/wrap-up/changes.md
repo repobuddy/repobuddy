@@ -18,7 +18,7 @@ Written 2026-12-27: no run of `wrap-up-returned` reported the failed run on the 
 
 ## R217
 
-Written 2026-12-26 from [repobuddy#1104](https://github.com/repobuddy/repobuddy/issues/1104). The Council named the command, "how about `checkpoint wrap|wrap-up` or something on that line.", and, on the proposal that followed (list what the session started from the transcript, or from git and GitHub; check each live state, a release on the registry too; clean up only what the session made and that has landed; save what lives only in the conversation; answer yes or no first, then what is left and who acts; do not close the session; "wrap up for now" stays save), said "yes, build wrap-up and merge it once clean". The approved proposal in full: "wrap up for now", "pause" and "let's stop here" run `save`; "wrap up", "are we done?" and "can we close this session?" run `wrap-up`. It lists what the session started, from the transcript on disk, or from git and GitHub where there is none; checks the live state of each item, including whether a release reached the registry; cleans up only what the session made and that has provably landed; saves any decision or finding that exists only in the conversation; answers yes or no first, then lists what is left and who has to act; if the answer is no, it offers to finish the item or save a checkpoint. It would not close the session itself. The Council's "agree", 2026-12-27, answers Q69, recommended as yes: make the wording of decided statements exact without changing what the capability does. The issue the Council had built, repobuddy#1104, asks to "List what the session started or promised", names "questions the user has not answered" among it, and lists "is anything left?" as a request that triggers it. The Council's "Agree to most. The only exception is Q76.", 2026-12-27, answers Q73: R217 promises only the kinds of action the transcript reader looks for.
+Written 2026-12-26 from [repobuddy#1104](https://github.com/repobuddy/repobuddy/issues/1104). The Council named the command, "how about `checkpoint wrap|wrap-up` or something on that line.", and, on the proposal that followed (list what the session started from the transcript, or from git and GitHub; check each live state, a release on the registry too; clean up only what the session made and that has landed; save what lives only in the conversation; answer yes or no first, then what is left and who acts; do not close the session; "wrap up for now" stays save), said "yes, build wrap-up and merge it once clean". The approved proposal in full: "wrap up for now", "pause" and "let's stop here" run `save`; "wrap up", "are we done?" and "can we close this session?" run `wrap-up`. It lists what the session started, from the transcript on disk, or from git and GitHub where there is none; checks the live state of each item, including whether a release reached the registry; cleans up only what the session made and that has provably landed; saves any decision or finding that exists only in the conversation; answers yes or no first, then lists what is left and who has to act; if the answer is no, it offers to finish the item or save a checkpoint. It would not close the session itself. The Council's "agree", 2026-12-27, answers Q69, recommended as yes: make the wording of decided statements exact without changing what the capability does. The issue the Council had built, repobuddy#1104, asks to "List what the session started or promised", names "questions the user has not answered" among it, and lists "is anything left?" as a request that triggers it. The Council's "Agree to most. The only exception is Q76.", 2026-12-27, answers Q73: R217 promises only the kinds of action the transcript reader looks for. Judged 2026-12-27: says where the forms are listed.
 
 ## R227
 
@@ -168,6 +168,8 @@ Cold judge and independent reader round of 2026-12-27. What the skill and the co
 
 Reworded 2026-12-27 for the second judge round: read against the statements on the same case and the code on main.
 
+Judged 2026-12-27: the same condition as bare R8.
+
 ## R231.1
 
 Derived from skill at d4581e14.
@@ -191,3 +193,17 @@ The Council, 2026-12-27: "can the session remove the worktree it is on? Branches
 ## R235
 
 Derived 2026-12-27 from the skill as this change writes it. Git removes a worktree from inside it and leaves the session in a folder that is gone.
+
+Judged 2026-12-27: a session never leaves its worktree to remove it, which parent N2 forbids.
+
+## R233.1
+
+Derived 2026-12-27 from the skill and command as this change writes them.
+
+## R234.1
+
+Derived 2026-12-27 from the skill and command as this change writes them.
+
+## R235.1
+
+Derived 2026-12-27 from the skill and command as this change writes them.

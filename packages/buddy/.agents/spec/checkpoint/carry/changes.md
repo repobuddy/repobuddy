@@ -36,6 +36,8 @@ Cold judge round of 2026-12-27, checked against the skill text and code at d4581
 
 Reworded 2026-12-27 for the second judge round: read against the statements on the same case and the code on main.
 
+Judged 2026-12-27: `~` is not a home folder spelled out.
+
 ## R55
 
 Induced 2026-12-24 from save, commit at 4383ce92. Read out of what is on main; the Council has not stated or approved it.

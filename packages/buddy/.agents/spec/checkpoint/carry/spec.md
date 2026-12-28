@@ -61,7 +61,7 @@ flowchart TD
 
 - **R53** (derived) A commit of checkpoints holds only the copies it adds and removes in the checkout, and no other staged or unstaged change.
   <!-- ail sdd.from: UC7, commit, E61, E63 -->
-- **R54** (derived) No committed copy holds a home folder path, a drive letter followed by a backslash, or the user name or the machine name as a word, unless the developer said a matching word is harmless.
+- **R54** (derived) No committed copy holds a home folder spelled out in full, a drive letter followed by a backslash, or the user name or the machine name as a word, unless the developer said a matching word is harmless.
   <!-- ail sdd.from: UC7, commit -->
 - **R55** (derived) The message of a commit the skill makes follows the repository's convention when it has one.
   <!-- ail sdd.from: UC7, save, commit -->

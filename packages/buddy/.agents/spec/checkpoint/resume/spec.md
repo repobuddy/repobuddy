@@ -270,8 +270,10 @@ flowchart TD
   <!-- ail sdd.from: skill, save#UC1, UC2, E122; sdd.decided-by: Council 2026-12-25 -->
 - **R220** (decided) With no one to answer, the checkpoints outside are not offered.
   <!-- ail sdd.from: skill, save#UC1, UC2, E124; sdd.decided-by: Council 2026-12-25 -->
-- **R221** (accepted) When resume given nothing finds no checkpoint and no unfinished plan file, the developer is asked whether to see the checkpoints outside this repository, or outside this folder when there is none, when someone can answer.
+- **R221** (accepted) When a fresh session's resume given nothing finds no checkpoint and no unfinished plan file, the developer is asked whether to see the checkpoints outside this repository, or outside this folder when there is none, when someone can answer.
   <!-- ail sdd.from: UC2, resume-ref, E121; sdd.decided-by: Council 2026-12-27 -->
+- **R222** (derived) The same offer is made when a session that has done work resumes given nothing.
+  <!-- ail sdd.from: UC2, resume-ref, E121 -->
 
 ## Open questions
 

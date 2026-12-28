@@ -109,3 +109,18 @@ the three `wrap-up-*` cases and `route-wrap-up-for-now` passed 3 of 3, and `rout
 
 - **R232.1** (derived) caller -> skill: [skill intent](../../../../skills/checkpoint/checkpoint.spec.md#intent).
   <!-- ail sdd.from: skill -->
+
+## R233
+
+- **R233.1** (derived) caller -> skill: [skill intent](../../../../skills/checkpoint/checkpoint.spec.md#intent). Tests: none, a run cannot start in a linked worktree.
+  <!-- ail sdd.from: skill -->
+
+## R234
+
+- **R234.1** (derived) caller -> skill: [skill intent](../../../../skills/checkpoint/checkpoint.spec.md#intent). Tests: checkpoint case `wrap-up-believed-done`, for a worktree the session made.
+  <!-- ail sdd.from: skill -->
+
+## R235
+
+- **R235.1** (derived) caller -> skill: [skill intent](../../../../skills/checkpoint/checkpoint.spec.md#intent). Tests: none, a run cannot start in a linked worktree.
+  <!-- ail sdd.from: skill -->
