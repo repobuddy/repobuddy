@@ -33,7 +33,7 @@ The terms of the parent project spec, [checkpoint: a developer stops unfinished 
 - Success (derived) each unfinished topic is held in one checkpoint in the store, and the developer is told how to resume it.
   <!-- ail sdd.from: save, write -->
 - Extensions:
-  - **UC1.1** (derived) No topic has work left and no focus names new work: no new checkpoint is written, and the developer is told so.
+  - **UC1.1** (derived) No topic has work left and no focus gives any, as new work or a new direction: no new checkpoint is written, and the developer is told so.
     <!-- ail sdd.from: save -->
   - **UC1.2** (derived) Several topics have work left: the developer chooses one checkpoint each or one for all, and with no one to ask the recommendation is taken and reported.
     <!-- ail sdd.from: save -->
@@ -49,13 +49,14 @@ Saving:
 ```mermaid
 flowchart TD
   saveAsk{Any topic with work left?}
-  saveAsk -->|E9: none, and no focus on new work| nothingSaved[said so, no new checkpoint written]
+  saveAsk -->|E9: none, and no focus gives any| nothingSaved[said so, no new checkpoint written]
   saveAsk -->|E10: a focus given, the others named| focus{What does the focus name?}
   focus -->|E127: a topic of the session| place
   focus -->|E128: a new direction for one| redirected[that direction is its next action]
   redirected -->|E129: then| place
-  focus -->|E130: work not started| fresh[a new topic, with what the session knows of it]
+  focus -->|E130: work nothing holds yet| fresh[a new topic, with what the session knows of it]
   fresh -->|E131: then| place
+  focus -->|E135: work an earlier unfinished checkpoint or plan file holds| place
   saveAsk -->|E11: several, no focus| grouping{One checkpoint each or one for all}
   saveAsk -->|E12: one| place{Home repository on disk?}
   grouping -->|E13: chosen| place
@@ -199,13 +200,15 @@ flowchart TD
   <!-- ail sdd.from: UC1, extensions; sdd.decided-by: Council 2026-12-27 -->
 - **R210** (accepted) A focus that gives a topic of the session a new direction saves that topic with the new direction as its next action.
   <!-- ail sdd.from: UC1, save, E128, E129; sdd.decided-by: Council 2026-12-27 -->
-- **R211** (accepted) A focus on work that neither the session nor a checkpoint or plan file holds saves a new checkpoint for that work, holding what the session knows that helps it.
+- **R211** (accepted) A focus on work that neither the session nor an unfinished checkpoint or plan file holds saves a new checkpoint for that work, holding what the session knows that helps it.
   <!-- ail sdd.from: UC1, save, E130, E131; sdd.decided-by: Council 2026-12-27 -->
 - **R212** (accepted) When two readings of a focus would save different checkpoints and someone can answer, the developer is asked which is meant, and otherwise is not asked.
   <!-- ail sdd.from: UC1, save, E10; sdd.decided-by: Council 2026-12-27 -->
-- **R213** (assumed) With no one to ask what a focus means, the likelier reading is saved, and the reply says which was taken.
-  <!-- ail sdd.from: UC1.2, save, E10 -->
+- **R213** (accepted) With no one to ask what a focus means, the likelier reading is saved, and the reply says which was taken.
+  <!-- ail sdd.from: UC1.2, save, E10; sdd.decided-by: Council 2026-12-27 -->
+- **R214** (accepted) A focus on work that the session does not hold and an unfinished checkpoint or plan file does is saved into that one, which keeps what it already holds.
+  <!-- ail sdd.from: UC1, save, E135; sdd.decided-by: Council 2026-12-27 -->
 
 ## Open questions
 
-- Q80: With no one to ask what a focus means, is the likelier reading saved, and the reply says which (R213)? It is assumed.
+None yet.

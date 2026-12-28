@@ -1198,6 +1198,8 @@ The Council's "Yes, completely agree.", 2026-12-27, answers Q77: a fresh session
 
 Derived 2026-12-27 from the code as this change writes it: the command makes one offer for every resume given nothing.
 
+Judged 2026-12-27: carries the condition of R221.
+
 ## R221.1
 
 Derived 2026-12-27 from the skill and command as this change writes them.

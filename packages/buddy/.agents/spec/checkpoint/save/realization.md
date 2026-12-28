@@ -407,3 +407,8 @@ which calls one module.
 
 - **R212.1** (derived) caller -> skill: [skill intent](../../../../skills/checkpoint/checkpoint.spec.md#intent). Tests: none, no case makes two readings.
   <!-- ail sdd.from: skill -->
+
+## R214
+
+- **R214.1** (derived) caller -> skill: [skill intent](../../../../skills/checkpoint/checkpoint.spec.md#intent). Tests: checkpoint case `save-held-work`.
+  <!-- ail sdd.from: skill -->

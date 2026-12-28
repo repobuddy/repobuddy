@@ -776,6 +776,8 @@ The Council's "Yes, completely agree.", 2026-12-27, answers Q79: a focus says wh
 
 The Council's "Yes, completely agree.", 2026-12-27, answers Q79: a focus says what the next session works on, and the agent judges whether it is a topic of this session, a new direction for one, or something new; the others are named as left out, and it asks only when two readings would save different things. Judged 2026-12-27: "something new" in the words agreed under Q79 is work nothing holds yet.
 
+Judged 2026-12-27: a completed checkpoint does not hold work still to do.
+
 ## R212
 
 The Council's "Yes, completely agree.", 2026-12-27, answers Q79: a focus says what the next session works on, and the agent judges whether it is a topic of this session, a new direction for one, or something new; the others are named as left out, and it asks only when two readings would save different things. Judged 2026-12-27: says when it is asked, not only when it is not.
@@ -783,6 +785,8 @@ The Council's "Yes, completely agree.", 2026-12-27, answers Q79: a focus says wh
 ## R213
 
 Assumed 2026-12-27. Options: the likelier reading, both, or every live topic. The likelier one follows UC1.2, where the recommendation is taken and reported when no one can answer. Confident: a checkpoint can be saved again with another focus, so a wrong reading costs one more save.
+
+The user's "q80 q81 agree. o76. q82 yes", 2026-12-27, agrees to Q80: with no one to ask, save the likelier reading and say which.
 
 ## R210.1
 
@@ -795,3 +799,11 @@ Derived 2026-12-27 from the skill and command as this change writes them.
 ## R212.1
 
 Derived 2026-12-27 from the skill and command as this change writes them.
+
+## R214
+
+The user's "q80 q81 agree. o76. q82 yes", 2026-12-27, answers Q82: a focus that names work an earlier checkpoint already holds updates that checkpoint, like any other save.
+
+## R214.1
+
+Derived 2026-12-27 from the skill as this change writes it.

@@ -82,7 +82,7 @@ The criteria describe what `main` does.
 
 - **N1** (approved) Restoring a harness's conversation transcript: a checkpoint records the state of the work, not the conversation.
   <!-- ail sdd.from: readme; sdd.decided-by: Council 2026-12-24 -->
-- **N2** (decided) Switching a branch, making a worktree, or moving the session into any folder but a worktree of its own repository that has the checkpoint's branch checked out; a wrap-up may leave a merged branch of its own to remove it.
+- **N2** (decided) Switching a branch, making a worktree, or moving the session into any folder but a worktree of its own repository that has the checkpoint's branch checked out; the one switch made is a wrap-up's, off a merged branch the session made, to remove it.
   <!-- ail sdd.from: resume-ref; sdd.decided-by: Council 2026-12-24, Council 2026-12-25, Council 2026-12-27 -->
 - **N3** (approved) Carrying uncommitted changes with a checkpoint.
   <!-- ail sdd.from: save; sdd.decided-by: Council 2026-12-24 -->

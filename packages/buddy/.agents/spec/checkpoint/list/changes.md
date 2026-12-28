@@ -284,6 +284,8 @@ Reworded 2026-12-27 for the second judge round: read against the statements on t
 
 Judged 2026-12-27: the listing does not tell that it stopped.
 
+Judged 2026-12-27: worded to read one way, from list.ts.
+
 ## R129.1
 
 Induced 2026-12-24 from list at 4383ce92: how the code is split.

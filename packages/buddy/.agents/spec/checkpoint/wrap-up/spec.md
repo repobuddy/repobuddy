@@ -59,6 +59,7 @@ flowchart TD
   made -->|E131: yes| removed[removed]
   made -->|E132: no, or it cannot be told| kept[kept and reported]
   removed -.->|E134: except the worktree this session is in| treeKept[kept, with the command that removes it later]
+  removed -.->|E136: a branch this session has checked out| offBranch[switched off it first, then removed]
   asked{What was said?}
   asked -->|E133: done, close, left, or wrap up| toWrap[wrap up]
 ```
@@ -107,9 +108,11 @@ flowchart TD
   <!-- ail sdd.from: UC9, wrap-up-ref, E134; sdd.decided-by: Council 2026-12-27 -->
 - **R234** (decided) The worktree of an agent this session started counts as this session's own: once its work has landed, that agent's session is closed and the worktree removed.
   <!-- ail sdd.from: UC9, wrap-up-ref, E131; sdd.decided-by: Council 2026-12-27 -->
-- **R235** (derived) The worktree the session is in is kept and reported with the command that removes it later, and does not turn a yes into a no when it is this session's own and its work has landed.
+- **R235** (derived) The worktree the session is in, when it is this session's own and its work has landed, is kept, is reported with the command that removes it later, and does not turn a yes into a no.
   <!-- ail sdd.from: UC9, wrap-up-ref, E134, E127 -->
+- **R236** (decided) A merged branch the session made and has checked out is removed once the checkout is on the default branch, or on no branch when another worktree has the default one.
+  <!-- ail sdd.from: UC9, wrap-up-ref, E136; sdd.decided-by: Council 2026-12-27 -->
 
 ## Open questions
 
-- Q81: Is the answer called partial when the harness keeps no readable transcript (R218, UC9.1)? Recommend: yes, main does this and what the list may miss is then plain. Unsure: they are settled, and the words quoted do not say partial.
+None yet.
