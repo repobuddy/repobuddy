@@ -376,7 +376,7 @@ Cold judge round of 2026-12-27, checked against the skill text and code at d4581
 
 ## R113
 
-Split 2026-12-24 so each criterion passes or fails on one rule. Taken from R21. Cyberlegion thread repobuddy-checkpoint-spec, message 1798238471447-211f73, relaying the words typed in the session on 2026-12-25: "q39 applies to dirty/on-going session? new/newly-cleared session should trigger `resume`" and then "copilot updated. agree to the rest". Its q38 recommended: resume with no name, several unfinished checkpoints and nobody to ask: open none and list them. Updated through the command: state induced to directed; text; added sdd.decided-by Council 2026-12-25. The Council's "agree", 2026-12-27, answers Q69, recommended as yes: make the wording of decided statements exact without changing what the capability does.
+Split 2026-12-24 so each criterion passes or fails on one rule. Taken from R21. Cyberlegion thread repobuddy-checkpoint-spec, message 1798238471447-211f73, relaying the words typed in the session on 2026-12-25: "q39 applies to dirty/on-going session? new/newly-cleared session should trigger `resume`" and then "copilot updated. agree to the rest". Its q38 recommended: resume with no name, several unfinished checkpoints and nobody to ask: open none and list them. Updated through the command: state induced to directed; text; added sdd.decided-by Council 2026-12-25. The Council's "agree", 2026-12-27, answers Q69, recommended as yes: make the wording of decided statements exact without changing what the capability does. The Council's "Agree to most. The only exception is Q76.", 2026-12-27, answers Q75: resume given nothing asks which one when several are unfinished and someone can answer.
 
 ## R114
 
