@@ -40,11 +40,17 @@ describe('redactionHits', () => {
 		['a Linux home path', 'see /home/someone/app'],
 		['a macOS home path', 'see /Users/someone/app'],
 		['a Windows path', 'see C:\\work\\app'],
+		['a Windows path with forward slashes', 'see D:/work/repo'],
+		['a lowercase drive letter with forward slashes', 'see d:/work/repo'],
 		['the home folder', 'see /srv/people/sam/app'],
 		['the user name', 'asked samwise'],
 		['the host name', 'on shire-box'],
 	])('finds %s', (_name, line) => {
 		expect(redactionHits('a.md', `ok\n${line}\n`, identity)).toEqual([`a.md:2: ${line}`])
+	})
+
+	it('passes an HTTPS URL', () => {
+		expect(redactionHits('a.md', 'see https://example.org/work/repo', identity)).toEqual([])
 	})
 
 	it('passes a repo-relative path, a word that only contains the name, and an allowed word', () => {
