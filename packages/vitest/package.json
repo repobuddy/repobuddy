@@ -55,6 +55,12 @@
 				"default": "./esm/setup/browser.js"
 			}
 		},
+		"./setup/git": {
+			"import": {
+				"types": "./esm/setup/git.d.ts",
+				"default": "./esm/setup/git.js"
+			}
+		},
 		"./setup/order": {
 			"import": {
 				"types": "./esm/setup/order.d.ts",

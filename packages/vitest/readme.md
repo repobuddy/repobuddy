@@ -35,6 +35,7 @@ Stay on `@repobuddy/vitest` 2.x for `vitest` 4.
 - Provides better config defaults such as test file patterns and coverage configurations
 - Disables screenshot on failure in browser tests to avoid Storybook loading issues
 - Adds `expect.order` for asserting execution order via `@repobuddy/vitest/setup/order`
+- Isolates git calls in tests from the developer's git config via `@repobuddy/vitest/setup/git`
 
 ## Usage
 
@@ -111,6 +112,27 @@ it('calls the callbacks in order', () => {
 ```
 
 The setup file augments `vitest`'s `ExpectStatic`, so `expect.order` is typed with no extra wiring.
+
+### Git in tests
+
+Add `@repobuddy/vitest/setup/git` to your setup files so git calls made by tests,
+and by the processes they start, behave the same on every machine:
+
+```ts
+// vitest.config.node.ts
+import { defineConfig } from 'vitest/config'
+
+export default defineConfig({
+  test: { setupFiles: ['@repobuddy/vitest/setup/git'] },
+})
+```
+
+With it, git ignores your global and system config and any inherited `GIT_*` variables such as `GIT_DIR`,
+never opens an editor, commits as `Test User <test@example.com>`, and creates repositories on `main`.
+A repository's own config still applies.
+
+To run a test without an identity, use `git config --global --unset user.name`.
+It needs git 2.32 or later and does not work in browser mode.
 
 [@repobuddy/vitest]: https://www.npmjs.com/package/@repobuddy/vitest
 [downloads-image]: https://img.shields.io/npm/dm/@repobuddy/vitest.svg?style=flat
