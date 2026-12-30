@@ -197,6 +197,7 @@ export default defineConfig({
 								{ label: 'buddyConfigDefaults', slug: 'vitest/reference/buddy-config-defaults' },
 								{ label: 'mergeConfig()', slug: 'vitest/reference/merge-config' },
 								{ label: 'Test file names', slug: 'vitest/reference/test-file-names' },
+								{ label: 'setup/git', slug: 'vitest/reference/setup-git' },
 								{ label: 'setup/order', slug: 'vitest/reference/setup-order' },
 								{ label: 'setup/browser', slug: 'vitest/reference/setup-browser' },
 								{ label: 'Entry points', slug: 'vitest/reference/entry-points' },

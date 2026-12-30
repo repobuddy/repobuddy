@@ -38,6 +38,7 @@ Install the peers you need:
 | Run both from one command, with one coverage report | Both presets as Vitest projects ([guide](/repobuddy/vitest/guides/node-and-browser/)) | both |
 | Write a config by hand with the same globs and settings | [`buddyConfigDefaults`](/repobuddy/vitest/reference/buddy-config-defaults/) | `@repobuddy/vitest/config/node` |
 | Assert that code runs in a given order | [`@repobuddy/vitest/setup/order`](/repobuddy/vitest/reference/setup-order/) | setup file |
+| Run git in tests without the developer's git config | [`@repobuddy/vitest/setup/git`](/repobuddy/vitest/reference/setup-git/) | setup file |
 
 See [Entry points](/repobuddy/vitest/reference/entry-points/) for every import path.
 
