@@ -9,6 +9,7 @@
 | [`buddyConfigDefaults`](https://repobuddy.github.io/repobuddy/vitest/reference/buddy-config-defaults/) | The globs and `test` settings both presets use |
 | [`mergeConfig()`](https://repobuddy.github.io/repobuddy/vitest/reference/merge-config/) | Vitest's `mergeConfig`, typed to return `base & overrides` |
 | [`@repobuddy/vitest/setup/order`](https://repobuddy.github.io/repobuddy/vitest/reference/setup-order/) | Setup file that adds `expect.order` |
+| [`@repobuddy/vitest/setup/git`](https://repobuddy.github.io/repobuddy/vitest/reference/setup-git/) | Setup file that isolates git calls from the developer's config |
 | [`@repobuddy/vitest/setup/browser`](https://repobuddy.github.io/repobuddy/vitest/reference/setup-browser/) | Setup file `browserTestPreset()` adds: reports the time zone as `GMT` |
 | [Entry points](https://repobuddy.github.io/repobuddy/vitest/reference/entry-points/) | Every import path and what it exports |
 | [Test file names](https://repobuddy.github.io/repobuddy/vitest/reference/test-file-names/) | Which file names each preset runs, and the exact globs |

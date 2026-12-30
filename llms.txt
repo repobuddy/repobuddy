@@ -108,6 +108,7 @@ Vitest presets, config pieces, and API.
 - [mergeConfig()](https://repobuddy.github.io/repobuddy/vitest/reference/merge-config.md): Vitest's mergeConfig, typed to return the intersection of the two configs.
 - [nodeTestPreset()](https://repobuddy.github.io/repobuddy/vitest/reference/node-test-preset.md): A Vite plugin that configures Vitest to run tests in Node.js or a simulated DOM.
 - [@repobuddy/vitest/setup/browser](https://repobuddy.github.io/repobuddy/vitest/reference/setup-browser.md): The setup file browserTestPreset() adds, which reports the time zone as GMT.
+- [@repobuddy/vitest/setup/git](https://repobuddy.github.io/repobuddy/vitest/reference/setup-git.md): A Vitest setup file that isolates the git calls in your tests from the developer's git config and environment.
 - [@repobuddy/vitest/setup/order](https://repobuddy.github.io/repobuddy/vitest/reference/setup-order.md): A Vitest setup file that adds expect.order for asserting that code runs in a given order.
 - [Test file names](https://repobuddy.github.io/repobuddy/vitest/reference/test-file-names.md): Which test file names each preset runs, which files coverage counts, and the exact globs.
 

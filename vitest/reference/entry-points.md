@@ -2,7 +2,7 @@
 
 > Every import path @repobuddy/vitest exports and what each one contains.
 
-`@repobuddy/vitest` has six entry points. Each has an `import` condition only; there is no CommonJS build.
+`@repobuddy/vitest` has seven entry points. Each has an `import` condition only; there is no CommonJS build.
 
 | Import | Exports |
 | --- | --- |
@@ -10,6 +10,7 @@
 | `@repobuddy/vitest/config/browser` | [`browserTestPreset`](https://repobuddy.github.io/repobuddy/vitest/reference/browser-test-preset/), `buddyConfigDefaults`, `mergeConfig` |
 | `@repobuddy/vitest/config` | `nodeTestPreset`, `browserTestPreset`, `buddyConfigDefaults`, `mergeConfig` |
 | `@repobuddy/vitest/setup/order` | Nothing. A setup file that adds [`expect.order`](https://repobuddy.github.io/repobuddy/vitest/reference/setup-order/). |
+| `@repobuddy/vitest/setup/git` | Nothing. A setup file that [isolates git](https://repobuddy.github.io/repobuddy/vitest/reference/setup-git/) from the developer's config. |
 | `@repobuddy/vitest/setup/browser` | Nothing. The [setup file](https://repobuddy.github.io/repobuddy/vitest/reference/setup-browser/) `browserTestPreset()` adds. |
 | `@repobuddy/vitest` | Re-exports [`@repobuddy/test`](https://repobuddy.github.io/repobuddy/test/): `AssertOrder`, `InvalidOrder`, `installOrder`, `isRunningInTest`, `order`, and the `ExpectWithOrder` and `OrderApi` types |
 
